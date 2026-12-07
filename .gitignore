@@ -29,3 +29,6 @@ assets/hd2d/portrait_*.png
 # local cleanup notes
 docs/desktop-cleanup-manifest.txt
 assets/refs/
+# Android Gradle cache
+.gradle/
+packaging/android/.gradle/

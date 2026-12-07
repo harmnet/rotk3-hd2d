@@ -1,6 +1,6 @@
 # 三國志列傳 HD-2D（亂世群英 重製版）
 
-[English overview](README.en.md) · 開源程式碼：https://github.com/harmnet/rotk3-hd2d · 授權：MIT（原作 IP 屬 SEGA，非商業同人）
+[English overview](README.en.md) · [English docs / screenshots](docs/en/README.md) · 開源程式碼：https://github.com/harmnet/rotk3-hd2d · 授權：MIT（原作 IP 屬 SEGA，非商業同人）
 
 以 1991 年 SEGA MEGA DRIVE《三國志列傳 亂世群英》（Sangokushi Retsuden: Ransei no Eiyuutachi）為藍本的非商業同人 HD-2D 重製版。
 

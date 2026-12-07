@@ -15572,7 +15572,15 @@ void main() {
   var ctx = null;
   var master = null;
   var sfxGain = null;
-  var enabled = true;
+  var FORCED_MUTE = (() => {
+    try {
+      const q = new URLSearchParams(location.search);
+      return q.get("mute") === "1" || q.get("audio") === "0" || window.__ROTK_MUTE__ === true;
+    } catch {
+      return false;
+    }
+  })();
+  var enabled = !FORCED_MUTE;
   var initialized = false;
   var currentTheme = null;
   var currentAudio = null;
@@ -15597,6 +15605,7 @@ void main() {
     }
   }
   function ensureCtx() {
+    if (FORCED_MUTE) return false;
     if (ctx) return true;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -15614,6 +15623,7 @@ void main() {
     }
   }
   function initAudio() {
+    if (FORCED_MUTE) return;
     if (initialized) return;
     initialized = true;
     ensureCtx();
@@ -15622,6 +15632,7 @@ void main() {
     [...Object.values(MUSIC), ...Object.values(STINGERS)].forEach((t) => makeAudio(t.file));
   }
   function setTheme(theme) {
+    if (FORCED_MUTE) return;
     if (!initialized) initAudio();
     if (theme === currentTheme) return;
     currentTheme = theme;
@@ -15686,11 +15697,15 @@ void main() {
     }, 40);
   }
   function setEnabled(v) {
+    if (FORCED_MUTE) {
+      enabled = false;
+      return;
+    }
     enabled = v;
     if (currentAudio) fadeTo(currentAudio, v ? 0.6 * MUSIC_GAIN : 0, 300);
   }
   function isEnabled() {
-    return enabled;
+    return enabled && !FORCED_MUTE;
   }
   function musicVolume() {
     return currentAudio ? currentAudio.volume : 0;
