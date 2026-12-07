@@ -22,6 +22,10 @@ export interface UiNewGameOptions {
   aiConfig?: AiConfig;
   /** 自訂君主/部下存檔 key（用於讀檔重建外觀） */
   customKeys?: string[];
+  /** 主公起家城池初始金（不設則用劇本預設） */
+  startGold?: number;
+  /** 主公起家城池初始米 */
+  startRice?: number;
 }
 
 export function gameData(app: UiApp): GameData { return app.data; }

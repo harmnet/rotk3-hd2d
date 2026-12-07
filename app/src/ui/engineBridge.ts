@@ -65,7 +65,7 @@ export const FALLBACK_COMMANDS: UiCommandSpec[] = [
   { id: 'recruit', category: 'military', name: '徵兵', description: '以 100 人為單位徵兵，每 100 人需 300 金。徵兵會減少人口。', target: 'ownOfficer', costLabel: '300 金／100 人' },
   { id: 'weapons', category: 'military', name: '武器', description: '為武將購買武器，提升攻擊力與忠誠度。可買到的武器依城池而異。', target: 'ownOfficer', costLabel: '金（依武器）' },
   { id: 'militaryIntel', category: 'military', name: '情報', description: '查看敵國城池的兵力與防禦，作為出兵依據。次數不限。', target: 'enemyCity', costLabel: '無' },
-  { id: 'talent', category: 'military', name: '人材', description: '探索在野武將，或拉攏敵將。拉攏成功可獲得敵將，甚至奪取其城。', target: 'targetCity', costLabel: '金（拉攏時）' },
+  { id: 'talent', category: 'military', name: '人材', description: '探索在野武將，或拉攏敵將。拉攏成功可獲得敵將，甚至奪取其城。', target: 'targetCity', costLabel: '金 200' },
   { id: 'defend', category: 'military', name: '防衛', description: '投入預算提升城池防禦率。知力越高成效越佳。', target: 'none', costLabel: '金（自訂預算）' },
   { id: 'train', category: 'military', name: '訓練', description: '提升部隊士氣。費用為士兵數 × 0.1 金，每次士氣約 +3。', target: 'ownOfficer', costLabel: '兵數 × 0.1 金' },
 ];
@@ -101,6 +101,7 @@ export function createNewGame(app: UiApp, opts: UiNewGameOptions): NewGameResult
         scenarioId: opts.scenarioId, faction: opts.faction, difficulty: opts.difficulty, seed: opts.seed,
         customRuler: opts.customRuler, customOfficers: opts.customOfficers,
         customCity: opts.customCity, aiConfig: opts.aiConfig,
+        startGold: opts.startGold, startRice: opts.startRice,
       }) as GameState;
       if (state && state.cities && state.officers && Object.keys(state.cities).length) {
         ensurePlayable(app, state, opts);

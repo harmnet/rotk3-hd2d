@@ -3604,6 +3604,16 @@
       if (added > 0) addLog2(state, `${added} \u540D\u81EA\u8A02\u6B66\u5C07\u52A0\u5165 ${city.name}\u3002`, "good");
     }
     state.selectedCity = state.selectedCity ?? findCapital(state, state.playerFaction);
+    const capId = state.selectedCity;
+    const cap = capId != null ? state.cities[capId] : null;
+    if (cap) {
+      if (typeof opts.startGold === "number" && Number.isFinite(opts.startGold)) {
+        cap.gold = Math.max(0, Math.min(999999, Math.round(opts.startGold)));
+      }
+      if (typeof opts.startRice === "number" && Number.isFinite(opts.startRice)) {
+        cap.rice = Math.max(0, Math.min(999999, Math.round(opts.startRice)));
+      }
+    }
     addLog2(state, `${sc.year}\u5E74 \u6B63\u6708\uFF0C${state.playerFaction}\u8ECD\u5D1B\u8D77\u65BC\u4E82\u4E16\u3002`, "info");
     return state;
   }
@@ -3638,7 +3648,6 @@
   }
 
   // app/src/engine/actions.ts
-  var ok = (message, events = []) => ({ ok: true, message, events });
   var fail = (message) => ({ ok: false, message });
   function isSpent(state, officerId) {
     return state.spentOfficers.includes(officerId);
@@ -3672,11 +3681,16 @@
         return fail(`\u672C\u6708\u5DF2\u5B9A\u70BA\u300C${names[chosen]}\u300D\uFF0C\u7121\u6CD5\u518D\u57F7\u884C${names[cmd.category]}\u547D\u4EE4`);
       }
     }
-    const done = (msg, events = []) => {
+    const settle = (msg, events, officerId) => {
       state.spentOfficers.push(officer.id);
       if (cmd.cost?.gold) city.gold = Math.max(0, city.gold - cmd.cost.gold);
       addLog2(state, `${officer.name}\u65BC${city.name}\u57F7\u884C\u300C${cmd.name}\u300D\uFF1A${msg}`);
-      return ok(msg, events);
+      return { ok: true, message: msg, events, officerId };
+    };
+    const done = (msg, events = [], officerId) => settle(msg, events, officerId);
+    const attempted = (msg, officerId) => {
+      const r = settle(msg, [], officerId);
+      return { ...r, ok: false };
     };
     switch (req.command) {
       case "develop": {
@@ -3845,36 +3859,37 @@
         return done(`\u8CFC\u7F6E\u5175\u5668 ${w} \u4EF6\uFF08\u91D1 -${amount}\uFF09`);
       }
       case "talent": {
-        const wilds = Object.values(state.officers).filter((o) => !o.faction && o.city === city.id && o.status === "active");
-        if (wilds.length) {
-          const t = wilds[randInt(state, 0, wilds.length - 1)];
-          const chance = clamp2(0.3 + officer.stats.virtue / 250 - t.stats.virtue / 600, 0.08, 0.85);
-          if (rand(state) < chance) {
-            t.faction = faction;
-            city.officers.push(t.id);
-            t.loyalty = 60;
-            return done(`\u767C\u73FE\u4E26\u62DB\u652C\u5728\u91CE\u6B66\u5C07 ${t.name}\uFF01`, [{ type: "officerJoin", text: t.name }]);
+        const mode = req.option;
+        if (mode !== "\u62C9\u650F") {
+          const wilds = Object.values(state.officers).filter((o) => !o.faction && o.city === city.id && o.status === "active");
+          if (!wilds.length) {
+            return fail(mode === "\u63A2\u7D22" ? "\u6B64\u57CE\u66AB\u7121\u5728\u91CE\u4EBA\u6750" : "\u6B64\u57CE\u8207\u6307\u5B9A\u6575\u57CE\u7686\u7121\u53EF\u62DB\u652C\u5C0D\u8C61");
           }
-          return done(`\u767C\u73FE ${t.name}\uFF0C\u4F46\u5C0D\u65B9\u5A49\u62D2`);
+          const t2 = wilds[randInt(state, 0, wilds.length - 1)];
+          const chance2 = clamp2(0.3 + officer.stats.virtue / 250 - t2.stats.virtue / 600, 0.08, 0.85);
+          if (rand(state) < chance2) {
+            t2.faction = faction;
+            city.officers.push(t2.id);
+            t2.loyalty = 60;
+            return done(`\u767B\u7528 ${t2.name}`, [{ type: "officerJoin", text: t2.name }], t2.id);
+          }
+          return attempted(`${t2.name} \u5A49\u62D2\u4E86\u62DB\u652C`, t2.id);
         }
         const target = state.cities[req.targetCity ?? 0];
-        if (target && target.faction && target.faction !== faction) {
-          const cands = target.officers.map((id) => state.officers[id]).filter((o) => o && o.faction === target.faction && o.loyalty < 75);
-          if (cands.length) {
-            const t = cands[randInt(state, 0, cands.length - 1)];
-            const chance = clamp2(0.1 + (75 - t.loyalty) / 100 + officer.stats.virtue / 500, 0.05, 0.7);
-            if (rand(state) < chance) {
-              t.faction = faction;
-              t.city = city.id;
-              t.loyalty = 55;
-              target.officers = target.officers.filter((id) => id !== t.id);
-              city.officers.push(t.id);
-              return done(`\u62C9\u650F\u6575\u5C07 ${t.name} \u6210\u529F\uFF01`, [{ type: "officerJoin", text: t.name }]);
-            }
-            return done(`\u62C9\u650F ${t.name} \u5931\u6557`);
-          }
+        if (!target || !target.faction || target.faction === faction) return fail("\u8ACB\u9078\u64C7\u6575\u65B9\u57CE\u6C60");
+        const cands = target.officers.map((id) => state.officers[id]).filter((o) => o && o.faction === target.faction && o.loyalty < 75);
+        if (!cands.length) return fail("\u8A72\u57CE\u66AB\u7121\u53EF\u62C9\u650F\u4E4B\u5C07");
+        const t = cands[randInt(state, 0, cands.length - 1)];
+        const chance = clamp2(0.1 + (75 - t.loyalty) / 100 + officer.stats.virtue / 500, 0.05, 0.7);
+        if (rand(state) < chance) {
+          t.faction = faction;
+          t.city = city.id;
+          t.loyalty = 55;
+          target.officers = target.officers.filter((id) => id !== t.id);
+          city.officers.push(t.id);
+          return done(`\u62C9\u650F ${t.name} \u6210\u529F`, [{ type: "officerJoin", text: t.name }], t.id);
         }
-        return done("\u57CE\u4E2D\u7121\u53EF\u62DB\u652C\u4E4B\u4EBA\u6750");
+        return attempted(`\u62C9\u650F ${t.name} \u5931\u6557`, t.id);
       }
       case "defend": {
         const budget = clamp2(Math.round(req.amount ?? 300), 50, Math.min(5e3, city.gold));
@@ -4876,7 +4891,7 @@
     { id: "recruit", category: "military", name: "\u5FB5\u5175", description: "\u4EE5 100 \u4EBA\u70BA\u55AE\u4F4D\u5FB5\u5175\uFF0C\u6BCF 100 \u4EBA\u9700 300 \u91D1\u3002\u5FB5\u5175\u6703\u6E1B\u5C11\u4EBA\u53E3\u3002", target: "ownOfficer", costLabel: "300 \u91D1\uFF0F100 \u4EBA" },
     { id: "weapons", category: "military", name: "\u6B66\u5668", description: "\u70BA\u6B66\u5C07\u8CFC\u8CB7\u6B66\u5668\uFF0C\u63D0\u5347\u653B\u64CA\u529B\u8207\u5FE0\u8AA0\u5EA6\u3002\u53EF\u8CB7\u5230\u7684\u6B66\u5668\u4F9D\u57CE\u6C60\u800C\u7570\u3002", target: "ownOfficer", costLabel: "\u91D1\uFF08\u4F9D\u6B66\u5668\uFF09" },
     { id: "militaryIntel", category: "military", name: "\u60C5\u5831", description: "\u67E5\u770B\u6575\u570B\u57CE\u6C60\u7684\u5175\u529B\u8207\u9632\u79A6\uFF0C\u4F5C\u70BA\u51FA\u5175\u4F9D\u64DA\u3002\u6B21\u6578\u4E0D\u9650\u3002", target: "enemyCity", costLabel: "\u7121" },
-    { id: "talent", category: "military", name: "\u4EBA\u6750", description: "\u63A2\u7D22\u5728\u91CE\u6B66\u5C07\uFF0C\u6216\u62C9\u650F\u6575\u5C07\u3002\u62C9\u650F\u6210\u529F\u53EF\u7372\u5F97\u6575\u5C07\uFF0C\u751A\u81F3\u596A\u53D6\u5176\u57CE\u3002", target: "targetCity", costLabel: "\u91D1\uFF08\u62C9\u650F\u6642\uFF09" },
+    { id: "talent", category: "military", name: "\u4EBA\u6750", description: "\u63A2\u7D22\u5728\u91CE\u6B66\u5C07\uFF0C\u6216\u62C9\u650F\u6575\u5C07\u3002\u62C9\u650F\u6210\u529F\u53EF\u7372\u5F97\u6575\u5C07\uFF0C\u751A\u81F3\u596A\u53D6\u5176\u57CE\u3002", target: "targetCity", costLabel: "\u91D1 200" },
     { id: "defend", category: "military", name: "\u9632\u885B", description: "\u6295\u5165\u9810\u7B97\u63D0\u5347\u57CE\u6C60\u9632\u79A6\u7387\u3002\u77E5\u529B\u8D8A\u9AD8\u6210\u6548\u8D8A\u4F73\u3002", target: "none", costLabel: "\u91D1\uFF08\u81EA\u8A02\u9810\u7B97\uFF09" },
     { id: "train", category: "military", name: "\u8A13\u7DF4", description: "\u63D0\u5347\u90E8\u968A\u58EB\u6C23\u3002\u8CBB\u7528\u70BA\u58EB\u5175\u6578 \xD7 0.1 \u91D1\uFF0C\u6BCF\u6B21\u58EB\u6C23\u7D04 +3\u3002", target: "ownOfficer", costLabel: "\u5175\u6578 \xD7 0.1 \u91D1" }
   ];
@@ -4913,7 +4928,9 @@
           customRuler: opts.customRuler,
           customOfficers: opts.customOfficers,
           customCity: opts.customCity,
-          aiConfig: opts.aiConfig
+          aiConfig: opts.aiConfig,
+          startGold: opts.startGold,
+          startRice: opts.startRice
         });
         if (state && state.cities && state.officers && Object.keys(state.cities).length) {
           ensurePlayable(app, state, opts);
@@ -5803,6 +5820,8 @@
     let difficulty = 1;
     let animation = true;
     let speed = "normal";
+    let startGold = 8e3;
+    let startRice = 3e3;
     let faction = "\u5289\u5099";
     let customRecords = loadCustomRecords();
     let customRulerKey = null;
@@ -5902,6 +5921,13 @@
               <span class="sv-label serif">\u8868\u793A\u901F\u5EA6</span>
               <div class="seg-v2">${SPEED.map((sp) => `<button class="segv ${sp.v === speed ? "active" : ""}" data-kind="speed" data-value="${sp.v}" type="button"><b>${sp.label}</b></button>`).join("")}</div>
             </div>
+            <div class="sv-row">
+              <span class="sv-label serif">\u521D\u59CB\u8CC7\u6E90</span>
+              <div class="sv-res-inputs">
+                <label>\u91D1 <input id="sv-start-gold" type="number" min="0" max="999999" step="500" value="${startGold}"/></label>
+                <label>\u7C73 <input id="sv-start-rice" type="number" min="0" max="999999" step="500" value="${startRice}"/></label>
+              </div>
+            </div>
           </section>
 
           <section class="sv-lords">
@@ -5961,6 +5987,7 @@
           <span>${difficulty === 4 ? "\u81EA\u8A02\u96E3\u5EA6" : difficultyLabel(difficulty)}</span><i></i>
           <span>\u52D5\u756B${animation ? "\u8981\u770B" : "\u4E0D\u8981\u770B"}</span><i></i>
           <span>${SPEED.find((sp) => sp.v === speed)?.label}</span><i></i>
+          <span>\u91D1 ${startGold} / \u7C73 ${startRice}</span><i></i>
           <span style="color:${curColor}">${esc(cr?.name || faction || "\u2014")}\u8ECD${cr ? "\uFF08" + cityName(customCityId) + "\uFF09" : ""}</span>
         </div>
         <button class="btn primary setup-start" data-setup="start" type="button">\u958B \u59CB</button>
@@ -6008,6 +6035,16 @@
         customCityId = Number(ev.target.value);
         render();
       });
+      const goldInput = el2.querySelector("#sv-start-gold");
+      if (goldInput) goldInput.addEventListener("change", () => {
+        startGold = Math.max(0, Math.min(999999, Math.round(Number(goldInput.value) || 0)));
+        goldInput.value = String(startGold);
+      });
+      const riceInput = el2.querySelector("#sv-start-rice");
+      if (riceInput) riceInput.addEventListener("change", () => {
+        startRice = Math.max(0, Math.min(999999, Math.round(Number(riceInput.value) || 0)));
+        riceInput.value = String(startRice);
+      });
       el2.querySelectorAll('[data-act="custom-manage"]').forEach((b) => b.addEventListener("click", () => {
         openCustomOfficerManager(app, { onChange: () => {
           refreshRecords();
@@ -6041,6 +6078,7 @@
           ${difficulty === 4 ? `<div class="cs-row cs-row-wrap"><span>\u96E3\u5EA6\u53C3\u6578</span><b>${esc(aiSummary(aiCfg))}</b></div>` : ""}
           <div class="cs-row"><span>\u52D5\u756B\u7247</span><b>${animation ? "\u8981\u770B" : "\u4E0D\u8981\u770B"}</b></div>
           <div class="cs-row"><span>\u8868\u793A\u901F\u5EA6</span><b>${SPEED.find((sp) => sp.v === speed)?.label}</b></div>
+          <div class="cs-row"><span>\u521D\u59CB\u8CC7\u6E90</span><b>\u91D1 ${startGold} / \u7C73 ${startRice}</b></div>
           <div class="cs-row"><span>\u541B\u4E3B</span><b style="color:${cr ? HUE_PALETTE[cr.appearance.robeHue % 12] : factionColor(app, faction)}">${esc(cr?.name || faction)}\u8ECD${cr ? "\uFF08\u81EA\u8A02\uFF09" : ""}</b></div>
           ${cr ? `<div class="cs-row"><span>\u8D77\u5BB6\u57CE\u6C60</span><b>${esc(cityName(customCityId))}\uFF08${emptyCities().includes(customCityId) ? "\u7A7A\u57CE" : "\u596A\u57CE"}\uFF09</b></div>` : ""}
           ${subs.length ? `<div class="cs-row cs-row-wrap"><span>\u81EA\u8A02\u90E8\u4E0B</span><b>${subs.map((r) => esc(r.name)).join("\u3001")}</b></div>` : ""}
@@ -6064,7 +6102,9 @@
         customRuler: cr ? stripRecord(cr) : void 0,
         customCity: cr && customCityId != null ? customCityId : void 0,
         customOfficers: subs.map(stripRecord),
-        aiConfig: difficulty === 4 ? aiCfg : void 0
+        aiConfig: difficulty === 4 ? aiCfg : void 0,
+        startGold,
+        startRice
       });
       await preloadCustomPortraits2(result.state);
       store.setState(result.state);
@@ -6398,7 +6438,7 @@
     const before = snapshotCity(state, cityId);
     const modal = app.modal.open({
       title: CATEGORY_META[category].name + " \u547D \u4EE4",
-      subtitle: `${city.name} \xB7 ${CATEGORY_META[category].desc}`,
+      subtitle: city.name,
       width: 1e3,
       className: "cmd-modal",
       body: ""
@@ -6428,8 +6468,8 @@
       }
       if (d.commandId === "talent") {
         list.push({ key: "talentType", title: "\u4EBA\u6750\u547D\u4EE4", choices: [
-          { value: "\u63A2\u7D22", label: "\u63A2\u7D22", desc: "\u641C\u5C0B\u672C\u57CE\u5728\u91CE\u6B66\u5C07\u4E26\u767B\u7528\u3002" },
-          { value: "\u62C9\u650F", label: "\u62C9\u650F", desc: "\u904A\u8AAC\u6575\u65B9\u6B66\u5C07\u5012\u6208\uFF0C\u6210\u529F\u53EF\u596A\u5176\u57CE\u3002" }
+          { value: "\u63A2\u7D22", label: "\u63A2\u7D22", desc: "\u672C\u57CE\u5728\u91CE\u6B66\u5C07" },
+          { value: "\u62C9\u650F", label: "\u62C9\u650F", desc: "\u6575\u65B9\u6B66\u5C07\u5012\u6208" }
         ] });
       }
       if (d.commandId === "weapons") {
@@ -6647,7 +6687,7 @@
       if (!opt) return "";
       const cur = draft[key];
       return `
-      <div class="cf-pick-head"><h3 class="serif">${esc(opt.title)}</h3><p>\u9078\u64C7\u5F8C\u5C07\u81EA\u52D5\u9032\u5165\u4E0B\u4E00\u6B65\uFF0C\u53EF\u96A8\u6642\u8FD4\u56DE\u66F4\u6539\u3002</p></div>
+      <div class="cf-pick-head"><h3 class="serif">${esc(opt.title)}</h3></div>
       <div class="cf-options">
         ${opt.choices.map((ch) => `<button class="cf-option ${cur === ch.value ? "active" : ""}" data-opt="${key}" data-val="${esc(ch.value)}" type="button">
           <div class="co-head"><b class="serif">${esc(ch.label)}</b>${ch.cost ? `<span class="co-cost">${fmt(ch.cost)} \u91D1</span>` : ""}</div>
@@ -6661,7 +6701,7 @@
       const all = cityOfficers(s, cityId);
       const cmd = draft.commandId || "";
       return `
-      <div class="cf-pick-head"><h3 class="serif">\u9078\u64C7\u57F7\u884C\u6B66\u5C07</h3><p>\u672C\u6708\u5C1A\u672A\u884C\u52D5\u7684\u6B66\u5C07\u65B9\u53EF\u57F7\u884C\u547D\u4EE4\uFF08\u6BCF\u540D\u6B66\u5C07\u6BCF\u6708\u4E00\u689D\uFF09\u3002</p></div>
+      <div class="cf-pick-head"><h3 class="serif">\u9078\u64C7\u57F7\u884C\u6B66\u5C07</h3></div>
       ${list.length ? `<div class="cf-officers">${list.map((o) => {
         const rel = relevantStat(cmd, o);
         return `<button class="cf-officer ${draft.officerId === o.id ? "active" : ""}" data-officer="${o.id}" type="button">
@@ -6791,7 +6831,7 @@
           ${cfg ? `<div><span>${esc(cfg.label)}</span><b class="serif">${fmt(draft.amount)} ${cfg.unit}</b></div>` : ""}
           ${(cost || draft.commandId === "recruit") && costValue ? `<div><span>${esc(costLabel)}</span><b class="serif ${notEnough ? "bad" : ""}">${fmt(costValue)} \u91D1${notEnough ? "\uFF08\u4E0D\u8DB3\uFF09" : ""}</b></div>` : ""}
         </div>
-        <p class="cf-warn serif">${notEnough ? "\u57CE\u4E2D\u91D1\u4E0D\u8DB3\uFF0C\u57F7\u884C\u6050\u5C07\u5931\u6557\u3002" : "\u4E00\u65E6\u57F7\u884C\uFF0C\u8A72\u6B66\u5C07\u672C\u6708\u5373\u8996\u70BA\u5DF2\u884C\u52D5\u3002"}</p>
+        ${notEnough ? '<p class="cf-warn serif">\u57CE\u4E2D\u91D1\u4E0D\u8DB3</p>' : ""}
       </div>`;
     }
     function optionSummary() {
@@ -6973,7 +7013,15 @@
       const { result, fallback } = applyCommand2(app, req);
       app.store.setState(s);
       if (!result.ok) {
-        renderResult({ ok: false, message: result.message, cmdName: sp?.name || cmd, officerName: s.officers[officerId]?.name || "" });
+        renderResult({
+          ok: false,
+          message: result.message,
+          cmdName: sp?.name || cmd,
+          officerName: s.officers[officerId]?.name || "",
+          officerId: result.officerId,
+          beforeCity,
+          afterCity: snapshotCity(s, cityId)
+        });
         return;
       }
       for (const ev of result.events || []) {
@@ -6997,7 +7045,8 @@
         targetOfficerBefore,
         targetOfficerAfter: draft.targetOfficer ? s.officers[draft.targetOfficer] : null,
         isIntel,
-        fallback
+        fallback,
+        officerId: result.officerId
       });
     }
     function rulerFallback(s) {
@@ -7034,12 +7083,27 @@
         pushDiff("\u76EE\u6A19\u9AD4\u529B", r.targetOfficerBefore.stamina, r.targetOfficerAfter.stamina);
       }
       const intelCity = r.isIntel && draft.targetCity ? getState(app).cities[draft.targetCity] : null;
+      const found = r.officerId ? getState(app).officers[r.officerId] : null;
+      const foundFaction = found ? getState(app).factions[found.faction || ""]?.name || "\u5728\u91CE" : "";
       modal.setBody(`
       <div class="cf-result ${r.ok ? "ok" : "fail"}">
         <div class="result-seal serif ${r.ok ? "gold" : "red"}">${r.ok ? "\u6210" : "\u6557"}</div>
         <h3 class="serif">${r.cmdName}\u57F7\u884C${r.ok ? "\u6210\u529F" : "\u5931\u6557"}</h3>
         <p class="result-msg serif">${esc(r.message)}</p>
-        ${r.ok && diffs.length ? `<div class="res-diffs">${diffs.join("")}</div>` : ""}
+        ${found ? `<div class="res-officer">
+          ${portraitHtml(app, found.name, 72)}
+          <div class="res-officer-info">
+            <b class="serif">${esc(found.name)}</b>
+            <span>Lv${found.level} \xB7 ${esc(foundFaction)} \xB7 \u5FE0\u8AA0 ${found.loyalty}</span>
+            <div class="res-officer-stats">
+              <span>\u6B66 <b>${found.stats.might}</b></span>
+              <span>\u77E5 <b>${found.stats.intellect}</b></span>
+              <span>\u5FB3 <b>${found.stats.virtue}</b></span>
+              <span>\u9AD4 <b>${found.stamina}</b></span>
+            </div>
+          </div>
+        </div>` : ""}
+        ${diffs.length ? `<div class="res-diffs">${diffs.join("")}</div>` : ""}
         ${intelCity ? `<div class="res-intel">
           <div class="ri-head">${flagHtml(app, intelCity.faction)}<b class="serif">${esc(intelCity.name)}</b><span>${esc(intelCity.region)} \xB7 ${esc(intelCity.faction || "\u7A7A\u57CE")}</span></div>
           <div class="ri-grid">
@@ -11276,14 +11340,14 @@ void main() {
       const dataCities = data.cities;
       for (let i = 0; i < 16; i++) {
         const x = 60 + rnd() * 880, y = 60 + rnd() * 880;
-        let ok2 = true;
+        let ok = true;
         for (const c of dataCities) {
           if (Math.hypot(normCoord(c.x) - x, normCoord(c.y) - y) < 55) {
-            ok2 = false;
+            ok = false;
             break;
           }
         }
-        if (!ok2) continue;
+        if (!ok) continue;
         this.villages.push({ x, y, s: 0.55 + rnd() * 0.5, seed: Math.floor(rnd() * 1e6) });
       }
     }
@@ -14854,11 +14918,11 @@ void main() {
         subtitle: `\u8ECD\u5E2B\uFF1A${esc(strategist?.name || "\u7121")} \xB7 \u5730\u5F62\uFF1A${{ plain: "\u5E73\u5730", mountain: "\u5C71\u5730", river: "\u6CB3\u5DDD", forest: "\u68EE\u6797", city: "\u57CE\u6C60" }[b.terrain]}`,
         width: 760,
         body: `<div class="tactic-grid">${TACTICS2.map((t) => {
-          const ok2 = t.terrains.includes(b.terrain);
-          return `<button class="tactic-card ${ok2 ? "" : "disabled"}" data-tactic="${t.id}" type="button">
+          const ok = t.terrains.includes(b.terrain);
+          return `<button class="tactic-card ${ok ? "" : "disabled"}" data-tactic="${t.id}" type="button">
           <b class="serif">${esc(t.name)}</b>
           <p>${esc(t.desc)}</p>
-          ${ok2 ? '<span class="tactic-ok">\u53EF\u7528</span>' : '<span class="tactic-no">\u5730\u5F62\u4E0D\u5408</span>'}
+          ${ok ? '<span class="tactic-ok">\u53EF\u7528</span>' : '<span class="tactic-no">\u5730\u5F62\u4E0D\u5408</span>'}
         </button>`;
         }).join("")}</div>`
       });

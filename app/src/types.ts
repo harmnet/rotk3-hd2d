@@ -237,6 +237,8 @@ export interface ActionResult {
   message: string;
   events?: GameEvent[];
   sound?: string;
+  /** 人材等命令找到的武將（供結果視窗顯示頭像與資訊） */
+  officerId?: number;
 }
 
 export interface GameEvent {

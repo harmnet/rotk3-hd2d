@@ -133,6 +133,7 @@ adb install -r dist/android/rotk3-hd2d.apk
 | ![頭像選擇](docs/screenshots/17_portrait_picker.png) | ![武將頭像](docs/screenshots/14_roster.png) |
 | ![手柄操作（主畫面）](docs/screenshots/18_gamepad_main.png) | ![手柄操作（戰鬥）](docs/screenshots/19_gamepad_battle.png) |
 | ![放大文字主畫面](docs/screenshots/21_bigtext_main.png) | ![放大文字戰鬥](docs/screenshots/22_bigtext_battle.png) |
+| ![人材結果](docs/screenshots/24_talent_result.png) | ![初始資源設定](docs/screenshots/26_setup_resources.png) |
 | ![手機放大文字](docs/screenshots/23_bigtext_mobile.png) | ![自訂頭像](docs/screenshots/17_portrait_picker.png) |
 
 ---

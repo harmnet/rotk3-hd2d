@@ -2555,3 +2555,19 @@ button.gp-focus, .btn.gp-focus, .pg-card.gp-focus, .sv-lord.gp-focus{background-
   .setup-layout{bottom:68px}
   .setup-main-v2{max-height:calc(100dvh - 108px)}
 }
+
+/* 初始資源輸入 */
+.sv-res-inputs{display:flex;gap:18px;align-items:center}
+.sv-res-inputs label{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:17px;color:#c9b88f}
+.sv-res-inputs input{width:120px;background:rgba(9,7,5,.7);border:1px solid var(--line);color:var(--text);padding:6px 10px;font-size:17px;font-family:var(--serif);outline:none}
+.sv-res-inputs input:focus{border-color:var(--gold-bright)}
+@media (max-width:900px){.sv-res-inputs{gap:10px}.sv-res-inputs label{font-size:14px}.sv-res-inputs input{width:92px;font-size:14px;padding:4px 7px}}
+/* 人材結果：找到的武將卡 */
+.res-officer{display:flex;align-items:center;gap:16px;margin:14px 0 4px;padding:12px 16px;background:rgba(216,179,106,.05);border:1px solid var(--line-soft);text-align:left}
+.res-officer .pt-frame{--ps:72px;flex:none}
+.res-officer-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.res-officer-info b{font-family:var(--serif);font-size:23px;font-weight:500;color:var(--gold-bright);letter-spacing:.12em}
+.res-officer-info>span{font-size:14px;color:var(--muted)}
+.res-officer-stats{display:flex;gap:14px;margin-top:2px;font-size:14px;color:#b9ab8c}
+.res-officer-stats b{color:#e8dcc0;font-weight:500;font-size:16px}
+@media (max-width:900px){.res-officer{gap:10px;padding:8px 10px}.res-officer .pt-frame{--ps:56px}.res-officer-info b{font-size:19px}.res-officer-info>span,.res-officer-stats{font-size:12px}.res-officer-stats b{font-size:14px}}

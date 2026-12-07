@@ -53,11 +53,17 @@ export function applyCommand(state: GameState, req: CommandRequest): ActionResul
     }
   }
 
-  const done = (msg: string, events: GameEvent[] = []): ActionResult => {
+  const settle = (msg: string, events: GameEvent[], officerId?: number): ActionResult => {
     state.spentOfficers.push(officer.id);
     if (cmd.cost?.gold) city.gold = Math.max(0, city.gold - cmd.cost.gold);
     addLog(state, `${officer.name}於${city.name}執行「${cmd.name}」：${msg}`);
-    return ok(msg, events);
+    return { ok: true, message: msg, events, officerId };
+  };
+  const done = (msg: string, events: GameEvent[] = [], officerId?: number): ActionResult => settle(msg, events, officerId);
+  // 有實際嘗試但結果失敗：仍消耗行動與費用，但結果視窗顯示「失敗」
+  const attempted = (msg: string, officerId?: number): ActionResult => {
+    const r = settle(msg, [], officerId);
+    return { ...r, ok: false };
   };
 
   switch (req.command) {
@@ -221,32 +227,35 @@ export function applyCommand(state: GameState, req: CommandRequest): ActionResul
       return done(`購置兵器 ${w} 件（金 -${amount}）`);
     }
     case 'talent': {
-      const wilds = Object.values(state.officers).filter(o => !o.faction && o.city === city.id && o.status === 'active');
-      if (wilds.length) {
+      const mode = req.option;
+      // 探索：本城在野武將
+      if (mode !== '拉攏') {
+        const wilds = Object.values(state.officers).filter(o => !o.faction && o.city === city.id && o.status === 'active');
+        if (!wilds.length) {
+          return fail(mode === '探索' ? '此城暫無在野人材' : '此城與指定敵城皆無可招攬對象');
+        }
         const t = wilds[randInt(state, 0, wilds.length - 1)];
         const chance = clamp(0.3 + officer.stats.virtue / 250 - t.stats.virtue / 600, 0.08, 0.85);
         if (rand(state) < chance) {
           t.faction = faction; city.officers.push(t.id); t.loyalty = 60;
-          return done(`發現並招攬在野武將 ${t.name}！`, [{ type: 'officerJoin', text: t.name }]);
+          return done(`登用 ${t.name}`, [{ type: 'officerJoin', text: t.name }], t.id);
         }
-        return done(`發現 ${t.name}，但對方婉拒`);
+        return attempted(`${t.name} 婉拒了招攬`, t.id);
       }
+      // 拉攏：敵方城池中的低忠誠武將
       const target = state.cities[req.targetCity ?? 0];
-      if (target && target.faction && target.faction !== faction) {
-        const cands = target.officers.map(id => state.officers[id]).filter(o => o && o.faction === target.faction && o.loyalty < 75);
-        if (cands.length) {
-          const t = cands[randInt(state, 0, cands.length - 1)];
-          const chance = clamp(0.1 + (75 - t.loyalty) / 100 + officer.stats.virtue / 500, 0.05, 0.7);
-          if (rand(state) < chance) {
-            t.faction = faction; t.city = city.id; t.loyalty = 55;
-            target.officers = target.officers.filter(id => id !== t.id);
-            city.officers.push(t.id);
-            return done(`拉攏敵將 ${t.name} 成功！`, [{ type: 'officerJoin', text: t.name }]);
-          }
-          return done(`拉攏 ${t.name} 失敗`);
-        }
+      if (!target || !target.faction || target.faction === faction) return fail('請選擇敵方城池');
+      const cands = target.officers.map(id => state.officers[id]).filter(o => o && o.faction === target.faction && o.loyalty < 75);
+      if (!cands.length) return fail('該城暫無可拉攏之將');
+      const t = cands[randInt(state, 0, cands.length - 1)];
+      const chance = clamp(0.1 + (75 - t.loyalty) / 100 + officer.stats.virtue / 500, 0.05, 0.7);
+      if (rand(state) < chance) {
+        t.faction = faction; t.city = city.id; t.loyalty = 55;
+        target.officers = target.officers.filter(id => id !== t.id);
+        city.officers.push(t.id);
+        return done(`拉攏 ${t.name} 成功`, [{ type: 'officerJoin', text: t.name }], t.id);
       }
-      return done('城中無可招攬之人材');
+      return attempted(`拉攏 ${t.name} 失敗`, t.id);
     }
     case 'defend': {
       const budget = clamp(Math.round(req.amount ?? 300), 50, Math.min(5000, city.gold));

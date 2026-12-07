@@ -50,6 +50,8 @@ export function createSetupScreen(app: UiApp): ScreenView {
   let difficulty: 1 | 2 | 3 | 4 = 1;
   let animation = true;
   let speed: 'slow' | 'normal' | 'fast' = 'normal';
+  let startGold = 8000;
+  let startRice = 3000;
   let faction = '劉備';
   let customRecords: CustomOfficerRecord[] = loadCustomRecords();
   let customRulerKey: string | null = null;
@@ -143,6 +145,13 @@ export function createSetupScreen(app: UiApp): ScreenView {
               <span class="sv-label serif">表示速度</span>
               <div class="seg-v2">${SPEED.map(sp => `<button class="segv ${sp.v === speed ? 'active' : ''}" data-kind="speed" data-value="${sp.v}" type="button"><b>${sp.label}</b></button>`).join('')}</div>
             </div>
+            <div class="sv-row">
+              <span class="sv-label serif">初始資源</span>
+              <div class="sv-res-inputs">
+                <label>金 <input id="sv-start-gold" type="number" min="0" max="999999" step="500" value="${startGold}"/></label>
+                <label>米 <input id="sv-start-rice" type="number" min="0" max="999999" step="500" value="${startRice}"/></label>
+              </div>
+            </div>
           </section>
 
           <section class="sv-lords">
@@ -202,6 +211,7 @@ export function createSetupScreen(app: UiApp): ScreenView {
           <span>${difficulty === 4 ? '自訂難度' : difficultyLabel(difficulty)}</span><i></i>
           <span>動畫${animation ? '要看' : '不要看'}</span><i></i>
           <span>${SPEED.find(sp => sp.v === speed)?.label}</span><i></i>
+          <span>金 ${startGold} / 米 ${startRice}</span><i></i>
           <span style="color:${curColor}">${esc(cr?.name || faction || '—')}軍${cr ? '（' + cityName(customCityId) + '）' : ''}</span>
         </div>
         <button class="btn primary setup-start" data-setup="start" type="button">開 始</button>
@@ -236,6 +246,10 @@ export function createSetupScreen(app: UiApp): ScreenView {
       b.addEventListener('click', () => { customRulerKey = b.dataset.customRuler!; ensureCustomCity(); render(); });
     });
     el.querySelector<HTMLSelectElement>('#sv-city-select')?.addEventListener('change', (ev) => { customCityId = Number((ev.target as HTMLSelectElement).value); render(); });
+    const goldInput = el.querySelector<HTMLInputElement>('#sv-start-gold');
+    if (goldInput) goldInput.addEventListener('change', () => { startGold = Math.max(0, Math.min(999999, Math.round(Number(goldInput.value) || 0))); goldInput.value = String(startGold); });
+    const riceInput = el.querySelector<HTMLInputElement>('#sv-start-rice');
+    if (riceInput) riceInput.addEventListener('change', () => { startRice = Math.max(0, Math.min(999999, Math.round(Number(riceInput.value) || 0))); riceInput.value = String(startRice); });
     el.querySelectorAll<HTMLButtonElement>('[data-act="custom-manage"]').forEach(b => b.addEventListener('click', () => {
       openCustomOfficerManager(app, { onChange: () => { refreshRecords(); render(); } });
     }));
@@ -265,6 +279,7 @@ export function createSetupScreen(app: UiApp): ScreenView {
           ${difficulty === 4 ? `<div class="cs-row cs-row-wrap"><span>難度參數</span><b>${esc(aiSummary(aiCfg))}</b></div>` : ''}
           <div class="cs-row"><span>動畫片</span><b>${animation ? '要看' : '不要看'}</b></div>
           <div class="cs-row"><span>表示速度</span><b>${SPEED.find(sp => sp.v === speed)?.label}</b></div>
+          <div class="cs-row"><span>初始資源</span><b>金 ${startGold} / 米 ${startRice}</b></div>
           <div class="cs-row"><span>君主</span><b style="color:${cr ? HUE_PALETTE[cr.appearance.robeHue % 12] : factionColor(app, faction)}">${esc(cr?.name || faction)}軍${cr ? '（自訂）' : ''}</b></div>
           ${cr ? `<div class="cs-row"><span>起家城池</span><b>${esc(cityName(customCityId))}（${emptyCities().includes(customCityId!) ? '空城' : '奪城'}）</b></div>` : ''}
           ${subs.length ? `<div class="cs-row cs-row-wrap"><span>自訂部下</span><b>${subs.map(r => esc(r.name)).join('、')}</b></div>` : ''}
@@ -290,6 +305,8 @@ export function createSetupScreen(app: UiApp): ScreenView {
       customCity: cr && customCityId != null ? customCityId : undefined,
       customOfficers: subs.map(stripRecord),
       aiConfig: difficulty === 4 ? aiCfg : undefined,
+      startGold,
+      startRice,
     });
     await preloadCustomPortraits(result.state);
     store.setState(result.state);

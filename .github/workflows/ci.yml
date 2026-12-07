@@ -33,7 +33,7 @@ jobs:
 
       - name: Engine tests
         run: |
-          for t in test_engine test_soak test_commands test_commands2 test_ai10y test_status; do
+          for t in test_engine test_soak test_commands test_commands2 test_ai10y test_status test_talent; do
             echo "=== $t ==="
             tools/node_modules/.bin/esbuild "app/$t.ts" --bundle --format=esm --platform=node --outfile="/tmp/$t.mjs"
             node "/tmp/$t.mjs"

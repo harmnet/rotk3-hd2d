@@ -58,6 +58,8 @@ export interface NewGameExtra {
   customOfficers?: CustomOfficerDef[];
   customCity?: number;
   aiConfig?: AiConfig;
+  startGold?: number;
+  startRice?: number;
 }
 
 const PALETTE = ['#c0392b','#3f8f5f','#3a5f9e','#a9892f','#7d3c98','#2b7a8c','#a85a24','#1f8a78','#8b2e2e','#5d6d7e','#b7950b','#6c3483'];
@@ -253,6 +255,17 @@ export function createNewGame(data: GameData, opts: { scenarioId: number; factio
     if (added > 0) addLog(state, `${added} 名自訂武將加入 ${city.name}。`, 'good');
   }
   state.selectedCity = state.selectedCity ?? findCapital(state, state.playerFaction);
+  // 玩家可自訂主公起家城池的初始金／米
+  const capId = state.selectedCity;
+  const cap = capId != null ? state.cities[capId] : null;
+  if (cap) {
+    if (typeof opts.startGold === 'number' && Number.isFinite(opts.startGold)) {
+      cap.gold = Math.max(0, Math.min(999999, Math.round(opts.startGold)));
+    }
+    if (typeof opts.startRice === 'number' && Number.isFinite(opts.startRice)) {
+      cap.rice = Math.max(0, Math.min(999999, Math.round(opts.startRice)));
+    }
+  }
   addLog(state, `${sc.year}年 正月，${state.playerFaction}軍崛起於亂世。`, 'info');
   return state;
 }

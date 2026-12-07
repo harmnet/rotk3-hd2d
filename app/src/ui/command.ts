@@ -52,7 +52,7 @@ export function openCommandFlow(app: UiApp, category: Cat, cityId: number): void
 
   const modal = app.modal.open({
     title: CATEGORY_META[category].name + ' 命 令',
-    subtitle: `${city.name} · ${CATEGORY_META[category].desc}`,
+    subtitle: city.name,
     width: 1000,
     className: 'cmd-modal',
     body: '',
@@ -85,8 +85,8 @@ export function openCommandFlow(app: UiApp, category: Cat, cityId: number): void
     }
     if (d.commandId === 'talent') {
       list.push({ key: 'talentType', title: '人材命令', choices: [
-        { value: '探索', label: '探索', desc: '搜尋本城在野武將並登用。' },
-        { value: '拉攏', label: '拉攏', desc: '遊説敵方武將倒戈，成功可奪其城。' },
+        { value: '探索', label: '探索', desc: '本城在野武將' },
+        { value: '拉攏', label: '拉攏', desc: '敵方武將倒戈' },
       ] });
 
     }
@@ -273,7 +273,7 @@ const body = `
     if (!opt) return '';
     const cur = (draft as any)[key];
     return `
-      <div class="cf-pick-head"><h3 class="serif">${esc(opt.title)}</h3><p>選擇後將自動進入下一步，可隨時返回更改。</p></div>
+      <div class="cf-pick-head"><h3 class="serif">${esc(opt.title)}</h3></div>
       <div class="cf-options">
         ${opt.choices.map(ch => `<button class="cf-option ${cur === ch.value ? 'active' : ''}" data-opt="${key}" data-val="${esc(ch.value)}" type="button">
           <div class="co-head"><b class="serif">${esc(ch.label)}</b>${ch.cost ? `<span class="co-cost">${fmt(ch.cost)} 金</span>` : ''}</div>
@@ -288,7 +288,7 @@ const body = `
     const all = cityOfficers(s, cityId);
     const cmd = draft.commandId || '';
     return `
-      <div class="cf-pick-head"><h3 class="serif">選擇執行武將</h3><p>本月尚未行動的武將方可執行命令（每名武將每月一條）。</p></div>
+      <div class="cf-pick-head"><h3 class="serif">選擇執行武將</h3></div>
       ${list.length ? `<div class="cf-officers">${list.map(o => {
         const rel = relevantStat(cmd, o);
         return `<button class="cf-officer ${draft.officerId === o.id ? 'active' : ''}" data-officer="${o.id}" type="button">
@@ -413,7 +413,7 @@ const body = `
           ${cfg ? `<div><span>${esc(cfg.label)}</span><b class="serif">${fmt(draft.amount)} ${cfg.unit}</b></div>` : ''}
           ${(cost || draft.commandId === 'recruit') && costValue ? `<div><span>${esc(costLabel)}</span><b class="serif ${notEnough ? 'bad' : ''}">${fmt(costValue)} 金${notEnough ? '（不足）' : ''}</b></div>` : ''}
         </div>
-        <p class="cf-warn serif">${notEnough ? '城中金不足，執行恐將失敗。' : '一旦執行，該武將本月即視為已行動。'}</p>
+        ${notEnough ? '<p class="cf-warn serif">城中金不足</p>' : ''}
       </div>`;
   }
 
@@ -584,7 +584,11 @@ const body = `
     app.store.setState(s);
 
     if (!result.ok) {
-      renderResult({ ok: false, message: result.message, cmdName: sp?.name || cmd, officerName: s.officers[officerId!]?.name || '' });
+      renderResult({
+        ok: false, message: result.message, cmdName: sp?.name || cmd, officerName: s.officers[officerId!]?.name || '',
+        officerId: result.officerId,
+        beforeCity, afterCity: snapshotCity(s, cityId),
+      });
       return;
     }
     // 事件處理
@@ -601,7 +605,7 @@ const body = `
       ok: true, message: result.message, cmdName: sp?.name || cmd, officerName: s.officers[officerId!]?.name || '',
       beforeCity, afterCity: snapshotCity(s, cityId), targetCityBefore, targetCityAfter: draft.targetCity ? snapshotCity(s, draft.targetCity) : null,
       targetOfficerBefore, targetOfficerAfter: draft.targetOfficer ? s.officers[draft.targetOfficer] : null,
-      isIntel, fallback,
+      isIntel, fallback, officerId: result.officerId,
     });
   }
 
@@ -640,12 +644,27 @@ const body = `
       pushDiff('目標體力', r.targetOfficerBefore.stamina, r.targetOfficerAfter.stamina);
     }
     const intelCity = r.isIntel && draft.targetCity ? getState(app)!.cities[draft.targetCity] : null;
+    const found = r.officerId ? getState(app)!.officers[r.officerId] : null;
+    const foundFaction = found ? (getState(app)!.factions[found.faction || '']?.name || '在野') : '';
     modal.setBody(`
       <div class="cf-result ${r.ok ? 'ok' : 'fail'}">
         <div class="result-seal serif ${r.ok ? 'gold' : 'red'}">${r.ok ? '成' : '敗'}</div>
         <h3 class="serif">${r.cmdName}執行${r.ok ? '成功' : '失敗'}</h3>
         <p class="result-msg serif">${esc(r.message)}</p>
-        ${r.ok && diffs.length ? `<div class="res-diffs">${diffs.join('')}</div>` : ''}
+        ${found ? `<div class="res-officer">
+          ${portraitHtml(app, found.name, 72)}
+          <div class="res-officer-info">
+            <b class="serif">${esc(found.name)}</b>
+            <span>Lv${found.level} · ${esc(foundFaction)} · 忠誠 ${found.loyalty}</span>
+            <div class="res-officer-stats">
+              <span>武 <b>${found.stats.might}</b></span>
+              <span>知 <b>${found.stats.intellect}</b></span>
+              <span>徳 <b>${found.stats.virtue}</b></span>
+              <span>體 <b>${found.stamina}</b></span>
+            </div>
+          </div>
+        </div>` : ''}
+        ${diffs.length ? `<div class="res-diffs">${diffs.join('')}</div>` : ''}
         ${intelCity ? `<div class="res-intel">
           <div class="ri-head">${flagHtml(app, intelCity.faction)}<b class="serif">${esc(intelCity.name)}</b><span>${esc(intelCity.region)} · ${esc(intelCity.faction || '空城')}</span></div>
           <div class="ri-grid">
