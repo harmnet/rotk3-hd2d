@@ -20,7 +20,7 @@ async function launch() {
   try { ver = await httpJSON('/json/version'); } catch {}
   if (!ver) {
     const proc = spawn(CHROME, [
-      '--headless=new', '--remote-debugging-port=' + PORT,
+      '--headless=new', '--mute-audio', '--autoplay-policy=user-gesture-required', '--remote-debugging-port=' + PORT,
       `--user-data-dir=${process.env.CDP_PROFILE || '/tmp/dsh-chrome-rotk3'}`, '--no-first-run', '--no-default-browser-check',
       '--autoplay-policy=no-user-gesture-required', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-sandbox',
       `--window-size=${process.env.WINDOW_SIZE || '720,520'}`, '--force-device-scale-factor=1',

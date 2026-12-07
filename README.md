@@ -226,3 +226,13 @@ bash packaging/build_all.sh  # 產出 macOS .app 與 Android .apk
 - Release v1.0.0：https://github.com/harmnet/rotk3-hd2d/releases/tag/v1.0.0（無原版 BGM 的靜音版；本機版可自備音樂重建）
 - 授權：程式碼 MIT；原作 IP 屬 SEGA，僅作非商業同人學習用途。
 - 為尊重版權，倉庫不包含原版 ROM、原版手冊與原版 BGM；缺少音樂時遊戲會自動靜音。自行供應音樂與建置方式見 [docs/OPEN-SOURCE.md](docs/OPEN-SOURCE.md)。
+
+## 開發／測試靜音
+
+以 CDP／自動化測試時，可用 URL 參數關閉全部音訊（BGM 與音效）：
+
+~~~text
+index.html?mute=1
+~~~
+
+也支援 ?audio=0 或 window.__ROTK_MUTE__ = true；測試腳本 tools/cdp/cdp.mjs 另會以 Chrome 的 --mute-audio 啟動，避免背景測試發出聲音。正常遊玩（不加參數）仍為 100% 音量。

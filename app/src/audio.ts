@@ -37,7 +37,14 @@ const STINGERS: Record<string, StingerDef> = {
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let sfxGain: GainNode | null = null;
-let enabled = true;
+// 測試／CI 靜音：?mute=1、?audio=0 或 window.__ROTK_MUTE__
+const FORCED_MUTE = (() => {
+  try {
+    const q = new URLSearchParams(location.search);
+    return q.get('mute') === '1' || q.get('audio') === '0' || (window as any).__ROTK_MUTE__ === true;
+  } catch { return false; }
+})();
+let enabled = !FORCED_MUTE;
 let initialized = false;
 let currentTheme: MusicTheme | null = null;
 let currentAudio: HTMLAudioElement | null = null;
@@ -59,6 +66,7 @@ function makeAudio(file: string): HTMLAudioElement | null {
 }
 
 function ensureCtx(): boolean {
+  if (FORCED_MUTE) return false;
   if (ctx) return true;
   try {
     const AC = (window as any).AudioContext || (window as any).webkitAudioContext;
@@ -71,6 +79,7 @@ function ensureCtx(): boolean {
 }
 
 export function initAudio(): void {
+  if (FORCED_MUTE) return;
   if (initialized) return;
   initialized = true;
   ensureCtx();
@@ -80,6 +89,7 @@ export function initAudio(): void {
 }
 
 export function setTheme(theme: MusicTheme | null): void {
+  if (FORCED_MUTE) return;
   if (!initialized) initAudio();
   if (theme === currentTheme) return;
   currentTheme = theme;
@@ -126,11 +136,12 @@ function fadeOutAndStop(a: HTMLAudioElement): void {
 }
 
 export function setEnabled(v: boolean): void {
+  if (FORCED_MUTE) { enabled = false; return; }
   enabled = v;
   if (currentAudio) fadeTo(currentAudio, v ? 0.6 * MUSIC_GAIN : 0, 300);
 }
 
-export function isEnabled(): boolean { return enabled; }
+export function isEnabled(): boolean { return enabled && !FORCED_MUTE; }
 /** 目前音樂音量（0~1），供 UI / 測試讀取 */
 export function musicVolume(): number { return currentAudio ? currentAudio.volume : 0; }
 export function masterVolume(): number { return ctx && master ? master.gain.value : 0; }
