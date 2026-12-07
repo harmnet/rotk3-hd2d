@@ -1,0 +1,127 @@
+[
+ {
+  "op": "navigate",
+  "url": "http://127.0.0.1:8099/tools/emu/index.html",
+  "wait": 25000
+ },
+ {
+  "op": "key",
+  "key": "Enter",
+  "count": 6,
+  "gap": 900
+ },
+ {
+  "op": "key",
+  "key": "z",
+  "count": 4,
+  "gap": 700
+ },
+ {
+  "op": "wait",
+  "ms": 800
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/r0.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/r1.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/r2.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/r3.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/r4.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/r5.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/r6.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowLeft",
+  "count": 6,
+  "gap": 400
+ },
+ {
+  "op": "key",
+  "key": "z",
+  "count": 1,
+  "gap": 2000
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/g0.png"
+ },
+ {
+  "op": "wait",
+  "ms": 5000
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/g1.png"
+ },
+ {
+  "op": "wait",
+  "ms": 7000
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/g2.png"
+ },
+ {
+  "op": "wait",
+  "ms": 8000
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/g3.png"
+ }
+]

@@ -1,0 +1,103 @@
+[
+ {
+  "op": "navigate",
+  "url": "http://127.0.0.1:8099/tools/emu/index.html",
+  "wait": 25000
+ },
+ {
+  "op": "key",
+  "key": "Enter",
+  "count": 6,
+  "gap": 900
+ },
+ {
+  "op": "key",
+  "key": "z",
+  "count": 1,
+  "gap": 1500
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/set0.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 600
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/set_r1.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 600
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/set_r2.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 600
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/set_r3.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 600
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/set_r4.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 600
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/set_r5.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 600
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/set_r6.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 600
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/set_r7.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 600
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/set_r8.png"
+ }
+]

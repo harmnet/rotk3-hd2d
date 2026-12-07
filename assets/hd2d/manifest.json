@@ -1,0 +1,378 @@
+[
+  {
+    "file": "appicon.png",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "Packaging app icon for the desktop/web build (not part of the in-game asset set).",
+    "sourceRef": "assets/refs/title.png",
+    "promptNote": "Produced by the team lead, retained untouched in assets/hd2d for packaging."
+  },
+  {
+    "file": "army_sprite_a.png",
+    "width": 512,
+    "height": 512,
+    "purpose": "Field/siege army marker sprite: spear-and-shield infantry block with crimson banner.",
+    "sourceRef": "assets/refs/guide_p11.png (formation screenshots)",
+    "promptNote": "text-to-image oblique 3/4 painted spear-and-shield squad with crimson banner on pure black; border flood-fill alpha + feathered unpremultiplied edge, no black fringe; letterboxed at 96% of the 512 frame."
+  },
+  {
+    "file": "army_sprite_b.png",
+    "width": 512,
+    "height": 512,
+    "purpose": "Field/siege army marker sprite: mixed swordsmen/archer/drummer column with indigo banner.",
+    "sourceRef": "assets/refs/guide_p11.png (formation screenshots)",
+    "promptNote": "text-to-image oblique 3/4 painted mixed squad (swords/archers/drummer, indigo banner) on pure black, regenerated once to match army_sprite_a paint finish; border flood-fill alpha + feathered unpremultiplied edge; letterboxed at 96% of the 512 frame."
+  },
+  {
+    "file": "battle_field.jpg",
+    "width": 2560,
+    "height": 1440,
+    "purpose": "Field battle scene background; unit sprites and formation UI are drawn over the open mid-ground.",
+    "sourceRef": "assets/refs/guide_p11.png (formation screenshots, earth/grass colors), assets/refs/map_raw.png (terrain palette)",
+    "promptNote": "text-to-image recreation. Elevated oblique view over a dawn river plain, shallow stream with gravel banks, reeds, side banners, low mist, distant palisade, warm raking sun. Foreground soft/bokeh, midground deliberately empty for formations. No text."
+  },
+  {
+    "file": "battle_siege.jpg",
+    "width": 2560,
+    "height": 1440,
+    "purpose": "Siege battle scene background; UI draws unit sprites over the empty mid-ground strip.",
+    "sourceRef": "assets/refs/guide_p11.png (siege/tactics page screenshots), assets/refs/map_raw.png (earth tones)",
+    "promptNote": "text-to-image recreation. Right side Han rammed-earth wall + iron-studded gate + gatehouse, defender crimson/indigo banners and braziers; left attacking formations with ladders, ram, war banner and rider; dusk backlight, god rays in smoke, DOF; open middle ground kept for unit sprites. No text."
+  },
+  {
+    "file": "city_center.jpg",
+    "width": 1600,
+    "height": 900,
+    "purpose": "City interior/overview background for the center region.",
+    "sourceRef": "assets/refs/map_raw.png (terrain palette), assets/refs/guide_map.png (regional geography)",
+    "promptNote": "text-to-image (edit_image unavailable). One shared Han walled-city template (rammed-earth wall, gate tower, corner towers, crimson/indigo banners, market street) reused across the four regional variants; only terrain, weather and palette differ (central plains capital, largest variant: wheat fields, wide moat, stone bridge, outer rampart, grand multi-eave roofs). No text."
+  },
+  {
+    "file": "city_north.jpg",
+    "width": 1600,
+    "height": 900,
+    "purpose": "City interior/overview background for the north region.",
+    "sourceRef": "assets/refs/map_raw.png (terrain palette), assets/refs/guide_map.png (regional geography)",
+    "promptNote": "text-to-image (edit_image unavailable). One shared Han walled-city template (rammed-earth wall, gate tower, corner towers, crimson/indigo banners, market street) reused across the four regional variants; only terrain, weather and palette differ (northern loess frontier: cracked pale-yellow earth, bare wind-bent trees, yellow dust, cold pale sky, weathered rammed-earth wall). No text."
+  },
+  {
+    "file": "city_south.jpg",
+    "width": 1600,
+    "height": 900,
+    "purpose": "City interior/overview background for the south region.",
+    "sourceRef": "assets/refs/map_raw.png (terrain palette), assets/refs/guide_map.png (regional geography)",
+    "promptNote": "text-to-image (edit_image unavailable). One shared Han walled-city template (rammed-earth wall, gate tower, corner towers, crimson/indigo banners, market street) reused across the four regional variants; only terrain, weather and palette differ (southern water town: canals, stone water gate, arched bridges, willows, paddies, boats, rain haze, lush green). No text."
+  },
+  {
+    "file": "city_sprite_a.png",
+    "width": 512,
+    "height": 512,
+    "purpose": "Map city marker sprite variant a (isometric walled town).",
+    "sourceRef": "assets/refs/map_raw.png (map city sprite), assets/refs/guide_map.png (city placement)",
+    "promptNote": "text-to-image isometric Han walled-town diorama on pure black; keyed with a border flood-fill (so dark interiors stay opaque), 1.6px feathered edge and unpremultiplied colour so there is no black fringe; letterboxed at 96% of the 512 frame so banners are never clipped."
+  },
+  {
+    "file": "city_sprite_b.png",
+    "width": 512,
+    "height": 512,
+    "purpose": "Map city marker sprite variant b (isometric walled town).",
+    "sourceRef": "assets/refs/map_raw.png (map city sprite), assets/refs/guide_map.png (city placement)",
+    "promptNote": "text-to-image isometric Han walled-town diorama (grey stone / indigo) on pure black; border flood-fill alpha + feathered unpremultiplied edge, no black fringe; letterboxed at 96% of the 512 frame."
+  },
+  {
+    "file": "city_sprite_c.png",
+    "width": 512,
+    "height": 512,
+    "purpose": "Map city marker sprite variant c (isometric walled town).",
+    "sourceRef": "assets/refs/map_raw.png (map city sprite), assets/refs/guide_map.png (city placement)",
+    "promptNote": "text-to-image isometric Han walled-town diorama (dark mountain / green banners) on pure black; border flood-fill alpha + feathered unpremultiplied edge, no black fringe; letterboxed at 96% of the 512 frame."
+  },
+  {
+    "file": "city_west.jpg",
+    "width": 1600,
+    "height": 900,
+    "purpose": "City interior/overview background for the west region.",
+    "sourceRef": "assets/refs/map_raw.png (terrain palette), assets/refs/guide_map.png (regional geography)",
+    "promptNote": "text-to-image (edit_image unavailable). One shared Han walled-city template (rammed-earth wall, gate tower, corner towers, crimson/indigo banners, market street) reused across the four regional variants; only terrain, weather and palette differ (western mountain fortress on a rocky spur: terraced retaining walls, switchback road, towering peaks, valley mist, sun shafts). No text."
+  },
+  {
+    "file": "defeat_bg.jpg",
+    "width": 1920,
+    "height": 1080,
+    "purpose": "Defeat / game-over backdrop (ruined frontier gate at dusk).",
+    "sourceRef": "assets/refs/map_raw.png (earth tones), assets/refs/title.png (sunset palette)",
+    "promptNote": "text-to-image. Ruined Han gate and collapsed gate tower, burned torn banners, dead tree, crows, embers, blood-red setting sun, cold violet shadows; no bodies or gore. Regenerated at native 2560x1440 and cropped to 1920x1080. No text."
+  },
+  {
+    "file": "duel_plain.jpg",
+    "width": 2560,
+    "height": 1440,
+    "purpose": "One-on-one duel scene background; two program-rendered sprite horsemen stand in the empty center-distance.",
+    "sourceRef": "assets/refs/guide_p12.png (duel screenshots: wide plain, two riders, horizon high)",
+    "promptNote": "text-to-image recreation. Wide dusk steppe, huge blurred empty foreground, two tiny silhouetted riders facing each other on the horizon, low sun, layered clouds and dust. No close-up characters per spec. No text."
+  },
+  {
+    "file": "duel_rider_a.png",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "Duel (一騎討) sprite: general charging in pure side profile on a galloping horse, spear thrust forward (width-limited so it reads as a wide action pose).",
+    "sourceRef": "assets/refs/guide_p12.png（一騎討畫面構圖）+ 攻略本英雄卡（文字參考）",
+    "promptNote": "text-to-image 1024x1024, pure side profile facing right, all four hooves off the ground, spear thrust forward, cloak streaming; no ground shadow. Keyed with the same flood-fill + pocket pipeline and 1.5px feather; height is width-capped at ~72% of the canvas because the galloping pose is much wider than tall (still anchored on the 0.955 baseline)."
+  },
+  {
+    "file": "gold_ornament.png",
+    "width": 1024,
+    "height": 256,
+    "purpose": "Horizontal divider / header ornament strip (gold yunlei-hui pattern on black).",
+    "sourceRef": "title.png (gold+blue decorative border ornaments)",
+    "promptNote": "text-to-image antique-gold cloud-thunder/meander band on pure black, generated 2048x1024 then centre-cropped to a 1024x256 strip."
+  },
+  {
+    "file": "ink_splash.png",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "Screen-blend ink splash decal (transitions, hit effects, stamps).",
+    "sourceRef": "title.png (ink-wash title lettering)",
+    "promptNote": "text-to-image white sumi splash on pure black for screen blending; radial droplets; no text."
+  },
+  {
+    "file": "lacquer_texture.jpg",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "UI panel background: black lacquer with faint antique-gold hairline crackle.",
+    "sourceRef": "assets/refs/settings.png (black panel + gold frame), title.png (gold/bronze accents)",
+    "promptNote": "text-to-image flat black lacquer macro texture with extremely subtle gold crackle; kept dark so light text remains legible."
+  },
+  {
+    "file": "map_clouds.png",
+    "width": 2048,
+    "height": 1024,
+    "purpose": "Screen-blend drifting cloud layer for map_world (also reusable over city/battle backdrops).",
+    "sourceRef": "assets/refs/guide_map.png (cloud-shadow mood)",
+    "promptNote": "text-to-image white/light-grey painterly cumulus on pure black for screen blending; native 2048x1024, saved lossless PNG so the black stays exactly 0,0,0."
+  },
+  {
+    "file": "map_fog.png",
+    "width": 2048,
+    "height": 1024,
+    "purpose": "Screen-blend low-lying fog layer for map_world / battle scenes.",
+    "sourceRef": "assets/refs/guide_map.png (valley haze)",
+    "promptNote": "text-to-image horizontal feathery white mist on pure black; generated 1024x768 then upscaled/cropped to 2048x1024 (soft layer tolerates upscaling), saved lossless PNG for exact-black screen blending."
+  },
+  {
+    "file": "map_world.jpg",
+    "width": 2048,
+    "height": 1536,
+    "purpose": "World/campaign map background, panned and zoomed under UI; city, army and fog layers are composited on top by the renderer.",
+    "sourceRef": "assets/refs/guide_map.png (terrain layout, Yellow River loop, Bohai/Shandong shape, palette), assets/refs/map_raw.png (tile palette)",
+    "promptNote": "text-to-image recreation (edit_image unavailable). Top-down painted relief sand table: loess NW + Gobi, diagonal western ranges, Yellow River northern loop, golden North China Plain, southern river/lake belt, indigo east sea with peninsulas and offshore islands, cloud shadows and valley mist. No labels, markers, icons or text; verified empty."
+  },
+  {
+    "file": "paper_texture.jpg",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "UI background: xuan paper / silk panel texture (dialogue boxes, menus).",
+    "sourceRef": "assets/refs/settings.png (UI frame feel, warm beige)",
+    "promptNote": "text-to-image flat blank handmade-paper macro texture, warm cream, fibres and faint stains; no ink or writing."
+  },
+  {
+    "file": "portrait_caocao.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for caocao (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (black lacquered armour, crimson robe, tall black cap with jade). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_dongzhuo.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for dongzhuo (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (obese tyrant, vast black beard, gold-embroidered black robe, ornate crown). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_guanyu.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for guanyu (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (ruddy complexion, phoenix eyes, long beard, green headwrap, green-gold armour). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_liubei.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for liubei (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (indigo scholar-warrior robe, cloth crown, long earlobes). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_liubiao.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for liubiao (dialogue, roster, tooltip).",
+    "sourceRef": "攻略本英雄卡 / 三國演義形象（文字參考）+ assets/refs/title.png 的 1990 年代手繪臉譜畫風與暖色調",
+    "promptNote": "text-to-image (edit_image unavailable). Same series template as the other 12 lords: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, generated 1024x1536 then cropped to 768x1024; only the character description differs (middle-aged Han kinsman, gentle scholarly face, long thin beard, black jinxian-guan with jade pin, dark teal/ink-green brocade robe with restrained gold trim). No text or watermark."
+  },
+  {
+    "file": "portrait_liuzhang.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for liuzhang (dialogue, roster, tooltip).",
+    "sourceRef": "攻略本英雄卡 / 三國演義形象（文字參考）+ assets/refs/title.png 的 1990 年代手繪臉譜畫風與暖色調",
+    "promptNote": "text-to-image (edit_image unavailable). Same series template as the other 12 lords: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, generated 1024x1536 then cropped to 768x1024; only the character description differs (round soft mild face, hesitant eyes, thin beard, elaborate but modest dark-red/gold crown, beige-gold brocade robe with jade belt, pampered and indecisive). No text or watermark."
+  },
+  {
+    "file": "portrait_lvbu.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for lvbu (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (crimson/black armour, gold headpiece with two pheasant plumes). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_mateng.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for mateng (dialogue, roster, tooltip).",
+    "sourceRef": "攻略本英雄卡 / 三國演義形象（文字參考）+ assets/refs/title.png 的 1990 年代手繪臉譜畫風與暖色調",
+    "promptNote": "text-to-image (edit_image unavailable). Same series template as the other 12 lords: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, generated 1024x1536 then cropped to 768x1024; only the character description differs (rugged Western Liang general, weathered face, bristly curly beard, fur-trimmed leather hat, heavy fur collar over ochre-red lamellar, earth-gold palette). No text or watermark."
+  },
+  {
+    "file": "portrait_simayi.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for simayi (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (older cunning strategist, narrow hawk face, long goatee, purple-black robe with gold embroidery, tall black cap). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_sunjian.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for sunjian (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (red-brown lamellar, tiger-head pauldron, iron helmet red plume). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_sunquan.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for sunquan (dialogue, roster, tooltip).",
+    "sourceRef": "攻略本英雄卡 / 三國演義形象（文字參考）+ assets/refs/title.png 的 1990 年代手繪臉譜畫風與暖色調",
+    "promptNote": "text-to-image (edit_image unavailable). Same series template as the other 12 lords: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, generated 1024x1536 then cropped to 768x1024; only the character description differs (young lord of Jiangdong, calm intelligent eyes, short neat beard, purple-and-gold crown with jade, deep crimson Wu robe with rich gold embroidery (visibly younger than Sun Jian)). No text or watermark."
+  },
+  {
+    "file": "portrait_yuanshao.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for yuanshao (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (aristocratic, pale blue-silver silk, white fur collar, silver jade crown). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_zhangfei.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for zhangfei (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (bronzed skin, glaring eyes, roaring, wild black beard, iron armour, spear shaft). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_zhaoyun.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for zhaoyun (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (young spearman, silver-white lamellar, white horsehair plume helmet, white cloak). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_zhouyu.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for zhouyu (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (young handsome commander, silver-blue armour, red cloak, jade crown). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "portrait_zhugeliang.png",
+    "width": 768,
+    "height": 1024,
+    "purpose": "Character bust portrait for zhugeliang (dialogue, roster, tooltip).",
+    "sourceRef": "assets/refs/title.png (1990s hand-painted face style, warm palette)",
+    "promptNote": "text-to-image (edit_image unavailable). Shared series template: chest-up bust, 3/4 toward front-left, warm golden key light upper-left with cool teal fill, dark blurred studio backdrop, gold rim light, thick oil brushwork, 1024x1536 generated then cropped to 768x1024; only the character description differs per file (serene strategist, crane-feather fan, cream robe with black trim, black gauze crown). A packaging pipeline also emitted portrait_*.jpg sidecars for the web build; the .png files listed here are the canonical lossless deliverables."
+  },
+  {
+    "file": "seal_red.png",
+    "width": 512,
+    "height": 512,
+    "purpose": "Red cinnabar seal stamp frame overlay (blank, for stamped labels / turn markers).",
+    "sourceRef": "settings.png (red/blue/white UI accents), guide pages (seal-like boxes)",
+    "promptNote": "text-to-image blank square seal: distressed vermilion frame, deliberately empty centre; verified no glyphs."
+  },
+  {
+    "file": "title_bg.jpg",
+    "width": 2560,
+    "height": 1440,
+    "purpose": "Title screen background for the HD-2D remake: four giant warlord busts under a huge setting sun, Han palace eave lower left; upper band kept as calm sky so the logo can be overlaid.",
+    "sourceRef": "assets/refs/title.png / title_2x.png (four-face layout, sunset + palace eave composition, 1991 palette)",
+    "promptNote": "text-to-image recreation (edit_image unavailable: provider 404). Chosen second iteration: heads pushed down with a wide central sun/sky band left clear above them; same 1991 palette (#CF786B/#B3633D/#962B0D/#230001) with volumetric rays, cloud banks, DOF and bloom. No lettering or logos."
+  },
+  {
+    "file": "unit_archer_a.png",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "Battlefield unit sprite: Han archer drawing a horn bow.",
+    "sourceRef": "攻略本英雄卡 / 原版戰鬥畫面（文字參考）+ 既有 HD-2D 場景與立繪畫風",
+    "promptNote": "text-to-image 1024x1024, single full-body figure on pure black, drawing a recurve bow with nocked arrow, quiver at hip. Keying must clear the enclosed pocket inside the drawn bow - handled by scipy connected-component pocket removal; 1.5px feather, unpremultiplied; 88% height, feet at 0.955, no ground shadow; faces right."
+  },
+  {
+    "file": "unit_banner_a.png",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "Battlefield banner/standard prop sprite: blank cream silk Han war banner on a lacquered pole, designed to be recoloured per faction.",
+    "sourceRef": "攻略本英雄卡 / 原版戰鬥畫面（文字參考）+ 既有 HD-2D 場景與立繪畫風",
+    "promptNote": "text-to-image 1024x1024, single banner on pure black; flag cloth deliberately blank (no emblem, no characters) with dark-red border and streamers so the renderer can tint it. Same keying pipeline, 1.5px feather; normalised to 90% height with the pole base near the 0.955 baseline, no ground shadow."
+  },
+  {
+    "file": "unit_cavalry_a.png",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "Battlefield unit sprite: Han cavalryman with couched spear on a dark bay warhorse.",
+    "sourceRef": "攻略本英雄卡 / 原版戰鬥畫面（文字參考）+ 既有 HD-2D 場景與立繪畫風",
+    "promptNote": "text-to-image 1024x1024, horse and rider in three-quarter view facing right, forward-leaning charge, dark red cloak. Same keying/normalisation (88% height, hooves at 0.955 baseline, no ground shadow, no black fringe); neutral armour so the cloak/banner can carry faction colour."
+  },
+  {
+    "file": "unit_general_a.png",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "Battlefield commander sprite: Han general on a tall warhorse with halberd, gilded armour and sweeping cloak (drawn slightly larger than cavalry).",
+    "sourceRef": "攻略本英雄卡 / 原版戰鬥畫面（文字參考）+ 既有 HD-2D 場景與立繪畫風",
+    "promptNote": "text-to-image 1024x1024, three-quarter facing right, horse stepping forward, gold ornamented scale armour, white horsehair crest, ruby cloak, crescent halberd. Keyed with the same pipeline; normalised to 90% height (deliberately taller than the 88% rank-and-file) with hooves at the 0.955 baseline, no ground shadow."
+  },
+  {
+    "file": "unit_infantry_a.png",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "Battlefield unit sprite: Han spearman (long spear up, round shield), standing. Replaces the old procedural silhouette in battle view.",
+    "sourceRef": "攻略本英雄卡 / 原版戰鬥畫面（文字參考）+ 既有 HD-2D 場景與立繪畫風",
+    "promptNote": "text-to-image 1024x1024, single full-body figure on pure black, warm key light upper-left, neutral iron/bronze/leather palette for faction tinting. Keyed to alpha with border flood-fill + enclosed-pocket detection (scipy), 1.5px feather, unpremultiplied edges (no black fringe); normalised to 88% frame height with the feet on the 0.955 baseline, no ground shadow; faces right."
+  },
+  {
+    "file": "unit_infantry_b.png",
+    "width": 1024,
+    "height": 1024,
+    "purpose": "Battlefield unit sprite: Han sword-and-shield soldier (ring-pommel sabre, large rectangular shield).",
+    "sourceRef": "攻略本英雄卡 / 原版戰鬥畫面（文字參考）+ 既有 HD-2D 場景與立繪畫風",
+    "promptNote": "text-to-image 1024x1024, single full-body figure on pure black, lighter leather lamellar than the spearman. Same keying pipeline (flood-fill + pocket detection, 1.5px feather, unpremultiplied); 88% height, feet at 0.955 baseline, no ground shadow; faces right."
+  },
+  {
+    "file": "victory_bg.jpg",
+    "width": 1920,
+    "height": 1080,
+    "purpose": "Victory / unification ending backdrop (Luoyang court audience at sunrise).",
+    "sourceRef": "assets/refs/title.png (palette, warm sunlit atmosphere)",
+    "promptNote": "text-to-image. Luoyang palace courtyard at dawn: ranks of bowed officials, banners and dragon standards, bronze incense cauldrons and cranes, radiating sun god rays, petals and birds; central avenue kept open for ending text. Regenerated at native 2560x1440 then cropped to 1920x1080 (first two 1920x1080 attempts were rejected by the relay with 502). No text."
+  }
+]

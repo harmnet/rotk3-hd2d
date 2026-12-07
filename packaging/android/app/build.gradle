@@ -1,0 +1,44 @@
+// 三國志列傳 HD-2D — app 模块
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.qkzz.rotk3hd2d'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.qkzz.rotk3hd2d"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+        // 纯本地静态资源，无网络、无第三方依赖
+    }
+
+    buildTypes {
+        debug {
+            // assembleDebug 使用 Android 默认 debug keystore 自动签名，可直接安装
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // 正式发布请在此配置自己的 release signingConfig；
+            // 当前 release 包未签名，仅供内部使用（build.sh 默认构建 debug 包）。
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs = ['src/main/java']
+            assets.srcDirs = ['src/main/assets']
+            res.srcDirs = ['src/main/res']
+        }
+    }
+}

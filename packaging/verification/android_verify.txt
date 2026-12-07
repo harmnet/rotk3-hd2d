@@ -1,0 +1,74 @@
+=== apksigner verify --verbose --print-certs ===
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 437bb717062e587b72be501092d44d1320962ae06af2e112a280f2ad88a633fb
+Signer #1 certificate SHA-1 digest: 9116c544a69cf58477d9dd899ad47205aee04d71
+Signer #1 certificate MD5 digest: 7200dd347b3040814a7bd27a209b05c4
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 61e7eabd956022ec483f22999a8a75f95cd9ad5087fe06dcc436919139801192
+Signer #1 public key SHA-1 digest: 2de6586afd79103c3e25a1395dd2567c78df7dc3
+Signer #1 public key MD5 digest: 63254e13e46c322c3765401b46899c4f
+
+=== aapt dump badging ===
+package: name='com.qkzz.rotk3hd2d' versionCode='1' versionName='1.0.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'24'
+targetSdkVersion:'34'
+application-label:'三國志列傳 HD-2D'
+application-icon-160:'res/mipmap-mdpi-v4/ic_launcher.png'
+application-icon-240:'res/mipmap-hdpi-v4/ic_launcher.png'
+application-icon-320:'res/mipmap-xhdpi-v4/ic_launcher.png'
+application-icon-480:'res/mipmap-xxhdpi-v4/ic_launcher.png'
+application-icon-640:'res/mipmap-xxxhdpi-v4/ic_launcher.png'
+application: label='三國志列傳 HD-2D' icon='res/mipmap-mdpi-v4/ic_launcher.png'
+application-debuggable
+launchable-activity: name='com.qkzz.rotk3hd2d.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-feature-not-required: name='android.hardware.touchscreen'
+  uses-feature: name='android.hardware.screen.landscape'
+  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '160' '240' '320' '480' '640'
+
+=== zipalign -c -v 4 ===
+  123556 res/mipmap-xxxhdpi-v4/ic_launcher_round.png (OK)
+  141352 resources.arsc (OK)
+Verification succesful
+
+=== unzip -l (assets/web + manifest + dex) ===
+     1856  01-01-1981 01:01   classes.dex
+     5684  01-01-1981 01:01   classes2.dex
+   122252  01-01-1981 01:01   assets/web/app.js
+      760  01-01-1981 01:01   assets/web/index.html
+     3581  01-01-1981 01:01   assets/web/styles.css
+     3064  01-01-1981 01:01   AndroidManifest.xml
+     6812  01-01-1981 01:01   res/mipmap-hdpi-v4/ic_launcher.png
+     5130  01-01-1981 01:01   res/mipmap-hdpi-v4/ic_launcher_round.png
+     3674  01-01-1981 01:01   res/mipmap-mdpi-v4/ic_launcher.png
+     2829  01-01-1981 01:01   res/mipmap-mdpi-v4/ic_launcher_round.png
+    10394  01-01-1981 01:01   res/mipmap-xhdpi-v4/ic_launcher.png
+     7617  01-01-1981 01:01   res/mipmap-xhdpi-v4/ic_launcher_round.png
+    17981  01-01-1981 01:01   res/mipmap-xxhdpi-v4/ic_launcher.png
+    12773  01-01-1981 01:01   res/mipmap-xxhdpi-v4/ic_launcher_round.png
+    25732  01-01-1981 01:01   res/mipmap-xxxhdpi-v4/ic_launcher.png
+    17750  01-01-1981 01:01   res/mipmap-xxxhdpi-v4/ic_launcher_round.png
+     2416  01-01-1981 01:01   resources.arsc
+
+=== sha256 / size ===
+5659f1aa5a3d10fa70cdef464996e83c4d17d38d50eb5bf5d4f7ddee295ec09a  /Users/qkzz/Desktop/rotk3_remake/dist/android/rotk3-hd2d.apk
+size bytes: 149268
+148K	/Users/qkzz/Desktop/rotk3_remake/dist/android/rotk3-hd2d.apk
+
+=== adb devices ===
+List of devices attached
+

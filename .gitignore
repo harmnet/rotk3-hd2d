@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# build outputs / caches
+dist/
+web-dist/
+work/
+packaging/mac/build/
+packaging/android/build/
+packaging/android/app/build/
+packaging/android/app/src/main/assets/web/
+tools/node_modules/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+*.log
+
+# original game data & audio (copyright) — see docs/OPEN-SOURCE.md
+rom/
+assets/audio/bgm/
+assets/audio/raw/
+
+# unused source masters
+assets/hd2d_src/
+assets/hd2d/portrait_*.png
+
+# local cleanup notes
+docs/desktop-cleanup-manifest.txt
+assets/refs/

@@ -1,0 +1,23 @@
+[
+ {
+  "op": "navigate",
+  "url": "http://127.0.0.1:8099/tools/emu/index.html",
+  "wait": 25000
+ },
+ {
+  "op": "eval",
+  "expr": "({started: EJS_emulator.started, failed: EJS_emulator.failedToStart, paused: EJS_emulator.paused, game: EJS_emulator.game, children: document.getElementById('game').children.length, canvases: document.querySelectorAll('canvas').length, inner: document.getElementById('game').innerHTML.slice(0,800)})"
+ },
+ {
+  "op": "wait",
+  "ms": 6000
+ },
+ {
+  "op": "eval",
+  "expr": "({started: EJS_emulator.started, failed: EJS_emulator.failedToStart, children: document.getElementById('game').children.length, canvases: document.querySelectorAll('canvas').length})"
+ },
+ {
+  "op": "shot",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/diag2.png"
+ }
+]

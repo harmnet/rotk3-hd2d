@@ -1,0 +1,1 @@
+owner=三國志列傳 HD-2D name=三國志列傳 HD-2D number=17204 layer=0 bounds=["Y": 136, "X": 1840, "Width": 1440, "Height": 932]

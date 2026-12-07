@@ -1,0 +1,8 @@
+[ROTK3HD2D] loading /Users/qkzz/Desktop/rotk3_remake/dist/mac/三國志列傳 HD-2D.app/Contents/Resources/web/index.html
+[ROTK3HD2D] page loaded
+SELFTEST ready=true readyFlag=false title=三國志列傳 HD-2D
+SELFTEST location=file:///Users/qkzz/Desktop/rotk3_remake/dist/mac/%E4%B8%89%E5%9C%8B%E5%BF%97%E5%88%97%E5%82%B3%20HD-2D.app/Contents/Resources/web/index.html
+SELFTEST scripts=1 images=0 localStorage=persisted-ok viewport=[1440, 900]
+SELFTEST contextMenuPrevented=Optional(true) dragPrevented=Optional(true) userSelect=none
+SELFTEST body=三國志列傳 亂世群英 · HD-2D 重製 開始遊戲 原版：SEGA MEGA DRIVE 1991 · 重製：HD-2D 三國志列傳 亂世群英 · HD-2D 重製 正在繪製山河…
+SELFTEST RESULT PASS ready=true readyFlag=false imagesOK=true storageOK=true contextMenuOK=true

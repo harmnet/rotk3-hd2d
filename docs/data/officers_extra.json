@@ -1,0 +1,4094 @@
+{
+  "schema": "rotk_md.officers_extra.v1",
+  "note": "《三國志列傳 HD-2D》重制版扩充武将：160 名，供 app 数据合成读取；剧本格 kind=lord/subordinate/wild/absent。",
+  "officers": [
+    {
+      "name": "龐統",
+      "kana": "ホウトウ",
+      "stats": {
+        "stamina": 62,
+        "might": 42,
+        "intellect": 132,
+        "virtue": 88
+      },
+      "loyalty": 88,
+      "appearance": "醜面短鬚，濃眉掀鼻，褐袍葛巾，神情孤傲",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "wild",
+          "city": 16
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "黃權",
+      "kana": "コウケン",
+      "stats": {
+        "stamina": 82,
+        "might": 88,
+        "intellect": 92,
+        "virtue": 85
+      },
+      "loyalty": 85,
+      "appearance": "中年儒將，三縷長鬚，青袍軟甲，目光沉靜",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 32
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 31
+        }
+      }
+    },
+    {
+      "name": "劉巴",
+      "kana": "リュウハ",
+      "stats": {
+        "stamina": 55,
+        "might": 38,
+        "intellect": 108,
+        "virtue": 80
+      },
+      "loyalty": 82,
+      "appearance": "清瘦文士，短鬚布冠，素白長袍，神色矜持",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 37
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 37
+        }
+      }
+    },
+    {
+      "name": "李恢",
+      "kana": "リカイ",
+      "stats": {
+        "stamina": 78,
+        "might": 80,
+        "intellect": 90,
+        "virtue": 86
+      },
+      "loyalty": 90,
+      "appearance": "南中豪傑，黑鬚鐵甲，皮靴佩刀，目光精悍",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "wild",
+          "city": 33
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 39
+        }
+      }
+    },
+    {
+      "name": "呂凱",
+      "kana": "リョガイ",
+      "stats": {
+        "stamina": 72,
+        "might": 70,
+        "intellect": 88,
+        "virtue": 92
+      },
+      "loyalty": 95,
+      "appearance": "西南文吏，長鬚青袍，手持竹簡，氣度剛正",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "wild",
+          "city": 40
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 39
+        }
+      }
+    },
+    {
+      "name": "張翼",
+      "kana": "チョウヨク",
+      "stats": {
+        "stamina": 88,
+        "might": 90,
+        "intellect": 80,
+        "virtue": 80
+      },
+      "loyalty": 88,
+      "appearance": "中年武將，短鬚黑甲，肩披紅巾，神情剛毅",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 32
+        }
+      }
+    },
+    {
+      "name": "張嶷",
+      "kana": "チョウギョク",
+      "stats": {
+        "stamina": 85,
+        "might": 88,
+        "intellect": 78,
+        "virtue": 83
+      },
+      "loyalty": 90,
+      "appearance": "川中悍將，虯髯赤甲，腰懸雙刀，目光如炬",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 38
+        }
+      }
+    },
+    {
+      "name": "霍峻",
+      "kana": "カクシュン",
+      "stats": {
+        "stamina": 88,
+        "might": 90,
+        "intellect": 76,
+        "virtue": 85
+      },
+      "loyalty": 92,
+      "appearance": "守城名將，濃鬚重甲，手持長槍，沉穩如山",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 31
+        }
+      }
+    },
+    {
+      "name": "陳到",
+      "kana": "チントウ",
+      "stats": {
+        "stamina": 90,
+        "might": 92,
+        "intellect": 76,
+        "virtue": 88
+      },
+      "loyalty": 95,
+      "appearance": "白毦統領，銀甲白纓，面無表情，氣勢凜然",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 16
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 27
+        }
+      }
+    },
+    {
+      "name": "傅彤",
+      "kana": "フトウ",
+      "stats": {
+        "stamina": 82,
+        "might": 85,
+        "intellect": 60,
+        "virtue": 82
+      },
+      "loyalty": 96,
+      "appearance": "忠勇老將，花白短鬚，玄甲紅袍，目露決然",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 38
+        }
+      }
+    },
+    {
+      "name": "傅僉",
+      "kana": "フセン",
+      "stats": {
+        "stamina": 80,
+        "might": 86,
+        "intellect": 68,
+        "virtue": 85
+      },
+      "loyalty": 95,
+      "appearance": "青年小將，白面無鬚，銀灰鎧甲，眼神堅定",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 31
+        }
+      }
+    },
+    {
+      "name": "關興",
+      "kana": "カンコウ",
+      "stats": {
+        "stamina": 95,
+        "might": 100,
+        "intellect": 72,
+        "virtue": 85
+      },
+      "loyalty": 97,
+      "appearance": "少年英武，面如冠玉，綠袍銀甲，眉目含威",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 16
+        }
+      }
+    },
+    {
+      "name": "張苞",
+      "kana": "チョウホウ",
+      "stats": {
+        "stamina": 96,
+        "might": 102,
+        "intellect": 55,
+        "virtue": 80
+      },
+      "loyalty": 96,
+      "appearance": "黑臉壯漢，豹頭環眼，黑鐵重甲，性情暴烈",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 27
+        }
+      }
+    },
+    {
+      "name": "宗預",
+      "kana": "ソウヨ",
+      "stats": {
+        "stamina": 70,
+        "might": 68,
+        "intellect": 85,
+        "virtue": 88
+      },
+      "loyalty": 88,
+      "appearance": "老成文臣，灰白長鬚，深青官袍，舉止從容",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 31
+        }
+      }
+    },
+    {
+      "name": "霍弋",
+      "kana": "カクヨク",
+      "stats": {
+        "stamina": 78,
+        "might": 76,
+        "intellect": 85,
+        "virtue": 90
+      },
+      "loyalty": 92,
+      "appearance": "南疆青年，束髮銀冠，青甲白袍，目光清朗",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 37
+        }
+      }
+    },
+    {
+      "name": "吳班",
+      "kana": "ゴハン",
+      "stats": {
+        "stamina": 88,
+        "might": 90,
+        "intellect": 70,
+        "virtue": 80
+      },
+      "loyalty": 85,
+      "appearance": "外戚武將，短鬚闊面，赭紅戰甲，聲如洪鐘",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 37
+        }
+      }
+    },
+    {
+      "name": "董和",
+      "kana": "トウワ",
+      "stats": {
+        "stamina": 65,
+        "might": 55,
+        "intellect": 88,
+        "virtue": 92
+      },
+      "loyalty": 90,
+      "appearance": "清廉文官，花白鬚髯，灰袍布履，神情溫厚",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 37
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 37
+        }
+      }
+    },
+    {
+      "name": "姜維",
+      "kana": "キョウイ",
+      "stats": {
+        "stamina": 88,
+        "might": 105,
+        "intellect": 118,
+        "virtue": 86
+      },
+      "loyalty": 88,
+      "appearance": "天水俊傑，白面短鬚，銀甲藍袍，目光銳利",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "wild",
+          "city": 23
+        }
+      }
+    },
+    {
+      "name": "黃月英",
+      "kana": "コウゲツエイ",
+      "stats": {
+        "stamina": 50,
+        "might": 25,
+        "intellect": 120,
+        "virtue": 88
+      },
+      "loyalty": 90,
+      "appearance": "荊州才女，黃髮素簪，淡青布衣，手執機巧木鳶",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "wild",
+          "city": 18
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 37
+        }
+      }
+    },
+    {
+      "name": "冷苞",
+      "kana": "レイホウ",
+      "stats": {
+        "stamina": 80,
+        "might": 84,
+        "intellect": 55,
+        "virtue": 55
+      },
+      "loyalty": 70,
+      "appearance": "川中武夫，滿臉橫肉，黑甲皮盔，神色桀驁",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 32
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "劉璝",
+      "kana": "リュウカイ",
+      "stats": {
+        "stamina": 78,
+        "might": 82,
+        "intellect": 65,
+        "virtue": 70
+      },
+      "loyalty": 80,
+      "appearance": "蜀地將領，短鬚方臉，灰甲紅纓，目光倔強",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 37
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "鄧賢",
+      "kana": "トウケン",
+      "stats": {
+        "stamina": 76,
+        "might": 78,
+        "intellect": 60,
+        "virtue": 60
+      },
+      "loyalty": 65,
+      "appearance": "青年偏將，瘦削短鬚，褐甲持矛，面露猶疑",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 38
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "雷銅",
+      "kana": "ライドウ",
+      "stats": {
+        "stamina": 82,
+        "might": 86,
+        "intellect": 58,
+        "virtue": 65
+      },
+      "loyalty": 72,
+      "appearance": "西川猛士，絡腮黑鬚，鐵甲赤巾，性情粗豪",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 32
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 31
+        }
+      }
+    },
+    {
+      "name": "楊懷",
+      "kana": "ヨウカイ",
+      "stats": {
+        "stamina": 75,
+        "might": 78,
+        "intellect": 55,
+        "virtue": 55
+      },
+      "loyalty": 65,
+      "appearance": "白水守將，八字短鬚，青灰輕甲，眼神精明",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 37
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "高沛",
+      "kana": "コウハイ",
+      "stats": {
+        "stamina": 76,
+        "might": 80,
+        "intellect": 52,
+        "virtue": 50
+      },
+      "loyalty": 60,
+      "appearance": "白水副將，圓臉濃眉，暗紅皮甲，舉止粗魯",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 37
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "趙韙",
+      "kana": "チョウイ",
+      "stats": {
+        "stamina": 70,
+        "might": 65,
+        "intellect": 78,
+        "virtue": 45
+      },
+      "loyalty": 60,
+      "appearance": "東州兵首，短鬚冷面，深灰官袍，目光陰沉",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉焉",
+          "city": 37
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "賈龍",
+      "kana": "カリュウ",
+      "stats": {
+        "stamina": 68,
+        "might": 72,
+        "intellect": 62,
+        "virtue": 65
+      },
+      "loyalty": 70,
+      "appearance": "益州舊將，花白短鬚，赭色戰袍，神色不甘",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉焉",
+          "city": 38
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "劉瑁",
+      "kana": "リュウボウ",
+      "stats": {
+        "stamina": 60,
+        "might": 58,
+        "intellect": 60,
+        "virtue": 70
+      },
+      "loyalty": 75,
+      "appearance": "益州宗室，白面無鬚，紫袍玉冠，舉止文弱",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 38
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "典韋",
+      "kana": "テンイ",
+      "stats": {
+        "stamina": 112,
+        "might": 128,
+        "intellect": 40,
+        "virtue": 62
+      },
+      "loyalty": 85,
+      "appearance": "古之惡來，虎背熊腰，黑鐵重甲，手持雙戟",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 7
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "曹純",
+      "kana": "ソウジュン",
+      "stats": {
+        "stamina": 85,
+        "might": 92,
+        "intellect": 75,
+        "virtue": 80
+      },
+      "loyalty": 92,
+      "appearance": "曹氏虎騎，黑甲紅袍，短鬚冷面，騎姿矯健",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 7
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "曹昂",
+      "kana": "ソウコウ",
+      "stats": {
+        "stamina": 80,
+        "might": 78,
+        "intellect": 70,
+        "virtue": 88
+      },
+      "loyalty": 95,
+      "appearance": "曹家長子，白面溫雅，素銀甲袍，目光仁厚",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 7
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "曹安民",
+      "kana": "ソウアンミン",
+      "stats": {
+        "stamina": 65,
+        "might": 62,
+        "intellect": 50,
+        "virtue": 60
+      },
+      "loyalty": 85,
+      "appearance": "曹氏子姪，圓臉少年，青布輕甲，神情拘謹",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 7
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "夏侯尚",
+      "kana": "カコウショウ",
+      "stats": {
+        "stamina": 82,
+        "might": 88,
+        "intellect": 78,
+        "virtue": 75
+      },
+      "loyalty": 88,
+      "appearance": "夏侯宗親，短鬚方臉，玄甲白袍，目光沉著",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 23
+        }
+      }
+    },
+    {
+      "name": "夏侯玄",
+      "kana": "カコウゲン",
+      "stats": {
+        "stamina": 62,
+        "might": 58,
+        "intellect": 100,
+        "virtue": 78
+      },
+      "loyalty": 80,
+      "appearance": "清俊名士，白面無鬚，廣袖玄袍，神情傲然",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        }
+      }
+    },
+    {
+      "name": "張繡",
+      "kana": "チョウシュウ",
+      "stats": {
+        "stamina": 95,
+        "might": 102,
+        "intellect": 72,
+        "virtue": 55
+      },
+      "loyalty": 60,
+      "appearance": "北地驍將，虎目短鬚，銀甲白袍，氣度剽悍",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 23
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "胡車兒",
+      "kana": "コシャジ",
+      "stats": {
+        "stamina": 88,
+        "might": 92,
+        "intellect": 50,
+        "virtue": 45
+      },
+      "loyalty": 60,
+      "appearance": "西涼力士，膀大腰圓，皮甲短刀，面帶橫氣",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 23
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "牛輔",
+      "kana": "ギュウホ",
+      "stats": {
+        "stamina": 75,
+        "might": 78,
+        "intellect": 50,
+        "virtue": 40
+      },
+      "loyalty": 65,
+      "appearance": "董卓女婿，濃鬚闊面，黑甲鐵盔，神情貪狠",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 23
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "樊稠",
+      "kana": "ハンチュウ",
+      "stats": {
+        "stamina": 82,
+        "might": 85,
+        "intellect": 55,
+        "virtue": 50
+      },
+      "loyalty": 70,
+      "appearance": "西涼悍將，虯髯豹眼，玄鐵鎧甲，殺氣騰騰",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 23
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "段煨",
+      "kana": "ダンカイ",
+      "stats": {
+        "stamina": 70,
+        "might": 65,
+        "intellect": 78,
+        "virtue": 72
+      },
+      "loyalty": 75,
+      "appearance": "西涼老將，灰白長鬚，褐色舊甲，目光審慎",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 23
+        },
+        "2": {
+          "kind": "wild",
+          "city": 23
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "張楊",
+      "kana": "チョウヨウ",
+      "stats": {
+        "stamina": 78,
+        "might": 82,
+        "intellect": 65,
+        "virtue": 60
+      },
+      "loyalty": 70,
+      "appearance": "河內太守，短鬚長面，青甲紅袍，舉止豪爽",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 21
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "楊奉",
+      "kana": "ヨウホウ",
+      "stats": {
+        "stamina": 78,
+        "might": 85,
+        "intellect": 55,
+        "virtue": 40
+      },
+      "loyalty": 55,
+      "appearance": "白波舊帥，黑面短鬚，破舊鐵甲，眼神桀驁",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 21
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "韓暹",
+      "kana": "カンセン",
+      "stats": {
+        "stamina": 72,
+        "might": 78,
+        "intellect": 45,
+        "virtue": 30
+      },
+      "loyalty": 50,
+      "appearance": "白波賊首，瘦削尖臉，灰褐皮甲，神情狡黠",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 21
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "高順",
+      "kana": "コウジュン",
+      "stats": {
+        "stamina": 92,
+        "might": 108,
+        "intellect": 70,
+        "virtue": 80
+      },
+      "loyalty": 90,
+      "appearance": "陷陣統領，沉默冷面，黑鐵重甲，手持長矛",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 14
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "陳宮",
+      "kana": "チンキュウ",
+      "stats": {
+        "stamina": 65,
+        "might": 55,
+        "intellect": 112,
+        "virtue": 70
+      },
+      "loyalty": 60,
+      "appearance": "剛直謀士，三縷短鬚，青袍方巾，目光炯然",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 7
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "魏續",
+      "kana": "ギゾク",
+      "stats": {
+        "stamina": 75,
+        "might": 78,
+        "intellect": 55,
+        "virtue": 45
+      },
+      "loyalty": 50,
+      "appearance": "呂布部將，短鬚闊面，灰甲皮盔，神色游移",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 14
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "宋憲",
+      "kana": "ソウケン",
+      "stats": {
+        "stamina": 78,
+        "might": 82,
+        "intellect": 50,
+        "virtue": 40
+      },
+      "loyalty": 50,
+      "appearance": "呂布舊部，濃眉方臉，黑甲長刀，舉止粗豪",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 14
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "郝萌",
+      "kana": "カクボウ",
+      "stats": {
+        "stamina": 75,
+        "might": 80,
+        "intellect": 45,
+        "virtue": 40
+      },
+      "loyalty": 50,
+      "appearance": "河內悍卒，滿臉鬍渣，褐甲短斧，目光浮躁",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 22
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "曹性",
+      "kana": "ソウセイ",
+      "stats": {
+        "stamina": 72,
+        "might": 78,
+        "intellect": 55,
+        "virtue": 45
+      },
+      "loyalty": 50,
+      "appearance": "呂布軍校，瘦長冷面，青灰輕甲，擅射善戰",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 22
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "臧霸",
+      "kana": "ゾウハ",
+      "stats": {
+        "stamina": 85,
+        "might": 100,
+        "intellect": 70,
+        "virtue": 60
+      },
+      "loyalty": 70,
+      "appearance": "泰山豪帥，虎目虯髯，黑甲紅袍，氣勢雄烈",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 5
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5
+        }
+      }
+    },
+    {
+      "name": "孫觀",
+      "kana": "ソンカン",
+      "stats": {
+        "stamina": 78,
+        "might": 85,
+        "intellect": 60,
+        "virtue": 50
+      },
+      "loyalty": 65,
+      "appearance": "泰山驍將，短鬚黑面，褐甲長槍，性情剛烈",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "吳敦",
+      "kana": "ゴトン",
+      "stats": {
+        "stamina": 75,
+        "might": 80,
+        "intellect": 50,
+        "virtue": 45
+      },
+      "loyalty": 55,
+      "appearance": "泰山武人，圓臉濃眉，灰甲腰刀，沉默寡言",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "尹禮",
+      "kana": "インライ",
+      "stats": {
+        "stamina": 74,
+        "might": 82,
+        "intellect": 50,
+        "virtue": 45
+      },
+      "loyalty": 55,
+      "appearance": "泰山偏將，瘦削短鬚，青甲持矛，目光銳利",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "張燕",
+      "kana": "チョウエン",
+      "stats": {
+        "stamina": 88,
+        "might": 95,
+        "intellect": 70,
+        "virtue": 65
+      },
+      "loyalty": 70,
+      "appearance": "黑山統帥，矯健精悍，灰黑輕甲，目光靈動",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 4
+        },
+        "2": {
+          "kind": "wild",
+          "city": 4
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 4
+        }
+      }
+    },
+    {
+      "name": "于毒",
+      "kana": "ウドク",
+      "stats": {
+        "stamina": 78,
+        "might": 82,
+        "intellect": 45,
+        "virtue": 30
+      },
+      "loyalty": 50,
+      "appearance": "黑山賊將，蓬髮垢面，破爛皮甲，神色凶悍",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 4
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "眭固",
+      "kana": "ケイコ",
+      "stats": {
+        "stamina": 76,
+        "might": 80,
+        "intellect": 50,
+        "virtue": 35
+      },
+      "loyalty": 50,
+      "appearance": "黑山小帥，短鬚冷面，雜色皮甲，舉止粗野",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 4
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "劉岱",
+      "kana": "リュウタイ",
+      "stats": {
+        "stamina": 65,
+        "might": 60,
+        "intellect": 72,
+        "virtue": 70
+      },
+      "loyalty": 65,
+      "appearance": "漢室宗親，長鬚方臉，朱紅官袍，神情矜貴",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 24
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "橋瑁",
+      "kana": "キョウボウ",
+      "stats": {
+        "stamina": 70,
+        "might": 68,
+        "intellect": 60,
+        "virtue": 75
+      },
+      "loyalty": 70,
+      "appearance": "東郡太守，三縷長鬚，青袍玉帶，舉止儒雅",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 24
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "王匡",
+      "kana": "オウキョウ",
+      "stats": {
+        "stamina": 72,
+        "might": 75,
+        "intellect": 55,
+        "virtue": 60
+      },
+      "loyalty": 65,
+      "appearance": "河內名士，短鬚長身，玄色官袍，意氣風發",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 13
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "張邈",
+      "kana": "チョウバク",
+      "stats": {
+        "stamina": 68,
+        "might": 65,
+        "intellect": 72,
+        "virtue": 65
+      },
+      "loyalty": 55,
+      "appearance": "陳留名士，清瘦長鬚，素袍幅巾，神色複雜",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 15
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "張超",
+      "kana": "チョウチョウ",
+      "stats": {
+        "stamina": 70,
+        "might": 72,
+        "intellect": 60,
+        "virtue": 60
+      },
+      "loyalty": 60,
+      "appearance": "陳留豪傑，短鬚方臉，青甲佩劍，舉止爽朗",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 15
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "衛茲",
+      "kana": "エイジ",
+      "stats": {
+        "stamina": 78,
+        "might": 80,
+        "intellect": 72,
+        "virtue": 85
+      },
+      "loyalty": 85,
+      "appearance": "陳留義士，濃鬚重甲，手持大刀，忠毅沉雄",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 7
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "韓馥",
+      "kana": "カンフク",
+      "stats": {
+        "stamina": 60,
+        "might": 50,
+        "intellect": 65,
+        "virtue": 45
+      },
+      "loyalty": 50,
+      "appearance": "冀州舊牧，肥面短鬚，錦袍玉冠，神色怯懦",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 4
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "淳于瓊",
+      "kana": "ジュンウケイ",
+      "stats": {
+        "stamina": 82,
+        "might": 85,
+        "intellect": 55,
+        "virtue": 45
+      },
+      "loyalty": 60,
+      "appearance": "袁軍宿將，嗜酒紅面，黑甲長矛，舉止狂傲",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 7
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "麴義",
+      "kana": "キクギ",
+      "stats": {
+        "stamina": 80,
+        "might": 98,
+        "intellect": 88,
+        "virtue": 55
+      },
+      "loyalty": 60,
+      "appearance": "涼州悍將，冷面短鬚，玄甲白袍，善用強弩",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "牽招",
+      "kana": "ケンショウ",
+      "stats": {
+        "stamina": 78,
+        "might": 85,
+        "intellect": 90,
+        "virtue": 80
+      },
+      "loyalty": 85,
+      "appearance": "幽州儒將，短鬚長面，青甲文袍，目光沉毅",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 4
+        }
+      }
+    },
+    {
+      "name": "焦觸",
+      "kana": "ショウショク",
+      "stats": {
+        "stamina": 74,
+        "might": 80,
+        "intellect": 55,
+        "virtue": 50
+      },
+      "loyalty": 55,
+      "appearance": "幽州校尉，圓臉鬍渣，褐甲短刀，性情粗直",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 2
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "郭援",
+      "kana": "カクエン",
+      "stats": {
+        "stamina": 76,
+        "might": 82,
+        "intellect": 65,
+        "virtue": 55
+      },
+      "loyalty": 60,
+      "appearance": "袁氏外將，濃眉短鬚，黑甲紅纓，氣勢凌人",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 21
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "董昭",
+      "kana": "トウショウ",
+      "stats": {
+        "stamina": 58,
+        "might": 45,
+        "intellect": 105,
+        "virtue": 75
+      },
+      "loyalty": 80,
+      "appearance": "曹魏謀臣，清瘦長鬚，深青官袍，目光深沉",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 14
+        }
+      }
+    },
+    {
+      "name": "滿寵",
+      "kana": "マンチョウ",
+      "stats": {
+        "stamina": 68,
+        "might": 60,
+        "intellect": 102,
+        "virtue": 85
+      },
+      "loyalty": 90,
+      "appearance": "執法名臣，方臉短鬚，玄色官袍，神情嚴峻",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        }
+      }
+    },
+    {
+      "name": "李通",
+      "kana": "リツウ",
+      "stats": {
+        "stamina": 82,
+        "might": 90,
+        "intellect": 65,
+        "virtue": 70
+      },
+      "loyalty": 80,
+      "appearance": "江夏豪傑，虎背短鬚，黑甲長刀，勇烈果決",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "呂虔",
+      "kana": "リョケン",
+      "stats": {
+        "stamina": 78,
+        "might": 84,
+        "intellect": 70,
+        "virtue": 72
+      },
+      "loyalty": 75,
+      "appearance": "兗州武將，濃鬚闊面，褐色鎧甲，沉穩幹練",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 6
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 6
+        }
+      }
+    },
+    {
+      "name": "毛玠",
+      "kana": "モウカイ",
+      "stats": {
+        "stamina": 55,
+        "might": 45,
+        "intellect": 92,
+        "virtue": 85
+      },
+      "loyalty": 85,
+      "appearance": "清廉文臣，瘦面短鬚，素白官袍，目光清正",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "崔琰",
+      "kana": "サイエン",
+      "stats": {
+        "stamina": 60,
+        "might": 50,
+        "intellect": 98,
+        "virtue": 88
+      },
+      "loyalty": 80,
+      "appearance": "清正名士，長鬚美髯，青袍高冠，儀態威重",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "楊修",
+      "kana": "ヨウシュウ",
+      "stats": {
+        "stamina": 45,
+        "might": 40,
+        "intellect": 105,
+        "virtue": 55
+      },
+      "loyalty": 60,
+      "appearance": "才子幕僚，白面短鬚，錦袍玉帶，眉宇飛揚",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        }
+      }
+    },
+    {
+      "name": "賈逵",
+      "kana": "カキ",
+      "stats": {
+        "stamina": 62,
+        "might": 60,
+        "intellect": 98,
+        "virtue": 80
+      },
+      "loyalty": 85,
+      "appearance": "河東能臣，瘦長短鬚，赭色官袍，目光果決",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 14
+        }
+      }
+    },
+    {
+      "name": "鍾繇",
+      "kana": "ショウヨウ",
+      "stats": {
+        "stamina": 55,
+        "might": 30,
+        "intellect": 112,
+        "virtue": 85
+      },
+      "loyalty": 90,
+      "appearance": "書法名家，三縷長鬚，紫袍玉冠，氣度雍容",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 23
+        }
+      }
+    },
+    {
+      "name": "鍾會",
+      "kana": "ショウカイ",
+      "stats": {
+        "stamina": 65,
+        "might": 70,
+        "intellect": 110,
+        "virtue": 55
+      },
+      "loyalty": 70,
+      "appearance": "少年才俊，白面無鬚，錦袍玉冠，神色自負",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 23
+        }
+      }
+    },
+    {
+      "name": "鄧艾",
+      "kana": "トウガイ",
+      "stats": {
+        "stamina": 78,
+        "might": 92,
+        "intellect": 118,
+        "virtue": 80
+      },
+      "loyalty": 85,
+      "appearance": "寒門名將，口吃貌樸，灰甲舊袍，目光堅忍",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "wild",
+          "city": 15
+        }
+      }
+    },
+    {
+      "name": "郝昭",
+      "kana": "カクショウ",
+      "stats": {
+        "stamina": 85,
+        "might": 92,
+        "intellect": 92,
+        "virtue": 85
+      },
+      "loyalty": 90,
+      "appearance": "陳倉守將，短鬚方臉，黑甲鐵盔，神色剛毅",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 23
+        }
+      }
+    },
+    {
+      "name": "孫策",
+      "kana": "ソンサク",
+      "stats": {
+        "stamina": 100,
+        "might": 115,
+        "intellect": 85,
+        "virtue": 80
+      },
+      "loyalty": 95,
+      "appearance": "江東小霸王，英姿勃發，銀甲紅袍，目若朗星",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孫堅",
+          "city": 19
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "孫靜",
+      "kana": "ソンセイ",
+      "stats": {
+        "stamina": 72,
+        "might": 70,
+        "intellect": 82,
+        "virtue": 85
+      },
+      "loyalty": 88,
+      "appearance": "孫氏長輩，長鬚青袍，舉止沉穩，善撫部眾",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孫堅",
+          "city": 19
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "孫賁",
+      "kana": "ソンフン",
+      "stats": {
+        "stamina": 78,
+        "might": 80,
+        "intellect": 70,
+        "virtue": 80
+      },
+      "loyalty": 85,
+      "appearance": "孫氏宗將，濃鬚黑甲，持矛立馬，忠厚剛直",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孫堅",
+          "city": 19
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 11
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "孫輔",
+      "kana": "ソンホ",
+      "stats": {
+        "stamina": 75,
+        "might": 78,
+        "intellect": 68,
+        "virtue": 75
+      },
+      "loyalty": 80,
+      "appearance": "宗室武將，短鬚方臉，青甲紅纓，神色凝重",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 11
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "孫皎",
+      "kana": "ソンコウ",
+      "stats": {
+        "stamina": 82,
+        "might": 85,
+        "intellect": 75,
+        "virtue": 80
+      },
+      "loyalty": 88,
+      "appearance": "孫氏虎將，英武短鬚，銀甲白袍，目光果決",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 17
+        }
+      }
+    },
+    {
+      "name": "孫奐",
+      "kana": "ソンカン",
+      "stats": {
+        "stamina": 78,
+        "might": 80,
+        "intellect": 70,
+        "virtue": 78
+      },
+      "loyalty": 85,
+      "appearance": "宗室儒將，白面短鬚，青甲長袍，舉止溫雅",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 10
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 19
+        }
+      }
+    },
+    {
+      "name": "孫瑜",
+      "kana": "ソンユ",
+      "stats": {
+        "stamina": 80,
+        "might": 82,
+        "intellect": 72,
+        "virtue": 80
+      },
+      "loyalty": 85,
+      "appearance": "丹陽宗帥，濃眉短鬚，黑甲紅袍，性情豪爽",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 10
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "孫韶",
+      "kana": "ソンショウ",
+      "stats": {
+        "stamina": 85,
+        "might": 88,
+        "intellect": 76,
+        "virtue": 82
+      },
+      "loyalty": 90,
+      "appearance": "京口宿將，虎目虯髯，鐵甲長槍，威風凜凜",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        }
+      }
+    },
+    {
+      "name": "孫翊",
+      "kana": "ソンヨク",
+      "stats": {
+        "stamina": 85,
+        "might": 90,
+        "intellect": 55,
+        "virtue": 60
+      },
+      "loyalty": 75,
+      "appearance": "孫氏驍將，豹頭環眼，黑甲短斧，性情暴躁",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "孫匡",
+      "kana": "ソンキョウ",
+      "stats": {
+        "stamina": 70,
+        "might": 72,
+        "intellect": 60,
+        "virtue": 70
+      },
+      "loyalty": 80,
+      "appearance": "孫氏少子，圓臉少年，青袍輕甲，舉止靦腆",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "吳景",
+      "kana": "ゴケイ",
+      "stats": {
+        "stamina": 78,
+        "might": 78,
+        "intellect": 70,
+        "virtue": 80
+      },
+      "loyalty": 88,
+      "appearance": "孫氏姻親，濃鬚重甲，手持大刀，忠勇沉穩",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孫堅",
+          "city": 19
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "徐琨",
+      "kana": "ジョコン",
+      "stats": {
+        "stamina": 76,
+        "might": 80,
+        "intellect": 65,
+        "virtue": 75
+      },
+      "loyalty": 85,
+      "appearance": "江東宗姻，短鬚方臉，銀灰鎧甲，勇健善戰",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孫堅",
+          "city": 19
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "祖茂",
+      "kana": "ソモ",
+      "stats": {
+        "stamina": 78,
+        "might": 82,
+        "intellect": 60,
+        "virtue": 80
+      },
+      "loyalty": 90,
+      "appearance": "孫堅親衛，滿臉虯髯，赤色頭巾，忠烈剛猛",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孫堅",
+          "city": 19
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "蔣欽",
+      "kana": "ショウキン",
+      "stats": {
+        "stamina": 88,
+        "might": 92,
+        "intellect": 72,
+        "virtue": 80
+      },
+      "loyalty": 88,
+      "appearance": "江東宿將，虎背短鬚，黑甲長矛，沉毅寡言",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 18
+        }
+      }
+    },
+    {
+      "name": "凌操",
+      "kana": "リョウソウ",
+      "stats": {
+        "stamina": 85,
+        "might": 90,
+        "intellect": 60,
+        "virtue": 70
+      },
+      "loyalty": 85,
+      "appearance": "凌統之父，雄壯虯髯，赤甲白袍，勇猛輕敵",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 19
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "呂岱",
+      "kana": "リョタイ",
+      "stats": {
+        "stamina": 85,
+        "might": 88,
+        "intellect": 82,
+        "virtue": 85
+      },
+      "loyalty": 90,
+      "appearance": "江東老將，灰白長鬚，青甲戰袍，目光深遠",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 11
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 20
+        }
+      }
+    },
+    {
+      "name": "賀齊",
+      "kana": "ガセイ",
+      "stats": {
+        "stamina": 88,
+        "might": 92,
+        "intellect": 84,
+        "virtue": 80
+      },
+      "loyalty": 88,
+      "appearance": "山越名將，短鬚闊面，黑甲錦袍，氣度威嚴",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 10
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 10
+        }
+      }
+    },
+    {
+      "name": "全柔",
+      "kana": "ゼンジュウ",
+      "stats": {
+        "stamina": 72,
+        "might": 75,
+        "intellect": 70,
+        "virtue": 78
+      },
+      "loyalty": 82,
+      "appearance": "桂陽太守，長鬚清瘦，青袍軟甲，舉止溫和",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 10
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 19
+        }
+      }
+    },
+    {
+      "name": "朱據",
+      "kana": "シュキョ",
+      "stats": {
+        "stamina": 70,
+        "might": 65,
+        "intellect": 82,
+        "virtue": 85
+      },
+      "loyalty": 88,
+      "appearance": "吳郡名士，白面長鬚，紫袍玉帶，風度儒雅",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        }
+      }
+    },
+    {
+      "name": "駱統",
+      "kana": "ラクトウ",
+      "stats": {
+        "stamina": 72,
+        "might": 70,
+        "intellect": 88,
+        "virtue": 88
+      },
+      "loyalty": 90,
+      "appearance": "會稽文吏，清瘦短鬚，素青官袍，心繫百姓",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 10
+        }
+      }
+    },
+    {
+      "name": "張溫",
+      "kana": "チョウオン",
+      "stats": {
+        "stamina": 65,
+        "might": 60,
+        "intellect": 92,
+        "virtue": 80
+      },
+      "loyalty": 82,
+      "appearance": "吳中才俊，白面短鬚，錦袍高冠，神色清朗",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        }
+      }
+    },
+    {
+      "name": "步騭",
+      "kana": "ホシツ",
+      "stats": {
+        "stamina": 75,
+        "might": 78,
+        "intellect": 90,
+        "virtue": 82
+      },
+      "loyalty": 88,
+      "appearance": "淮陰名士，長鬚青袍，手握兵書，沉靜多謀",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 11
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 12
+        }
+      }
+    },
+    {
+      "name": "薛綜",
+      "kana": "セツソウ",
+      "stats": {
+        "stamina": 60,
+        "might": 50,
+        "intellect": 88,
+        "virtue": 80
+      },
+      "loyalty": 82,
+      "appearance": "交州文臣，瘦削短鬚，素袍布冠，博學多識",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "wild",
+          "city": 29
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 12
+        }
+      }
+    },
+    {
+      "name": "諸葛恪",
+      "kana": "ショカツカク",
+      "stats": {
+        "stamina": 70,
+        "might": 75,
+        "intellect": 115,
+        "virtue": 60
+      },
+      "loyalty": 75,
+      "appearance": "諸葛之姪，白面短鬚，錦袍玉冠，恃才傲物",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        }
+      }
+    },
+    {
+      "name": "朱異",
+      "kana": "シュイ",
+      "stats": {
+        "stamina": 82,
+        "might": 88,
+        "intellect": 72,
+        "virtue": 70
+      },
+      "loyalty": 82,
+      "appearance": "朱氏少將，英武短鬚，銀甲白袍，果銳好勝",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 18
+        }
+      }
+    },
+    {
+      "name": "留贊",
+      "kana": "リュウサン",
+      "stats": {
+        "stamina": 85,
+        "might": 90,
+        "intellect": 70,
+        "virtue": 78
+      },
+      "loyalty": 90,
+      "appearance": "東吳驍將，黑面虯髯，赤甲長刀，忠勇剛烈",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9
+        }
+      }
+    },
+    {
+      "name": "陸抗",
+      "kana": "リクコウ",
+      "stats": {
+        "stamina": 82,
+        "might": 85,
+        "intellect": 112,
+        "virtue": 88
+      },
+      "loyalty": 92,
+      "appearance": "陸遜之子，清俊短鬚，白袍銀甲，沉毅多謀",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 17
+        }
+      }
+    },
+    {
+      "name": "胡綜",
+      "kana": "コソウ",
+      "stats": {
+        "stamina": 68,
+        "might": 65,
+        "intellect": 90,
+        "virtue": 82
+      },
+      "loyalty": 85,
+      "appearance": "孫權幕僚，短鬚清瘦，青袍執簡，機敏幹練",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9
+        }
+      }
+    },
+    {
+      "name": "是儀",
+      "kana": "シギ",
+      "stats": {
+        "stamina": 62,
+        "might": 55,
+        "intellect": 88,
+        "virtue": 85
+      },
+      "loyalty": 85,
+      "appearance": "東吳老臣，花白長鬚，素色官袍，謹慎寡言",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9
+        }
+      }
+    },
+    {
+      "name": "劉琦",
+      "kana": "リュウキ",
+      "stats": {
+        "stamina": 65,
+        "might": 60,
+        "intellect": 75,
+        "virtue": 80
+      },
+      "loyalty": 85,
+      "appearance": "荊州長子，清瘦憂鬱，青袍玉冠，神色不安",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "劉琮",
+      "kana": "リュウソウ",
+      "stats": {
+        "stamina": 58,
+        "might": 50,
+        "intellect": 60,
+        "virtue": 55
+      },
+      "loyalty": 70,
+      "appearance": "荊州幼子，白胖怯懦，錦袍玉帶，目光閃爍",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5
+        }
+      }
+    },
+    {
+      "name": "蔡和",
+      "kana": "サイカ",
+      "stats": {
+        "stamina": 70,
+        "might": 72,
+        "intellect": 55,
+        "virtue": 40
+      },
+      "loyalty": 60,
+      "appearance": "蔡氏宗親，短鬚方臉，灰甲持矛，神色浮躁",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "蔡中",
+      "kana": "サイチュウ",
+      "stats": {
+        "stamina": 68,
+        "might": 70,
+        "intellect": 50,
+        "virtue": 40
+      },
+      "loyalty": 55,
+      "appearance": "蔡氏偏將，瘦長短鬚，褐甲腰刀，舉止輕浮",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "王威",
+      "kana": "オウイ",
+      "stats": {
+        "stamina": 78,
+        "might": 80,
+        "intellect": 65,
+        "virtue": 70
+      },
+      "loyalty": 80,
+      "appearance": "荊州武將，濃鬚重甲，手持長刀，忠勇沉著",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 17
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "鄧義",
+      "kana": "トウギ",
+      "stats": {
+        "stamina": 70,
+        "might": 68,
+        "intellect": 70,
+        "virtue": 70
+      },
+      "loyalty": 75,
+      "appearance": "荊州文吏，長鬚青袍，手捧文書，神色謹慎",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 18
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "劉先",
+      "kana": "リュウセン",
+      "stats": {
+        "stamina": 72,
+        "might": 65,
+        "intellect": 85,
+        "virtue": 80
+      },
+      "loyalty": 82,
+      "appearance": "荊州別駕，三縷長鬚，深青官袍，善於辭令",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 17
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        }
+      }
+    },
+    {
+      "name": "韓嵩",
+      "kana": "カンスウ",
+      "stats": {
+        "stamina": 70,
+        "might": 60,
+        "intellect": 85,
+        "virtue": 75
+      },
+      "loyalty": 78,
+      "appearance": "荊州從事，花白短鬚，素袍布冠，老成持重",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 18
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        }
+      }
+    },
+    {
+      "name": "傅巽",
+      "kana": "フソン",
+      "stats": {
+        "stamina": 60,
+        "might": 50,
+        "intellect": 90,
+        "virtue": 55
+      },
+      "loyalty": 60,
+      "appearance": "荊州說客，白面短鬚，錦袍玉帶，巧言善辯",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24
+        }
+      }
+    },
+    {
+      "name": "張武",
+      "kana": "チョウブ",
+      "stats": {
+        "stamina": 76,
+        "might": 80,
+        "intellect": 50,
+        "virtue": 40
+      },
+      "loyalty": 50,
+      "appearance": "江夏盜魁，滿臉鬍渣，破舊皮甲，神色兇悍",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "wild",
+          "city": 17
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "陳孫",
+      "kana": "チンソン",
+      "stats": {
+        "stamina": 74,
+        "might": 78,
+        "intellect": 45,
+        "virtue": 35
+      },
+      "loyalty": 50,
+      "appearance": "江夏賊首，瘦削黑面，雜甲短刀，目光閃爍",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "wild",
+          "city": 17
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "馬休",
+      "kana": "バキュウ",
+      "stats": {
+        "stamina": 82,
+        "might": 88,
+        "intellect": 62,
+        "virtue": 80
+      },
+      "loyalty": 90,
+      "appearance": "馬騰次子，白面短鬚，銀甲白袍，英氣勃勃",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 35
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 35
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "馬鐵",
+      "kana": "バテツ",
+      "stats": {
+        "stamina": 80,
+        "might": 86,
+        "intellect": 58,
+        "virtue": 78
+      },
+      "loyalty": 88,
+      "appearance": "馬騰幼子，濃眉方臉，赤甲紅纓，勇健少言",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 35
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 35
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "李堪",
+      "kana": "リカン",
+      "stats": {
+        "stamina": 80,
+        "might": 85,
+        "intellect": 55,
+        "virtue": 60
+      },
+      "loyalty": 65,
+      "appearance": "關中軍閥，短鬚黑面，褐甲長刀，性情彪悍",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 36
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 30
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "張橫",
+      "kana": "チョウオウ",
+      "stats": {
+        "stamina": 78,
+        "might": 84,
+        "intellect": 58,
+        "virtue": 62
+      },
+      "loyalty": 65,
+      "appearance": "關中悍將，虯髯闊面，玄甲持矛，桀驁不馴",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 36
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 30
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "成宜",
+      "kana": "セイギ",
+      "stats": {
+        "stamina": 76,
+        "might": 82,
+        "intellect": 55,
+        "virtue": 60
+      },
+      "loyalty": 65,
+      "appearance": "西涼將領，瘦長短鬚，灰甲赤巾，目光銳利",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 36
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 34
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "閻行",
+      "kana": "エンコウ",
+      "stats": {
+        "stamina": 80,
+        "might": 85,
+        "intellect": 70,
+        "virtue": 65
+      },
+      "loyalty": 70,
+      "appearance": "韓遂外甥，冷面短鬚，黑甲長槍，勇毅果決",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 36
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 36
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 22
+        }
+      }
+    },
+    {
+      "name": "嚴網",
+      "kana": "ゲンモウ",
+      "stats": {
+        "stamina": 85,
+        "might": 90,
+        "intellect": 65,
+        "virtue": 75
+      },
+      "loyalty": 85,
+      "appearance": "白馬義從，白袍白甲，短鬚冷面，騎射精絕",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "公孫瓚",
+          "city": 2
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "田楷",
+      "kana": "デンカイ",
+      "stats": {
+        "stamina": 75,
+        "might": 78,
+        "intellect": 65,
+        "virtue": 70
+      },
+      "loyalty": 80,
+      "appearance": "幽州將領，短鬚方臉，青甲紅纓，沉穩持重",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "公孫瓚",
+          "city": 2
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "單經",
+      "kana": "タンケイ",
+      "stats": {
+        "stamina": 72,
+        "might": 75,
+        "intellect": 60,
+        "virtue": 65
+      },
+      "loyalty": 75,
+      "appearance": "幽州校尉，濃眉短鬚，褐甲長矛，性格剛直",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "公孫瓚",
+          "city": 2
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "公孫越",
+      "kana": "コウソンエツ",
+      "stats": {
+        "stamina": 70,
+        "might": 75,
+        "intellect": 58,
+        "virtue": 70
+      },
+      "loyalty": 90,
+      "appearance": "公孫族弟，白面短鬚，銀甲白袍，待人和善",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "公孫瓚",
+          "city": 2
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "關靖",
+      "kana": "カンセイ",
+      "stats": {
+        "stamina": 60,
+        "might": 55,
+        "intellect": 80,
+        "virtue": 65
+      },
+      "loyalty": 75,
+      "appearance": "公孫幕僚，清瘦長鬚，青袍方巾，長於謀劃",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "公孫瓚",
+          "city": 2
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "田豫",
+      "kana": "デンヨ",
+      "stats": {
+        "stamina": 78,
+        "might": 85,
+        "intellect": 90,
+        "virtue": 80
+      },
+      "loyalty": 85,
+      "appearance": "幽州儒將，短鬚長面，青甲文袍，目光沉遠",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "公孫瓚",
+          "city": 2
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 2
+        }
+      }
+    },
+    {
+      "name": "武安國",
+      "kana": "ブアンコク",
+      "stats": {
+        "stamina": 82,
+        "might": 88,
+        "intellect": 55,
+        "virtue": 80
+      },
+      "loyalty": 85,
+      "appearance": "北海勇士，虎背熊腰，黑鐵重甲，手持鐵鎚",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孔融",
+          "city": 5
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "曹豹",
+      "kana": "ソウヒョウ",
+      "stats": {
+        "stamina": 65,
+        "might": 68,
+        "intellect": 55,
+        "virtue": 50
+      },
+      "loyalty": 60,
+      "appearance": "徐州舊將，圓臉短鬚，褐甲腰刀，性情怯懦",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "陶謙",
+          "city": 6
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "許耽",
+      "kana": "キョタン",
+      "stats": {
+        "stamina": 62,
+        "might": 60,
+        "intellect": 58,
+        "virtue": 60
+      },
+      "loyalty": 65,
+      "appearance": "徐州都尉，瘦長短鬚，青甲持矛，善觀風色",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "陶謙",
+          "city": 6
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "笮融",
+      "kana": "サクユウ",
+      "stats": {
+        "stamina": 70,
+        "might": 72,
+        "intellect": 65,
+        "virtue": 20
+      },
+      "loyalty": 50,
+      "appearance": "丹陽豪強，肥面短鬚，錦袍僧珠，神色貪戾",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "陶謙",
+          "city": 6
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "周昕",
+      "kana": "シュウキン",
+      "stats": {
+        "stamina": 70,
+        "might": 75,
+        "intellect": 65,
+        "virtue": 70
+      },
+      "loyalty": 75,
+      "appearance": "會稽名士，長鬚青袍，手持書卷，文武兼資",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "王朗",
+          "city": 10
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "張勳",
+      "kana": "チョウクン",
+      "stats": {
+        "stamina": 78,
+        "might": 88,
+        "intellect": 55,
+        "virtue": 50
+      },
+      "loyalty": 65,
+      "appearance": "袁術大將，濃鬚闊面，黑甲長矛，勇而寡謀",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁術",
+          "city": 9
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "紀靈",
+      "kana": "キレイ",
+      "stats": {
+        "stamina": 88,
+        "might": 94,
+        "intellect": 60,
+        "virtue": 55
+      },
+      "loyalty": 70,
+      "appearance": "淮南猛將，虎目虯髯，玄甲三尖刀，威猛出名",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁術",
+          "city": 9
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "陳蘭",
+      "kana": "チンラン",
+      "stats": {
+        "stamina": 75,
+        "might": 78,
+        "intellect": 50,
+        "virtue": 45
+      },
+      "loyalty": 55,
+      "appearance": "廬江偏將，短鬚方臉，灰甲持刀，反覆無常",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁術",
+          "city": 9
+        },
+        "2": {
+          "kind": "wild",
+          "city": 9
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "雷薄",
+      "kana": "ライハク",
+      "stats": {
+        "stamina": 72,
+        "might": 76,
+        "intellect": 48,
+        "virtue": 45
+      },
+      "loyalty": 55,
+      "appearance": "淮南武夫，滿臉鬍渣，褐甲短矛，性情粗鄙",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁術",
+          "city": 9
+        },
+        "2": {
+          "kind": "wild",
+          "city": 9
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "楊弘",
+      "kana": "ヨウコウ",
+      "stats": {
+        "stamina": 60,
+        "might": 55,
+        "intellect": 80,
+        "virtue": 60
+      },
+      "loyalty": 70,
+      "appearance": "袁術幕僚，清瘦短鬚，青袍執簡，善於逢迎",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁術",
+          "city": 9
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "閻象",
+      "kana": "エンショウ",
+      "stats": {
+        "stamina": 58,
+        "might": 50,
+        "intellect": 82,
+        "virtue": 65
+      },
+      "loyalty": 72,
+      "appearance": "淮南文臣，三縷長鬚，素袍布冠，敢於直諫",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁術",
+          "city": 9
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "楊昂",
+      "kana": "ヨウコウ",
+      "stats": {
+        "stamina": 78,
+        "might": 85,
+        "intellect": 60,
+        "virtue": 55
+      },
+      "loyalty": 70,
+      "appearance": "漢中悍將，濃鬚黑甲，手持大刀，凶悍好戰",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "張魯",
+          "city": 31
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "張魯",
+          "city": 31
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "楊任",
+      "kana": "ヨウジン",
+      "stats": {
+        "stamina": 76,
+        "might": 82,
+        "intellect": 62,
+        "virtue": 60
+      },
+      "loyalty": 72,
+      "appearance": "漢中武將，短鬚方臉，鐵甲長矛，勇毅沉穩",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "張魯",
+          "city": 31
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "張魯",
+          "city": 31
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "楊松",
+      "kana": "ヨウショウ",
+      "stats": {
+        "stamina": 55,
+        "might": 40,
+        "intellect": 65,
+        "virtue": 20
+      },
+      "loyalty": 50,
+      "appearance": "漢中佞臣，瘦削短鬚，錦袍玉帶，貪賄善讒",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "張魯",
+          "city": 31
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "張魯",
+          "city": 31
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "張衛",
+      "kana": "チョウエイ",
+      "stats": {
+        "stamina": 80,
+        "might": 86,
+        "intellect": 65,
+        "virtue": 60
+      },
+      "loyalty": 75,
+      "appearance": "張魯之弟，虎背短鬚，黑甲紅袍，勇猛躁進",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "張魯",
+          "city": 31
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "張魯",
+          "city": 31
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "士壹",
+      "kana": "シイツ",
+      "stats": {
+        "stamina": 62,
+        "might": 58,
+        "intellect": 70,
+        "virtue": 70
+      },
+      "loyalty": 85,
+      "appearance": "交州宗室，長鬚青袍，舉止儒雅，善理政務",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "士燮",
+          "city": 20
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "士燮",
+          "city": 20
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 20
+        }
+      }
+    },
+    {
+      "name": "士武",
+      "kana": "シム",
+      "stats": {
+        "stamina": 60,
+        "might": 55,
+        "intellect": 65,
+        "virtue": 68
+      },
+      "loyalty": 82,
+      "appearance": "交州武將，短鬚方臉，青灰輕甲，沉默寡言",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "士燮",
+          "city": 20
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "士燮",
+          "city": 20
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 29
+        }
+      }
+    },
+    {
+      "name": "士徽",
+      "kana": "シキ",
+      "stats": {
+        "stamina": 55,
+        "might": 50,
+        "intellect": 62,
+        "virtue": 55
+      },
+      "loyalty": 70,
+      "appearance": "交州少爺，白面無鬚，錦袍玉冠，性情驕縱",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "士燮",
+          "city": 20
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "士燮",
+          "city": 29
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 29
+        }
+      }
+    },
+    {
+      "name": "管亥",
+      "kana": "カンガイ",
+      "stats": {
+        "stamina": 80,
+        "might": 90,
+        "intellect": 50,
+        "virtue": 40
+      },
+      "loyalty": 60,
+      "appearance": "黃巾渠帥，虯髯黑面，破舊皮甲，手持長刀",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 5
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "嚴白虎",
+      "kana": "ゲンハクコ",
+      "stats": {
+        "stamina": 72,
+        "might": 80,
+        "intellect": 55,
+        "virtue": 50
+      },
+      "loyalty": 60,
+      "appearance": "江東山賊，虎目短鬚，雜色皮甲，剽悍好鬥",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 8
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "劉繇",
+      "kana": "リュウヨウ",
+      "stats": {
+        "stamina": 70,
+        "might": 68,
+        "intellect": 80,
+        "virtue": 75
+      },
+      "loyalty": 78,
+      "appearance": "漢室宗親，長鬚清瘦，朱紅官袍，力不從心",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 8
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "許貢",
+      "kana": "キョコウ",
+      "stats": {
+        "stamina": 62,
+        "might": 58,
+        "intellect": 72,
+        "virtue": 55
+      },
+      "loyalty": 65,
+      "appearance": "吳郡太守，瘦長短鬚，青袍高冠，神色陰沉",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 8
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "金旋",
+      "kana": "キンセン",
+      "stats": {
+        "stamina": 72,
+        "might": 75,
+        "intellect": 65,
+        "virtue": 65
+      },
+      "loyalty": 70,
+      "appearance": "武陵太守，濃鬚方臉，青甲長矛，剛愎自用",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "wild",
+          "city": 19
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "劉度",
+      "kana": "リュウド",
+      "stats": {
+        "stamina": 65,
+        "might": 60,
+        "intellect": 70,
+        "virtue": 72
+      },
+      "loyalty": 75,
+      "appearance": "零陵太守，長鬚清瘦，素袍軟甲，怯懦多慮",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "wild",
+          "city": 19
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "貂蟬",
+      "kana": "チョウセン",
+      "stats": {
+        "stamina": 55,
+        "might": 25,
+        "intellect": 70,
+        "virtue": 65
+      },
+      "loyalty": 80,
+      "appearance": "絕色歌姬，黑髮珠釵，紅紗舞衣，眼波含愁",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "city": 14
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "大喬",
+      "kana": "ダイキョウ",
+      "stats": {
+        "stamina": 45,
+        "might": 20,
+        "intellect": 70,
+        "virtue": 90
+      },
+      "loyalty": 88,
+      "appearance": "江東佳人，雲鬢珠釵，淡青羅裙，溫婉端莊",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "小喬",
+      "kana": "ショウキョウ",
+      "stats": {
+        "stamina": 45,
+        "might": 20,
+        "intellect": 75,
+        "virtue": 90
+      },
+      "loyalty": 88,
+      "appearance": "江東佳人，紅妝玉簪，淺紅紗裙，靈秀嬌俏",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 19
+        },
+        "3": {
+          "kind": "absent"
+        }
+      }
+    },
+    {
+      "name": "孫尚香",
+      "kana": "ソンショウコウ",
+      "stats": {
+        "stamina": 75,
+        "might": 80,
+        "intellect": 70,
+        "virtue": 82
+      },
+      "loyalty": 90,
+      "appearance": "孫氏郡主，短髮束巾，赤紅輕甲，弓馬颯爽",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8
+        }
+      }
+    },
+    {
+      "name": "祝融",
+      "kana": "シュクユウ",
+      "stats": {
+        "stamina": 85,
+        "might": 92,
+        "intellect": 60,
+        "virtue": 70
+      },
+      "loyalty": 80,
+      "appearance": "南蠻夫人，古銅膚色，紅黑皮甲，腰懸飛刀",
+      "scenarios": {
+        "1": {
+          "kind": "absent"
+        },
+        "2": {
+          "kind": "absent"
+        },
+        "3": {
+          "kind": "wild",
+          "city": 39
+        }
+      }
+    }
+  ]
+}

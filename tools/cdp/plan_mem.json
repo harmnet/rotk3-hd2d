@@ -1,0 +1,15 @@
+[
+ {
+  "op": "navigate",
+  "url": "http://127.0.0.1:8099/tools/emu/index.html",
+  "wait": 25000
+ },
+ {
+  "op": "eval",
+  "expr": "(()=>{const g=EJS_emulator.gameManager; const out={}; try{out.keys=Object.keys(g).slice(0,80);}catch(e){out.err=String(e)} try{out.proto=Object.getOwnPropertyNames(Object.getPrototypeOf(g)).slice(0,80);}catch(e){} try{out.module=typeof g.Module!=='undefined'?Object.keys(g.Module).slice(0,60):null;}catch(e){} return out;})()"
+ },
+ {
+  "op": "eval",
+  "expr": "(()=>{const g=EJS_emulator.gameManager; const fns=[]; for(const k in g){ if(typeof g[k]==='function') fns.push(k);} return fns.slice(0,120);})()"
+ }
+]

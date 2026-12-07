@@ -1,0 +1,135 @@
+[
+ {
+  "op": "navigate",
+  "url": "http://127.0.0.1:8099/tools/emu/index.html",
+  "wait": 25000
+ },
+ {
+  "op": "key",
+  "key": "Enter",
+  "count": 6,
+  "gap": 900
+ },
+ {
+  "op": "key",
+  "key": "z",
+  "count": 5,
+  "gap": 700
+ },
+ {
+  "op": "wait",
+  "ms": 600
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/q0.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/q1.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/q2.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/q3.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/q4.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/q5.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowRight",
+  "count": 1,
+  "gap": 700
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/q6.png"
+ },
+ {
+  "op": "key",
+  "key": "ArrowLeft",
+  "count": 6,
+  "gap": 300
+ },
+ {
+  "op": "key",
+  "key": "z",
+  "count": 1,
+  "gap": 2500
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/g4.png"
+ },
+ {
+  "op": "wait",
+  "ms": 5000
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/g5.png"
+ },
+ {
+  "op": "wait",
+  "ms": 8000
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/g6.png"
+ },
+ {
+  "op": "wait",
+  "ms": 10000
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/g7.png"
+ },
+ {
+  "op": "wait",
+  "ms": 10000
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/g8.png"
+ }
+]

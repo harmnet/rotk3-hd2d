@@ -1,0 +1,5 @@
+// 三國志列傳 HD-2D — Android 打包根工程
+// AGP 8.5.2 与 Gradle 8.7 组合最稳（本机 ~/.gradle 已有缓存）
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}

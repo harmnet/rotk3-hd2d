@@ -1,0 +1,55 @@
+[
+ {
+  "op": "navigate",
+  "url": "http://127.0.0.1:8099/tools/emu/index.html",
+  "wait": 25000
+ },
+ {
+  "op": "wait",
+  "ms": 8000
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/i00.png"
+ },
+ {
+  "op": "key",
+  "key": "Enter",
+  "count": 1,
+  "gap": 1500
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/i01.png"
+ },
+ {
+  "op": "key",
+  "key": "z",
+  "count": 1,
+  "gap": 1500
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/i02.png"
+ },
+ {
+  "op": "key",
+  "key": "Enter",
+  "count": 3,
+  "gap": 1200
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/i03.png"
+ },
+ {
+  "op": "key",
+  "key": "Enter",
+  "count": 3,
+  "gap": 1200
+ },
+ {
+  "op": "shotcanvas",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/i04.png"
+ }
+]

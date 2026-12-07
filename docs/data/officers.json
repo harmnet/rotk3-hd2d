@@ -1,0 +1,8068 @@
+{
+  "schema": "rotk_md.officers.v1",
+  "game": "三國志列傳·亂世群英 (Sangokushi Retsuden: Ransei no Eiyuutachi), SEGA Mega Drive, 1991-04-29",
+  "sources": [
+    "MDFan JP Supplement 16『三国志列伝 乱世の英雄たち 完全攻略』P.14-P.19（武将データ）",
+    "日版说明书 P.40-P.49「初期設定のステータス」（30 人，用于交叉校对）",
+    "中文攻略站 NG新勢力綜合論壇 / 3h3.com（登场年份、在野所在城、257 人说法）"
+  ],
+  "completeness": {
+    "guide_table_officers": 167,
+    "guide_heroes": 3,
+    "total_with_stats": 170,
+    "guide_claim": 170,
+    "game_total_claimed": 257,
+    "missing": 87,
+    "note": "攻略本表题「170人」= 167 人表格 + 劉備/曹操/孫權 3 人卡片。中文攻略称全游戏 257 名武将，其余 87 人无印刷数值，须从 ROM/游戏内補完。"
+  },
+  "fields": {
+    "stats": "体力/武力/知力/徳/忠誠（攻略本表头：体・武・知・徳・忠）",
+    "scenarios": "剧本1/2/3 单元格：kind=lord/subordinate/wild/unknown/absent, faction, city(1-40)",
+    "manual_stats": "说明书 P.40-49 的 30 人数据（体力,武力,知力,徳,文官値,武官値）"
+  },
+  "wild_189": {
+    "note": "中文攻略（NG新勢力转贴巴哈姆特）整理的 189 年剧本可在各城探索到的在野武将；appearance_year 为「该年之后才出现」，null=未注明。城编号已换算为游戏内 1-40。",
+    "source": "http://www.ng173.com/forum.php?mod=viewthread&tid=356640",
+    "confidence": "C (二手)",
+    "entries": [
+      {
+        "name_tc": "高覽",
+        "city": 1,
+        "city_cn_index": 1,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "公孫康",
+        "city": 1,
+        "city_cn_index": 1,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "公孫淵",
+        "city": 1,
+        "city_cn_index": 1,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "田疇",
+        "city": 1,
+        "city_cn_index": 1,
+        "appearance_year": 197
+      },
+      {
+        "name_tc": "荀堪",
+        "city": 2,
+        "city_cn_index": 2,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "辛評",
+        "city": 2,
+        "city_cn_index": 2,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "辛昆",
+        "city": 2,
+        "city_cn_index": 2,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "張郃",
+        "city": 2,
+        "city_cn_index": 2,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "簡雍",
+        "city": 3,
+        "city_cn_index": 3,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "陳震",
+        "city": 3,
+        "city_cn_index": 3,
+        "appearance_year": 193
+      },
+      {
+        "name_tc": "王修",
+        "city": 3,
+        "city_cn_index": 3,
+        "appearance_year": 195
+      },
+      {
+        "name_tc": "高干",
+        "city": 13,
+        "city_cn_index": 4,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "關平",
+        "city": 13,
+        "city_cn_index": 4,
+        "appearance_year": 195
+      },
+      {
+        "name_tc": "周倉",
+        "city": 13,
+        "city_cn_index": 4,
+        "appearance_year": 195
+      },
+      {
+        "name_tc": "郝昭",
+        "city": 13,
+        "city_cn_index": 4,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "徐晃",
+        "city": 21,
+        "city_cn_index": 5,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "樂琳",
+        "city": 21,
+        "city_cn_index": 5,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "郭淮",
+        "city": 22,
+        "city_cn_index": 6,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "張虎",
+        "city": 22,
+        "city_cn_index": 6,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "審配",
+        "city": 4,
+        "city_cn_index": 7,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "尹楷",
+        "city": 4,
+        "city_cn_index": 7,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "沮授",
+        "city": 4,
+        "city_cn_index": 7,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "郭圖",
+        "city": 4,
+        "city_cn_index": 7,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "許攸",
+        "city": 4,
+        "city_cn_index": 7,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "義渠",
+        "city": 4,
+        "city_cn_index": 7,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "王忠",
+        "city": 4,
+        "city_cn_index": 7,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "崔琰",
+        "city": 4,
+        "city_cn_index": 7,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "張顗",
+        "city": 4,
+        "city_cn_index": 7,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "于禁",
+        "city": 7,
+        "city_cn_index": 8,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "程昱",
+        "city": 7,
+        "city_cn_index": 8,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "荀攸",
+        "city": 7,
+        "city_cn_index": 8,
+        "appearance_year": 191
+      },
+      {
+        "name_tc": "荀彧",
+        "city": 7,
+        "city_cn_index": 8,
+        "appearance_year": 191
+      },
+      {
+        "name_tc": "典韋",
+        "city": 7,
+        "city_cn_index": 8,
+        "appearance_year": 191
+      },
+      {
+        "name_tc": "孫休",
+        "city": 7,
+        "city_cn_index": 8,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "朱靈",
+        "city": 7,
+        "city_cn_index": 8,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "滿寵",
+        "city": 7,
+        "city_cn_index": 8,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "劉曄",
+        "city": 7,
+        "city_cn_index": 8,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "太史慈",
+        "city": 5,
+        "city_cn_index": 9,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "逢紀",
+        "city": 5,
+        "city_cn_index": 9,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "陳琳",
+        "city": 5,
+        "city_cn_index": 9,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "呂礦",
+        "city": 5,
+        "city_cn_index": 9,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "馬延",
+        "city": 5,
+        "city_cn_index": 9,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "王植",
+        "city": 14,
+        "city_cn_index": 10,
+        "appearance_year": 191
+      },
+      {
+        "name_tc": "陳宮",
+        "city": 14,
+        "city_cn_index": 10,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "胡車兒",
+        "city": 14,
+        "city_cn_index": 10,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "孫禮",
+        "city": 14,
+        "city_cn_index": 10,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "鮑信",
+        "city": 23,
+        "city_cn_index": 11,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "王雙",
+        "city": 23,
+        "city_cn_index": 11,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "鄧忠",
+        "city": 23,
+        "city_cn_index": 11,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "郭嘉",
+        "city": 24,
+        "city_cn_index": 12,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "許緒",
+        "city": 24,
+        "city_cn_index": 12,
+        "appearance_year": 191
+      },
+      {
+        "name_tc": "侯成",
+        "city": 24,
+        "city_cn_index": 12,
+        "appearance_year": 195
+      },
+      {
+        "name_tc": "牛金",
+        "city": 24,
+        "city_cn_index": 12,
+        "appearance_year": 199
+      },
+      {
+        "name_tc": "晏明",
+        "city": 24,
+        "city_cn_index": 12,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "鍾會",
+        "city": 24,
+        "city_cn_index": 12,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "夏侯蘭",
+        "city": 24,
+        "city_cn_index": 12,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "夏侯霸",
+        "city": 24,
+        "city_cn_index": 12,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "糜芳",
+        "city": 6,
+        "city_cn_index": 13,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "孫乾",
+        "city": 6,
+        "city_cn_index": 13,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "張昭",
+        "city": 6,
+        "city_cn_index": 13,
+        "appearance_year": 195
+      },
+      {
+        "name_tc": "張紘",
+        "city": 6,
+        "city_cn_index": 13,
+        "appearance_year": 200
+      },
+      {
+        "name_tc": "王楷",
+        "city": 9,
+        "city_cn_index": 14,
+        "appearance_year": 191
+      },
+      {
+        "name_tc": "張遼",
+        "city": 9,
+        "city_cn_index": 14,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "周瑜",
+        "city": 9,
+        "city_cn_index": 14,
+        "appearance_year": 192
+      },
+      {
+        "name_tc": "宋謙",
+        "city": 9,
+        "city_cn_index": 14,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "陳武",
+        "city": 9,
+        "city_cn_index": 14,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "魏續",
+        "city": 15,
+        "city_cn_index": 15,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "蔣干",
+        "city": 15,
+        "city_cn_index": 15,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "伊籍",
+        "city": 16,
+        "city_cn_index": 16,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "蒯良",
+        "city": 16,
+        "city_cn_index": 16,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "文聘",
+        "city": 16,
+        "city_cn_index": 16,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "蔣琬",
+        "city": 16,
+        "city_cn_index": 16,
+        "appearance_year": 197
+      },
+      {
+        "name_tc": "諸葛亮",
+        "city": 16,
+        "city_cn_index": 16,
+        "appearance_year": 197
+      },
+      {
+        "name_tc": "王桀",
+        "city": 16,
+        "city_cn_index": 16,
+        "appearance_year": 199
+      },
+      {
+        "name_tc": "廖化",
+        "city": 16,
+        "city_cn_index": 16,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "蒯越",
+        "city": 26,
+        "city_cn_index": 17,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "韓玄",
+        "city": 26,
+        "city_cn_index": 17,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "徐盛",
+        "city": 26,
+        "city_cn_index": 17,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "甘寧",
+        "city": 26,
+        "city_cn_index": 17,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "馬良",
+        "city": 26,
+        "city_cn_index": 17,
+        "appearance_year": 201
+      },
+      {
+        "name_tc": "馬謖",
+        "city": 26,
+        "city_cn_index": 17,
+        "appearance_year": 202
+      },
+      {
+        "name_tc": "蔣琬",
+        "city": 26,
+        "city_cn_index": 17,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "蘇飛",
+        "city": 25,
+        "city_cn_index": 18,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "王甫",
+        "city": 25,
+        "city_cn_index": 18,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "王平",
+        "city": 25,
+        "city_cn_index": 18,
+        "appearance_year": 199
+      },
+      {
+        "name_tc": "鄧艾",
+        "city": 25,
+        "city_cn_index": 18,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "宋憲",
+        "city": 17,
+        "city_cn_index": 19,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "徐庶",
+        "city": 17,
+        "city_cn_index": 19,
+        "appearance_year": 196
+      },
+      {
+        "name_tc": "龐統",
+        "city": 17,
+        "city_cn_index": 19,
+        "appearance_year": 196
+      },
+      {
+        "name_tc": "朱桓",
+        "city": 17,
+        "city_cn_index": 19,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "魏延",
+        "city": 18,
+        "city_cn_index": 20,
+        "appearance_year": 197
+      },
+      {
+        "name_tc": "楊儀",
+        "city": 27,
+        "city_cn_index": 21,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "張冀",
+        "city": 32,
+        "city_cn_index": 22,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "鄧芝",
+        "city": 32,
+        "city_cn_index": 22,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "張肅",
+        "city": 32,
+        "city_cn_index": 22,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "滔璋",
+        "city": 8,
+        "city_cn_index": 23,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "董襲",
+        "city": 8,
+        "city_cn_index": 23,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "顧雍",
+        "city": 8,
+        "city_cn_index": 23,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "闞澤",
+        "city": 8,
+        "city_cn_index": 23,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "媯覽",
+        "city": 8,
+        "city_cn_index": 23,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "譚雄",
+        "city": 8,
+        "city_cn_index": 23,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "諸葛恪",
+        "city": 8,
+        "city_cn_index": 23,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "萬彧",
+        "city": 8,
+        "city_cn_index": 23,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "周善",
+        "city": 10,
+        "city_cn_index": 24,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "周魴",
+        "city": 10,
+        "city_cn_index": 24,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "凌統",
+        "city": 10,
+        "city_cn_index": 24,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "全琮",
+        "city": 10,
+        "city_cn_index": 24,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "萬彧",
+        "city": 10,
+        "city_cn_index": 24,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "周泰",
+        "city": 11,
+        "city_cn_index": 25,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "賈華",
+        "city": 11,
+        "city_cn_index": 25,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "華歆",
+        "city": 11,
+        "city_cn_index": 25,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "蔣欽",
+        "city": 11,
+        "city_cn_index": 25,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "陸績",
+        "city": 11,
+        "city_cn_index": 25,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "丁奉",
+        "city": 11,
+        "city_cn_index": 25,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "陳武",
+        "city": 11,
+        "city_cn_index": 25,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "祖茂",
+        "city": 19,
+        "city_cn_index": 26,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "孫桓",
+        "city": 19,
+        "city_cn_index": 26,
+        "appearance_year": 190
+      },
+      {
+        "name_tc": "李異",
+        "city": 12,
+        "city_cn_index": 27,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "呂蒙",
+        "city": 12,
+        "city_cn_index": 27,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "朱然",
+        "city": 12,
+        "city_cn_index": 27,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "閻圃",
+        "city": 31,
+        "city_cn_index": 28,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "張衛",
+        "city": 31,
+        "city_cn_index": 28,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "董允",
+        "city": 31,
+        "city_cn_index": 28,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "李嚴",
+        "city": 37,
+        "city_cn_index": 29,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "陳式",
+        "city": 37,
+        "city_cn_index": 29,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "馬忠",
+        "city": 37,
+        "city_cn_index": 29,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "高翔",
+        "city": 37,
+        "city_cn_index": 29,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "法正",
+        "city": 38,
+        "city_cn_index": 30,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "黃權",
+        "city": 38,
+        "city_cn_index": 30,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "費禕",
+        "city": 38,
+        "city_cn_index": 30,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "楊阜",
+        "city": 30,
+        "city_cn_index": 31,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "馬遵",
+        "city": 30,
+        "city_cn_index": 31,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "尹賞",
+        "city": 30,
+        "city_cn_index": 31,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "姜維",
+        "city": 30,
+        "city_cn_index": 31,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "馬鐵",
+        "city": 36,
+        "city_cn_index": 32,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "馬休",
+        "city": 36,
+        "city_cn_index": 32,
+        "appearance_year": 189
+      },
+      {
+        "name_tc": "龐德",
+        "city": 36,
+        "city_cn_index": 32,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "馬超",
+        "city": 36,
+        "city_cn_index": 32,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "韓德",
+        "city": 36,
+        "city_cn_index": 32,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "韓瑛",
+        "city": 36,
+        "city_cn_index": 32,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "楊秋",
+        "city": 36,
+        "city_cn_index": 32,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "梁興",
+        "city": 36,
+        "city_cn_index": 32,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "趙月",
+        "city": 35,
+        "city_cn_index": 33,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "雅丹",
+        "city": 35,
+        "city_cn_index": 33,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "侯選",
+        "city": 35,
+        "city_cn_index": 33,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "任雙",
+        "city": 35,
+        "city_cn_index": 33,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "越吉",
+        "city": 34,
+        "city_cn_index": 34,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "侯選",
+        "city": 34,
+        "city_cn_index": 34,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "劉度",
+        "city": 20,
+        "city_cn_index": 35,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "邢道榮",
+        "city": 20,
+        "city_cn_index": 35,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "張癡",
+        "city": 28,
+        "city_cn_index": 36,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "鄂煥",
+        "city": 39,
+        "city_cn_index": 37,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "高定",
+        "city": 39,
+        "city_cn_index": 37,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "雍闓",
+        "city": 33,
+        "city_cn_index": 38,
+        "appearance_year": 199
+      },
+      {
+        "name_tc": "董茶那",
+        "city": 33,
+        "city_cn_index": 38,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "祝融",
+        "city": 33,
+        "city_cn_index": 38,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "朵思王",
+        "city": 33,
+        "city_cn_index": 38,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "兀突骨",
+        "city": 33,
+        "city_cn_index": 38,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "王伉",
+        "city": 40,
+        "city_cn_index": 39,
+        "appearance_year": 192
+      },
+      {
+        "name_tc": "呂凱",
+        "city": 40,
+        "city_cn_index": 39,
+        "appearance_year": 199
+      },
+      {
+        "name_tc": "孟獲",
+        "city": 40,
+        "city_cn_index": 39,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "孟優",
+        "city": 40,
+        "city_cn_index": 39,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "阿噲喃",
+        "city": 40,
+        "city_cn_index": 39,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "金環結",
+        "city": 40,
+        "city_cn_index": 39,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "木鹿王",
+        "city": 40,
+        "city_cn_index": 39,
+        "appearance_year": null
+      },
+      {
+        "name_tc": "沙摩可",
+        "city": 29,
+        "city_cn_index": 40,
+        "appearance_year": null
+      }
+    ]
+  },
+  "officers": [
+    {
+      "id": 1,
+      "name_tc": "伊籍",
+      "name_ja": "伊籍",
+      "kana": "イセキ",
+      "stats": {
+        "stamina": 46,
+        "might": 25,
+        "intellect": 90,
+        "virtue": 77,
+        "loyalty": 76
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26,
+          "raw": "劉表26"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 27,
+          "raw": "劉備27"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "伊籍",
+          "city": 16,
+          "city_cn_index": 16,
+          "appearance_year": 189
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name_tc": "尹楷",
+      "name_ja": "尹楷",
+      "kana": "インカイ",
+      "stats": {
+        "stamina": 63,
+        "might": 60,
+        "intellect": 48,
+        "virtue": 51,
+        "loyalty": 66
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "wild",
+          "faction": null,
+          "city": 3,
+          "raw": "在野3"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "尹楷",
+          "city": 4,
+          "city_cn_index": 7,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name_tc": "于禁",
+      "name_ja": "于禁",
+      "kana": "ウキン",
+      "stats": {
+        "stamina": 92,
+        "might": 95,
+        "intellect": 48,
+        "virtue": 58,
+        "loyalty": 91
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24,
+          "raw": "曹操24"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 22,
+          "raw": "曹操22"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "于禁",
+          "city": 7,
+          "city_cn_index": 8,
+          "appearance_year": 189
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name_tc": "袁熙",
+      "name_ja": "袁熙",
+      "kana": "エンキ",
+      "stats": {
+        "stamina": 67,
+        "might": 75,
+        "intellect": 51,
+        "virtue": 61,
+        "loyalty": 82
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4,
+          "raw": "袁紹4"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 2,
+          "raw": "袁紹2"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 5,
+      "name_tc": "袁紹",
+      "name_ja": "袁紹",
+      "kana": "エンショウ",
+      "stats": {
+        "stamina": 65,
+        "might": 50,
+        "intellect": 68,
+        "virtue": 59,
+        "loyalty": null
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "lord",
+          "faction": null,
+          "city": 4,
+          "raw": "君主4"
+        },
+        "2": {
+          "kind": "lord",
+          "faction": null,
+          "city": 3,
+          "raw": "君主3"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": {
+        "sta": 65,
+        "might": 50,
+        "intel": 88,
+        "virt": 59,
+        "bunkan": 170,
+        "bukan": 110
+      },
+      "stat_discrepancies_with_manual": {
+        "intel": {
+          "guide": 68,
+          "manual": 88
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 6,
+      "name_tc": "袁尚",
+      "name_ja": "袁尚",
+      "kana": "エンショウ",
+      "stats": {
+        "stamina": 78,
+        "might": 80,
+        "intellect": 71,
+        "virtue": 60,
+        "loyalty": 95
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 2,
+          "raw": "袁紹2"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 7,
+      "name_tc": "袁譚",
+      "name_ja": "袁譚",
+      "kana": "エンタン",
+      "stats": {
+        "stamina": 80,
+        "might": 71,
+        "intellect": 31,
+        "virtue": 43,
+        "loyalty": 75
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4,
+          "raw": "袁紹4"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4,
+          "raw": "袁紹4"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 8,
+      "name_tc": "閻圃",
+      "name_ja": "閻圃",
+      "kana": "エンホ",
+      "stats": {
+        "stamina": 54,
+        "might": 34,
+        "intellect": 80,
+        "virtue": 58,
+        "loyalty": 70
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 36,
+          "raw": "曹操36"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "閻圃",
+          "city": 31,
+          "city_cn_index": 28,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name_tc": "王楷",
+      "name_ja": "王楷",
+      "kana": "オウカイ",
+      "stats": {
+        "stamina": 62,
+        "might": 61,
+        "intellect": 88,
+        "virtue": 75,
+        "loyalty": 76
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 9,
+          "raw": "在野9"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "王楷",
+          "city": 9,
+          "city_cn_index": 14,
+          "appearance_year": 191
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name_tc": "王粲",
+      "name_ja": "王粲",
+      "kana": "オウサン",
+      "stats": {
+        "stamina": 61,
+        "might": 39,
+        "intellect": 91,
+        "virtue": 50,
+        "loyalty": 52
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 7,
+          "raw": "曹操7"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 11,
+      "name_tc": "王修",
+      "name_ja": "王修",
+      "kana": "オウシュウ",
+      "stats": {
+        "stamina": 52,
+        "might": 42,
+        "intellect": 77,
+        "virtue": 70,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 7,
+          "raw": "曹操7"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "王修",
+          "city": 3,
+          "city_cn_index": 3,
+          "appearance_year": 195
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name_tc": "王忠",
+      "name_ja": "王忠",
+      "kana": "オウチュウ",
+      "stats": {
+        "stamina": 72,
+        "might": 81,
+        "intellect": 54,
+        "virtue": 60,
+        "loyalty": 63
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5,
+          "raw": "曹操5"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "王忠",
+          "city": 4,
+          "city_cn_index": 7,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name_tc": "王平",
+      "name_ja": "王平",
+      "kana": "オウヘイ",
+      "stats": {
+        "stamina": 85,
+        "might": 89,
+        "intellect": 65,
+        "virtue": 70,
+        "loyalty": 65
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 28,
+          "raw": "劉備28"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "王平",
+          "city": 25,
+          "city_cn_index": 18,
+          "appearance_year": 199
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name_tc": "王甫",
+      "name_ja": "王甫",
+      "kana": "オウホ",
+      "stats": {
+        "stamina": 72,
+        "might": 58,
+        "intellect": 79,
+        "virtue": 76,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 25,
+          "raw": "在野25"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "王甫",
+          "city": 25,
+          "city_cn_index": 18,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name_tc": "王累",
+      "name_ja": "王累",
+      "kana": "オウルイ",
+      "stats": {
+        "stamina": 62,
+        "might": 30,
+        "intellect": 74,
+        "virtue": 75,
+        "loyalty": 88
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 32,
+          "raw": "劉璋32"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 16,
+      "name_tc": "蒯越",
+      "name_ja": "蒯越",
+      "kana": "カイエツ",
+      "stats": {
+        "stamina": 53,
+        "might": 47,
+        "intellect": 85,
+        "virtue": 61,
+        "loyalty": 70
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26,
+          "raw": "劉表26"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "蒯越",
+          "city": 26,
+          "city_cn_index": 17,
+          "appearance_year": 189
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name_tc": "蒯良",
+      "name_ja": "蒯良",
+      "kana": "カイリョウ",
+      "stats": {
+        "stamina": 60,
+        "might": 57,
+        "intellect": 89,
+        "virtue": 72,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "faction": null,
+          "city": 16,
+          "raw": "在野16"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 17,
+          "raw": "劉表17"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "蒯良",
+          "city": 16,
+          "city_cn_index": 16,
+          "appearance_year": 189
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name_tc": "賈華",
+      "name_ja": "賈華",
+      "kana": "カカ",
+      "stats": {
+        "stamina": 72,
+        "might": 73,
+        "intellect": 53,
+        "virtue": 63,
+        "loyalty": 75
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 20,
+          "raw": "孫権20"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "賈華",
+          "city": 11,
+          "city_cn_index": 25,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name_tc": "華歆",
+      "name_ja": "華歆",
+      "kana": "カキン",
+      "stats": {
+        "stamina": 66,
+        "might": 55,
+        "intellect": 78,
+        "virtue": 88,
+        "loyalty": 31
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5,
+          "raw": "曹操5"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "華歆",
+          "city": 11,
+          "city_cn_index": 25,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name_tc": "賈詡",
+      "name_ja": "賈詡",
+      "kana": "カク",
+      "stats": {
+        "stamina": 70,
+        "might": 27,
+        "intellect": 118,
+        "virtue": 65,
+        "loyalty": 71
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 14,
+          "raw": "董卓14"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15,
+          "raw": "曹操15"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 14,
+          "raw": "曹操14"
+        }
+      },
+      "manual_stats": {
+        "sta": 70,
+        "might": 27,
+        "intel": 118,
+        "virt": 65,
+        "bunkan": 130,
+        "bukan": 40
+      },
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 21,
+      "name_tc": "郭圖",
+      "name_ja": "郭図",
+      "kana": "カクト",
+      "stats": {
+        "stamina": 48,
+        "might": 46,
+        "intellect": 83,
+        "virtue": 42,
+        "loyalty": 56
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 3,
+          "raw": "袁紹3"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "郭圖",
+          "city": 4,
+          "city_cn_index": 7,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name_tc": "郭嘉",
+      "name_ja": "郭嘉",
+      "kana": "カカ",
+      "stats": {
+        "stamina": 45,
+        "might": 39,
+        "intellect": 128,
+        "virtue": 73,
+        "loyalty": 82
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 14,
+          "raw": "曹操14"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "郭嘉",
+          "city": 24,
+          "city_cn_index": 12,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name_tc": "鄂煥",
+      "name_ja": "鄂煥",
+      "kana": "ガクカン",
+      "stats": {
+        "stamina": 87,
+        "might": 91,
+        "intellect": 37,
+        "virtue": 70,
+        "loyalty": 64
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 32,
+          "raw": "劉璋32"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 39,
+          "raw": "在野39"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "鄂煥",
+          "city": 39,
+          "city_cn_index": 37,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name_tc": "郭汜",
+      "name_ja": "郭汜",
+      "kana": "カクシ",
+      "stats": {
+        "stamina": 76,
+        "might": 78,
+        "intellect": 41,
+        "virtue": 39,
+        "loyalty": 52
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 23,
+          "raw": "董卓23"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 25,
+      "name_tc": "樂進",
+      "name_ja": "楽進",
+      "kana": "ガクシン",
+      "stats": {
+        "stamina": 85,
+        "might": 92,
+        "intellect": 54,
+        "virtue": 66,
+        "loyalty": 82
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 14,
+          "raw": "曹操14"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24,
+          "raw": "曹操24"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 26,
+      "name_tc": "郭淮",
+      "name_ja": "郭淮",
+      "kana": "カクワイ",
+      "stats": {
+        "stamina": 71,
+        "might": 75,
+        "intellect": 90,
+        "virtue": 86,
+        "loyalty": 92
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 23,
+          "raw": "曹操23"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "郭淮",
+          "city": 22,
+          "city_cn_index": 6,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name_tc": "夏侯淵",
+      "name_ja": "夏侯淵",
+      "kana": "カコウエン",
+      "stats": {
+        "stamina": 88,
+        "might": 89,
+        "intellect": 46,
+        "virtue": 76,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 7,
+          "raw": "曹操7"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15,
+          "raw": "曹操15"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 23,
+          "raw": "曹操23"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 28,
+      "name_tc": "夏侯惇",
+      "name_ja": "夏侯惇",
+      "kana": "カコウトン",
+      "stats": {
+        "stamina": 95,
+        "might": 109,
+        "intellect": 61,
+        "virtue": 77,
+        "loyalty": 95
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 7,
+          "raw": "曹操7"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15,
+          "raw": "曹操15"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15,
+          "raw": "曹操15"
+        }
+      },
+      "manual_stats": {
+        "sta": 95,
+        "might": 109,
+        "intel": 61,
+        "virt": 77,
+        "bunkan": 50,
+        "bukan": 130
+      },
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 29,
+      "name_tc": "夏侯霸",
+      "name_ja": "夏侯覇",
+      "kana": "カコウハ",
+      "stats": {
+        "stamina": 80,
+        "might": 82,
+        "intellect": 77,
+        "virtue": 73,
+        "loyalty": 62
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 23,
+          "raw": "曹操23"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "夏侯霸",
+          "city": 24,
+          "city_cn_index": 12,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name_tc": "夏侯蘭",
+      "name_ja": "夏侯蘭",
+      "kana": "カコウラン",
+      "stats": {
+        "stamina": 72,
+        "might": 73,
+        "intellect": 59,
+        "virtue": 56,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 24,
+          "raw": "在野24"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "夏侯蘭",
+          "city": 24,
+          "city_cn_index": 12,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name_tc": "華雄",
+      "name_ja": "華雄",
+      "kana": "カユウ",
+      "stats": {
+        "stamina": 110,
+        "might": 98,
+        "intellect": 42,
+        "virtue": 65,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 22,
+          "raw": "董卓22"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 32,
+      "name_tc": "關羽",
+      "name_ja": "関羽",
+      "kana": "カンウ",
+      "stats": {
+        "stamina": 126,
+        "might": 130,
+        "intellect": 89,
+        "virtue": 95,
+        "loyalty": 99
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 3,
+          "raw": "劉備3"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 16,
+          "raw": "劉備16"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 16,
+          "raw": "劉備16"
+        }
+      },
+      "manual_stats": {
+        "sta": 127,
+        "might": 130,
+        "intel": 89,
+        "virt": 95,
+        "bunkan": 40,
+        "bukan": 40
+      },
+      "stat_discrepancies_with_manual": {
+        "sta": {
+          "guide": 126,
+          "manual": 127
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 33,
+      "name_tc": "關平",
+      "name_ja": "関平",
+      "kana": "カンペイ",
+      "stats": {
+        "stamina": 89,
+        "might": 96,
+        "intellect": 75,
+        "virtue": 89,
+        "loyalty": 99
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 16,
+          "raw": "劉備16"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "關平",
+          "city": 13,
+          "city_cn_index": 4,
+          "appearance_year": 195
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name_tc": "韓玄",
+      "name_ja": "韓玄",
+      "kana": "カンゲン",
+      "stats": {
+        "stamina": 65,
+        "might": 31,
+        "intellect": 52,
+        "virtue": 26,
+        "loyalty": 42
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 18,
+          "raw": "劉表18"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "韓玄",
+          "city": 26,
+          "city_cn_index": 17,
+          "appearance_year": 189
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name_tc": "韓遂",
+      "name_ja": "韓遂",
+      "kana": "カンスイ",
+      "stats": {
+        "stamina": 87,
+        "might": 80,
+        "intellect": 76,
+        "virtue": 79,
+        "loyalty": 85
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 36,
+          "raw": "馬騰36"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 35,
+          "raw": "馬騰35"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 36,
+      "name_tc": "闞澤",
+      "name_ja": "闞沢",
+      "kana": "カンタク",
+      "stats": {
+        "stamina": 76,
+        "might": 44,
+        "intellect": 92,
+        "virtue": 90,
+        "loyalty": 93
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8,
+          "raw": "孫権8"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8,
+          "raw": "孫権8"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "闞澤",
+          "city": 8,
+          "city_cn_index": 23,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name_tc": "韓當",
+      "name_ja": "韓当",
+      "kana": "カントウ",
+      "stats": {
+        "stamina": 98,
+        "might": 87,
+        "intellect": 77,
+        "virtue": 82,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孫堅",
+          "city": 19,
+          "raw": "孫堅19"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8,
+          "raw": "孫権8"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 38,
+      "name_tc": "甘寧",
+      "name_ja": "甘寧",
+      "kana": "カンネイ",
+      "stats": {
+        "stamina": 108,
+        "might": 118,
+        "intellect": 94,
+        "virtue": 65,
+        "loyalty": 94
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 18,
+          "raw": "孫権18"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "甘寧",
+          "city": 26,
+          "city_cn_index": 17,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name_tc": "簡雍",
+      "name_ja": "簡雍",
+      "kana": "カンヨウ",
+      "stats": {
+        "stamina": 76,
+        "might": 65,
+        "intellect": 85,
+        "virtue": 87,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "wild",
+          "faction": null,
+          "city": 16,
+          "raw": "在野16"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 28,
+          "raw": "劉備28"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "簡雍",
+          "city": 3,
+          "city_cn_index": 3,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name_tc": "顏良",
+      "name_ja": "顔良",
+      "kana": "ガンリョウ",
+      "stats": {
+        "stamina": 112,
+        "might": 118,
+        "intellect": 51,
+        "virtue": 64,
+        "loyalty": 91
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4,
+          "raw": "袁紹4"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 41,
+      "name_tc": "魏延",
+      "name_ja": "魏延",
+      "kana": "ギエン",
+      "stats": {
+        "stamina": 99,
+        "might": 108,
+        "intellect": 55,
+        "virtue": 76,
+        "loyalty": 82
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 31,
+          "raw": "劉備31"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "魏延",
+          "city": 18,
+          "city_cn_index": 20,
+          "appearance_year": 197
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name_tc": "牛金",
+      "name_ja": "牛金",
+      "kana": "ギュウキン",
+      "stats": {
+        "stamina": 83,
+        "might": 83,
+        "intellect": 62,
+        "virtue": 63,
+        "loyalty": 70
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 6,
+          "raw": "曹操6"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "牛金",
+          "city": 24,
+          "city_cn_index": 12,
+          "appearance_year": 199
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name_tc": "許褚",
+      "name_ja": "許緒",
+      "kana": "キョチョ",
+      "stats": {
+        "stamina": 120,
+        "might": 134,
+        "intellect": 45,
+        "virtue": 65,
+        "loyalty": 88
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24,
+          "raw": "曹操24"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 14,
+          "raw": "曹操14"
+        }
+      },
+      "manual_stats": {
+        "sta": 120,
+        "might": 125,
+        "intel": 42,
+        "virt": 85,
+        "bunkan": 10,
+        "bukan": 95
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 134,
+          "manual": 125
+        },
+        "intel": {
+          "guide": 45,
+          "manual": 42
+        },
+        "virt": {
+          "guide": 65,
+          "manual": 85
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 44,
+      "name_tc": "許攸",
+      "name_ja": "許攸",
+      "kana": "キョユウ",
+      "stats": {
+        "stamina": 48,
+        "might": 53,
+        "intellect": 82,
+        "virtue": 40,
+        "loyalty": 46
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 7,
+          "raw": "袁紹7"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "許攸",
+          "city": 4,
+          "city_cn_index": 7,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name_tc": "媯覽",
+      "name_ja": "嬀覽",
+      "kana": "ギラン",
+      "stats": {
+        "stamina": 60,
+        "might": 65,
+        "intellect": 20,
+        "virtue": 31,
+        "loyalty": 25
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 8,
+          "raw": "在野8"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "媯覽",
+          "city": 8,
+          "city_cn_index": 23,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name_tc": "虞翻",
+      "name_ja": "虞翻",
+      "kana": "グホン",
+      "stats": {
+        "stamina": 62,
+        "might": 41,
+        "intellect": 80,
+        "virtue": 60,
+        "loyalty": 69
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 10,
+          "raw": "孫権10"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 11,
+          "raw": "孫権11"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 47,
+      "name_tc": "嚴顏",
+      "name_ja": "厳顔",
+      "kana": "ゲンガン",
+      "stats": {
+        "stamina": 85,
+        "might": 95,
+        "intellect": 85,
+        "virtue": 85,
+        "loyalty": 98
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 37,
+          "raw": "劉璋37"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 32,
+          "raw": "劉備32"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 48,
+      "name_tc": "吳懿",
+      "name_ja": "呉懿",
+      "kana": "ゴイ",
+      "stats": {
+        "stamina": 89,
+        "might": 91,
+        "intellect": 52,
+        "virtue": 70,
+        "loyalty": 72
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 38,
+          "raw": "劉璋38"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 27,
+          "raw": "劉備27"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 49,
+      "name_tc": "黃蓋",
+      "name_ja": "黄蓋",
+      "kana": "コウガイ",
+      "stats": {
+        "stamina": 80,
+        "might": 85,
+        "intellect": 80,
+        "virtue": 86,
+        "loyalty": 98
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孫堅",
+          "city": 19,
+          "raw": "孫堅19"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 11,
+          "raw": "孫権11"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 18,
+          "raw": "孫権18"
+        }
+      },
+      "manual_stats": {
+        "sta": 80,
+        "might": 85,
+        "intel": 80,
+        "virt": 86,
+        "bunkan": 110,
+        "bukan": 160
+      },
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 50,
+      "name_tc": "高幹",
+      "name_ja": "高幹",
+      "kana": "コウカン",
+      "stats": {
+        "stamina": 75,
+        "might": 73,
+        "intellect": 54,
+        "virtue": 68,
+        "loyalty": 65
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 1,
+          "raw": "袁紹1"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 51,
+      "name_tc": "侯成",
+      "name_ja": "侯成",
+      "kana": "コウセイ",
+      "stats": {
+        "stamina": 77,
+        "might": 79,
+        "intellect": 42,
+        "virtue": 50,
+        "loyalty": 46
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 13,
+          "raw": "曹操13"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "侯成",
+          "city": 24,
+          "city_cn_index": 12,
+          "appearance_year": 195
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "name_tc": "侯選",
+      "name_ja": "侯選",
+      "kana": "コウセン",
+      "stats": {
+        "stamina": 82,
+        "might": 86,
+        "intellect": 58,
+        "virtue": 62,
+        "loyalty": 50
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 34,
+          "raw": "馬騰34"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 34,
+          "raw": "曹操34"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "侯選",
+          "city": 35,
+          "city_cn_index": 33,
+          "appearance_year": null
+        },
+        {
+          "name_tc": "侯選",
+          "city": 34,
+          "city_cn_index": 34,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "name_tc": "黃祖",
+      "name_ja": "黄祖",
+      "kana": "コウソ",
+      "stats": {
+        "stamina": 80,
+        "might": 75,
+        "intellect": 57,
+        "virtue": 36,
+        "loyalty": 62
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26,
+          "raw": "劉表26"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 17,
+          "raw": "劉表17"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 54,
+      "name_tc": "黃忠",
+      "name_ja": "黄忠",
+      "kana": "コウチュウ",
+      "stats": {
+        "stamina": 97,
+        "might": 120,
+        "intellect": 77,
+        "virtue": 95,
+        "loyalty": 95
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 16,
+          "raw": "劉表16"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 18,
+          "raw": "劉表18"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 31,
+          "raw": "劉備31"
+        }
+      },
+      "manual_stats": {
+        "sta": 97,
+        "might": 120,
+        "intel": 77,
+        "virt": 95,
+        "bunkan": 100,
+        "bukan": 230
+      },
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 55,
+      "name_tc": "高覽",
+      "name_ja": "高覧",
+      "kana": "コウラン",
+      "stats": {
+        "stamina": 85,
+        "might": 83,
+        "intellect": 64,
+        "virtue": 60,
+        "loyalty": 50
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 21,
+          "raw": "袁紹21"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "高覽",
+          "city": 1,
+          "city_cn_index": 1,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "name_tc": "胡軫",
+      "name_ja": "胡軫",
+      "kana": "コシン",
+      "stats": {
+        "stamina": 72,
+        "might": 75,
+        "intellect": 38,
+        "virtue": 51,
+        "loyalty": 62
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 21,
+          "raw": "董卓21"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 57,
+      "name_tc": "顧雍",
+      "name_ja": "顧雍",
+      "kana": "コヨウ",
+      "stats": {
+        "stamina": 68,
+        "might": 56,
+        "intellect": 92,
+        "virtue": 88,
+        "loyalty": 84
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9,
+          "raw": "孫権9"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 12,
+          "raw": "孫権12"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "顧雍",
+          "city": 8,
+          "city_cn_index": 23,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "name_tc": "吳蘭",
+      "name_ja": "呉蘭",
+      "kana": "ゴラン",
+      "stats": {
+        "stamina": 75,
+        "might": 78,
+        "intellect": 45,
+        "virtue": 65,
+        "loyalty": 60
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 32,
+          "raw": "劉璋32"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 32,
+          "raw": "在野32"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 59,
+      "name_tc": "蔡瑁",
+      "name_ja": "蔡瑁",
+      "kana": "サイボウ",
+      "stats": {
+        "stamina": 60,
+        "might": 73,
+        "intellect": 52,
+        "virtue": 30,
+        "loyalty": 23
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 16,
+          "raw": "劉表16"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26,
+          "raw": "劉表26"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 60,
+      "name_tc": "司馬懿",
+      "name_ja": "司馬懿",
+      "kana": "シバイ",
+      "stats": {
+        "stamina": 62,
+        "might": 42,
+        "intellect": 137,
+        "virtue": 86,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 23,
+          "raw": "曹操23"
+        }
+      },
+      "manual_stats": {
+        "sta": 62,
+        "might": 38,
+        "intel": 133,
+        "virt": 86,
+        "bunkan": 170,
+        "bukan": 35
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 42,
+          "manual": 38
+        },
+        "intel": {
+          "guide": 137,
+          "manual": 133
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 61,
+      "name_tc": "周善",
+      "name_ja": "周善",
+      "kana": "シュウゼン",
+      "stats": {
+        "stamina": 89,
+        "might": 80,
+        "intellect": 72,
+        "virtue": 77,
+        "loyalty": 96
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "wild",
+          "faction": null,
+          "city": 10,
+          "raw": "在野10"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 10,
+          "raw": "在野10"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "周善",
+          "city": 10,
+          "city_cn_index": 24,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "name_tc": "周倉",
+      "name_ja": "周倉",
+      "kana": "シュウソウ",
+      "stats": {
+        "stamina": 95,
+        "might": 88,
+        "intellect": 51,
+        "virtue": 70,
+        "loyalty": 95
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "wild",
+          "faction": null,
+          "city": 16,
+          "raw": "在野16"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 16,
+          "raw": "劉備16"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "周倉",
+          "city": 13,
+          "city_cn_index": 4,
+          "appearance_year": 195
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "name_tc": "周泰",
+      "name_ja": "周泰",
+      "kana": "シュウタイ",
+      "stats": {
+        "stamina": 92,
+        "might": 89,
+        "intellect": 63,
+        "virtue": 63,
+        "loyalty": 73
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 11,
+          "raw": "孫権11"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8,
+          "raw": "孫権8"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "周泰",
+          "city": 11,
+          "city_cn_index": 25,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "name_tc": "周魴",
+      "name_ja": "周魴",
+      "kana": "シュウホウ",
+      "stats": {
+        "stamina": 70,
+        "might": 54,
+        "intellect": 85,
+        "virtue": 70,
+        "loyalty": 85
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 11,
+          "raw": "孫権11"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "周魴",
+          "city": 10,
+          "city_cn_index": 24,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "name_tc": "周瑜",
+      "name_ja": "周瑜",
+      "kana": "シュウユ",
+      "stats": {
+        "stamina": 85,
+        "might": 94,
+        "intellect": 132,
+        "virtue": 93,
+        "loyalty": 99
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 19,
+          "raw": "孫権19"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": {
+        "sta": 86,
+        "might": 92,
+        "intel": 128,
+        "virt": 93,
+        "bunkan": 105,
+        "bukan": 100
+      },
+      "stat_discrepancies_with_manual": {
+        "sta": {
+          "guide": 85,
+          "manual": 86
+        },
+        "might": {
+          "guide": 94,
+          "manual": 92
+        },
+        "intel": {
+          "guide": 132,
+          "manual": 128
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "周瑜",
+          "city": 9,
+          "city_cn_index": 14,
+          "appearance_year": 192
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "name_tc": "朱桓",
+      "name_ja": "朱桓",
+      "kana": "シュカン",
+      "stats": {
+        "stamina": 83,
+        "might": 91,
+        "intellect": 83,
+        "virtue": 70,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 19,
+          "raw": "孫権19"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "朱桓",
+          "city": 17,
+          "city_cn_index": 19,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "name_tc": "朱然",
+      "name_ja": "朱然",
+      "kana": "シュゼン",
+      "stats": {
+        "stamina": 72,
+        "might": 82,
+        "intellect": 76,
+        "virtue": 72,
+        "loyalty": 83
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 26,
+          "raw": "孫権26"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "朱然",
+          "city": 12,
+          "city_cn_index": 27,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "name_tc": "朱治",
+      "name_ja": "朱治",
+      "kana": "シュチ",
+      "stats": {
+        "stamina": 78,
+        "might": 75,
+        "intellect": 69,
+        "virtue": 80,
+        "loyalty": 85
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孫堅",
+          "city": 19,
+          "raw": "孫堅19"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9,
+          "raw": "孫権9"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9,
+          "raw": "孫権9"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 69,
+      "name_tc": "朱靈",
+      "name_ja": "朱霊",
+      "kana": "シュレイ",
+      "stats": {
+        "stamina": 79,
+        "might": 83,
+        "intellect": 65,
+        "virtue": 72,
+        "loyalty": 76
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 6,
+          "raw": "曹操6"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 21,
+          "raw": "曹操21"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "朱靈",
+          "city": 7,
+          "city_cn_index": 8,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "name_tc": "荀彧",
+      "name_ja": "荀彧",
+      "kana": "ジュンイク",
+      "stats": {
+        "stamina": 68,
+        "might": 39,
+        "intellect": 124,
+        "virtue": 82,
+        "loyalty": 95
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24,
+          "raw": "曹操24"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": {
+        "sta": 68,
+        "might": 37,
+        "intel": 121,
+        "virt": 82,
+        "bunkan": 150,
+        "bukan": 35
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 39,
+          "manual": 37
+        },
+        "intel": {
+          "guide": 124,
+          "manual": 121
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "荀彧",
+          "city": 7,
+          "city_cn_index": 8,
+          "appearance_year": 191
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "name_tc": "荀諶",
+      "name_ja": "荀諶",
+      "kana": "ジュンシン",
+      "stats": {
+        "stamina": 65,
+        "might": 30,
+        "intellect": 82,
+        "virtue": 70,
+        "loyalty": 72
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "wild",
+          "faction": null,
+          "city": 2,
+          "raw": "在野2"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 72,
+      "name_tc": "荀攸",
+      "name_ja": "荀攸",
+      "kana": "ジュンユウ",
+      "stats": {
+        "stamina": 70,
+        "might": 42,
+        "intellect": 103,
+        "virtue": 80,
+        "loyalty": 93
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5,
+          "raw": "曹操5"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "荀攸",
+          "city": 7,
+          "city_cn_index": 8,
+          "appearance_year": 191
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name_tc": "蔣琬",
+      "name_ja": "蒋琬",
+      "kana": "ショウエン",
+      "stats": {
+        "stamina": 75,
+        "might": 57,
+        "intellect": 89,
+        "virtue": 90,
+        "loyalty": 98
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 38,
+          "raw": "劉備38"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "蔣琬",
+          "city": 16,
+          "city_cn_index": 16,
+          "appearance_year": 197
+        },
+        {
+          "name_tc": "蔣琬",
+          "city": 26,
+          "city_cn_index": 17,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "name_tc": "徐栄",
+      "name_ja": "徐栄",
+      "kana": "ジョエイ",
+      "stats": {
+        "stamina": 85,
+        "might": 87,
+        "intellect": 62,
+        "virtue": 60,
+        "loyalty": 75
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 14,
+          "raw": "董卓14"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 75,
+      "name_tc": "諸葛瑾",
+      "name_ja": "諸葛瑾",
+      "kana": "ショカツキン",
+      "stats": {
+        "stamina": 61,
+        "might": 35,
+        "intellect": 105,
+        "virtue": 96,
+        "loyalty": 89
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 17,
+          "raw": "孫権17"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 76,
+      "name_tc": "諸葛亮",
+      "name_ja": "諸葛亮",
+      "kana": "ショカツリョウ",
+      "stats": {
+        "stamina": 68,
+        "might": 50,
+        "intellect": 149,
+        "virtue": 95,
+        "loyalty": 99
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 37,
+          "raw": "劉備37"
+        }
+      },
+      "manual_stats": {
+        "sta": 68,
+        "might": 48,
+        "intel": 141,
+        "virt": 95,
+        "bunkan": 120,
+        "bukan": 20
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 50,
+          "manual": 48
+        },
+        "intel": {
+          "guide": 149,
+          "manual": 141
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "諸葛亮",
+          "city": 16,
+          "city_cn_index": 16,
+          "appearance_year": 197
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "name_tc": "徐晃",
+      "name_ja": "徐晃",
+      "kana": "ジョコウ",
+      "stats": {
+        "stamina": 95,
+        "might": 113,
+        "intellect": 63,
+        "virtue": 78,
+        "loyalty": 96
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5,
+          "raw": "曹操5"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24,
+          "raw": "曹操24"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "徐晃",
+          "city": 21,
+          "city_cn_index": 5,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "name_tc": "徐庶",
+      "name_ja": "徐庶",
+      "kana": "ジョショ",
+      "stats": {
+        "stamina": 80,
+        "might": 80,
+        "intellect": 117,
+        "virtue": 88,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "wild",
+          "faction": null,
+          "city": 17,
+          "raw": "在野17"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24,
+          "raw": "曹操24"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "徐庶",
+          "city": 17,
+          "city_cn_index": 19,
+          "appearance_year": 196
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "name_tc": "徐盛",
+      "name_ja": "徐盛",
+      "kana": "ジョセイ",
+      "stats": {
+        "stamina": 81,
+        "might": 85,
+        "intellect": 53,
+        "virtue": 71,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 20,
+          "raw": "孫権20"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "徐盛",
+          "city": 26,
+          "city_cn_index": 17,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "name_tc": "審配",
+      "name_ja": "審配",
+      "kana": "シンパイ",
+      "stats": {
+        "stamina": 51,
+        "might": 40,
+        "intellect": 88,
+        "virtue": 52,
+        "loyalty": 87
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 3,
+          "raw": "袁紹3"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "審配",
+          "city": 4,
+          "city_cn_index": 7,
+          "appearance_year": 189
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "name_tc": "辛毘",
+      "name_ja": "辛毘",
+      "kana": "シンピ",
+      "stats": {
+        "stamina": 52,
+        "might": 43,
+        "intellect": 85,
+        "virtue": 60,
+        "loyalty": 56
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 2,
+          "raw": "曹操2"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 82,
+      "name_tc": "辛評",
+      "name_ja": "辛評",
+      "kana": "シンピョウ",
+      "stats": {
+        "stamina": 54,
+        "might": 50,
+        "intellect": 87,
+        "virtue": 65,
+        "loyalty": 78
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4,
+          "raw": "袁紹4"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "辛評",
+          "city": 2,
+          "city_cn_index": 2,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "name_tc": "全琮",
+      "name_ja": "全琮",
+      "kana": "ゼンソウ",
+      "stats": {
+        "stamina": 80,
+        "might": 85,
+        "intellect": 77,
+        "virtue": 75,
+        "loyalty": 72
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 18,
+          "raw": "孫権18"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "全琮",
+          "city": 10,
+          "city_cn_index": 24,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "name_tc": "曹休",
+      "name_ja": "曹休",
+      "kana": "ソウキュウ",
+      "stats": {
+        "stamina": 87,
+        "might": 89,
+        "intellect": 77,
+        "virtue": 80,
+        "loyalty": 98
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 6,
+          "raw": "曹操6"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 85,
+      "name_tc": "曹洪",
+      "name_ja": "曹洪",
+      "kana": "ソウコウ",
+      "stats": {
+        "stamina": 94,
+        "might": 92,
+        "intellect": 46,
+        "virtue": 74,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 7,
+          "raw": "曹操7"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 14,
+          "raw": "曹操14"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 22,
+          "raw": "曹操22"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 86,
+      "name_tc": "曹彰",
+      "name_ja": "曹彰",
+      "kana": "ソウショウ",
+      "stats": {
+        "stamina": 96,
+        "might": 97,
+        "intellect": 54,
+        "virtue": 71,
+        "loyalty": 92
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 14,
+          "raw": "在野14"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 87,
+      "name_tc": "曹植",
+      "name_ja": "曹植",
+      "kana": "ソウショク",
+      "stats": {
+        "stamina": 65,
+        "might": 62,
+        "intellect": 92,
+        "virtue": 88,
+        "loyalty": 89
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15,
+          "raw": "曹操15"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 88,
+      "name_tc": "曹真",
+      "name_ja": "曹真",
+      "kana": "ソウシン",
+      "stats": {
+        "stamina": 84,
+        "might": 88,
+        "intellect": 80,
+        "virtue": 88,
+        "loyalty": 99
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 24,
+          "raw": "曹操24"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 89,
+      "name_tc": "曹仁",
+      "name_ja": "曹仁",
+      "kana": "ソウジン",
+      "stats": {
+        "stamina": 92,
+        "might": 90,
+        "intellect": 50,
+        "virtue": 77,
+        "loyalty": 93
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 7,
+          "raw": "曹操7"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5,
+          "raw": "曹操5"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 21,
+          "raw": "曹操21"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 90,
+      "name_tc": "曹丕",
+      "name_ja": "曹丕",
+      "kana": "ソウヒ",
+      "stats": {
+        "stamina": 86,
+        "might": 87,
+        "intellect": 80,
+        "virtue": 80,
+        "loyalty": 98
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 30,
+          "raw": "曹操30"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 91,
+      "name_tc": "沮授",
+      "name_ja": "沮授",
+      "kana": "ソジュ",
+      "stats": {
+        "stamina": 62,
+        "might": 52,
+        "intellect": 91,
+        "virtue": 80,
+        "loyalty": 95
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 7,
+          "raw": "袁紹7"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "沮授",
+          "city": 4,
+          "city_cn_index": 7,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "name_tc": "蘇飛",
+      "name_ja": "蘇飛",
+      "kana": "ソヒ",
+      "stats": {
+        "stamina": 70,
+        "might": 72,
+        "intellect": 63,
+        "virtue": 86,
+        "loyalty": 75
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "wild",
+          "faction": null,
+          "city": 25,
+          "raw": "在野25"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "蘇飛",
+          "city": 25,
+          "city_cn_index": 18,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "name_tc": "孫桓",
+      "name_ja": "孫桓",
+      "kana": "ソンカン",
+      "stats": {
+        "stamina": 88,
+        "might": 92,
+        "intellect": 73,
+        "virtue": 73,
+        "loyalty": 94
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9,
+          "raw": "孫権9"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "孫桓",
+          "city": 19,
+          "city_cn_index": 26,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "name_tc": "孫乾",
+      "name_ja": "孫乾",
+      "kana": "ソンケン",
+      "stats": {
+        "stamina": 76,
+        "might": 76,
+        "intellect": 91,
+        "virtue": 88,
+        "loyalty": 96
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 16,
+          "raw": "劉備16"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 32,
+          "raw": "劉備32"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "孫乾",
+          "city": 6,
+          "city_cn_index": 13,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "name_tc": "孫堅",
+      "name_ja": "孫堅",
+      "kana": "ソンケン",
+      "stats": {
+        "stamina": 83,
+        "might": 90,
+        "intellect": 76,
+        "virtue": 87,
+        "loyalty": null
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "lord",
+          "faction": null,
+          "city": 19,
+          "raw": "君主19"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": {
+        "sta": 83,
+        "might": 90,
+        "intel": 76,
+        "virt": 87,
+        "bunkan": 90,
+        "bukan": 150
+      },
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 96,
+      "name_tc": "孫礼",
+      "name_ja": "孫礼",
+      "kana": "ソンレイ",
+      "stats": {
+        "stamina": 72,
+        "might": 78,
+        "intellect": 80,
+        "virtue": 70,
+        "loyalty": 72
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 5,
+          "raw": "曹操5"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 97,
+      "name_tc": "太史慈",
+      "name_ja": "太史慈",
+      "kana": "タイシジ",
+      "stats": {
+        "stamina": 96,
+        "might": 122,
+        "intellect": 83,
+        "virtue": 94,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9,
+          "raw": "孫権9"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": {
+        "sta": 96,
+        "might": 117,
+        "intel": 80,
+        "virt": 94,
+        "bunkan": 40,
+        "bukan": 90
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 122,
+          "manual": 117
+        },
+        "intel": {
+          "guide": 83,
+          "manual": 80
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "太史慈",
+          "city": 5,
+          "city_cn_index": 9,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "name_tc": "譚雄",
+      "name_ja": "譚雄",
+      "kana": "タンユウ",
+      "stats": {
+        "stamina": 76,
+        "might": 82,
+        "intellect": 63,
+        "virtue": 70,
+        "loyalty": 78
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9,
+          "raw": "孫権9"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "譚雄",
+          "city": 8,
+          "city_cn_index": 23,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "name_tc": "張允",
+      "name_ja": "張允",
+      "kana": "チョウイン",
+      "stats": {
+        "stamina": 71,
+        "might": 75,
+        "intellect": 63,
+        "virtue": 39,
+        "loyalty": 52
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 16,
+          "raw": "劉表16"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 25,
+          "raw": "劉表25"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 100,
+      "name_tc": "趙雲",
+      "name_ja": "趙雲",
+      "kana": "チョウウン",
+      "stats": {
+        "stamina": 120,
+        "might": 131,
+        "intellect": 83,
+        "virtue": 92,
+        "loyalty": 98
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "wild",
+          "faction": null,
+          "city": 16,
+          "raw": "在野16"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 27,
+          "raw": "劉備27"
+        }
+      },
+      "manual_stats": {
+        "sta": 120,
+        "might": 128,
+        "intel": 81,
+        "virt": 92,
+        "bunkan": 30,
+        "bukan": 65
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 131,
+          "manual": 128
+        },
+        "intel": {
+          "guide": 83,
+          "manual": 81
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 101,
+      "name_tc": "張虎",
+      "name_ja": "張虎",
+      "kana": "チョウコ",
+      "stats": {
+        "stamina": 87,
+        "might": 86,
+        "intellect": 78,
+        "virtue": 75,
+        "loyalty": 89
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 6,
+          "raw": "曹操6"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "張虎",
+          "city": 22,
+          "city_cn_index": 6,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name_tc": "張郃",
+      "name_ja": "張郃",
+      "kana": "チョウコウ",
+      "stats": {
+        "stamina": 93,
+        "might": 99,
+        "intellect": 52,
+        "virtue": 62,
+        "loyalty": 77
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 7,
+          "raw": "袁紹7"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 36,
+          "raw": "曹操36"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "張郃",
+          "city": 2,
+          "city_cn_index": 2,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name_tc": "張紘",
+      "name_ja": "張紘",
+      "kana": "チョウコウ",
+      "stats": {
+        "stamina": 68,
+        "might": 69,
+        "intellect": 112,
+        "virtue": 85,
+        "loyalty": 89
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9,
+          "raw": "孫権9"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "張紘",
+          "city": 6,
+          "city_cn_index": 13,
+          "appearance_year": 200
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name_tc": "張済",
+      "name_ja": "張済",
+      "kana": "チョウサイ",
+      "stats": {
+        "stamina": 85,
+        "might": 83,
+        "intellect": 62,
+        "virtue": 53,
+        "loyalty": 68
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 23,
+          "raw": "董卓23"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 105,
+      "name_tc": "張昭",
+      "name_ja": "張昭",
+      "kana": "チョウショウ",
+      "stats": {
+        "stamina": 70,
+        "might": 73,
+        "intellect": 121,
+        "virtue": 86,
+        "loyalty": 88
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8,
+          "raw": "孫権8"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8,
+          "raw": "孫権8"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "張昭",
+          "city": 6,
+          "city_cn_index": 13,
+          "appearance_year": 195
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "name_tc": "張松",
+      "name_ja": "張松",
+      "kana": "チョウショウ",
+      "stats": {
+        "stamina": 62,
+        "might": 55,
+        "intellect": 104,
+        "virtue": 83,
+        "loyalty": 91
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 37,
+          "raw": "劉璋37"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 107,
+      "name_tc": "張任",
+      "name_ja": "張任",
+      "kana": "チョウジン",
+      "stats": {
+        "stamina": 64,
+        "might": 75,
+        "intellect": 72,
+        "virtue": 70,
+        "loyalty": 82
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 37,
+          "raw": "劉璋37"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 108,
+      "name_tc": "張飛",
+      "name_ja": "張飛",
+      "kana": "チョウヒ",
+      "stats": {
+        "stamina": 132,
+        "might": 135,
+        "intellect": 40,
+        "virtue": 44,
+        "loyalty": 99
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 3,
+          "raw": "劉備3"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 16,
+          "raw": "劉備16"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 27,
+          "raw": "劉備27"
+        }
+      },
+      "manual_stats": {
+        "sta": 132,
+        "might": 135,
+        "intel": 40,
+        "virt": 44,
+        "bunkan": 20,
+        "bukan": 70
+      },
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 109,
+      "name_tc": "張遼",
+      "name_ja": "張遼",
+      "kana": "チョウリョウ",
+      "stats": {
+        "stamina": 97,
+        "might": 104,
+        "intellect": 91,
+        "virtue": 92,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15,
+          "raw": "曹操15"
+        }
+      },
+      "manual_stats": {
+        "sta": 97,
+        "might": 101,
+        "intel": 88,
+        "virt": 82,
+        "bunkan": 80,
+        "bukan": 150
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 104,
+          "manual": 101
+        },
+        "intel": {
+          "guide": 91,
+          "manual": 88
+        },
+        "virt": {
+          "guide": 92,
+          "manual": 82
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "張遼",
+          "city": 9,
+          "city_cn_index": 14,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "name_tc": "張魯",
+      "name_ja": "張魯",
+      "kana": "チョウロ",
+      "stats": {
+        "stamina": 63,
+        "might": 54,
+        "intellect": 66,
+        "virtue": 75,
+        "loyalty": 72
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 35,
+          "raw": "曹操35"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 111,
+      "name_tc": "陳式",
+      "name_ja": "陳式",
+      "kana": "チンシキ",
+      "stats": {
+        "stamina": 79,
+        "might": 82,
+        "intellect": 69,
+        "virtue": 76,
+        "loyalty": 82
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 31,
+          "raw": "劉備31"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "陳式",
+          "city": 37,
+          "city_cn_index": 29,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "name_tc": "陳震",
+      "name_ja": "陳震",
+      "kana": "チンシン",
+      "stats": {
+        "stamina": 71,
+        "might": 64,
+        "intellect": 84,
+        "virtue": 84,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 21,
+          "raw": "袁紹21"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "陳震",
+          "city": 3,
+          "city_cn_index": 3,
+          "appearance_year": 193
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "name_tc": "陳登",
+      "name_ja": "陳登",
+      "kana": "チントウ",
+      "stats": {
+        "stamina": 75,
+        "might": 75,
+        "intellect": 88,
+        "virtue": 80,
+        "loyalty": 79
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 6,
+          "raw": "曹操6"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 114,
+      "name_tc": "陳武",
+      "name_ja": "陳武",
+      "kana": "チンブ",
+      "stats": {
+        "stamina": 83,
+        "might": 83,
+        "intellect": 65,
+        "virtue": 65,
+        "loyalty": 72
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 10,
+          "raw": "孫権10"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "陳武",
+          "city": 9,
+          "city_cn_index": 14,
+          "appearance_year": null
+        },
+        {
+          "name_tc": "陳武",
+          "city": 11,
+          "city_cn_index": 25,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "name_tc": "陳琳",
+      "name_ja": "陳琳",
+      "kana": "チンリン",
+      "stats": {
+        "stamina": 52,
+        "might": 48,
+        "intellect": 95,
+        "virtue": 73,
+        "loyalty": 56
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 5,
+          "raw": "在野5"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "陳琳",
+          "city": 5,
+          "city_cn_index": 9,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "name_tc": "程昱",
+      "name_ja": "程昱",
+      "kana": "テイイク",
+      "stats": {
+        "stamina": 67,
+        "might": 52,
+        "intellect": 115,
+        "virtue": 80,
+        "loyalty": 89
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "faction": null,
+          "city": 7,
+          "raw": "在野7"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 6,
+          "raw": "曹操6"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 14,
+          "raw": "曹操14"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "程昱",
+          "city": 7,
+          "city_cn_index": 8,
+          "appearance_year": 189
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "name_tc": "程銀",
+      "name_ja": "程銀",
+      "kana": "テイギン",
+      "stats": {
+        "stamina": 80,
+        "might": 85,
+        "intellect": 51,
+        "virtue": 72,
+        "loyalty": 83
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 35,
+          "raw": "馬騰35"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 34,
+          "raw": "馬騰34"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 118,
+      "name_tc": "程普",
+      "name_ja": "程普",
+      "kana": "テイフ",
+      "stats": {
+        "stamina": 88,
+        "might": 90,
+        "intellect": 79,
+        "virtue": 85,
+        "loyalty": 91
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "孫堅",
+          "city": 19,
+          "raw": "孫堅19"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 11,
+          "raw": "孫権11"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 17,
+          "raw": "孫権17"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 119,
+      "name_tc": "丁奉",
+      "name_ja": "丁奉",
+      "kana": "テイホウ",
+      "stats": {
+        "stamina": 94,
+        "might": 94,
+        "intellect": 80,
+        "virtue": 87,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 19,
+          "raw": "孫権19"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 18,
+          "raw": "孫権18"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "丁奉",
+          "city": 11,
+          "city_cn_index": 25,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "name_tc": "田疇",
+      "name_ja": "田疇",
+      "kana": "デンチュウ",
+      "stats": {
+        "stamina": 72,
+        "might": 68,
+        "intellect": 70,
+        "virtue": 80,
+        "loyalty": 73
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "wild",
+          "faction": null,
+          "city": 1,
+          "raw": "在野1"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "田疇",
+          "city": 1,
+          "city_cn_index": 1,
+          "appearance_year": 197
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "name_tc": "田豐",
+      "name_ja": "田豊",
+      "kana": "デンホウ",
+      "stats": {
+        "stamina": 63,
+        "might": 51,
+        "intellect": 87,
+        "virtue": 63,
+        "loyalty": 76
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4,
+          "raw": "袁紹4"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4,
+          "raw": "袁紹4"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 122,
+      "name_tc": "董允",
+      "name_ja": "董允",
+      "kana": "トウイン",
+      "stats": {
+        "stamina": 48,
+        "might": 44,
+        "intellect": 91,
+        "virtue": 87,
+        "loyalty": 85
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 32,
+          "raw": "劉備32"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "董允",
+          "city": 31,
+          "city_cn_index": 28,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "name_tc": "鄧芝",
+      "name_ja": "鄧芝",
+      "kana": "トウシ",
+      "stats": {
+        "stamina": 80,
+        "might": 76,
+        "intellect": 91,
+        "virtue": 87,
+        "loyalty": 96
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 37,
+          "raw": "劉備37"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "鄧芝",
+          "city": 32,
+          "city_cn_index": 22,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "name_tc": "董襲",
+      "name_ja": "董襲",
+      "kana": "トウシュウ",
+      "stats": {
+        "stamina": 87,
+        "might": 88,
+        "intellect": 62,
+        "virtue": 78,
+        "loyalty": 85
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 20,
+          "raw": "孫権20"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "董襲",
+          "city": 8,
+          "city_cn_index": 23,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "name_tc": "董卓",
+      "name_ja": "董卓",
+      "kana": "トウタク",
+      "stats": {
+        "stamina": 81,
+        "might": 78,
+        "intellect": 65,
+        "virtue": 37,
+        "loyalty": null
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "lord",
+          "faction": null,
+          "city": 14,
+          "raw": "君主14"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": {
+        "sta": 81,
+        "might": 78,
+        "intel": 65,
+        "virt": 37,
+        "bunkan": 175,
+        "bukan": 180
+      },
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 126,
+      "name_tc": "馬玩",
+      "name_ja": "馬玩",
+      "kana": "バガン",
+      "stats": {
+        "stamina": 84,
+        "might": 82,
+        "intellect": 70,
+        "virtue": 77,
+        "loyalty": 87
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 36,
+          "raw": "馬騰36"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 34,
+          "raw": "馬騰34"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 127,
+      "name_tc": "馬遵",
+      "name_ja": "馬遵",
+      "kana": "バジュン",
+      "stats": {
+        "stamina": 80,
+        "might": 79,
+        "intellect": 66,
+        "virtue": 70,
+        "loyalty": 85
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 30,
+          "raw": "在野30"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "馬遵",
+          "city": 30,
+          "city_cn_index": 31,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "name_tc": "馬謖",
+      "name_ja": "馬謖",
+      "kana": "バショク",
+      "stats": {
+        "stamina": 76,
+        "might": 71,
+        "intellect": 90,
+        "virtue": 72,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 31,
+          "raw": "劉備31"
+        }
+      },
+      "manual_stats": {
+        "sta": 76,
+        "might": 70,
+        "intel": 89,
+        "virt": 72,
+        "bunkan": 70,
+        "bukan": 20
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 71,
+          "manual": 70
+        },
+        "intel": {
+          "guide": 90,
+          "manual": 89
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "馬謖",
+          "city": 26,
+          "city_cn_index": 17,
+          "appearance_year": 202
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "name_tc": "馬岱",
+      "name_ja": "馬岱",
+      "kana": "バタイ",
+      "stats": {
+        "stamina": 89,
+        "might": 90,
+        "intellect": 71,
+        "virtue": 85,
+        "loyalty": 91
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 35,
+          "raw": "馬騰35"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 35,
+          "raw": "馬騰35"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 25,
+          "raw": "劉備25"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 130,
+      "name_tc": "馬忠",
+      "name_ja": "馬忠",
+      "kana": "バチュウ",
+      "stats": {
+        "stamina": 85,
+        "might": 88,
+        "intellect": 79,
+        "virtue": 81,
+        "loyalty": 92
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 26,
+          "raw": "孫権26"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "馬忠",
+          "city": 37,
+          "city_cn_index": 29,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "name_tc": "馬超",
+      "name_ja": "馬超",
+      "kana": "バチョウ",
+      "stats": {
+        "stamina": 114,
+        "might": 132,
+        "intellect": 81,
+        "virtue": 88,
+        "loyalty": 95
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 30,
+          "raw": "馬騰30"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 25,
+          "raw": "劉備25"
+        }
+      },
+      "manual_stats": {
+        "sta": 114,
+        "might": 127,
+        "intel": 78,
+        "virt": 88,
+        "bunkan": 20,
+        "bukan": 70
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 132,
+          "manual": 127
+        },
+        "intel": {
+          "guide": 81,
+          "manual": 78
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "馬超",
+          "city": 36,
+          "city_cn_index": 32,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "name_tc": "馬騰",
+      "name_ja": "馬騰",
+      "kana": "バトウ",
+      "stats": {
+        "stamina": 83,
+        "might": 81,
+        "intellect": 75,
+        "virtue": 93,
+        "loyalty": null
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "lord",
+          "faction": null,
+          "city": 35,
+          "raw": "君主35"
+        },
+        "2": {
+          "kind": "lord",
+          "faction": null,
+          "city": 35,
+          "raw": "君主35"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": {
+        "sta": 83,
+        "might": 81,
+        "intel": 75,
+        "virt": 93,
+        "bunkan": 90,
+        "bukan": 130
+      },
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 133,
+      "name_tc": "馬良",
+      "name_ja": "馬良",
+      "kana": "バリョウ",
+      "stats": {
+        "stamina": 70,
+        "might": 52,
+        "intellect": 100,
+        "virtue": 91,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 28,
+          "raw": "劉備28"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "馬良",
+          "city": 26,
+          "city_cn_index": 17,
+          "appearance_year": 201
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "name_tc": "潘璋",
+      "name_ja": "潘璋",
+      "kana": "ハンショウ",
+      "stats": {
+        "stamina": 85,
+        "might": 88,
+        "intellect": 54,
+        "virtue": 60,
+        "loyalty": 84
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 26,
+          "raw": "孫権26"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 135,
+      "name_tc": "費禕",
+      "name_ja": "費禕",
+      "kana": "ヒイ",
+      "stats": {
+        "stamina": 72,
+        "might": 73,
+        "intellect": 94,
+        "virtue": 89,
+        "loyalty": 93
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 39,
+          "raw": "劉備39"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "費禕",
+          "city": 38,
+          "city_cn_index": 30,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "name_tc": "糜竺",
+      "name_ja": "糜竺",
+      "kana": "ビジク",
+      "stats": {
+        "stamina": 65,
+        "might": 55,
+        "intellect": 90,
+        "virtue": 84,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 16,
+          "raw": "劉備16"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 25,
+          "raw": "劉備25"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 137,
+      "name_tc": "糜芳",
+      "name_ja": "糜芳",
+      "kana": "ビホウ",
+      "stats": {
+        "stamina": 72,
+        "might": 66,
+        "intellect": 83,
+        "virtue": 75,
+        "loyalty": 66
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 27,
+          "raw": "劉備27"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "糜芳",
+          "city": 6,
+          "city_cn_index": 13,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "name_tc": "文醜",
+      "name_ja": "文醜",
+      "kana": "ブンシュウ",
+      "stats": {
+        "stamina": 108,
+        "might": 119,
+        "intellect": 64,
+        "virtue": 68,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 4,
+          "raw": "袁紹4"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 139,
+      "name_tc": "文聘",
+      "name_ja": "文聘",
+      "kana": "ブンペイ",
+      "stats": {
+        "stamina": 82,
+        "might": 85,
+        "intellect": 72,
+        "virtue": 72,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 17,
+          "raw": "劉表17"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 4,
+          "raw": "曹操4"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "文聘",
+          "city": 16,
+          "city_cn_index": 16,
+          "appearance_year": 190
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "name_tc": "逢紀",
+      "name_ja": "逢紀",
+      "kana": "ホウキ",
+      "stats": {
+        "stamina": 70,
+        "might": 61,
+        "intellect": 82,
+        "virtue": 43,
+        "loyalty": 65
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 21,
+          "raw": "袁紹21"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "逢紀",
+          "city": 5,
+          "city_cn_index": 9,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "name_tc": "鮑信",
+      "name_ja": "鮑信",
+      "kana": "ホウシン",
+      "stats": {
+        "stamina": 75,
+        "might": 76,
+        "intellect": 78,
+        "virtue": 83,
+        "loyalty": 75
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "faction": null,
+          "city": 23,
+          "raw": "在野23"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "鮑信",
+          "city": 23,
+          "city_cn_index": 11,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "name_tc": "法正",
+      "name_ja": "法正",
+      "kana": "ホウセイ",
+      "stats": {
+        "stamina": 63,
+        "might": 60,
+        "intellect": 93,
+        "virtue": 80,
+        "loyalty": 82
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 38,
+          "raw": "劉璋38"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 38,
+          "raw": "劉備38"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "法正",
+          "city": 38,
+          "city_cn_index": 30,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "name_tc": "龐德",
+      "name_ja": "龐徳",
+      "kana": "ホウトク",
+      "stats": {
+        "stamina": 88,
+        "might": 112,
+        "intellect": 65,
+        "virtue": 73,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "wild",
+          "faction": null,
+          "city": 35,
+          "raw": "在野35"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 36,
+          "raw": "馬騰36"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 22,
+          "raw": "曹操22"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "龐德",
+          "city": 36,
+          "city_cn_index": 32,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "name_tc": "孟達",
+      "name_ja": "孟達",
+      "kana": "モウタツ",
+      "stats": {
+        "stamina": 65,
+        "might": 79,
+        "intellect": 87,
+        "virtue": 53,
+        "loyalty": 71
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "劉璋",
+          "city": 38,
+          "raw": "劉璋38"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 38,
+          "raw": "在野38"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 145,
+      "name_tc": "楊儀",
+      "name_ja": "楊儀",
+      "kana": "ヨウギ",
+      "stats": {
+        "stamina": 78,
+        "might": 80,
+        "intellect": 90,
+        "virtue": 55,
+        "loyalty": 88
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 27,
+          "raw": "在野27"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "楊儀",
+          "city": 27,
+          "city_cn_index": 21,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "name_tc": "楊秋",
+      "name_ja": "楊秋",
+      "kana": "ヨウシュウ",
+      "stats": {
+        "stamina": 84,
+        "might": 87,
+        "intellect": 60,
+        "virtue": 68,
+        "loyalty": 72
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 36,
+          "raw": "馬騰36"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 30,
+          "raw": "曹操30"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "楊秋",
+          "city": 36,
+          "city_cn_index": 32,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "name_tc": "李異",
+      "name_ja": "李異",
+      "kana": "リイ",
+      "stats": {
+        "stamina": 89,
+        "might": 94,
+        "intellect": 63,
+        "virtue": 72,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 9,
+          "raw": "孫権9"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "李異",
+          "city": 12,
+          "city_cn_index": 27,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "name_tc": "李傕",
+      "name_ja": "李傕",
+      "kana": "リカク",
+      "stats": {
+        "stamina": 80,
+        "might": 82,
+        "intellect": 73,
+        "virtue": 38,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 22,
+          "raw": "董卓22"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 149,
+      "name_tc": "陸績",
+      "name_ja": "陸績",
+      "kana": "リクセキ",
+      "stats": {
+        "stamina": 61,
+        "might": 60,
+        "intellect": 87,
+        "virtue": 78,
+        "loyalty": 75
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 29,
+          "raw": "孫権29"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "陸績",
+          "city": 11,
+          "city_cn_index": 25,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "name_tc": "陸遜",
+      "name_ja": "陸遜",
+      "kana": "リクソン",
+      "stats": {
+        "stamina": 78,
+        "might": 85,
+        "intellect": 114,
+        "virtue": 82,
+        "loyalty": 88
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 17,
+          "raw": "孫権17"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 151,
+      "name_tc": "李嚴",
+      "name_ja": "李厳",
+      "kana": "リゲン",
+      "stats": {
+        "stamina": 95,
+        "might": 97,
+        "intellect": 88,
+        "virtue": 76,
+        "loyalty": 85
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "wild",
+          "faction": null,
+          "city": 37,
+          "raw": "在野37"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "李嚴",
+          "city": 37,
+          "city_cn_index": 29,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "name_tc": "李儒",
+      "name_ja": "李儒",
+      "kana": "リジュ",
+      "stats": {
+        "stamina": 62,
+        "might": 65,
+        "intellect": 92,
+        "virtue": 67,
+        "loyalty": 83
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 14,
+          "raw": "董卓14"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 153,
+      "name_tc": "李肅",
+      "name_ja": "李粛",
+      "kana": "リシュク",
+      "stats": {
+        "stamina": 73,
+        "might": 63,
+        "intellect": 81,
+        "virtue": 65,
+        "loyalty": 62
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 21,
+          "raw": "董卓21"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 154,
+      "name_tc": "李典",
+      "name_ja": "李典",
+      "kana": "リテン",
+      "stats": {
+        "stamina": 87,
+        "might": 94,
+        "intellect": 86,
+        "virtue": 85,
+        "loyalty": 88
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15,
+          "raw": "曹操15"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 15,
+          "raw": "曹操15"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 155,
+      "name_tc": "劉璋",
+      "name_ja": "劉璋",
+      "kana": "リュウショウ",
+      "stats": {
+        "stamina": 53,
+        "might": 59,
+        "intellect": 67,
+        "virtue": 70,
+        "loyalty": null
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "2": {
+          "kind": "lord",
+          "faction": null,
+          "city": 37,
+          "raw": "君主37"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": {
+        "sta": 53,
+        "might": 57,
+        "intel": 64,
+        "virt": 70,
+        "bunkan": 80,
+        "bukan": 30
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 59,
+          "manual": 57
+        },
+        "intel": {
+          "guide": 67,
+          "manual": 64
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 156,
+      "name_tc": "劉表",
+      "name_ja": "劉表",
+      "kana": "リュウヒョウ",
+      "stats": {
+        "stamina": 62,
+        "might": 65,
+        "intellect": 82,
+        "virtue": 75,
+        "loyalty": null
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "lord",
+          "faction": null,
+          "city": 16,
+          "raw": "君主16"
+        },
+        "2": {
+          "kind": "lord",
+          "faction": null,
+          "city": 26,
+          "raw": "君主26"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": {
+        "sta": 62,
+        "might": 85,
+        "intel": 82,
+        "virt": 75,
+        "bunkan": 110,
+        "bukan": 50
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 65,
+          "manual": 85
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 157,
+      "name_tc": "劉封",
+      "name_ja": "劉封",
+      "kana": "リュウホウ",
+      "stats": {
+        "stamina": 82,
+        "might": 87,
+        "intellect": 80,
+        "virtue": 82,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 25,
+          "raw": "劉備25"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 158,
+      "name_tc": "劉曄",
+      "name_ja": "劉曄",
+      "kana": "リュウヨウ",
+      "stats": {
+        "stamina": 65,
+        "might": 63,
+        "intellect": 84,
+        "virtue": 80,
+        "loyalty": 87
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "曹操",
+          "city": 3,
+          "raw": "曹操3"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "劉曄",
+          "city": 7,
+          "city_cn_index": 8,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "name_tc": "廖化",
+      "name_ja": "廖化",
+      "kana": "リョウカ",
+      "stats": {
+        "stamina": 87,
+        "might": 86,
+        "intellect": 79,
+        "virtue": 86,
+        "loyalty": 90
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "劉備",
+          "city": 16,
+          "raw": "劉備16"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "廖化",
+          "city": 16,
+          "city_cn_index": 16,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "name_tc": "凌統",
+      "name_ja": "凌統",
+      "kana": "リョウトウ",
+      "stats": {
+        "stamina": 93,
+        "might": 98,
+        "intellect": 71,
+        "virtue": 78,
+        "loyalty": 75
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 10,
+          "raw": "孫権10"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "凌統",
+          "city": 10,
+          "city_cn_index": 24,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "name_tc": "梁興",
+      "name_ja": "梁興",
+      "kana": "リョウコウ",
+      "stats": {
+        "stamina": 78,
+        "might": 82,
+        "intellect": 76,
+        "virtue": 68,
+        "loyalty": 81
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "馬騰",
+          "city": 35,
+          "raw": "馬騰35"
+        },
+        "3": {
+          "kind": "unknown",
+          "raw": "?"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "梁興",
+          "city": 36,
+          "city_cn_index": 32,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "name_tc": "呂廣",
+      "name_ja": "呂広",
+      "kana": "リョコウ",
+      "stats": {
+        "stamina": 81,
+        "might": 84,
+        "intellect": 71,
+        "virtue": 52,
+        "loyalty": 45
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "袁紹",
+          "city": 7,
+          "raw": "袁紹7"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 163,
+      "name_tc": "呂公",
+      "name_ja": "呂公",
+      "kana": "リョコウ",
+      "stats": {
+        "stamina": 73,
+        "might": 75,
+        "intellect": 67,
+        "virtue": 73,
+        "loyalty": 80
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "劉表",
+          "city": 26,
+          "raw": "劉表26"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 164,
+      "name_tc": "呂範",
+      "name_ja": "呂範",
+      "kana": "リョハン",
+      "stats": {
+        "stamina": 76,
+        "might": 75,
+        "intellect": 90,
+        "virtue": 53,
+        "loyalty": 76
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 11,
+          "raw": "孫権11"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 17,
+          "raw": "孫権17"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 165,
+      "name_tc": "呂布",
+      "name_ja": "呂布",
+      "kana": "リョフ",
+      "stats": {
+        "stamina": 138,
+        "might": 140,
+        "intellect": 47,
+        "virtue": 36,
+        "loyalty": 25
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "subordinate",
+          "faction": "董卓",
+          "city": 14,
+          "raw": "董卓14"
+        },
+        "2": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "3": {
+          "kind": "absent",
+          "raw": "—"
+        }
+      },
+      "manual_stats": {
+        "sta": 138,
+        "might": 140,
+        "intel": 47,
+        "virt": 36,
+        "bunkan": 45,
+        "bukan": 150
+      },
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 166,
+      "name_tc": "呂蒙",
+      "name_ja": "呂蒙",
+      "kana": "リョモウ",
+      "stats": {
+        "stamina": 82,
+        "might": 83,
+        "intellect": 77,
+        "virtue": 86,
+        "loyalty": 92
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 19,
+          "raw": "孫権19"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 26,
+          "raw": "孫権26"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)",
+      "wild_189": [
+        {
+          "name_tc": "呂蒙",
+          "city": 12,
+          "city_cn_index": 27,
+          "appearance_year": null
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "name_tc": "魯肅",
+      "name_ja": "魯肅",
+      "kana": "ロシュク",
+      "stats": {
+        "stamina": 79,
+        "might": 81,
+        "intellect": 104,
+        "virtue": 97,
+        "loyalty": 98
+      },
+      "stats_note": "攻略本「武将データ一覧表」= 该武将登场的最初剧本的初期值（攻略本原注）",
+      "scenarios": {
+        "1": {
+          "kind": "unknown",
+          "raw": "?"
+        },
+        "2": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 10,
+          "raw": "孫権10"
+        },
+        "3": {
+          "kind": "subordinate",
+          "faction": "孫權",
+          "city": 8,
+          "raw": "孫権8"
+        }
+      },
+      "manual_stats": {
+        "sta": 79,
+        "might": 80,
+        "intel": 100,
+        "virt": 97,
+        "bunkan": 80,
+        "bukan": 60
+      },
+      "stat_discrepancies_with_manual": {
+        "might": {
+          "guide": 81,
+          "manual": 80
+        },
+        "intel": {
+          "guide": 104,
+          "manual": 100
+        }
+      },
+      "source": "MDFan JP Supplement 16 P.15-19",
+      "confidence": "B (人工转录; A=与说明书30人交叉一致)"
+    },
+    {
+      "id": 168,
+      "name_tc": "劉備",
+      "name_ja": "劉備",
+      "kana": "リュウビ",
+      "stats": {
+        "stamina": 81,
+        "might": 89,
+        "intellect": 82,
+        "virtue": 99,
+        "loyalty": null
+      },
+      "stats_note": "攻略本 P.14 完整数值卡（可能是某一剧本/等级下的状态，等级见 level）",
+      "level": 6,
+      "office": "君主/太守",
+      "bunkan": 140,
+      "bukan": 150,
+      "command": 140,
+      "mobility": 9,
+      "troops": 13000,
+      "morale": 70,
+      "attack_soldier": 62,
+      "attack_general": 124,
+      "weapon_guess": "未確認（攻略本 P.14 三张卡片的武器栏印刷相同，无法可靠判读）",
+      "scenarios": {
+        "1": {
+          "kind": "lord",
+          "faction": null,
+          "city": 3,
+          "raw": "君主"
+        },
+        "2": {
+          "kind": "lord",
+          "faction": null,
+          "city": 16,
+          "raw": "君主"
+        },
+        "3": {
+          "kind": "lord",
+          "faction": null,
+          "city": 37,
+          "raw": "君主"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.14",
+      "confidence": "A (完整数值卡) / 所在城 B"
+    },
+    {
+      "id": 169,
+      "name_tc": "曹操",
+      "name_ja": "曹操",
+      "kana": "ソウソウ",
+      "stats": {
+        "stamina": 85,
+        "might": 88,
+        "intellect": 89,
+        "virtue": 87,
+        "loyalty": null
+      },
+      "stats_note": "攻略本 P.14 完整数值卡（可能是某一剧本/等级下的状态，等级见 level）",
+      "level": 7,
+      "office": "君主/太守",
+      "bunkan": 150,
+      "bukan": 180,
+      "command": 150,
+      "mobility": 9,
+      "troops": 15000,
+      "morale": 70,
+      "attack_soldier": 61,
+      "attack_general": 123,
+      "weapon_guess": "未確認（攻略本 P.14 三张卡片的武器栏印刷相同，无法可靠判读）",
+      "scenarios": {
+        "1": {
+          "kind": "lord",
+          "faction": null,
+          "city": 7,
+          "raw": "君主"
+        },
+        "2": {
+          "kind": "lord",
+          "faction": null,
+          "city": 24,
+          "raw": "君主"
+        },
+        "3": {
+          "kind": "lord",
+          "faction": null,
+          "city": 24,
+          "raw": "君主"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.14",
+      "confidence": "A (完整数值卡) / 所在城 B"
+    },
+    {
+      "id": 170,
+      "name_tc": "孫権",
+      "name_ja": "孫権",
+      "kana": "ソンケン",
+      "stats": {
+        "stamina": 80,
+        "might": 80,
+        "intellect": 96,
+        "virtue": 91,
+        "loyalty": null
+      },
+      "stats_note": "攻略本 P.14 完整数值卡（可能是某一剧本/等级下的状态，等级见 level）",
+      "level": 6,
+      "office": "君主/太守",
+      "bunkan": 140,
+      "bukan": 140,
+      "command": 150,
+      "mobility": 9,
+      "troops": 15000,
+      "morale": 70,
+      "attack_soldier": 56,
+      "attack_general": 115,
+      "weapon_guess": "未確認（攻略本 P.14 三张卡片的武器栏印刷相同，无法可靠判读）",
+      "scenarios": {
+        "1": {
+          "kind": "absent",
+          "raw": "—"
+        },
+        "2": {
+          "kind": "lord",
+          "faction": null,
+          "city": 8,
+          "raw": "君主"
+        },
+        "3": {
+          "kind": "lord",
+          "faction": null,
+          "city": 8,
+          "raw": "君主"
+        }
+      },
+      "manual_stats": null,
+      "stat_discrepancies_with_manual": {},
+      "source": "MDFan JP Supplement 16 P.14",
+      "confidence": "A (完整数值卡) / 所在城 B"
+    }
+  ]
+}

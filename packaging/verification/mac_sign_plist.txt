@@ -1,0 +1,44 @@
+=== codesign -dv --verbose=4 ===
+Executable=/Users/qkzz/Desktop/rotk3_remake/dist/mac/三國志列傳 HD-2D.app/Contents/MacOS/ROTK3HD2D
+Identifier=com.qkzz.rotk3hd2d
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20400 size=459 flags=0x2(adhoc) hashes=8+3 location=embedded
+VersionPlatform=1
+VersionMin=786432
+VersionSDK=1705216
+Hash type=sha256 size=32
+CandidateCDHash sha256=ff0b7f0e3aea8a74e9f7dcbd8b6841d6be170b87
+CandidateCDHashFull sha256=ff0b7f0e3aea8a74e9f7dcbd8b6841d6be170b879cb00218f9f4211144fbaba6
+Hash choices=sha256
+CMSDigest=ff0b7f0e3aea8a74e9f7dcbd8b6841d6be170b879cb00218f9f4211144fbaba6
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=49152
+Executable Segment flags=0x1
+Page size=16384
+CDHash=ff0b7f0e3aea8a74e9f7dcbd8b6841d6be170b87
+Signature=adhoc
+Info.plist entries=18
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=4
+Internal requirements count=0 size=12
+
+=== codesign --verify --deep --strict --verbose=2 ===
+/Users/qkzz/Desktop/rotk3_remake/dist/mac/三國志列傳 HD-2D.app: valid on disk
+/Users/qkzz/Desktop/rotk3_remake/dist/mac/三國志列傳 HD-2D.app: satisfies its Designated Requirement
+exit=0
+
+=== plutil -lint ===
+/Users/qkzz/Desktop/rotk3_remake/dist/mac/三國志列傳 HD-2D.app/Contents/Info.plist: OK
+
+=== spctl -a -vv (ad-hoc 预期被拒，说明首次打开需右键) ===
+/Users/qkzz/Desktop/rotk3_remake/dist/mac/三國志列傳 HD-2D.app: rejected
+
+=== lipo -archs / du / Info.plist 关键项 ===
+x86_64 arm64
+908K	/Users/qkzz/Desktop/rotk3_remake/dist/mac/三國志列傳 HD-2D.app
+executable bytes: 264832
+com.qkzz.rotk3hd2d
+三國志列傳 HD-2D
+三國志列傳 HD-2D
+12.0

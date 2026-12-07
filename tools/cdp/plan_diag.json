@@ -1,0 +1,19 @@
+[
+ {
+  "op": "navigate",
+  "url": "http://127.0.0.1:8099/tools/emu/index.html",
+  "wait": 20000
+ },
+ {
+  "op": "eval",
+  "expr": "({html: document.body.innerHTML.slice(0,600), scripts:[...document.scripts].map(s=>s.src), ejs: Object.keys(window.EJS_emulator||{}).slice(0,20), err: window.__err||null})"
+ },
+ {
+  "op": "eval",
+  "expr": "fetch('https://cdn.emulatorjs.org/stable/data/loader.js').then(r=>r.status+' '+r.headers.get('content-length')).catch(e=>'FETCHERR '+e)"
+ },
+ {
+  "op": "shot",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/diag.png"
+ }
+]

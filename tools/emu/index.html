@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>ROTK3 emu</title>
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}#game{width:640px;height:448px}</style>
+</head><body>
+<div id="game"></div>
+<script>
+  window.EJS_player = '#game';
+  window.EJS_core = 'segaMD';
+  window.EJS_gameUrl = '/rom/ch_h1c.bin';
+  window.EJS_gameName = 'rotk3';
+  window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+  window.EJS_startOnLoaded = true;
+  window.EJS_volume = 0;
+  window.EJS_threads = false;
+  window.EJS_language = 'zh-CN';
+  window.EJS_defaultOptions = { 'save-state-location': 'browser' };
+  window.__errs = [];
+  window.addEventListener('error', e => window.__errs.push(String(e.message) + ' @ ' + (e.filename||'') + ':' + (e.lineno||'')));
+  window.addEventListener('unhandledrejection', e => window.__errs.push('REJ ' + String(e.reason).slice(0,300)));
+  window.addEventListener('DOMContentLoaded', () => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+    document.body.appendChild(s);
+  });
+</script>
+</body></html>

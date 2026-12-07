@@ -1,0 +1,19 @@
+[
+ {
+  "op": "navigate",
+  "url": "http://127.0.0.1:8099/tools/emu/index.html",
+  "wait": 20000
+ },
+ {
+  "op": "wait",
+  "ms": 100000
+ },
+ {
+  "op": "eval",
+  "expr": "({failed: EJS_emulator.failedToStart, started: EJS_emulator.started, canvases: document.querySelectorAll('canvas').length, bodyText: document.body.innerText.slice(0,300)})"
+ },
+ {
+  "op": "shot",
+  "path": "/Users/qkzz/Desktop/rotk3_remake/assets/raw/boot2.png"
+ }
+]

@@ -1,0 +1,9 @@
+[ROTK3HD2D] loading /tmp/rotk3_mac_dist/三國志列傳 HD-2D.app/Contents/Resources/web/index.html
+[ROTK3HD2D] page loaded
+SELFTEST ready=true readyFlag=true title=RELATIVE ASSET TEST
+SELFTEST location=file:///tmp/rotk3_mac_dist/%E4%B8%89%E5%9C%8B%E5%BF%97%E5%88%97%E5%82%B3%20HD-2D.app/Contents/Resources/web/index.html
+SELFTEST scripts=1 images=1 localStorage=persisted-ok
+SELFTEST contextMenuPrevented=Optional(true) dragPrevented=Optional(true) userSelect=none
+SELFTEST body=relative path test relative JS loaded
+SELFTEST image ok=true size=640x360 src=assets/pic.png
+SELFTEST RESULT PASS ready=true readyFlag=true imagesOK=true storageOK=true contextMenuOK=true
