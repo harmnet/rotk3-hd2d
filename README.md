@@ -1,5 +1,7 @@
 # 三國志列傳 HD-2D（亂世群英 重製版）
 
+[English overview](README.en.md) · 開源程式碼：https://github.com/harmnet/rotk3-hd2d · 授權：MIT（原作 IP 屬 SEGA，非商業同人）
+
 以 1991 年 SEGA MEGA DRIVE《三國志列傳 亂世群英》（Sangokushi Retsuden: Ransei no Eiyuutachi）為藍本的非商業同人 HD-2D 重製版。
 
 **重製原則**：保留原版的回合結構、命令體系、戰鬥/一騎討規則與劇本資料；只重做畫面（HD-2D 手繪風地圖、城池、戰鬥場景、介面）與操作體驗（現代手勢、鍵鼠/觸屏）。原版 ROM 只作為研究與資料考據用，不隨本專案散布。
@@ -10,9 +12,9 @@
 
 | 產物 | 路徑 | 說明 |
 | --- | --- | --- |
-| macOS 應用 | `dist/mac/三國志列傳 HD-2D.app`（33 MB） | Swift + WKWebView 原生殼，universal (arm64/x86_64)，ad-hoc 簽名，可直接拖入 /Applications |
-| Android APK | `dist/android/rotk3-hd2d.apk`（29 MB，SHA-256 `c538f5e4c0a6144126ef94debbda425bc91af030cd39639cb98539d16389c967`） | 單 Activity WebView，minSdk 24 / targetSdk 34，debug 簽名，可直接安裝 |
-| 網頁版 | `web-dist/` | 純靜態，可部署到任何靜態伺服器；本地可用 `bash tools/serve.sh` 後開 http://127.0.0.1:8099/app/ |
+| macOS 應用 | `dist/mac/三國志列傳 HD-2D.app`（33 MB，不進倉庫；本機以 packaging/build_all.sh 產出） | Swift + WKWebView 原生殼，universal (arm64/x86_64)，ad-hoc 簽名，可直接拖入 /Applications |
+| Android APK | `dist/android/rotk3-hd2d.apk`（29 MB，SHA-256 `c538f5e4c0a6144126ef94debbda425bc91af030cd39639cb98539d16389c967`；不進倉庫） | 單 Activity WebView，minSdk 24 / targetSdk 34，debug 簽名，可直接安裝 |
+| 網頁版 | `web-dist/` | 純靜態，可部署到任何靜態伺服器；本地可用 `bash tools/serve.sh` 後開 http://127.0.0.1:8099/app/；GitHub 倉庫只保留原始碼與文件，建置產物（dist/web-dist）不進版控 |
 
 > 每次更新遊戲後執行：`bash tools/build_web.sh && bash packaging/build_all.sh` 重新產出三個平台版本。
 
