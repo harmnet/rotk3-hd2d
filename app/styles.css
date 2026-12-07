@@ -2571,3 +2571,45 @@ button.gp-focus, .btn.gp-focus, .pg-card.gp-focus, .sv-lord.gp-focus{background-
 .res-officer-stats{display:flex;gap:14px;margin-top:2px;font-size:14px;color:#b9ab8c}
 .res-officer-stats b{color:#e8dcc0;font-weight:500;font-size:16px}
 @media (max-width:900px){.res-officer{gap:10px;padding:8px 10px}.res-officer .pt-frame{--ps:56px}.res-officer-info b{font-size:19px}.res-officer-info>span,.res-officer-stats{font-size:12px}.res-officer-stats b{font-size:14px}}
+
+/* ===== 主要命令入口更清楚 + 進言提示更醒目 ===== */
+.main-screen>.hud-left{width:304px;padding:16px 14px 14px;background:linear-gradient(180deg,rgba(26,19,12,.96),rgba(12,9,6,.94));border:1px solid rgba(216,179,106,.55);box-shadow:0 18px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,235,190,.08)}
+.main-screen>.hud-left .hl-head{padding:0 2px 10px;margin-bottom:8px;border-bottom:1px solid rgba(216,179,106,.35)}
+.main-screen>.hud-left .hl-head span{font-size:27px;letter-spacing:.2em;color:#f0d9a2}
+.main-screen>.hud-left .hl-head em{font-size:17px;color:#bda77a}
+.main-screen>.hud-left .cmd-cat{min-height:88px;gap:14px;padding:14px 14px;border:1px solid rgba(216,179,106,.16);border-left:5px solid rgba(216,179,106,.35);background:linear-gradient(90deg,rgba(216,179,106,.07),rgba(216,179,106,.015))}
+.main-screen>.hud-left .cmd-cat:hover{background:linear-gradient(90deg,rgba(216,179,106,.2),rgba(216,179,106,.04));border-color:rgba(216,179,106,.5);transform:translateX(3px)}
+.main-screen>.hud-left .cmd-cat.active{border-color:rgba(216,179,106,.65);box-shadow:inset 0 0 24px rgba(216,179,106,.12)}
+.main-screen>.hud-left .cmd-cat[data-cat="domestic"]{border-left-color:#5fbf8d}
+.main-screen>.hud-left .cmd-cat[data-cat="diplomacy"]{border-left-color:#6fa5e0}
+.main-screen>.hud-left .cmd-cat[data-cat="military"]{border-left-color:#e08a6f}
+.main-screen>.hud-left .cc-icon{width:48px;height:48px;font-size:27px;border-color:rgba(216,179,106,.5);background:radial-gradient(circle at 35% 30%,rgba(216,179,106,.28),transparent 72%)}
+.main-screen>.hud-left .cc-body b{font-size:27px;letter-spacing:.18em;color:#f3e6c6}
+.main-screen>.hud-left .cc-body small{font-size:17px;color:#b7a37b;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+.main-screen>.hud-left .cc-arrow{font-size:22px}
+.main-screen>.hud-left .hl-lock{font-size:18px;color:#ffd9a6;background:rgba(163,48,42,.22);border:1px solid rgba(224,138,111,.6);padding:8px;letter-spacing:.12em}
+.main-screen>.hud-left .cmd-end{min-height:76px;padding:12px 14px;background:linear-gradient(180deg,rgba(150,55,44,.55),rgba(80,28,22,.6));border-left:5px solid #cf5148}
+.main-screen>.hud-left .cmd-end b{font-size:25px}
+.main-screen>.hud-left .cmd-end span{font-size:17px;color:#e8c7a4}
+.main-screen>.hud-left .hl-caption{font-size:17px}
+.main-screen>.hud-left .hl-caption b{font-size:25px}
+
+.main-screen>.hud-prompt{width:398px;bottom:72px}
+.main-screen>.hud-prompt .hp-bubble{background:linear-gradient(180deg,#5b3d1c 0%,#3a250f 55%,#241608 100%);border:1px solid #d8b36a;box-shadow:0 10px 32px rgba(0,0,0,.55),0 0 24px rgba(216,179,106,.32),inset 0 1px 0 rgba(255,235,190,.18)}
+.main-screen>.hud-prompt .hp-bubble::before{background:#3a250f;border-left-color:#d8b36a;border-bottom-color:#d8b36a}
+.main-screen>.hud-prompt .hp-name{font-size:24px;color:#ffe3ad}
+.main-screen>.hud-prompt .hp-name span{font-size:16px;color:#e0b96f}
+.main-screen>.hud-prompt .hp-bubble p{font-size:23px;line-height:1.5;color:#fff3d8}
+.main-screen>.hud-prompt .hp-meta{font-size:16px;color:#d4b57c;border-top-color:rgba(255,225,170,.22)}
+
+/* 隱藏多餘說明 */
+.setup-hint{display:none!important}
+.set-tip{display:none!important}
+@media (max-width: 900px), (max-height: 560px) {
+  .main-screen>.hud-left{width:auto;padding:0;background:transparent;border:0;box-shadow:none}
+  .main-screen>.hud-left .hl-head,.main-screen>.hud-left .hl-lock,.main-screen>.hud-left .hl-caption{display:none}
+  .main-screen>.hud-left .cmd-cat{min-height:0;padding:6px 7px;border-left-width:1px}
+  .main-screen>.hud-left .cc-icon{width:28px;height:28px;font-size:20px}
+  .main-screen>.hud-left .cc-body{display:none}
+  .main-screen>.hud-prompt{display:none}
+}

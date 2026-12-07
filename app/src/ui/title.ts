@@ -32,7 +32,6 @@ export function createTitleScreen(app: UiApp): ScreenView {
 
       <div class="title-topbar">
         <span class="title-top-left serif">三國志列傳 <em>HD-2D 重製</em></span>
-        <span class="title-top-right">MEGA DRIVE 1991 · 同人重製</span>
       </div>
 
       <div class="title-main">
@@ -57,8 +56,6 @@ export function createTitleScreen(app: UiApp): ScreenView {
 
       <div class="title-foot">
         <div class="title-foot-line"></div>
-        <p>原作：SEGA MEGA DRIVE《三國志列傳 亂世群英》1991 年 · 本作為非商業同人 HD-2D 重製，僅供個人學習與研究使用</p>
-        <p class="title-ver">v0.1.0 · 純前端 TypeScript + DOM · 無網路字型</p>
       </div>
     `;
     menuEls = Array.from(el.querySelectorAll<HTMLButtonElement>('.title-menu-btn'));

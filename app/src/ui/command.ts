@@ -245,8 +245,8 @@ const body = `
               <div><dt>可派武將</dt><dd>${INTEL_CMDS.includes(draft.commandId) ? '情報不消耗行動' : available + ' 名'}</dd></div>
               <div><dt>本月已行動</dt><dd>${s.spentOfficers.length} 名</dd></div>
             </dl>
-            <div class="cfd-hint">點擊左側命令即進入下一步；情報命令不消耗武將行動。</div>` :
-            '<div class="cfd-empty serif">請選擇要下達的命令。</div>'}
+` :
+            ''}
         </div>
       </div>`;
   }
@@ -293,7 +293,7 @@ const body = `
         const rel = relevantStat(cmd, o);
         return `<button class="cf-officer ${draft.officerId === o.id ? 'active' : ''}" data-officer="${o.id}" type="button">
           ${portraitHtml(app, o.name, 46)}
-          <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>${esc(officerData(app, o.id)?.kana || '')} · Lv${o.level}</small></div>
+          <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level}</small></div>
           <div class="cfo-stats">
             <span>體力 <b>${Math.round(o.stamina)}/${o.maxStamina}</b></span>
             <span>${rel.label} <b>${rel.value}</b></span>
@@ -302,7 +302,7 @@ const body = `
           <div class="cfo-bar"><i style="width:${clamp(o.stamina / Math.max(1, o.maxStamina) * 100, 0, 100)}%"></i></div>
         </button>`;
       }).join('')}</div>` : `<div class="cf-empty-block serif">此城已無可執行命令的武將。<p>所有武將本月皆已行動，或請使用情報命令。</p></div>`}
-      <div class="cf-foot-note">本城武將共 ${all.length} 名，已行動 ${s.spentOfficers.filter((id: number) => all.some(o => o.id === id)).length} 名。</div>`;
+`;
   }
 
   function relevantStat(cmd: string, o: any): { label: string; value: number } {
@@ -428,7 +428,7 @@ const body = `
   }
 
   function hintText(step: Step, s: any): string {
-    if (step.kind === 'command') return '選擇命令後繼續';
+    if (step.kind === 'command') return '';
     if (step.kind === 'option') return '請選擇一項';
     if (step.kind === 'officer') return draft.officerId ? '已選擇武將' : '請選擇執行武將';
     if (step.kind === 'target') return (draft.targetCity || draft.targetOfficer) ? '已選擇目標' : '請選擇目標';
@@ -530,7 +530,7 @@ const body = `
 
   function renderCommandDetailOnly(): string {
     const sp = specs.find(x => x.id === draft.commandId);
-    if (!sp) return '<div class="cf-cmd-detail"><div class="cfd-empty serif">請選擇要下達的命令。</div></div>';
+    if (!sp) return '<div class="cf-cmd-detail"></div>';
     return `<div class="cf-cmd-detail">
       <div class="cfd-head"><h3 class="serif">${esc(sp.name)}</h3><span class="cfd-cost">${esc(sp.costLabel || '')}</span></div>
       <p class="cfd-desc">${esc(sp.description)}</p>

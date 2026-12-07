@@ -4,9 +4,11 @@ import { Store } from './store';
 import { mountUi } from './ui';
 import { createWorldRenderer } from './render';
 import * as engine from './engine';
+import { initI18n, applyI18n, getLocale, setLocale } from './i18n';
 import { initAudio, setTheme, audio, playSfx } from './audio';
 
 async function boot(): Promise<void> {
+  initI18n();
   const bootScreen = document.getElementById('boot-screen');
   const bar = bootScreen?.querySelector('.boot-bar i') as HTMLElement | null;
   const tip = document.getElementById('boot-tip');
@@ -19,7 +21,7 @@ async function boot(): Promise<void> {
     const store = new Store(GAME_DATA, assets);
     const canvas = document.getElementById('world-canvas') as HTMLCanvasElement;
     const renderer = createWorldRenderer(canvas, store);
-    (window as any).__ROTK = { store, renderer, GAME_DATA, audio, engine };
+    (window as any).__ROTK = { store, renderer, GAME_DATA, audio, engine, locale: getLocale(), setLocale };
     const kickoff = () => {
       initAudio();
       setTheme(store.screen === 'title' ? 'title' : store.screen === 'scenario' ? 'select' : 'map');
@@ -44,6 +46,8 @@ async function boot(): Promise<void> {
     window.addEventListener('pointerdown', kickoff, { once: true });
     window.addEventListener('keydown', kickoff, { once: true });
     mountUi(store, renderer);
+    applyI18n();
+    store.on('screen', () => setTimeout(applyI18n, 0));
     bootScreen?.classList.add('hide');
   } catch (err) {
     console.error(err);

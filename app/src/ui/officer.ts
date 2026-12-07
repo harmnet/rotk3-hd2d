@@ -62,7 +62,7 @@ export function createOfficerScreen(app: UiApp): ScreenView {
           </div>
           <div class="of-identity">
             <h1 class="serif">${esc(o.name)}</h1>
-            <span class="of-kana">${esc(od?.kana || '')}</span>
+            
             <div class="of-affil">
               ${flagHtml(app, o.faction)}<em style="color:${color}">${esc(o.faction ? o.faction + '軍' : '在野')}</em>
               ${city ? `<i>·</i><span>${esc(city.name)}</span>` : ''}
@@ -112,7 +112,7 @@ export function createOfficerScreen(app: UiApp): ScreenView {
 
           <div class="of-section-head"><h3 class="serif">列 傳</h3><span>本劇本紀錄</span><div class="of-sec-line"></div></div>
           <div class="of-bio serif">
-            <p>${esc(od?.kana || o.name)}。${faction ? `效力於${esc(faction.name)}軍${city ? `，現駐${esc(city.name)}` : ''}。` : '目前為在野之身，等待明主。'}</p>
+            <p>${faction ? `效力於${esc(faction.name)}軍${city ? `，現駐${esc(city.name)}` : ''}。` : '在野之身，等待明主。'}</p>
             <p>${scenarioInfo && (scenarioInfo as any).kind === 'lord' ? '本劇本中為一方君主，胸懷天下。' : scenarioInfo && (scenarioInfo as any).kind === 'wild' ? '本劇本中蟄伏於野，可經「人材」探索登用。' : '追隨主君征戰，靜待建功立業之機。'}</p>
             <div class="of-bio-tags">
               <span>登場劇本 ${s.scenarioId}</span>

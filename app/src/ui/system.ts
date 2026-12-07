@@ -112,18 +112,30 @@ export function openSettingsPanel(app: UiApp): void {
     handle.setBody(`
       <div class="settings-list">
         ${(() => { const st = app.store.state; if (!st) return ''; const ai = (st.flags as any).aiConfig; const custom = !!(st.flags as any).customDifficulty; const label = custom ? '自訂' : difficultyLabel(st.difficulty); return `<div class="set-row"><div class="set-info"><b>目前難度</b><span>${label}${ai ? ' · ' + aiSummary(ai) : ' · 預設參數'}</span></div><span class="set-value-badge">${label}</span></div>`; })()}
-        <div class="set-row"><div class="set-info"><b>音效</b><span>目前為佔位，待音訊模組接入</span></div>
-          ${seg('sound', String(s.sound), [{ v: 'true', l: '開' }, { v: 'false', l: '關' }])}</div>
+        <div class="set-row"><div class="set-info"><b>語言</b><span>簡繁介面</span></div>
+          <div class="seg-v2 set-lang">
+            <button class="segv ${(window as any).__ROTK?.locale !== 'zh-Hant' ? 'active' : ''}" data-locale="zh-Hans" type="button"><b>简体中文</b></button>
+            <button class="segv ${(window as any).__ROTK?.locale === 'zh-Hant' ? 'active' : ''}" data-locale="zh-Hant" type="button"><b>繁體中文</b></button>
+            <button class="segv" disabled type="button" title="翻譯準備中"><b>English</b></button>
+            <button class="segv" disabled type="button" title="翻譯準備中"><b>日本語</b></button>
+            <button class="segv" disabled type="button" title="翻譯準備中"><b>한국어</b></button>
+          </div></div>
         <div class="set-row"><div class="set-info"><b>動畫速度</b><span>面板展開、消息、演出速度</span></div>
           ${seg('animSpeed', s.animSpeed, [{ v: 'slow', l: '慢' }, { v: 'normal', l: '普通' }, { v: 'fast', l: '快' }])}</div>
         <div class="set-row"><div class="set-info"><b>字號縮放</b><span>整體字級與面板密度</span></div>
           ${seg('fontScale', String(s.fontScale), [{ v: '0.92', l: '小' }, { v: '1', l: '標準' }, { v: '1.08', l: '大' }])}</div>
         <div class="set-row"><div class="set-info"><b>地圖城池標記</b><span>在地圖上顯示可點擊的城池圖釘</span></div>
           ${seg('mapPins', String(s.mapPins), [{ v: 'true', l: '顯示' }, { v: 'false', l: '隱藏' }])}</div>
-        <div class="set-row"><div class="set-info"><b>原版相容模式</b><span>保留原版特殊機制（尚未實作，佔位）</span></div>
-          ${seg('originalCompat', String(s.originalCompat), [{ v: 'true', l: '開' }, { v: 'false', l: '關' }])}</div>
       </div>
-      <p class="set-tip">字體使用系統襯線／黑體字棧，不依賴網路字型。</p>`);
+`);
+    handle.body.querySelectorAll<HTMLButtonElement>('button[data-locale]').forEach(b => {
+      b.addEventListener('click', () => {
+        const loc = b.dataset.locale as any;
+        const R = (window as any).__ROTK;
+        if (R?.setLocale && R.locale !== loc) { R.setLocale(loc); return; }
+        app.store.toast(loc === 'zh-Hans' ? '已使用簡體中文' : '已使用繁體中文');
+      });
+    });
     handle.body.querySelectorAll<HTMLButtonElement>('button[data-set]').forEach(b => {
       b.addEventListener('click', () => {
         const key = b.dataset.set!;
@@ -322,7 +334,7 @@ export function openOfficerRoster(app: UiApp, opts: { scope?: 'all' | 'own' | 'c
             ${portraitHtml(app, o.name, 44)}
             <span class="rc-main">
               <b class="serif">${esc(o.name)}</b>
-              <small>${esc(od?.kana || '')} · Lv${o.level}</small>
+              <small>Lv${o.level}</small>
               <small class="rc-loc">${o.faction ? esc(o.faction + '軍') : '在野'}${city ? ' · ' + esc(city.name) : ''}</small>
             </span>
             <span class="rc-stats">

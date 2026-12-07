@@ -2680,18 +2680,33 @@
         const label = custom ? "\u81EA\u8A02" : difficultyLabel(st.difficulty);
         return `<div class="set-row"><div class="set-info"><b>\u76EE\u524D\u96E3\u5EA6</b><span>${label}${ai ? " \xB7 " + aiSummary(ai) : " \xB7 \u9810\u8A2D\u53C3\u6578"}</span></div><span class="set-value-badge">${label}</span></div>`;
       })()}
-        <div class="set-row"><div class="set-info"><b>\u97F3\u6548</b><span>\u76EE\u524D\u70BA\u4F54\u4F4D\uFF0C\u5F85\u97F3\u8A0A\u6A21\u7D44\u63A5\u5165</span></div>
-          ${seg("sound", String(s.sound), [{ v: "true", l: "\u958B" }, { v: "false", l: "\u95DC" }])}</div>
+        <div class="set-row"><div class="set-info"><b>\u8A9E\u8A00</b><span>\u7C21\u7E41\u4ECB\u9762</span></div>
+          <div class="seg-v2 set-lang">
+            <button class="segv ${window.__ROTK?.locale !== "zh-Hant" ? "active" : ""}" data-locale="zh-Hans" type="button"><b>\u7B80\u4F53\u4E2D\u6587</b></button>
+            <button class="segv ${window.__ROTK?.locale === "zh-Hant" ? "active" : ""}" data-locale="zh-Hant" type="button"><b>\u7E41\u9AD4\u4E2D\u6587</b></button>
+            <button class="segv" disabled type="button" title="\u7FFB\u8B6F\u6E96\u5099\u4E2D"><b>English</b></button>
+            <button class="segv" disabled type="button" title="\u7FFB\u8B6F\u6E96\u5099\u4E2D"><b>\u65E5\u672C\u8A9E</b></button>
+            <button class="segv" disabled type="button" title="\u7FFB\u8B6F\u6E96\u5099\u4E2D"><b>\uD55C\uAD6D\uC5B4</b></button>
+          </div></div>
         <div class="set-row"><div class="set-info"><b>\u52D5\u756B\u901F\u5EA6</b><span>\u9762\u677F\u5C55\u958B\u3001\u6D88\u606F\u3001\u6F14\u51FA\u901F\u5EA6</span></div>
           ${seg("animSpeed", s.animSpeed, [{ v: "slow", l: "\u6162" }, { v: "normal", l: "\u666E\u901A" }, { v: "fast", l: "\u5FEB" }])}</div>
         <div class="set-row"><div class="set-info"><b>\u5B57\u865F\u7E2E\u653E</b><span>\u6574\u9AD4\u5B57\u7D1A\u8207\u9762\u677F\u5BC6\u5EA6</span></div>
           ${seg("fontScale", String(s.fontScale), [{ v: "0.92", l: "\u5C0F" }, { v: "1", l: "\u6A19\u6E96" }, { v: "1.08", l: "\u5927" }])}</div>
         <div class="set-row"><div class="set-info"><b>\u5730\u5716\u57CE\u6C60\u6A19\u8A18</b><span>\u5728\u5730\u5716\u4E0A\u986F\u793A\u53EF\u9EDE\u64CA\u7684\u57CE\u6C60\u5716\u91D8</span></div>
           ${seg("mapPins", String(s.mapPins), [{ v: "true", l: "\u986F\u793A" }, { v: "false", l: "\u96B1\u85CF" }])}</div>
-        <div class="set-row"><div class="set-info"><b>\u539F\u7248\u76F8\u5BB9\u6A21\u5F0F</b><span>\u4FDD\u7559\u539F\u7248\u7279\u6B8A\u6A5F\u5236\uFF08\u5C1A\u672A\u5BE6\u4F5C\uFF0C\u4F54\u4F4D\uFF09</span></div>
-          ${seg("originalCompat", String(s.originalCompat), [{ v: "true", l: "\u958B" }, { v: "false", l: "\u95DC" }])}</div>
       </div>
-      <p class="set-tip">\u5B57\u9AD4\u4F7F\u7528\u7CFB\u7D71\u896F\u7DDA\uFF0F\u9ED1\u9AD4\u5B57\u68E7\uFF0C\u4E0D\u4F9D\u8CF4\u7DB2\u8DEF\u5B57\u578B\u3002</p>`);
+`);
+      handle.body.querySelectorAll("button[data-locale]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const loc = b.dataset.locale;
+          const R = window.__ROTK;
+          if (R?.setLocale && R.locale !== loc) {
+            R.setLocale(loc);
+            return;
+          }
+          app.store.toast(loc === "zh-Hans" ? "\u5DF2\u4F7F\u7528\u7C21\u9AD4\u4E2D\u6587" : "\u5DF2\u4F7F\u7528\u7E41\u9AD4\u4E2D\u6587");
+        });
+      });
       handle.body.querySelectorAll("button[data-set]").forEach((b) => {
         b.addEventListener("click", () => {
           const key = b.dataset.set;
@@ -2904,7 +2919,7 @@
             ${portraitHtml(app, o.name, 44)}
             <span class="rc-main">
               <b class="serif">${esc(o.name)}</b>
-              <small>${esc(od?.kana || "")} \xB7 Lv${o.level}</small>
+              <small>Lv${o.level}</small>
               <small class="rc-loc">${o.faction ? esc(o.faction + "\u8ECD") : "\u5728\u91CE"}${city ? " \xB7 " + esc(city.name) : ""}</small>
             </span>
             <span class="rc-stats">
@@ -3071,7 +3086,6 @@
 
       <div class="title-topbar">
         <span class="title-top-left serif">\u4E09\u570B\u5FD7\u5217\u50B3 <em>HD-2D \u91CD\u88FD</em></span>
-        <span class="title-top-right">MEGA DRIVE 1991 \xB7 \u540C\u4EBA\u91CD\u88FD</span>
       </div>
 
       <div class="title-main">
@@ -3096,8 +3110,6 @@
 
       <div class="title-foot">
         <div class="title-foot-line"></div>
-        <p>\u539F\u4F5C\uFF1ASEGA MEGA DRIVE\u300A\u4E09\u570B\u5FD7\u5217\u50B3 \u4E82\u4E16\u7FA4\u82F1\u300B1991 \u5E74 \xB7 \u672C\u4F5C\u70BA\u975E\u5546\u696D\u540C\u4EBA HD-2D \u91CD\u88FD\uFF0C\u50C5\u4F9B\u500B\u4EBA\u5B78\u7FD2\u8207\u7814\u7A76\u4F7F\u7528</p>
-        <p class="title-ver">v0.1.0 \xB7 \u7D14\u524D\u7AEF TypeScript + DOM \xB7 \u7121\u7DB2\u8DEF\u5B57\u578B</p>
       </div>
     `;
       menuEls = Array.from(el2.querySelectorAll(".title-menu-btn"));
@@ -3458,8 +3470,8 @@
       };
       state.cities[c.id] = city;
     }
-    const officerData6 = /* @__PURE__ */ new Map();
-    data.officers.forEach((o) => officerData6.set(o.id, o));
+    const officerData8 = /* @__PURE__ */ new Map();
+    data.officers.forEach((o) => officerData8.set(o.id, o));
     for (const o of data.officers) {
       const s = o.scenarios[String(sc.id)];
       const level = officerLevel(o);
@@ -6646,7 +6658,7 @@
               <div><dt>\u53EF\u6D3E\u6B66\u5C07</dt><dd>${INTEL_CMDS.includes(draft.commandId) ? "\u60C5\u5831\u4E0D\u6D88\u8017\u884C\u52D5" : available + " \u540D"}</dd></div>
               <div><dt>\u672C\u6708\u5DF2\u884C\u52D5</dt><dd>${s.spentOfficers.length} \u540D</dd></div>
             </dl>
-            <div class="cfd-hint">\u9EDE\u64CA\u5DE6\u5074\u547D\u4EE4\u5373\u9032\u5165\u4E0B\u4E00\u6B65\uFF1B\u60C5\u5831\u547D\u4EE4\u4E0D\u6D88\u8017\u6B66\u5C07\u884C\u52D5\u3002</div>` : '<div class="cfd-empty serif">\u8ACB\u9078\u64C7\u8981\u4E0B\u9054\u7684\u547D\u4EE4\u3002</div>'}
+` : ""}
         </div>
       </div>`;
     }
@@ -6706,7 +6718,7 @@
         const rel = relevantStat(cmd, o);
         return `<button class="cf-officer ${draft.officerId === o.id ? "active" : ""}" data-officer="${o.id}" type="button">
           ${portraitHtml(app, o.name, 46)}
-          <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>${esc(officerData(app, o.id)?.kana || "")} \xB7 Lv${o.level}</small></div>
+          <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level}</small></div>
           <div class="cfo-stats">
             <span>\u9AD4\u529B <b>${Math.round(o.stamina)}/${o.maxStamina}</b></span>
             <span>${rel.label} <b>${rel.value}</b></span>
@@ -6715,7 +6727,7 @@
           <div class="cfo-bar"><i style="width:${clamp(o.stamina / Math.max(1, o.maxStamina) * 100, 0, 100)}%"></i></div>
         </button>`;
       }).join("")}</div>` : `<div class="cf-empty-block serif">\u6B64\u57CE\u5DF2\u7121\u53EF\u57F7\u884C\u547D\u4EE4\u7684\u6B66\u5C07\u3002<p>\u6240\u6709\u6B66\u5C07\u672C\u6708\u7686\u5DF2\u884C\u52D5\uFF0C\u6216\u8ACB\u4F7F\u7528\u60C5\u5831\u547D\u4EE4\u3002</p></div>`}
-      <div class="cf-foot-note">\u672C\u57CE\u6B66\u5C07\u5171 ${all.length} \u540D\uFF0C\u5DF2\u884C\u52D5 ${s.spentOfficers.filter((id) => all.some((o) => o.id === id)).length} \u540D\u3002</div>`;
+`;
     }
     function relevantStat(cmd, o) {
       if (["develop", "welfare", "educate", "talent", "scheme", "alliance", "intel", "defend"].includes(cmd)) return { label: "\u77E5\u529B", value: o.stats.intellect };
@@ -6844,7 +6856,7 @@
       return "";
     }
     function hintText(step, s) {
-      if (step.kind === "command") return "\u9078\u64C7\u547D\u4EE4\u5F8C\u7E7C\u7E8C";
+      if (step.kind === "command") return "";
       if (step.kind === "option") return "\u8ACB\u9078\u64C7\u4E00\u9805";
       if (step.kind === "officer") return draft.officerId ? "\u5DF2\u9078\u64C7\u6B66\u5C07" : "\u8ACB\u9078\u64C7\u57F7\u884C\u6B66\u5C07";
       if (step.kind === "target") return draft.targetCity || draft.targetOfficer ? "\u5DF2\u9078\u64C7\u76EE\u6A19" : "\u8ACB\u9078\u64C7\u76EE\u6A19";
@@ -6962,7 +6974,7 @@
     }
     function renderCommandDetailOnly() {
       const sp = specs.find((x) => x.id === draft.commandId);
-      if (!sp) return '<div class="cf-cmd-detail"><div class="cfd-empty serif">\u8ACB\u9078\u64C7\u8981\u4E0B\u9054\u7684\u547D\u4EE4\u3002</div></div>';
+      if (!sp) return '<div class="cf-cmd-detail"></div>';
       return `<div class="cf-cmd-detail">
       <div class="cfd-head"><h3 class="serif">${esc(sp.name)}</h3><span class="cfd-cost">${esc(sp.costLabel || "")}</span></div>
       <p class="cfd-desc">${esc(sp.description)}</p>
@@ -7767,7 +7779,7 @@
       ${officers.length ? officers.map((o) => `
         <button class="cv2-officer" data-officer="${o.id}" type="button">
           ${portraitHtml(app, o.name, 64)}
-          <div class="cv2-o-main"><b class="serif">${esc(o.name)}</b><small>${esc(officerData(app, o.id)?.kana || "")} \xB7 Lv${o.level} \xB7 ${esc(office2(o))}</small>
+          <div class="cv2-o-main"><b class="serif">${esc(o.name)}</b><small>Lv${o.level} \xB7 ${esc(office2(o))}</small>
             <div class="cv2-o-abilities">
               <span>\u6B66 <b>${o.stats.might}</b></span><span>\u77E5 <b>${o.stats.intellect}</b></span><span>\u5FB3 <b>${o.stats.virtue}</b></span><span>\u5FE0 <b>${o.faction ? o.loyalty : "\u2014"}</b></span>
             </div>
@@ -7923,7 +7935,7 @@
           </div>
           <div class="of-identity">
             <h1 class="serif">${esc(o.name)}</h1>
-            <span class="of-kana">${esc(od?.kana || "")}</span>
+            
             <div class="of-affil">
               ${flagHtml(app, o.faction)}<em style="color:${color}">${esc(o.faction ? o.faction + "\u8ECD" : "\u5728\u91CE")}</em>
               ${city ? `<i>\xB7</i><span>${esc(city.name)}</span>` : ""}
@@ -7973,7 +7985,7 @@
 
           <div class="of-section-head"><h3 class="serif">\u5217 \u50B3</h3><span>\u672C\u5287\u672C\u7D00\u9304</span><div class="of-sec-line"></div></div>
           <div class="of-bio serif">
-            <p>${esc(od?.kana || o.name)}\u3002${faction ? `\u6548\u529B\u65BC${esc(faction.name)}\u8ECD${city ? `\uFF0C\u73FE\u99D0${esc(city.name)}` : ""}\u3002` : "\u76EE\u524D\u70BA\u5728\u91CE\u4E4B\u8EAB\uFF0C\u7B49\u5F85\u660E\u4E3B\u3002"}</p>
+            <p>${faction ? `\u6548\u529B\u65BC${esc(faction.name)}\u8ECD${city ? `\uFF0C\u73FE\u99D0${esc(city.name)}` : ""}\u3002` : "\u5728\u91CE\u4E4B\u8EAB\uFF0C\u7B49\u5F85\u660E\u4E3B\u3002"}</p>
             <p>${scenarioInfo && scenarioInfo.kind === "lord" ? "\u672C\u5287\u672C\u4E2D\u70BA\u4E00\u65B9\u541B\u4E3B\uFF0C\u80F8\u61F7\u5929\u4E0B\u3002" : scenarioInfo && scenarioInfo.kind === "wild" ? "\u672C\u5287\u672C\u4E2D\u87C4\u4F0F\u65BC\u91CE\uFF0C\u53EF\u7D93\u300C\u4EBA\u6750\u300D\u63A2\u7D22\u767B\u7528\u3002" : "\u8FFD\u96A8\u4E3B\u541B\u5F81\u6230\uFF0C\u975C\u5F85\u5EFA\u529F\u7ACB\u696D\u4E4B\u6A5F\u3002"}</p>
             <div class="of-bio-tags">
               <span>\u767B\u5834\u5287\u672C ${s.scenarioId}</span>
@@ -8516,6 +8528,718 @@
         if (active && !routeMode) render();
       }
     };
+  }
+
+  // app/src/data/zh-hans.json
+  var zh_hans_default = {
+    \u4E26: "\u5E76",
+    \u4E7E: "\u5E72",
+    \u4E82: "\u4E71",
+    \u4E9E: "\u4E9A",
+    \u4F54: "\u5360",
+    \u4F75: "\u5E76",
+    \u4F86: "\u6765",
+    \u4FC2: "\u7CFB",
+    \u5009: "\u4ED3",
+    \u500B: "\u4E2A",
+    \u5074: "\u4FA7",
+    \u5075: "\u4FA6",
+    \u5091: "\u6770",
+    \u5099: "\u5907",
+    \u50B3: "\u4F20",
+    \u50B5: "\u503A",
+    \u50B7: "\u4F24",
+    \u50BE: "\u503E",
+    \u50C5: "\u4EC5",
+    \u50C9: "\u4F65",
+    \u50F9: "\u4EF7",
+    \u5100: "\u4EEA",
+    \u511F: "\u507F",
+    \u512A: "\u4F18",
+    \u5132: "\u50A8",
+    \u5147: "\u51F6",
+    \u5152: "\u513F",
+    \u5157: "\u5156",
+    \u5167: "\u5185",
+    \u5169: "\u4E24",
+    \u518A: "\u518C",
+    \u5191: "\u80C4",
+    \u51DC: "\u51DB",
+    \u51F1: "\u51EF",
+    \u5225: "\u522B",
+    \u522A: "\u5220",
+    \u5247: "\u5219",
+    \u524E: "\u5239",
+    \u525B: "\u521A",
+    \u5283: "\u5212",
+    \u5287: "\u5267",
+    \u5289: "\u5218",
+    \u528D: "\u5251",
+    \u52D5: "\u52A8",
+    \u52D9: "\u52A1",
+    \u52DD: "\u80DC",
+    \u52E2: "\u52BF",
+    \u52F3: "\u52CB",
+    \u52F8: "\u529D",
+    \u5340: "\u533A",
+    \u537B: "\u5374",
+    \u53C3: "\u53C2",
+    \u53E2: "\u4E1B",
+    \u5433: "\u5434",
+    \u5442: "\u5415",
+    \u554F: "\u95EE",
+    \u555F: "\u542F",
+    \u55AC: "\u4E54",
+    \u55AE: "\u5355",
+    \u55CE: "\u5417",
+    \u5617: "\u5C1D",
+    \u56B4: "\u4E25",
+    \u570B: "\u56FD",
+    \u570D: "\u56F4",
+    \u5712: "\u56ED",
+    \u5713: "\u5706",
+    \u5716: "\u56FE",
+    \u5718: "\u56E2",
+    \u57F7: "\u6267",
+    \u5805: "\u575A",
+    \u5831: "\u62A5",
+    \u5834: "\u573A",
+    \u584A: "\u5757",
+    \u5875: "\u5C18",
+    \u58BE: "\u57A6",
+    \u58D3: "\u538B",
+    \u58D8: "\u5792",
+    \u58EF: "\u58EE",
+    \u58FA: "\u58F6",
+    \u58FD: "\u5BFF",
+    \u5920: "\u591F",
+    \u5922: "\u68A6",
+    \u593E: "\u5939",
+    \u5950: "\u5942",
+    \u596A: "\u593A",
+    \u599D: "\u5986",
+    \u5AAF: "\u59AB",
+    \u5AFB: "\u5A34",
+    \u5B0C: "\u5A07",
+    \u5B6B: "\u5B59",
+    \u5B78: "\u5B66",
+    \u5BAE: "\u5BAB",
+    \u5BE6: "\u5B9E",
+    \u5BE7: "\u5B81",
+    \u5BE9: "\u5BA1",
+    \u5BEB: "\u5199",
+    \u5BEC: "\u5BBD",
+    \u5BF5: "\u5BA0",
+    \u5C07: "\u5C06",
+    \u5C0B: "\u5BFB",
+    \u5C0D: "\u5BF9",
+    \u5C0E: "\u5BFC",
+    \u5C5C: "\u5C49",
+    \u5C64: "\u5C42",
+    \u5C6C: "\u5C5E",
+    \u5CF6: "\u5C9B",
+    \u5DBA: "\u5CAD",
+    \u5E25: "\u5E05",
+    \u5E2B: "\u5E08",
+    \u5E33: "\u5E10",
+    \u5E36: "\u5E26",
+    \u5E40: "\u5E27",
+    \u5E58: "\u5E3B",
+    \u5E5F: "\u5E1C",
+    \u5E79: "\u5E72",
+    \u5E7E: "\u51E0",
+    \u5EAB: "\u5E93",
+    \u5EE3: "\u5E7F",
+    \u5EEC: "\u5E90",
+    \u5F35: "\u5F20",
+    \u5F37: "\u5F3A",
+    \u5F48: "\u5F39",
+    \u5F8C: "\u540E",
+    \u5F91: "\u5F84",
+    \u5F9E: "\u4ECE",
+    \u5FA9: "\u590D",
+    \u5FB5: "\u5F81",
+    \u60E1: "\u6076",
+    \u614B: "\u6001",
+    \u616E: "\u8651",
+    \u6182: "\u5FE7",
+    \u61B2: "\u5BAA",
+    \u61C9: "\u5E94",
+    \u61F7: "\u6000",
+    \u61F8: "\u60AC",
+    \u6230: "\u6218",
+    \u6232: "\u620F",
+    \u633E: "\u631F",
+    \u6372: "\u5377",
+    \u63A1: "\u91C7",
+    \u63DA: "\u626C",
+    \u63DB: "\u6362",
+    \u63EE: "\u6325",
+    \u640D: "\u635F",
+    \u6416: "\u6447",
+    \u6436: "\u62A2",
+    \u6490: "\u6491",
+    \u64A5: "\u62E8",
+    \u64AB: "\u629A",
+    \u64C1: "\u62E5",
+    \u64C7: "\u62E9",
+    \u64CA: "\u51FB",
+    \u64CB: "\u6321",
+    \u64D4: "\u62C5",
+    \u64DA: "\u636E",
+    \u64E0: "\u6324",
+    \u64EC: "\u62DF",
+    \u64F4: "\u6269",
+    \u64FE: "\u6270",
+    \u650F: "\u62E2",
+    \u652C: "\u63FD",
+    \u6557: "\u8D25",
+    \u6575: "\u654C",
+    \u6578: "\u6570",
+    \u6582: "\u655B",
+    \u65B7: "\u65AD",
+    \u65BC: "\u4E8E",
+    \u6607: "\u5347",
+    \u6642: "\u65F6",
+    \u6649: "\u664B",
+    \u6688: "\u6655",
+    \u66AB: "\u6682",
+    \u66C4: "\u6654",
+    \u66C9: "\u6653",
+    \u66F8: "\u4E66",
+    \u6703: "\u4F1A",
+    \u6771: "\u4E1C",
+    \u687F: "\u6746",
+    \u689D: "\u6761",
+    \u689F: "\u67AD",
+    \u68E7: "\u6808",
+    \u694A: "\u6768",
+    \u696D: "\u4E1A",
+    \u6975: "\u6781",
+    \u69AE: "\u8363",
+    \u69CD: "\u67AA",
+    \u6A02: "\u4E50",
+    \u6A11: "\u6881",
+    \u6A13: "\u697C",
+    \u6A19: "\u6807",
+    \u6A23: "\u6837",
+    \u6A38: "\u6734",
+    \u6A39: "\u6811",
+    \u6A4B: "\u6865",
+    \u6A5F: "\u673A",
+    \u6A62: "\u692D",
+    \u6A6B: "\u6A2A",
+    \u6A94: "\u6863",
+    \u6AA2: "\u68C0",
+    \u6B04: "\u680F",
+    \u6B0A: "\u6743",
+    \u6B16: "\u6984",
+    \u6B3D: "\u94A6",
+    \u6B78: "\u5F52",
+    \u6B98: "\u6B8B",
+    \u6BBA: "\u6740",
+    \u6BBC: "\u58F3",
+    \u6C23: "\u6C14",
+    \u6C7A: "\u51B3",
+    \u6C92: "\u6CA1",
+    \u6CC1: "\u51B5",
+    \u6D87: "\u6CFE",
+    \u6DBC: "\u51C9",
+    \u6DE8: "\u51C0",
+    \u6DF5: "\u6E0A",
+    \u6DFA: "\u6D45",
+    \u6E1B: "\u51CF",
+    \u6E2C: "\u6D4B",
+    \u6E96: "\u51C6",
+    \u6EAB: "\u6E29",
+    \u6EC5: "\u706D",
+    \u6EFE: "\u6EDA",
+    \u6EFF: "\u6EE1",
+    \u6F22: "\u6C49",
+    \u6F38: "\u6E10",
+    \u6F3F: "\u6D46",
+    \u6F64: "\u6DA6",
+    \u6F70: "\u6E83",
+    \u6FA4: "\u6CFD",
+    \u6FC3: "\u6D53",
+    \u6FD5: "\u6E7F",
+    \u6FDF: "\u6D4E",
+    \u700F: "\u6D4F",
+    \u7058: "\u6EE9",
+    \u70BA: "\u4E3A",
+    \u7121: "\u65E0",
+    \u7159: "\u70DF",
+    \u7165: "\u7115",
+    \u71D2: "\u70E7",
+    \u71DF: "\u8425",
+    \u71FC: "\u70EC",
+    \u720D: "\u70C1",
+    \u721B: "\u70C2",
+    \u722D: "\u4E89",
+    \u723A: "\u7237",
+    \u7246: "\u5899",
+    \u727D: "\u7275",
+    \u72C0: "\u72B6",
+    \u7336: "\u72B9",
+    \u7368: "\u72EC",
+    \u7372: "\u83B7",
+    \u73FE: "\u73B0",
+    \u749D: "\u{2AEFA}",
+    \u74B0: "\u73AF",
+    \u74CA: "\u743C",
+    \u74DA: "\u74D2",
+    \u7522: "\u4EA7",
+    \u7562: "\u6BD5",
+    \u756B: "\u753B",
+    \u7570: "\u5F02",
+    \u7576: "\u5F53",
+    \u7587: "\u7574",
+    \u758A: "\u53E0",
+    \u7621: "\u75AE",
+    \u767C: "\u53D1",
+    \u76BA: "\u76B1",
+    \u76DC: "\u76D7",
+    \u76E1: "\u5C3D",
+    \u76E4: "\u76D8",
+    \u773E: "\u4F17",
+    \u77EF: "\u77EB",
+    \u78BA: "\u786E",
+    \u78DA: "\u7816",
+    \u790E: "\u7840",
+    \u797F: "\u7984",
+    \u7995: "\u794E",
+    \u79A6: "\u5FA1",
+    \u79AE: "\u793C",
+    \u7A05: "\u7A0E",
+    \u7A2E: "\u79CD",
+    \u7A31: "\u79F0",
+    \u7A4D: "\u79EF",
+    \u7A69: "\u7A33",
+    \u7ABA: "\u7AA5",
+    \u7BC0: "\u8282",
+    \u7BC4: "\u8303",
+    \u7BC9: "\u7B51",
+    \u7C1E: "\u7BAA",
+    \u7C21: "\u7B80",
+    \u7C4C: "\u7B79",
+    \u7C64: "\u7B7E",
+    \u7CE7: "\u7CAE",
+    \u7D00: "\u7EAA",
+    \u7D04: "\u7EA6",
+    \u7D05: "\u7EA2",
+    \u7D0B: "\u7EB9",
+    \u7D14: "\u7EAF",
+    \u7D17: "\u7EB1",
+    \u7D18: "\u7EAE",
+    \u7D19: "\u7EB8",
+    \u7D1A: "\u7EA7",
+    \u7D30: "\u7EC6",
+    \u7D39: "\u7ECD",
+    \u7D42: "\u7EC8",
+    \u7D44: "\u7EC4",
+    \u7D50: "\u7ED3",
+    \u7D55: "\u7EDD",
+    \u7D61: "\u7EDC",
+    \u7D66: "\u7ED9",
+    \u7D71: "\u7EDF",
+    \u7D72: "\u4E1D",
+    \u7D93: "\u7ECF",
+    \u7D9C: "\u7EFC",
+    \u7DA0: "\u7EFF",
+    \u7DAD: "\u7EF4",
+    \u7DB2: "\u7F51",
+    \u7DB4: "\u7F00",
+    \u7DB8: "\u7EB6",
+    \u7DBB: "\u7EFD",
+    \u7DDA: "\u7EBF",
+    \u7DE0: "\u7F14",
+    \u7DE3: "\u7F18",
+    \u7DE8: "\u7F16",
+    \u7DE9: "\u7F13",
+    \u7DF4: "\u7EC3",
+    \u7E23: "\u53BF",
+    \u7E2B: "\u7F1D",
+    \u7E2E: "\u7F29",
+    \u7E31: "\u7EB5",
+    \u7E37: "\u7F15",
+    \u7E3D: "\u603B",
+    \u7E3E: "\u7EE9",
+    \u7E61: "\u7EE3",
+    \u7E69: "\u7EF3",
+    \u7E6A: "\u7ED8",
+    \u7E6B: "\u7CFB",
+    \u7E7C: "\u7EE7",
+    \u7E8C: "\u7EED",
+    \u7E93: "\u7F28",
+    \u7F75: "\u9A82",
+    \u7F85: "\u7F57",
+    \u7FA9: "\u4E49",
+    \u7FD2: "\u4E60",
+    \u806F: "\u8054",
+    \u8072: "\u58F0",
+    \u8077: "\u804C",
+    \u8085: "\u8083",
+    \u8108: "\u8109",
+    \u812B: "\u8131",
+    \u8166: "\u8111",
+    \u8173: "\u811A",
+    \u819A: "\u80A4",
+    \u81A0: "\u80F6",
+    \u81C9: "\u8138",
+    \u81E8: "\u4E34",
+    \u8207: "\u4E0E",
+    \u8208: "\u5174",
+    \u8209: "\u4E3E",
+    \u820A: "\u65E7",
+    \u8332: "\u5179",
+    \u834A: "\u8346",
+    \u838A: "\u5E84",
+    \u83EF: "\u534E",
+    \u842C: "\u4E07",
+    \u8449: "\u53F6",
+    \u84CB: "\u76D6",
+    \u8523: "\u848B",
+    \u858A: "\u84DF",
+    \u85CD: "\u84DD",
+    \u85DD: "\u827A",
+    \u8607: "\u82CF",
+    \u862D: "\u5170",
+    \u8655: "\u5904",
+    \u865B: "\u865A",
+    \u865C: "\u864F",
+    \u865F: "\u53F7",
+    \u866F: "\u866C",
+    \u87A2: "\u8424",
+    \u87C4: "\u86F0",
+    \u87EC: "\u8749",
+    \u883B: "\u86EE",
+    \u8853: "\u672F",
+    \u885B: "\u536B",
+    \u885D: "\u51B2",
+    \u88DC: "\u8865",
+    \u88DD: "\u88C5",
+    \u88FD: "\u5236",
+    \u8907: "\u590D",
+    \u896F: "\u886C",
+    \u8972: "\u88AD",
+    \u898B: "\u89C1",
+    \u898F: "\u89C4",
+    \u8996: "\u89C6",
+    \u89AA: "\u4EB2",
+    \u89BA: "\u89C9",
+    \u89BD: "\u89C8",
+    \u89C0: "\u89C2",
+    \u89F8: "\u89E6",
+    \u8A02: "\u8BA2",
+    \u8A08: "\u8BA1",
+    \u8A0A: "\u8BAF",
+    \u8A0E: "\u8BA8",
+    \u8A13: "\u8BAD",
+    \u8A18: "\u8BB0",
+    \u8A2D: "\u8BBE",
+    \u8A31: "\u8BB8",
+    \u8A3B: "\u6CE8",
+    \u8A55: "\u8BC4",
+    \u8A61: "\u8BE9",
+    \u8A62: "\u8BE2",
+    \u8A66: "\u8BD5",
+    \u8A72: "\u8BE5",
+    \u8A73: "\u8BE6",
+    \u8A8C: "\u5FD7",
+    \u8A8D: "\u8BA4",
+    \u8A98: "\u8BF1",
+    \u8A9E: "\u8BED",
+    \u8AA0: "\u8BDA",
+    \u8AA4: "\u8BEF",
+    \u8AAA: "\u8BF4",
+    \u8AAC: "\u8BF4",
+    \u8AB0: "\u8C01",
+    \u8ABF: "\u8C03",
+    \u8ACB: "\u8BF7",
+    \u8AEB: "\u8C0F",
+    \u8AF6: "\u8C0C",
+    \u8AF8: "\u8BF8",
+    \u8B00: "\u8C0B",
+    \u8B16: "\u8C21",
+    \u8B19: "\u8C26",
+    \u8B39: "\u8C28",
+    \u8B49: "\u8BC1",
+    \u8B58: "\u8BC6",
+    \u8B5A: "\u8C2D",
+    \u8B6F: "\u8BD1",
+    \u8B70: "\u8BAE",
+    \u8B77: "\u62A4",
+    \u8B80: "\u8BFB",
+    \u8B8A: "\u53D8",
+    \u8B92: "\u8C17",
+    \u8B93: "\u8BA9",
+    \u8C4E: "\u7AD6",
+    \u8C50: "\u4E30",
+    \u8CA0: "\u8D1F",
+    \u8CA2: "\u8D21",
+    \u8CAA: "\u8D2A",
+    \u8CB4: "\u8D35",
+    \u8CB7: "\u4E70",
+    \u8CB8: "\u8D37",
+    \u8CBB: "\u8D39",
+    \u8CBC: "\u8D34",
+    \u8CC0: "\u8D3A",
+    \u8CC1: "\u8D32",
+    \u8CC4: "\u8D3F",
+    \u8CC7: "\u8D44",
+    \u8CC8: "\u8D3E",
+    \u8CCA: "\u8D3C",
+    \u8CD1: "\u8D48",
+    \u8CE2: "\u8D24",
+    \u8CEA: "\u8D28",
+    \u8CF4: "\u8D56",
+    \u8CFC: "\u8D2D",
+    \u8D08: "\u8D60",
+    \u8D0A: "\u8D5E",
+    \u8D99: "\u8D75",
+    \u8DE1: "\u8FF9",
+    \u8E64: "\u8E2A",
+    \u8EC0: "\u8EAF",
+    \u8ECA: "\u8F66",
+    \u8ECD: "\u519B",
+    \u8EDF: "\u8F6F",
+    \u8EEB: "\u8F78",
+    \u8EF8: "\u8F74",
+    \u8F03: "\u8F83",
+    \u8F09: "\u8F7D",
+    \u8F14: "\u8F85",
+    \u8F15: "\u8F7B",
+    \u8F29: "\u8F88",
+    \u8F2A: "\u8F6E",
+    \u8F2F: "\u8F91",
+    \u8F38: "\u8F93",
+    \u8F49: "\u8F6C",
+    \u8FAD: "\u8F9E",
+    \u8FAF: "\u8FA9",
+    \u8FB2: "\u519C",
+    \u9019: "\u8FD9",
+    \u9023: "\u8FDE",
+    \u9031: "\u5468",
+    \u9032: "\u8FDB",
+    \u904A: "\u6E38",
+    \u904B: "\u8FD0",
+    \u904E: "\u8FC7",
+    \u9054: "\u8FBE",
+    \u905C: "\u900A",
+    \u9060: "\u8FDC",
+    \u9069: "\u9002",
+    \u9077: "\u8FC1",
+    \u9078: "\u9009",
+    \u907A: "\u9057",
+    \u907C: "\u8FBD",
+    \u9081: "\u8FC8",
+    \u9084: "\u8FD8",
+    \u908A: "\u8FB9",
+    \u908F: "\u903B",
+    \u9112: "\u90B9",
+    \u9127: "\u9093",
+    \u9130: "\u90BB",
+    \u919C: "\u4E11",
+    \u91D8: "\u9489",
+    \u91DD: "\u9488",
+    \u91F5: "\u9497",
+    \u9215: "\u94AE",
+    \u9257: "\u94B3",
+    \u9280: "\u94F6",
+    \u9285: "\u94DC",
+    \u92B3: "\u9510",
+    \u92D2: "\u950B",
+    \u92EA: "\u94FA",
+    \u9304: "\u5F55",
+    \u9322: "\u94B1",
+    \u9326: "\u9526",
+    \u9328: "\u951A",
+    \u932F: "\u9519",
+    \u9375: "\u952E",
+    \u937E: "\u949F",
+    \u9396: "\u9501",
+    \u939A: "\u9524",
+    \u93A7: "\u94E0",
+    \u93E1: "\u955C",
+    \u9418: "\u949F",
+    \u9419: "\u956B",
+    \u9435: "\u94C1",
+    \u9577: "\u957F",
+    \u9580: "\u95E8",
+    \u9583: "\u95EA",
+    \u9589: "\u95ED",
+    \u958B: "\u5F00",
+    \u9593: "\u95F4",
+    \u95A5: "\u9600",
+    \u95BB: "\u960E",
+    \u95CA: "\u9614",
+    \u95DC: "\u5173",
+    \u95DE: "\u961A",
+    \u9663: "\u9635",
+    \u9670: "\u9634",
+    \u9673: "\u9648",
+    \u9678: "\u9646",
+    \u967D: "\u9633",
+    \u968A: "\u961F",
+    \u969B: "\u9645",
+    \u96A8: "\u968F",
+    \u96AA: "\u9669",
+    \u96B1: "\u9690",
+    \u96B4: "\u9647",
+    \u96B8: "\u96B6",
+    \u96D6: "\u867D",
+    \u96D9: "\u53CC",
+    \u96DC: "\u6742",
+    \u96E2: "\u79BB",
+    \u96E3: "\u96BE",
+    \u96F2: "\u4E91",
+    \u96FB: "\u7535",
+    \u9727: "\u96FE",
+    \u9748: "\u7075",
+    \u975C: "\u9759",
+    \u9766: "\u817C",
+    \u97C1: "\u7F30",
+    \u97CB: "\u97E6",
+    \u97D3: "\u97E9",
+    \u97D9: "\u97EA",
+    \u97FF: "\u54CD",
+    \u9801: "\u9875",
+    \u9802: "\u9876",
+    \u9805: "\u9879",
+    \u9806: "\u987A",
+    \u9808: "\u987B",
+    \u980C: "\u9882",
+    \u9810: "\u9884",
+    \u9818: "\u9886",
+    \u982D: "\u5934",
+    \u9838: "\u9888",
+    \u9846: "\u9897",
+    \u984C: "\u9898",
+    \u984D: "\u989D",
+    \u984F: "\u989C",
+    \u9858: "\u613F",
+    \u985E: "\u7C7B",
+    \u9867: "\u987E",
+    \u986F: "\u663E",
+    \u9874: "\u98A7",
+    \u98A8: "\u98CE",
+    \u98AF: "\u98D2",
+    \u98C4: "\u98D8",
+    \u98DB: "\u98DE",
+    \u98FD: "\u9971",
+    \u990A: "\u517B",
+    \u9918: "\u4F59",
+    \u99AC: "\u9A6C",
+    \u99B4: "\u9A6F",
+    \u99D0: "\u9A7B",
+    \u99D5: "\u9A7E",
+    \u99F1: "\u9A86",
+    \u9A0E: "\u9A91",
+    \u9A2D: "\u9A98",
+    \u9A30: "\u817E",
+    \u9A41: "\u9A9C",
+    \u9A43: "\u9AA0",
+    \u9A45: "\u9A71",
+    \u9A4D: "\u9A81",
+    \u9A55: "\u9A84",
+    \u9A57: "\u9A8C",
+    \u9AD4: "\u4F53",
+    \u9AEE: "\u53D1",
+    \u9B0D: "\u80E1",
+    \u9B1A: "\u987B",
+    \u9B22: "\u9B13",
+    \u9B25: "\u6597",
+    \u9B31: "\u90C1",
+    \u9B5A: "\u9C7C",
+    \u9B6F: "\u9C81",
+    \u9B74: "\u9C82",
+    \u9B91: "\u9C8D",
+    \u9C57: "\u9CDE",
+    \u9CF4: "\u9E23",
+    \u9CF6: "\u9E22",
+    \u9DB4: "\u9E64",
+    \u9DD9: "\u9E37",
+    \u9EB4: "\u66F2",
+    \u9EC3: "\u9EC4",
+    \u9EDE: "\u70B9",
+    \u9F4A: "\u9F50",
+    \u9F61: "\u9F84",
+    \u9F8D: "\u9F99",
+    \u9F90: "\u5E9E"
+  };
+
+  // app/src/i18n.ts
+  var KEY = "rotk3hd2d.locale";
+  var MAP = zh_hans_default;
+  function getLocale() {
+    try {
+      const q = new URLSearchParams(location.search);
+      const forced = q.get("lang");
+      if (forced === "zh-Hant" || forced === "zh-Hans") return forced;
+      const v = localStorage.getItem(KEY);
+      return v === "zh-Hant" ? "zh-Hant" : "zh-Hans";
+    } catch {
+      return "zh-Hans";
+    }
+  }
+  function setLocale(loc) {
+    try {
+      localStorage.setItem(KEY, loc);
+    } catch {
+    }
+    location.reload();
+  }
+  function toHans(text) {
+    if (!text) return text;
+    if (getLocale() !== "zh-Hans") return text;
+    let out = "";
+    for (const ch of text) out += MAP[ch] || ch;
+    return out;
+  }
+  var ATTRS = ["placeholder", "title", "aria-label", "alt"];
+  function convertNode(node) {
+    if (getLocale() !== "zh-Hans") return;
+    if (node.nodeType === Node.TEXT_NODE) {
+      const parent = node.parentElement;
+      if (parent && /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(parent.tagName)) return;
+      const src = node.nodeValue || "";
+      const dst = toHans(src);
+      if (dst !== src) node.nodeValue = dst;
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    const el2 = node;
+    for (const a of ATTRS) {
+      const v = el2.getAttribute(a);
+      if (v) {
+        const dst = toHans(v);
+        if (dst !== v) el2.setAttribute(a, dst);
+      }
+    }
+    const walker = document.createTreeWalker(el2, NodeFilter.SHOW_TEXT);
+    let t;
+    while (t = walker.nextNode()) {
+      const parent = t.parentElement;
+      if (parent && /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(parent.tagName)) continue;
+      const src = t.nodeValue || "";
+      const dst = toHans(src);
+      if (dst !== src) t.nodeValue = dst;
+    }
+  }
+  function applyI18n(root = document.body) {
+    if (getLocale() !== "zh-Hans") return;
+    convertNode(root);
+  }
+  function initI18n() {
+    if (getLocale() !== "zh-Hans") return;
+    convertNode(document.body);
+    const obs = new MutationObserver((muts) => {
+      for (const m of muts) {
+        if (m.type === "characterData") convertNode(m.target);
+        else m.addedNodes.forEach((n) => convertNode(n));
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   // app/src/render/rand.ts
@@ -12190,8 +12914,9 @@ void main() {
         if (!show) continue;
         const scale = labelScale * (c.selected ? 1.14 : 1) * (c.importance > 0.62 ? 1.04 : 1);
         ctx3.font = "600 " + Math.round(19 * scale) + 'px "Songti TC","Songti SC","Noto Serif TC",serif';
-        const tw = ctx3.measureText(c.name).width;
-        const sub = c.empty ? "\u7A7A\u57CE" : Math.round(c.troops / 100) * 100 > 0 ? "" : "";
+        const displayName = toHans(c.name);
+        const tw = ctx3.measureText(displayName).width;
+        const sub = c.empty ? toHans("\u7A7A\u57CE") : "";
         const bw = tw + 18 * scale;
         const bh = 21 * scale;
         const rect = { x0: s.x - bw / 2, y0: labelY - bh / 2, x1: s.x + bw / 2, y1: labelY + bh / 2 };
@@ -12214,7 +12939,7 @@ void main() {
           ctx3.fillRect(s.x - bw / 2 + 2 * scale, labelY + bh / 2 - 1.6 * scale, bw - 4 * scale, Math.max(1.4, 1.8 * scale));
           ctx3.restore();
         }
-        drawNamePlaque(ctx3, s.x, labelY, c.name, {
+        drawNamePlaque(ctx3, s.x, labelY, displayName, {
           scale,
           dim: c.empty,
           color: c.selected ? "rgba(255,224,158,1)" : rgba(c.accent, 0.9),
@@ -16209,6 +16934,7 @@ void main() {
 
   // app/src/main.ts
   async function boot() {
+    initI18n();
     const bootScreen = document.getElementById("boot-screen");
     const bar2 = bootScreen?.querySelector(".boot-bar i");
     const tip = document.getElementById("boot-tip");
@@ -16225,7 +16951,7 @@ void main() {
       const store = new Store(GAME_DATA, assets);
       const canvas = document.getElementById("world-canvas");
       const renderer = createWorldRenderer(canvas, store);
-      window.__ROTK = { store, renderer, GAME_DATA, audio, engine: engine_exports };
+      window.__ROTK = { store, renderer, GAME_DATA, audio, engine: engine_exports, locale: getLocale(), setLocale };
       const kickoff = () => {
         initAudio();
         setTheme(store.screen === "title" ? "title" : store.screen === "scenario" ? "select" : "map");
@@ -16251,6 +16977,8 @@ void main() {
       window.addEventListener("pointerdown", kickoff, { once: true });
       window.addEventListener("keydown", kickoff, { once: true });
       mountUi(store, renderer);
+      applyI18n();
+      store.on("screen", () => setTimeout(applyI18n, 0));
       bootScreen?.classList.add("hide");
     } catch (err) {
       console.error(err);

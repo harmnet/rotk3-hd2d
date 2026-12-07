@@ -127,7 +127,7 @@ export function createCityScreen(app: UiApp): ScreenView {
       ${officers.length ? officers.map(o => `
         <button class="cv2-officer" data-officer="${o.id}" type="button">
           ${portraitHtml(app, o.name, 64)}
-          <div class="cv2-o-main"><b class="serif">${esc(o.name)}</b><small>${esc(officerData(app, o.id)?.kana || '')} · Lv${o.level} · ${esc(office(o))}</small>
+          <div class="cv2-o-main"><b class="serif">${esc(o.name)}</b><small>Lv${o.level} · ${esc(office(o))}</small>
             <div class="cv2-o-abilities">
               <span>武 <b>${o.stats.might}</b></span><span>知 <b>${o.stats.intellect}</b></span><span>徳 <b>${o.stats.virtue}</b></span><span>忠 <b>${o.faction ? o.loyalty : '—'}</b></span>
             </div>

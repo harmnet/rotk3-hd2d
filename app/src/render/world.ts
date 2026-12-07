@@ -3,6 +3,7 @@
 // 之後走 WebGL2 後期（bloom/色調/暗角/顆粒/色差/景深），最後 Canvas2D 疊加銳利文字木牌。
 
 import type { Store } from '../store';
+import { toHans } from '../i18n';
 import type { AssetKey } from '../assets';
 import type { WorldRenderer } from './types';
 import { Camera } from './camera';
@@ -1192,8 +1193,9 @@ export class WorldRenderer implements WorldRenderer {
       if (!show) continue;
       const scale = labelScale * (c.selected ? 1.14 : 1) * (c.importance > 0.62 ? 1.04 : 1);
       ctx.font = '600 ' + Math.round(19 * scale) + 'px "Songti TC","Songti SC","Noto Serif TC",serif';
-      const tw = ctx.measureText(c.name).width;
-      const sub = c.empty ? '空城' : Math.round(c.troops / 100) * 100 > 0 ? '' : '';
+      const displayName = toHans(c.name);
+      const tw = ctx.measureText(displayName).width;
+      const sub = c.empty ? toHans('空城') : '';
       const bw = tw + 18 * scale;
       const bh = 21 * scale;
       const rect = { x0: s.x - bw / 2, y0: labelY - bh / 2, x1: s.x + bw / 2, y1: labelY + bh / 2 };
@@ -1214,7 +1216,7 @@ export class WorldRenderer implements WorldRenderer {
         ctx.fillRect(s.x - bw / 2 + 2 * scale, labelY + bh / 2 - 1.6 * scale, bw - 4 * scale, Math.max(1.4, 1.8 * scale));
         ctx.restore();
       }
-      drawNamePlaque(ctx, s.x, labelY, c.name, {
+      drawNamePlaque(ctx, s.x, labelY, displayName, {
         scale, dim: c.empty,
         color: c.selected ? 'rgba(255,224,158,1)' : rgba(c.accent, 0.9),
         sub,
