@@ -223,5 +223,6 @@ bash packaging/build_all.sh  # 產出 macOS .app 與 Android .apk
 ## 開源專案
 
 - GitHub：https://github.com/harmnet/rotk3-hd2d
+- Release v1.0.0：https://github.com/harmnet/rotk3-hd2d/releases/tag/v1.0.0（無原版 BGM 的靜音版；本機版可自備音樂重建）
 - 授權：程式碼 MIT；原作 IP 屬 SEGA，僅作非商業同人學習用途。
 - 為尊重版權，倉庫不包含原版 ROM、原版手冊與原版 BGM；缺少音樂時遊戲會自動靜音。自行供應音樂與建置方式見 [docs/OPEN-SOURCE.md](docs/OPEN-SOURCE.md)。
