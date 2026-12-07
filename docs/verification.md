@@ -1,6 +1,6 @@
 # 驗證測試報告（Verification Report）
 
-最後驗證時間：2026-12-04 22:55（Asia/Shanghai）
+最後驗證時間：2026-12-07 21:30（Asia/Shanghai）
 
 ## 0. 結論
 
@@ -57,7 +57,7 @@
 | 真實滑鼠/觸控板 | CDP Input.dispatchMouseEvent 實際點擊（非 JS click）：標題「新遊戲」→ 設定頁、「開始」→ 確認框、主畫面「進城」→ 城池 | PASS |
 | 地圖真實點擊 | 於地圖洛陽座標實際點擊 → selectedCity 3→14 | PASS |
 | 攔截根因修復 | 全螢幕 .ink-transition 被 #ui-root>* 的 pointer-events:auto 蓋過，攔截所有真實點擊；已加 #ui-root>.ink-transition{pointer-events:none!important} 修復 | PASS |
-| 字體放大 | 兩輪共 808 條 font-size 放大（8–10px → 13–16px、主要操作 14–20px），地圖城池標籤 13→19px；桌面與手機重新截圖檢查 | PASS |
+| 字體放大 | 三輪共 815 條 font-size 放大（8–10px → 14–16px、按鈕 18–24px），地圖城池標籤 13→19px；桌面與手機重新截圖檢查 | PASS |
 | 版面回歸 | 1440×900 主畫面／城池／戰鬥／設定；844×390 主畫面／城池；皆無水平溢出（scrollWidth=視窗寬） | PASS |
 | 手機 HUD | 底部列高度 50px、隱藏次要副標、城池抽屜按鈕 54px；文字放大後仍可完整點擊 | PASS |
 
@@ -97,7 +97,7 @@
 | 產物 | 大小 | 驗證 |
 | --- | --- | --- |
 | dist/mac/三國志列傳 HD-2D.app | 33 MB | codesign --verify --deep --strict 通過；實際啟動並截窗顯示標題畫面 |
-| dist/android/rotk3-hd2d.apk | 29 MB（SHA-256 7373c137…832b） | apksigner verify 通過；aapt badging 包名/標籤/minSdk 24/targetSdk 34 正確；zipalign OK；內含 334 張武將立繪與全部 BGM/兵種精靈 |
+| dist/android/rotk3-hd2d.apk | 29 MB（SHA-256 c538f5e4…c967） | apksigner verify 通過；aapt badging 包名/標籤/minSdk 24/targetSdk 34 正確；zipalign OK；內含 334 張武將立繪與全部 BGM/兵種精靈 |
 | web-dist/ | 30 MB / 413 files | 純靜態、無外部請求 |
 
 ## 5. 涵蓋截圖
