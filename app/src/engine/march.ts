@@ -1,5 +1,5 @@
 import type { GameState, ArmyState, GameEvent, ArmyPathPoint } from '../types';
-import { addLog, rand, randInt, citiesOf, troopCapacity } from './state';
+import {addLog, rand, randInt, citiesOf, troopCapacity, addOfficerToCity } from './state';
 import { createBattle, getActiveBattle, autoResolve } from './battle';
 
 export interface ArmyRequest {
@@ -143,7 +143,7 @@ function contactAt(state: GameState, army: ArmyState): GameEvent | null {
         city.faction = army.faction;
         city.troops = Math.max(300, Math.round(army.troops * 0.3));
         city.governor = army.officerIds[0];
-        for (const id of army.officerIds) { const o = state.officers[id]; if (o) { o.city = city.id; city.officers.push(id); } }
+        for (const id of army.officerIds) addOfficerToCity(state, city, id);
         army.state = 'destroyed';
         addLog(state, `${army.faction}軍進佔空城 ${city.name}`, 'good');
         return { type: 'cityCapture', text: city.name };

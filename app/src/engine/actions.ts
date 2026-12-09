@@ -1,6 +1,6 @@
 import type { GameState, ActionResult, GameEvent, OfficerState, CityState, CommandId } from '../types';
 import { COMMANDS, WEAPONS } from './rules';
-import { addLog, rand, randInt, citiesOf } from './state';
+import {addLog, rand, randInt, citiesOf, addOfficerToCity, removeOfficerFromCity } from './state';
 import { aiConfigOf } from './rules';
 
 export interface CommandRequest {
@@ -125,9 +125,8 @@ export function applyCommand(state: GameState, req: CommandRequest): ActionResul
       if (!targetCity || targetCity.faction !== faction || targetCity.id === city.id) return fail('目標城池無效');
       const troops = Math.min(city.troops, 3000);
       city.troops -= troops; targetCity.troops += troops;
-      city.officers = city.officers.filter(id => id !== officer.id);
-      targetCity.officers.push(officer.id);
-      officer.city = targetCity.id;
+      removeOfficerFromCity(city, officer.id);
+      addOfficerToCity(state, targetCity, officer.id);
       if (city.governor === officer.id) city.governor = city.officers[0] ?? null;
       if (!targetCity.governor) targetCity.governor = officer.id;
       return done(`${officer.name} 率 ${troops} 兵調往 ${targetCity.name}`);
@@ -237,7 +236,7 @@ export function applyCommand(state: GameState, req: CommandRequest): ActionResul
         const t = wilds[randInt(state, 0, wilds.length - 1)];
         const chance = clamp(0.3 + officer.stats.virtue / 250 - t.stats.virtue / 600, 0.08, 0.85);
         if (rand(state) < chance) {
-          t.faction = faction; city.officers.push(t.id); t.loyalty = 60;
+          t.faction = faction; t.loyalty = 60; addOfficerToCity(state, city, t.id);
           return done(`登用 ${t.name}`, [{ type: 'officerJoin', text: t.name }], t.id);
         }
         return attempted(`${t.name} 婉拒了招攬`, t.id);
@@ -251,8 +250,8 @@ export function applyCommand(state: GameState, req: CommandRequest): ActionResul
       const chance = clamp(0.1 + (75 - t.loyalty) / 100 + officer.stats.virtue / 500, 0.05, 0.7);
       if (rand(state) < chance) {
         t.faction = faction; t.city = city.id; t.loyalty = 55;
-        target.officers = target.officers.filter(id => id !== t.id);
-        city.officers.push(t.id);
+        removeOfficerFromCity(target, t.id);
+        addOfficerToCity(state, city, t.id);
         return done(`拉攏 ${t.name} 成功`, [{ type: 'officerJoin', text: t.name }], t.id);
       }
       return attempted(`拉攏 ${t.name} 失敗`, t.id);

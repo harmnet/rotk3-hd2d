@@ -122,6 +122,7 @@ export class WorldRenderer implements WorldRenderer {
   private modelCities: CityVis[] = [];
   private modelArmies: ArmyVis[] = [];
   private armyAnim = new Map<string, ArmyAnim>();
+  private marchFx: { pts: { x: number; y: number }[]; start: number; dur: number; color: string; accent: string; armyId: string | null; resolve: () => void; done: boolean } | null = null;
   private importanceCacheKey = '';
   private hoverCity: number | null = null;
   private pathMode = false;
@@ -449,6 +450,7 @@ export class WorldRenderer implements WorldRenderer {
     if (st?.armies) {
       for (const a of st.armies) {
         if (a.state === 'destroyed') continue;
+        if (this.marchFx && this.marchFx.armyId === a.id) continue;
         const fc = this.factionColor(a.faction);
         armies.push({
           id: a.id, faction: a.faction, color: fc.color, accent: fc.accent,
@@ -513,6 +515,9 @@ export class WorldRenderer implements WorldRenderer {
   }
 
   private updateAnimations(dt: number): void {
+    if (this.marchFx && !this.marchFx.done && this.time - this.marchFx.start >= this.marchFx.dur / 1000) {
+      this.marchFx.done = true;
+    }
     for (const a of this.modelArmies) {
       const anim = this.armyAnim.get(a.id);
       if (!anim) continue;
@@ -848,7 +853,78 @@ export class WorldRenderer implements WorldRenderer {
       if (it.kind === 'city') this.drawCitySprite(ctx, it.city!, it.sx, it.sy, sc, w, h);
       else this.drawArmySprite(ctx, it.army!, it.sx, it.sy, sc);
     }
+    this.drawMarchFx(ctx, sc, ox, oy);
     ctx.restore();
+  }
+
+  /** 行軍演出：沿路線畫虛線箭頭，並讓部隊旗幟由出發城推進到目的地。 */
+  private drawMarchFx(ctx: CanvasRenderingContext2D, sc: number, ox: number, oy: number): void {
+    const f = this.marchFx;
+    if (!f || !f.pts.length) return;
+    const p = Math.max(0, Math.min(1, (this.time - f.start) / (f.dur / 1000)));
+    const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const pts = f.pts;
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    const dist = total * eased;
+    let acc = 0;
+    let pos = { x: pts[0].x, y: pts[0].y };
+    const traveled: { x: number; y: number }[] = [{ x: pts[0].x, y: pts[0].y }];
+    for (let i = 1; i < pts.length; i++) {
+      const seg = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      if (seg <= 0) continue;
+      if (dist <= acc + seg) {
+        const k = (dist - acc) / seg;
+        pos = { x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * k, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * k };
+        traveled.push(pos);
+        break;
+      }
+      acc += seg;
+      traveled.push({ x: pts[i].x, y: pts[i].y });
+      pos = { x: pts[i].x, y: pts[i].y };
+    }
+    const linePts = traveled.map(pt => ({ x: pt.x * sc + ox, y: pt.y * sc + oy }));
+    if (linePts.length >= 2) {
+      drawFlowingPath(ctx, linePts, this.time, { color: f.accent, width: Math.max(2.4, 3.4 * sc * 0.6), dash: 10, flow: true, alpha: 0.98, dots: 7 });
+    }
+    const sx = pos.x * sc + ox, sy = pos.y * sc + oy;
+    const prev = traveled.length > 1 ? traveled[traveled.length - 2] : null;
+    if (prev) {
+      const ang = Math.atan2(pos.y - prev.y, pos.x - prev.x);
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(ang);
+      ctx.fillStyle = rgba(f.accent, 0.95);
+      ctx.beginPath();
+      ctx.moveTo(6, 0); ctx.lineTo(-14, 7); ctx.lineTo(-14, -7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    const size = 34 * Math.max(0.7, sc * 0.9);
+    ctx.save();
+    ctx.globalAlpha = 0.5;
+    ctx.drawImage(this.shadowTex, sx - size * 0.4, sy - size * 0.1, size * 0.8, size * 0.18);
+    ctx.globalAlpha = 1;
+    const bob = Math.sin(this.time * 8) * 2;
+    drawFlag(ctx, sx + size * 0.12, sy - size * 0.34 + bob, Math.max(3.2, size * 0.1), f.color, f.accent, this.time, 1.7);
+    ctx.fillStyle = rgba(f.color, 0.95);
+    ctx.fillRect(sx - size * 0.03, sy - size * 0.34 + bob, Math.max(1.6, size * 0.045), size * 0.34);
+    for (let i = 0; i < 5; i++) {
+      const ph = ((this.time * 1.6 + i / 5) % 1);
+      ctx.globalAlpha = 0.28 * (1 - ph);
+      const dx = sx - Math.cos(0.5) * ph * size * 0.7 + (i - 2) * 2;
+      const dy = sy + ph * size * 0.18;
+      ctx.beginPath();
+      ctx.arc(dx, dy, size * (0.06 + ph * 0.1), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(200,186,156,1)';
+      ctx.fill();
+    }
+    ctx.restore();
+    if (f.done) {
+      this.marchFx = null;
+      f.resolve();
+    }
   }
 
   private drawCitySprite(ctx: CanvasRenderingContext2D, c: CityVis, sx: number, sy: number, sc: number, w: number, h: number): void {
@@ -1423,6 +1499,20 @@ if (this.pathMode) {
       this.pathCursor = null;
       this.canvas.style.cursor = "grab";
       this.dispatch("rotk:pathcancel", {});
+    }
+    /** 行軍演出：points 為 0..1 歸一化世界座標（起點城 → 目的地）。 */
+    playMarch(points, opts) {
+      const norm = (points || []).map((p) => ({ x: toWorldUnits(p.x), y: toWorldUnits(p.y) }));
+      if (norm.length < 2) return Promise.resolve();
+      let len = 0;
+      for (let i = 1; i < norm.length; i++) len += Math.hypot(norm[i].x - norm[i - 1].x, norm[i].y - norm[i - 1].y);
+      const fc = opts && opts.faction ? this.factionColor(opts.faction) : null;
+      const dcolor = (fc && fc.color) || "#c8a05a";
+      const daccent = (fc && fc.accent) || "#ffe1a8";
+      const dur = Math.max(700, Math.min(4200, (opts && opts.duration) || Math.round(len * 5.2 + 650)));
+      return new Promise((resolve) => {
+        this.marchFx = { pts: norm, start: this.time, dur, color: dcolor, accent: daccent, armyId: (opts && opts.armyId) || null, resolve, done: false };
+      });
     }
     setInteractive(v) {
       this.interactive = v;

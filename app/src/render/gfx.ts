@@ -191,6 +191,7 @@ export function shade(hex: string, amt: number): string {
 }
 
 export function rgba(hex: string, a: number): string {
+  if (typeof hex !== 'string' || !hex) return 'rgba(200,170,110,' + a + ')';
   let h = hex.replace('#', '');
   if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
   const n = parseInt(h, 16);

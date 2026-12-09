@@ -3,6 +3,8 @@ import type { UiApp, ScreenView } from './core';
 import { esc, fmt, fmtWan, portraitHtml, flagHtml, factionColor, clamp, monthLabel, confirmDialog } from './core';
 import { getState, playerCities, cityOfficers, officerData, availableOfficers } from './state';
 import { dispatchArmy, availableArmies, handleGameEvents } from './engineBridge';
+import { troopCapacity, armyMovementBudget } from '../engine';
+import { playMarch } from './marchFx';
 
 interface PathPoint { x: number; y: number; sx: number; sy: number; }
 
@@ -55,10 +57,47 @@ export function createArmyScreen(app: UiApp): ScreenView {
     return selectedOfficerIds.reduce((a, id) => a + (s.officers[id]?.troops || 0), 0);
   }
 
+  function selectedCapacity(): number {
+    const s = state();
+    if (!s) return 0;
+    return selectedOfficerIds.reduce((acc, id) => acc + (s.officers[id] ? troopCapacity(s.officers[id]) : 0), 0);
+  }
+
   function maxTroops(): number {
     const c = city();
     if (!c) return 0;
-    return Math.max(0, Math.min(c.troops, totalOfficerTroops() || c.troops));
+    const cap = selectedCapacity();
+    return Math.max(0, Math.min(c.troops, cap || c.troops));
+  }
+
+  /** 行軍預算（每回合可推進距離），由出陣武將等級決定。 */
+  function marchBudget(): number {
+    const s = state();
+    if (!s || !selectedOfficerIds.length) return 0;
+    return armyMovementBudget(s, { officerIds: selectedOfficerIds } as any);
+  }
+
+  function armyStateLabel(st: string): string {
+    switch (st) {
+      case 'marching': return '行軍中';
+      case 'idle': return '原地待命';
+      case 'battle': return '交戰中';
+      case 'destroyed': return '潰散';
+      default: return st;
+    }
+  }
+
+  function distanceTo(c: { x: number; y: number }): number {
+    const from = city();
+    if (!from) return 0;
+    return Math.round(Math.hypot(c.x - from.x, c.y - from.y));
+  }
+
+  function monthsTo(c: { x: number; y: number }): number {
+    const d = distanceTo(c);
+    const b = marchBudget();
+    if (!b || !d) return 1;
+    return Math.max(1, Math.ceil(d / b));
   }
 
   function supplyDays(): number {
@@ -85,7 +124,7 @@ export function createArmyScreen(app: UiApp): ScreenView {
       <header class="army-top">
         <button class="top-back" data-act="back" type="button">← 返回</button>
         <div class="army-title"><b class="serif">行 軍 面</b><span>${s.year}年 ${monthLabel(s.month)} · 出陣編成</span></div>
-        <div class="army-sortie serif">剩餘出陣 <b>${availableArmies(app)}</b> 次<em>/ 3</em></div>
+        <div class="army-sortie serif">可出陣 <b>${availableArmies(app)}</b> 支<em>/ 4</em></div>
       </header>
 
       <aside class="army-panel gold-frame">
@@ -106,15 +145,15 @@ export function createArmyScreen(app: UiApp): ScreenView {
               return `<button class="ap-off ${sel ? 'active' : ''}" data-officer="${o.id}" type="button">
                 <span class="ap-check">${sel ? '✓' : ''}</span>
                 ${portraitHtml(app, o.name, 34)}
-                <span class="ap-off-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level} · 兵 ${fmt(o.troops)}</small></span>
-                <span class="ap-off-moral">士氣 ${o.morale}</span>
+                <span class="ap-off-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level} · 統率 ${fmt(troopCapacity(o))}</small></span>
+                <span class="ap-off-moral">武 ${o.stats.might} 知 ${o.stats.intellect}</span>
               </button>`;
             }).join('') : '<p class="ap-empty">此城沒有可出陣的武將</p>'}
           </div>
         </div>
 
         <div class="ap-section">
-          <div class="ap-head"><span class="serif">兵力</span><small>城中可派 ${fmt(c?.troops || 0)}</small></div>
+          <div class="ap-head"><span class="serif">兵力</span><small>城中 ${fmt(c?.troops || 0)} · 統率上限 ${fmt(selectedCapacity() || (c?.troops || 0))}</small></div>
           <div class="ap-slider-row">
             <input class="ap-range" type="range" min="0" max="${Math.max(100, max)}" step="100" value="${troops}" data-range="troops" />
             <b class="ap-value serif">${fmt(troops)}</b>
@@ -134,23 +173,40 @@ export function createArmyScreen(app: UiApp): ScreenView {
             <div class="ap-head"><span class="serif">兵糧</span></div>
             <div class="ap-slider-row"><input class="ap-range" type="range" min="0" max="${c?.rice || 0}" step="50" value="${rice}" data-range="rice" /><b class="ap-value serif">${fmt(rice)}</b></div>
             <div class="ap-quick">${[0, 500, 1000, 2000].filter(v => v <= (c?.rice || 0)).map(v => `<button class="quick" data-set="rice" data-v="${v}" type="button">${v ? fmt(v) : '0'}</button>`).join('')}</div>
-            <p class="ap-note">約可支撐 <b>${supplyDays()}</b> 日（日耗兵數÷100＋武將數）</p>
+            <p class="ap-note">可支撐約 <b>${supplyDays()}</b> 日</p>
           </div>
         </div>
 
-        <div class="ap-section">
-          <div class="ap-head"><span class="serif">目標城池</span><small>可留空自由行軍</small></div>
+        <div class="ap-section ap-target-sec">
+          <div class="ap-head"><span class="serif">目標城池</span><small>依距離排序 · 按名稱下方可看情報</small></div>
           <div class="ap-targets">
-            <button class="ap-target ${targetCity == null ? 'active' : ''}" data-target="none" type="button">自由行軍</button>
-            ${Object.values(s.cities).filter(cc => cc.faction !== s.playerFaction).sort((a, b) => a.id - b.id).slice(0, 14).map(cc => `<button class="ap-target ${targetCity === cc.id ? 'active' : ''}" data-target="${cc.id}" type="button">${flagHtml(app, cc.faction)}${esc(cc.name)}</button>`).join('')}
+            <button class="ap-target ${targetCity == null ? 'active' : ''}" data-target="none" type="button"><b class="apt-name">自由行軍</b><span class="apt-meta">不指定目標</span></button>
+            ${Object.values(s.cities).filter(cc => cc.faction !== s.playerFaction)
+              .sort((a2, b2) => distanceTo(a2) - distanceTo(b2))
+              .map(cc => {
+                const cnt = (cc.officers || []).filter(id => s.officers[id]).length;
+                const awayCnt = (s.armies || []).filter(ar => ar.state !== 'destroyed' && ar.fromCity === cc.id).reduce((n, ar) => n + ar.officerIds.length, 0);
+                return `<button class="ap-target ${targetCity === cc.id ? 'active' : ''}" data-target="${cc.id}" type="button">
+                  <b class="apt-name">${flagHtml(app, cc.faction)}${esc(cc.name)}</b>
+                  <span class="apt-meta">${cc.faction ? '兵 ' + fmt(cc.troops) : '空城'} · 將 ${cnt}${awayCnt ? `(出陣${awayCnt})` : ''} · ${distanceTo(cc)}里</span>
+                </button>`;
+              }).join('')}
           </div>
+          ${target ? `<div class="ap-target-info">
+            <div class="ati-row"><span>目標</span><b>${esc(target.name)}</b></div>
+            <div class="ati-row"><span>勢力</span><b>${esc(target.faction || '空城')}${target.faction ? '軍' : ''}</b></div>
+            <div class="ati-row"><span>守軍</span><b>${target.faction ? fmt(target.troops) + ' 兵' : '無'}</b></div>
+            <div class="ati-row"><span>守將</span><b>${(target.officers || []).filter(id => s.officers[id]).length} 名</b></div>
+            <div class="ati-row"><span>防禦</span><b>${target.defense} · 士氣 ${target.morale}</b></div>
+            <div class="ati-row"><span>距離</span><b>${distanceTo(target)} 里 · 約 ${monthsTo(target)} 個月</b></div>
+          </div>` : ''}
         </div>
 
         <div class="ap-foot">
           <div class="ap-route-info">
             <span class="serif">行軍路線</span>
-            <b>${path.length ? path.length + ' 個路點' : '直線行軍'}</b>
-            <em>${routeMode ? '在地圖上點選路徑' : ''}</em>
+            <b>${path.length ? path.length + ' 個路點' : (target ? '直取 ' + target.name : '自由行軍')}</b>
+            <em>${marchBudget() ? `本月可推進 ${marchBudget()} 里` : '選擇武將後計算行軍力'}</em>
           </div>
           <div class="ap-actions">
             <button class="btn ghost small" data-act="clearPath" type="button">清除路線</button>
@@ -169,21 +225,21 @@ export function createArmyScreen(app: UiApp): ScreenView {
             <div><span>兵力</span><b>${fmt(troops)}</b></div>
             <div><span>軍資金</span><b>${fmt(gold)}</b></div>
             <div><span>兵糧</span><b>${fmt(rice)}（${supplyDays()} 日）</b></div>
-            <div><span>目標</span><b>${esc(target?.name || '自由行軍')}</b></div>
-            <div><span>路線</span><b>${path.length ? path.length + ' 點' : '直線'}</b></div>
+            <div><span>目標</span><b>${esc(target?.name || '自由行軍')}${target ? `（${distanceTo(target)} 里 · 約 ${monthsTo(target)} 個月）` : ''}</b></div>
+            <div><span>行軍力</span><b>${marchBudget() ? marchBudget() + ' 里／月' : '—'}</b></div>
           </div>
-          <div class="as-hint">${routeMode ? '在地圖空白處點擊加入路點，雙擊或按「結束選點」完成。' : '點擊「地圖選點」後可在地圖上規劃行軍路線。'}</div>
+          <div class="as-hint">${routeMode ? '在地圖空白處點擊加入路點，雙擊或按「結束選點」完成。' : ''}</div>
         </div>
         <div class="army-list gold-frame">
           <div class="as-head"><b class="serif">已出陣部隊</b><span>${ownArmies.length} 支</span></div>
           <div class="al-rows">
-            ${ownArmies.length ? ownArmies.map(a => `<div class="al-row"><b class="serif">${a.officerIds.map(id => s.officers[id]?.name).filter(Boolean).join('、') || '部隊'}</b><span>兵 ${fmt(a.troops)} · 狀態 ${a.state}</span></div>`).join('') : '<p class="al-empty">尚未派出部隊。</p>'}
+            ${ownArmies.length ? ownArmies.map(a => `<div class="al-row"><b class="serif">${a.officerIds.map(id => s.officers[id]?.name).filter(Boolean).join('、') || '部隊'}</b><span>兵 ${fmt(a.troops)} · ${armyStateLabel(a.state)}${a.targetCity != null && s.cities[a.targetCity] ? ' · 目標 ' + esc(s.cities[a.targetCity].name) : ''}</span></div>`).join('') : '<p class="al-empty">尚未派出部隊。</p>'}
           </div>
         </div>
       </div>
 
       <div class="army-route-layer" id="army-route-layer"></div>
-      <div class="army-tip">${routeMode ? '【路線規劃中】點擊地圖加點 · 雙擊結束 · Esc 取消' : '出陣後部隊將於下月行軍結算時移動，並可能與敵軍接觸。'}</div>
+      <div class="army-tip">${routeMode ? '【路線規劃中】點擊地圖加點 · 雙擊結束 · Esc 取消' : '出陣後部隊立刻沿路線推進；抵達城池或遭遇敵軍立即結算，其餘路程於下月續行。'}</div>
     `;
     bind();
     drawPath();
@@ -309,10 +365,11 @@ export function createArmyScreen(app: UiApp): ScreenView {
     if (summary) summary.textContent = path.length ? path.length + ' 點' : '直線';
   }
 
-  function doDispatch(): void {
+  let dispatching = false;
+  async function doDispatch(): Promise<void> {
     const s = state();
     const c = city();
-    if (!s || !c) return;
+    if (!s || !c || dispatching) return;
     if (!selectedOfficerIds.length) { app.store.toast('請選擇出陣武將', 'bad'); return; }
     if (!troops || troops < 100) { app.store.toast('請分配兵力', 'bad'); return; }
     if (troops > c.troops) { app.store.toast('兵力超過城中可派之兵', 'bad'); return; }
@@ -331,16 +388,28 @@ export function createArmyScreen(app: UiApp): ScreenView {
       finalPath = t ? [{ x: t.x, y: t.y }] : [];
     }
     const req = { cityId: c.id, officerIds: selectedOfficerIds, troops, gold, rice, path: finalPath, targetCity: targetCity ?? undefined };
+    const originX = c.x, originY = c.y;
+    const faction = s.playerFaction;
+    dispatching = true;
     const { result, fallback } = dispatchArmy(app, req);
     app.store.setState(s);
-    if (!result.ok) { app.store.toast(result.message, 'bad', 3600); return; }
+    if (!result.ok) { dispatching = false; app.store.toast(result.message, 'bad', 3600); return; }
+    routeMode = false;
+    selectedOfficerIds = [];
+    const army = (result as any).army as { id?: string; x?: number; y?: number } | undefined;
+    path = [];
+    dispatching = false;
     app.store.toast(result.message || '部隊已出陣', 'good', 3600);
     app.store.save('auto');
-    routeMode = false;
-    path = [];
-    selectedOfficerIds = [];
-    const nav = handleGameEvents(app, (result as any).events);
-    if (!nav.navigated) { app.nav.returnTo = 'main'; app.go('main'); }
+    // 先回到地圖，再播放行軍演出，讓玩家看到部隊自出發城推進
+    app.nav.returnTo = 'main';
+    app.go('main');
+    if (!fallback) {
+      const pts = [{ x: originX, y: originY }, ...finalPath];
+      if (army && typeof army.x === 'number' && typeof army.y === 'number') pts.push({ x: army.x, y: army.y });
+      try { await playMarch(app, pts, { faction }); } catch { /* 演出失敗不影響出陣 */ }
+    }
+    handleGameEvents(app, (result as any).events);
   }
 
   function textOverflow(a: number, b: number): boolean { return a > b; }

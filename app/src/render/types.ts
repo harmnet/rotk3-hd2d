@@ -13,6 +13,8 @@ export interface WorldRenderer {
   endPath(): { x: number; y: number }[];
   cancelPath(): void;
   setInteractive(v: boolean): void;
+  /** 播放部隊沿路線推進的演出（點為 0..1 歸一化座標）；回傳演出結束的 Promise */
+  playMarch(points: { x: number; y: number }[], opts?: { duration?: number; faction?: string | null; label?: string; armyId?: string | null }): Promise<void>;
   destroy(): void;
 }
 

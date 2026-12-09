@@ -1,6 +1,6 @@
 import type { GameState, BattleState, BattleSide, FormationId, TacticId, GameEvent, OfficerState } from '../types';
 import { FORMATIONS, aiConfigOf } from './rules';
-import { addLog, rand, randInt } from './state';
+import {addLog, rand, randInt, addOfficerToCity, sanitizeState } from './state';
 
 export interface SideInput {
   faction: string;
@@ -200,7 +200,7 @@ export function settleBattle(state: GameState, battle: BattleState): GameEvent[]
         if (captor) {
           o.faction = winner.faction; o.status = 'active'; o.loyalty = 45;
           const wc = Object.values(state.cities).find(c => c.faction === winner.faction);
-          if (wc) { o.city = wc.id; wc.officers.push(o.id); }
+          if (wc) addOfficerToCity(state, wc, o.id);
           events.push({ type: 'officerJoin', text: `${o.name} 歸順${winner.faction}` });
         }
       } else if (lost) {
@@ -228,8 +228,8 @@ export function settleBattle(state: GameState, battle: BattleState): GameEvent[]
           } else {
             const refuge = Object.values(state.cities).find(c => c.faction === o.faction && c.id !== city.id);
             if (refuge) {
-              o.city = refuge.id; o.faction = prevFaction;
-              if (!refuge.officers.includes(oid)) refuge.officers.push(oid);
+              o.faction = prevFaction;
+              addOfficerToCity(state, refuge, oid);
             } else {
               o.faction = null; o.city = city.id; o.loyalty = 50; // 落草為在野
             }
@@ -283,7 +283,7 @@ export function settleBattle(state: GameState, battle: BattleState): GameEvent[]
         city.troops += Math.round(army.troops * 0.4);
         for (const id of army.officerIds) {
           const o = state.officers[id];
-          if (o && o.status === 'active') { o.city = city.id; city.officers.push(id); }
+          if (o && o.status === 'active') addOfficerToCity(state, city, id);
         }
         army.state = 'destroyed';
       } else army.state = 'idle';
@@ -292,6 +292,7 @@ export function settleBattle(state: GameState, battle: BattleState): GameEvent[]
     }
   }
   (state.flags as any).activeBattle = null;
+  sanitizeState(state);
   checkGameEnd(state);
   return events;
 }

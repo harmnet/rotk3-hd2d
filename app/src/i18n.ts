@@ -1,9 +1,22 @@
 // ===== 繁簡顯示轉換（遊戲資料與介面文字以繁體為來源，預設顯示簡體） =====
 import zhHansMap from './data/zh-hans.json';
+import zhNames from './data/zh-names.json';
 
 export type Locale = 'zh-Hans' | 'zh-Hant';
 const KEY = 'rotk3hd2d.locale';
 const MAP = zhHansMap as Record<string, string>;
+const NAME_PAIRS = zhNames as Record<string, string>;
+
+// 依首字建立索引，避免每個文字節點都掃全部條目
+const NAME_INDEX: Record<string, string[]> = (() => {
+  const out: Record<string, string[]> = {};
+  for (const trad of Object.keys(NAME_PAIRS)) {
+    const head = trad[0];
+    (out[head] || (out[head] = [])).push(trad);
+  }
+  for (const k of Object.keys(out)) out[k].sort((a, b) => b.length - a.length);
+  return out;
+})();
 
 export function getLocale(): Locale {
   try {
@@ -20,11 +33,27 @@ export function setLocale(loc: Locale): void {
   location.reload();
 }
 
+/** 先套用「人 names／地名」整詞對照（避免乾、麴等用字被誤轉），再逐字轉換。 */
 export function toHans(text: string): string {
   if (!text) return text;
   if (getLocale() !== 'zh-Hans') return text;
   let out = '';
-  for (const ch of text) out += MAP[ch] || ch;
+  for (let i = 0; i < text.length; i++) {
+    const bucket = NAME_INDEX[text[i]];
+    let matched = null as string | null;
+    if (bucket) {
+      for (const trad of bucket) {
+        if (text.startsWith(trad, i)) { matched = trad; break; }
+      }
+    }
+    if (matched) {
+      out += NAME_PAIRS[matched];
+      i += matched.length - 1;
+      continue;
+    }
+    const ch = text[i];
+    out += MAP[ch] || ch;
+  }
   return out;
 }
 

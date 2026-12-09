@@ -305,3 +305,79 @@ export function mobility(o: OfficerState): number {
 export function troopCapacity(o: OfficerState): number {
   return leadership(o) * 100;
 }
+// ---------------------------------------------------------------- 城池武將名冊維護
+
+/** 將武將加入城池名冊（去重，並同步 o.city）。 */
+export function addOfficerToCity(state: GameState, city: CityState, officerId: number): void {
+  if (!city || !state.officers[officerId]) return;
+  if (!city.officers.includes(officerId)) city.officers.push(officerId);
+  const o = state.officers[officerId];
+  o.city = city.id;
+}
+
+/** 從城池名冊移除武將（保留其在其他城的紀錄時不動）。 */
+export function removeOfficerFromCity(city: CityState, officerId: number): void {
+  if (!city) return;
+  city.officers = city.officers.filter(id => id !== officerId);
+  if (city.governor === officerId) city.governor = city.officers[0] ?? null;
+}
+
+/**
+ * 修正存檔／長期遊玩累積的名冊不一致：
+ * - 同一武將在同一城名冊重複登錄（會造成武將列表出現同名重複）
+ * - 名冊中的 id 已不存在或已死亡
+ * - o.city 與名冊所在城不一致（部隊歸建、攻城歸順等路徑造成）
+ * 此函式為冪等，可在讀檔、月底結算、戰鬥結算後呼叫。
+ */
+export function sanitizeState(state: GameState | null | undefined): number {
+  if (!state || !state.cities || !state.officers) return 0;
+  let fixed = 0;
+  // 1) 每座城：去重、剔除無效 id、修正太守
+  for (const city of Object.values(state.cities)) {
+    if (!Array.isArray(city.officers)) { city.officers = []; continue; }
+    const seen = new Set<number>();
+    const kept: number[] = [];
+    for (const id of city.officers) {
+      const o = state.officers[id];
+      if (!o) { fixed++; continue; }
+      if (o.status === 'dead') { fixed++; continue; }
+      if (seen.has(id)) { fixed++; continue; }
+      seen.add(id);
+      kept.push(id);
+    }
+    if (kept.length !== city.officers.length) city.officers = kept;
+    if (city.governor != null && !city.officers.includes(city.governor)) {
+      city.governor = city.officers[0] ?? null;
+      fixed++;
+    }
+  }
+  // 2) 每名武將：確認只在一個城名冊中，且 o.city 指向該城
+  const homeOf = new Map<number, number>();
+  for (const city of Object.values(state.cities)) {
+    for (const id of city.officers) homeOf.set(id, city.id);
+  }
+  for (const id of Object.keys(state.officers)) {
+    const oid = Number(id);
+    const o = state.officers[oid];
+    if (!o) continue;
+    if (o.status === 'dead') continue;
+    const listed = homeOf.get(oid);
+    if (o.city != null) {
+      const c = state.cities[o.city];
+      if (c && c.faction === o.faction && listed !== o.city) {
+        if (listed != null) {
+          const old = state.cities[listed];
+          if (old) { old.officers = old.officers.filter(x => x !== oid); fixed++; }
+        }
+        if (!c.officers.includes(oid)) { c.officers.push(oid); fixed++; }
+        homeOf.set(oid, o.city);
+      } else if (!c) {
+        o.city = null;
+      }
+    } else if (listed != null) {
+      o.city = listed;
+    }
+  }
+  return fixed;
+}
+

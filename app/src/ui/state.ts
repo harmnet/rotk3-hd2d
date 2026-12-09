@@ -77,8 +77,31 @@ export function cityOfficers(state: GameState, cityId: number): OfficerState[] {
   const city = state.cities[cityId];
   if (!city) return [];
   const ids = city.officers?.length ? city.officers : Object.values(state.officers).filter(o => o.city === cityId && o.faction).map(o => o.id);
-  return ids.map(id => state.officers[id]).filter((o): o is OfficerState => !!o && o.status !== 'dead')
-    .sort((a, b) => (b.level - a.level) || (b.stats.intellect + b.stats.might - a.stats.intellect - a.stats.might));
+  const seen = new Set<number>();
+  const list: OfficerState[] = [];
+  for (const id of ids) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const o = state.officers[id];
+    if (o && o.status !== 'dead') list.push(o);
+  }
+  return list.sort((a, b) => (b.level - a.level) || (b.stats.intellect + b.stats.might - a.stats.intellect - a.stats.might));
+}
+
+/** 出陣中的武將（屬於本城但跟隨部隊在外，因此不在城內名冊）。 */
+export function cityOfficersAway(state: GameState, cityId: number): OfficerState[] {
+  const out: OfficerState[] = [];
+  const seen = new Set<number>();
+  for (const army of state.armies || []) {
+    if (army.state === 'destroyed') continue;
+    if (army.fromCity !== cityId) continue;
+    for (const id of army.officerIds) {
+      if (seen.has(id)) continue;
+      const o = state.officers[id];
+      if (o && o.status !== 'dead' && o.status !== 'captured') { seen.add(id); out.push(o); }
+    }
+  }
+  return out;
 }
 
 export function availableOfficers(state: GameState, cityId: number): OfficerState[] {

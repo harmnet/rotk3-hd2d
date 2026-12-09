@@ -1047,6 +1047,472 @@
     return bank;
   }
 
+  // app/src/engine/rules.ts
+  var COMMANDS = [
+    { id: "develop", category: "domestic", name: "\u958B\u767C", description: "\u6295\u5165\u9810\u7B97\u8208\u4FEE\u6C34\u5229\u3001\u958B\u58BE\u8FB2\u7530\uFF0C\u63D0\u5347\u7522\u696D\u503C\uFF08\u4E0A\u9650999\uFF09\u3002", target: "amount" },
+    { id: "transfer", category: "domestic", name: "\u8ABF\u52D5", description: "\u5728\u672C\u52E2\u529B\u57CE\u6C60\u9593\u8ABF\u52D5\u6B66\u5C07\u3001\u5175\u529B\u8207\u7269\u8CC7\u3002", target: "city", cost: { gold: 100 } },
+    { id: "intel", category: "domestic", name: "\u60C5\u5831", description: "\u8ABF\u67E5\u672C\u57CE\u6216\u9130\u8FD1\u6575\u57CE\u7684\u8A73\u7D30\u60C5\u5831\u3002", target: "enemyCity", cost: { gold: 50 } },
+    { id: "welfare", category: "domestic", name: "\u798F\u5229", description: "\u6295\u5165\u9810\u7B97\u8CD1\u6FDF\u767E\u59D3\uFF0C\u63D0\u5347\u7D71\u6CBB\u5EA6\u8207\u6B66\u5C07\u5FE0\u8AA0\u3002", target: "amount" },
+    { id: "appoint", category: "domestic", name: "\u4EFB\u547D", description: "\u4EFB\u547D\u672C\u57CE\u592A\u5B88\u3002", target: "officer" },
+    { id: "tax", category: "domestic", name: "\u7A05\u7387", description: "\u8ABF\u6574\u7A05\u7387\uFF0820%~60%\uFF09\uFF0C\u7A05\u9AD8\u5247\u6C11\u6028\u7D2F\u7A4D\u3002", target: "amount" },
+    { id: "educate", category: "domestic", name: "\u6559\u80B2", description: "\u57F9\u990A\u6B66\u5C07\uFF0C\u63D0\u5347\u6587\u5B98\u7D1A/\u6B66\u5B98\u7D1A\u8207\u80FD\u529B\u3002", target: "officer", cost: { gold: 300 } },
+    { id: "transport", category: "domestic", name: "\u904B\u8F38", description: "\u5411\u672C\u52E2\u529B\u5176\u4ED6\u57CE\u6C60\u904B\u9001\u91D1\u8207\u7C73\u3002", target: "city", cost: { gold: 50 } },
+    { id: "alliance", category: "diplomacy", name: "\u540C\u76DF", description: "\u6D3E\u9063\u4F7F\u8005\u7DE0\u7D50\u540C\u76DF\u3002", target: "city", cost: { gold: 500 } },
+    { id: "scheme", category: "diplomacy", name: "\u8A08\u7B56", description: "\u96E2\u9593\u3001\u6697\u6BBA\u3001\u706B\u8A08\uFF0C\u524A\u5F31\u6575\u570B\u3002", target: "enemyCity", cost: { gold: 400 } },
+    { id: "diplomacyIntel", category: "diplomacy", name: "\u60C5\u5831", description: "\u8ABF\u67E5\u5404\u570B\u5916\u4EA4\u95DC\u4FC2\u8207\u570B\u529B\u3002", target: "none", cost: { gold: 100 } },
+    { id: "borrow", category: "diplomacy", name: "\u501F\u6B3E", description: "\u5411\u4ED6\u570B\u501F\u8CB8\u9322\u7CE7\uFF0C\u65E5\u5F8C\u9700\u511F\u9084\u3002", target: "amount" },
+    { id: "repay", category: "diplomacy", name: "\u9084\u6B3E", description: "\u511F\u9084\u501F\u6B3E\uFF0C\u7DAD\u6301\u4FE1\u7528\u3002", target: "amount" },
+    { id: "recruit", category: "military", name: "\u5FB5\u5175", description: "\u62DB\u52DF\u65B0\u5175\uFF1A\u6BCF 100 \u5175\u9700 300 \u91D1\uFF083 \u91D1/\u5175\uFF09\uFF0C\u4E26\u6D88\u8017\u4EBA\u53E3\u3002", target: "amount" },
+    { id: "weapons", category: "military", name: "\u6B66\u5668", description: "\u4EE5\u9810\u7B97\u8CFC\u7F6E\u5175\u5668\uFF08\u7D04 10 \u91D1/\u4EF6\uFF09\uFF0C\u63D0\u5347\u90E8\u968A\u6230\u529B\u3002", target: "amount" },
+    { id: "militaryIntel", category: "military", name: "\u60C5\u5831", description: "\u5075\u5BDF\u6575\u57CE\u5175\u99AC\u8207\u9632\u79A6\u3002", target: "enemyCity", cost: { gold: 50 } },
+    { id: "talent", category: "military", name: "\u4EBA\u6750", description: "\u63A2\u7D22\u5728\u91CE\u6B66\u5C07\uFF0C\u6216\u62C9\u650F\u6575\u5C07\u3002", target: "none", cost: { gold: 200 } },
+    { id: "defend", category: "military", name: "\u9632\u885B", description: "\u6295\u5165\u9810\u7B97\u52A0\u56FA\u57CE\u9632\uFF0C\u63D0\u5347\u9632\u79A6\u7387\u3002", target: "amount" },
+    { id: "train", category: "military", name: "\u8A13\u7DF4", description: "\u64CD\u7DF4\u5175\u99AC\uFF1A\u8CBB\u7528\uFF1D\u58EB\u5175\u6578\xD70.1 \u91D1\uFF0C\u58EB\u6C23\u63D0\u5347\u3002", target: "none" }
+  ];
+  var FORMATIONS = {
+    fishscale: { id: "fishscale", name: "\u9B5A\u9C57", desc: "\u524D\u7AEF\u5C16\u92B3\u3001\u7A81\u64CA\u529B\u5F37\uFF0C\u9069\u5408\u9A0E\u5175\u7A81\u7834\u3002", attackMod: 0.18, defenseMod: -0.05, vsCavalry: 0.1 },
+    crane: { id: "crane", name: "\u9DB4\u7FFC", desc: "\u5169\u7FFC\u5F35\u958B\uFF0C\u64C5\u9577\u5305\u593E\u6575\u8ECD\u3002", attackMod: 0.12, defenseMod: 0.02, vsCavalry: 0.02 },
+    square: { id: "square", name: "\u65B9\u5713", desc: "\u7A69\u5982\u78D0\u77F3\uFF0C\u9632\u79A6\u529B\u6700\u9AD8\u3002", attackMod: -0.08, defenseMod: 0.2, vsCavalry: -0.05 },
+    crescent: { id: "crescent", name: "\u5043\u6708", desc: "\u4E2D\u8ECD\u7A81\u51FA\uFF0C\u5DE6\u53F3\u547C\u61C9\u3002", attackMod: 0.15, defenseMod: 0.04, vsCavalry: 0.06 },
+    longsnake: { id: "longsnake", name: "\u9577\u86C7", desc: "\u7E31\u968A\u63A8\u9032\uFF0C\u6A5F\u52D5\u9748\u6D3B\u3002", attackMod: 0.08, defenseMod: -0.02, vsCavalry: 0.12 }
+  };
+  var TACTICS = {
+    fire: { name: "\u706B\u8A08", desc: "\u711A\u71D2\u6575\u9663\uFF0C\u6575\u4EBA\u58EB\u6C23\u5927\u964D\u3002", cost: 0 },
+    rockslide: { name: "\u843D\u77F3", desc: "\u5C71\u9053\u8A2D\u4F0F\uFF0C\u6575\u5175\u5927\u640D\u3002", cost: 0 },
+    stonewall: { name: "\u6B62\u77F3", desc: "\u58D8\u77F3\u64DA\u5B88\uFF0C\u6575\u8ECD\u7121\u6CD5\u524D\u9032\u3002", cost: 0 },
+    provoke: { name: "\u6311\u767A", desc: "\u8A98\u6575\u51FA\u6230\uFF0C\u6575\u8ECD\u4E8C\u65E5\u4E0D\u5F97\u884C\u52D5\u3002", cost: 0 },
+    persuade: { name: "\u8AAC\u5F97", desc: "\u52F8\u964D\u6575\u5C07\uFF0C\u6575\u5C07\u53EF\u80FD\u5012\u6208\u3002", cost: 0 },
+    chain: { name: "\u9023\u74B0", desc: "\u9435\u9396\u9023\u821F\uFF0C\u6575\u8ECD\u7121\u6CD5\u884C\u52D5\u3002", cost: 0 },
+    siege: { name: "\u653B\u57CE", desc: "\u5168\u8ECD\u653B\u6253\u57CE\u9580\uFF0C\u57CE\u9632\u5927\u964D\u3002", cost: 0 }
+  };
+  var WEAPONS = {
+    "\u7C21\u93A7": { name: "\u7C21\u93A7", attack: 0, defense: 5, price: 0 },
+    "\u93A7": { name: "\u93A7", attack: 3, defense: 18, price: 1e3 },
+    "\u62D0\u7A81\u69CD": { name: "\u62D0\u7A81\u69CD", attack: 20, defense: 2, price: 2e3 },
+    "\u80A9\u5C16\u5200": { name: "\u80A9\u5C16\u5200", attack: 34, defense: 4, price: 3e3 }
+  };
+  var AI_PRESETS = {
+    1: { aggression: 0.45, economy: 0.85, combat: 0.92, schemeResist: 0.85, startGold: 0.9 },
+    2: { aggression: 0.7, economy: 1, combat: 1, schemeResist: 1, startGold: 1 },
+    3: { aggression: 0.95, economy: 1.18, combat: 1.1, schemeResist: 1.25, startGold: 1.12 }
+  };
+  var DIFFICULTY = AI_PRESETS;
+  function aiConfigOf(state) {
+    const custom = state.flags.aiConfig;
+    return custom ?? AI_PRESETS[state.difficulty] ?? AI_PRESETS[2];
+  }
+  var MONTH_NAMES = ["", "\u6B63\u6708", "\u4E8C\u6708", "\u4E09\u6708", "\u56DB\u6708", "\u4E94\u6708", "\u516D\u6708", "\u4E03\u6708", "\u516B\u6708", "\u4E5D\u6708", "\u5341\u6708", "\u5341\u4E00\u6708", "\u5341\u4E8C\u6708"];
+
+  // app/src/engine/state.ts
+  var logCounter = 1;
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0;
+      a = a + 1831565813 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function rand(state) {
+    if (!state.flags.__rng) state.flags.__rng = mulberry32(state.rngSeed);
+    return state.flags.__rng();
+  }
+  function randInt(state, lo, hi) {
+    return Math.floor(rand(state) * (hi - lo + 1)) + lo;
+  }
+  function addLog(state, text, tone2 = "info") {
+    state.log.push({ id: logCounter++, year: state.year, month: state.month, text, tone: tone2 });
+    if (state.log.length > 400) state.log.splice(0, state.log.length - 400);
+  }
+  function scenarioOf(data, id) {
+    const s = data.scenarios.find((s2) => s2.id === id);
+    if (!s) throw new Error("scenario not found");
+    return s;
+  }
+  function officerLevel(o) {
+    const s = o.stats;
+    return Math.max(2, Math.min(7, Math.round((s.might + s.intellect) / 45) + 1));
+  }
+  function initialRanks(o, level) {
+    const m = o.manual || {};
+    const civil = m.civilRank ?? Math.round(o.stats.intellect * 0.9 + level * 8 + 10);
+    const military = m.militaryRank ?? Math.round(o.stats.might * 0.9 + level * 8 + 10);
+    return { civil: Math.min(999, civil), military: Math.min(999, military) };
+  }
+  function chooseWeapon(o) {
+    const might = o.stats.might;
+    if (might >= 125) return "\u80A9\u5C16\u5200";
+    if (might >= 105) return "\u62D0\u7A81\u69CD";
+    if (might >= 85) return "\u93A7";
+    return "\u7C21\u93A7";
+  }
+  function hueColor(hue) {
+    const h = hue % 12 * 30;
+    return {
+      color: `hsl(${h} 52% 42%)`,
+      accent: `hsl(${h} 60% 68%)`
+    };
+  }
+  function customOfficerState(def, faction, city, id, isRuler) {
+    const level = isRuler ? 6 : Math.max(2, Math.min(7, Math.round((def.stats.might + def.stats.intellect) / 45)));
+    const weapon = def.stats.might >= 125 ? "\u80A9\u5C16\u5200" : def.stats.might >= 105 ? "\u62D0\u7A81\u69CD" : def.stats.might >= 85 ? "\u93A7" : "\u7C21\u93A7";
+    return {
+      id,
+      name: def.name,
+      faction,
+      city,
+      stats: { ...def.stats },
+      loyalty: isRuler ? 100 : 80,
+      level,
+      civilRank: Math.round(def.stats.intellect * 0.9 + level * 8 + 10),
+      militaryRank: Math.round(def.stats.might * 0.9 + level * 8 + 10),
+      troops: isRuler ? 12e3 : Math.round(600 + level * 700 + def.stats.might * 18),
+      morale: 72,
+      weapon,
+      stamina: def.stats.stamina,
+      maxStamina: def.stats.stamina,
+      status: "active",
+      skills: [],
+      appearance: def.appearance,
+      portraitPath: def.portraitPath
+    };
+  }
+  function createNewGame(data, opts) {
+    const sc = scenarioOf(data, opts.scenarioId);
+    const seed = opts.seed ?? Math.floor(Math.random() * 1e9);
+    const state = {
+      scenarioId: sc.id,
+      startYear: sc.year,
+      year: sc.year,
+      month: 1,
+      turn: 1,
+      phase: "domestic",
+      playerFaction: opts.faction,
+      difficulty: opts.difficulty,
+      factions: {},
+      cities: {},
+      officers: {},
+      armies: [],
+      log: [],
+      selectedCity: null,
+      spentOfficers: [],
+      domesticDone: false,
+      marchDone: false,
+      unification: 0,
+      flags: {},
+      rngSeed: seed
+    };
+    state.flags.__rng = mulberry32(seed);
+    const factionNames = /* @__PURE__ */ new Set([...Object.values(sc.owners), ...sc.lords]);
+    for (const name of factionNames) {
+      const fd = data.factions.find((f) => f.name === name);
+      const st = {
+        name,
+        rulerId: null,
+        color: fd?.color ?? "#888",
+        accent: fd?.accent ?? "#ccc",
+        isPlayer: name === opts.faction,
+        isAlive: true,
+        alliances: [],
+        atWar: [],
+        reputation: 60
+      };
+      state.factions[name] = st;
+    }
+    for (const c of data.cities) {
+      const stat = sc.cityStats[c.id] ?? sc.cityStats[String(c.id)];
+      const faction = sc.owners[c.id] ?? sc.owners[String(c.id)] ?? null;
+      const city = {
+        id: c.id,
+        name: c.name,
+        region: c.region,
+        x: Math.round(c.x * 1e3),
+        y: Math.round(c.y * 1e3),
+        faction,
+        governor: null,
+        officers: [],
+        gold: stat?.gold ?? 3e3,
+        rice: stat?.rice ?? 2e3,
+        population: stat?.population ?? 15e4,
+        production: stat?.production ?? 15,
+        publicOrder: stat?.publicOrder ?? 60,
+        taxRate: stat?.taxRate ?? 40,
+        defense: stat?.defense ?? 25,
+        troops: stat?.troops ?? 2e3,
+        weapons: stat?.weapons ?? 100,
+        morale: stat?.morale ?? 65
+      };
+      state.cities[c.id] = city;
+    }
+    const officerData8 = /* @__PURE__ */ new Map();
+    data.officers.forEach((o) => officerData8.set(o.id, o));
+    for (const o of data.officers) {
+      const s = o.scenarios[String(sc.id)];
+      const level = officerLevel(o);
+      const ranks = initialRanks(o, level);
+      let faction = null;
+      let city = null;
+      if (s && s.kind === "lord") {
+        faction = o.name;
+        city = s.city ?? null;
+      } else if (s && s.kind === "subordinate") {
+        faction = s.faction ?? null;
+        city = s.city ?? null;
+      } else if (s && s.kind === "wild") {
+        faction = null;
+        city = s.city ?? null;
+      } else continue;
+      const isLord = s.kind === "lord";
+      const os = {
+        id: o.id,
+        name: o.name,
+        faction,
+        city,
+        stats: { ...o.stats },
+        loyalty: o.loyalty ?? (isLord ? 100 : 70),
+        level,
+        civilRank: ranks.civil,
+        militaryRank: ranks.military,
+        troops: isLord ? sc.id === 1 ? 12e3 : 15e3 : Math.round(600 + level * 700 + o.stats.might * 18),
+        morale: 70,
+        weapon: chooseWeapon(o),
+        stamina: o.stats.stamina,
+        maxStamina: o.stats.stamina,
+        status: "active",
+        skills: []
+      };
+      state.officers[o.id] = os;
+      if (city != null && state.cities[city]) {
+        if (faction) state.cities[city].officers.push(o.id);
+        if (isLord) {
+          const fac = city != null ? state.cities[city].faction : null;
+          if (fac && state.factions[fac]) state.factions[fac].rulerId = o.id;
+          if (city != null && state.cities[city].faction === faction) state.cities[city].governor = o.id;
+        }
+      }
+    }
+    for (const o of Object.values(state.officers)) {
+      if (o.faction && !o.city) o.faction = null;
+    }
+    for (const city of Object.values(state.cities)) {
+      if (!city.faction) continue;
+      const officers = city.officers.map((id) => state.officers[id]).filter((o) => o && o.faction === city.faction);
+      if (!officers.length) continue;
+      if (!city.governor || !city.officers.includes(city.governor)) {
+        officers.sort((a, b) => b.civilRank + b.militaryRank - (a.civilRank + a.militaryRank));
+        city.governor = officers[0].id;
+      }
+    }
+    const ai = opts.aiConfig ?? AI_PRESETS[opts.difficulty] ?? AI_PRESETS[2];
+    state.flags.aiConfig = ai;
+    state.flags.customDifficulty = !!opts.aiConfig;
+    if (ai.startGold !== 1) {
+      for (const c of Object.values(state.cities)) {
+        if (!c.faction || c.faction === opts.faction) continue;
+        c.gold = Math.round(c.gold * ai.startGold);
+        c.rice = Math.round(c.rice * ai.startGold);
+      }
+    }
+    let nextCustomId = 1e4;
+    const addCustom = (def, faction, cityId, isRuler) => {
+      const id = nextCustomId++;
+      const st = customOfficerState(def, faction, cityId, id, isRuler);
+      state.officers[id] = st;
+      state.cities[cityId].officers.push(id);
+      return st;
+    };
+    if (opts.customRuler) {
+      const def = opts.customRuler;
+      let facName = def.name && def.name.trim() ? def.name.trim() : "\u7121\u540D\u8ECD";
+      while (state.factions[facName]) facName = facName + "\u8ECD";
+      let cityId = opts.customCity && state.cities[opts.customCity] ? opts.customCity : null;
+      if (!cityId) {
+        const empty = Object.values(state.cities).find((c) => !c.faction);
+        cityId = empty ? empty.id : findCapital(state, opts.faction) ?? 3;
+      }
+      const city = state.cities[cityId];
+      if (city.faction && city.faction !== facName) {
+        const prev = city.faction;
+        const prevFaction = state.factions[prev];
+        for (const oid of [...city.officers]) {
+          const o = state.officers[oid];
+          if (!o) continue;
+          const refuge = Object.values(state.cities).find((c) => c.faction === prev && c.id !== city.id);
+          if (refuge) {
+            o.city = refuge.id;
+            refuge.officers.push(oid);
+          } else {
+            o.faction = null;
+            o.city = city.id;
+          }
+        }
+        city.officers = [];
+        const remaining = Object.values(state.cities).filter((c) => c.faction === prev && c.id !== city.id);
+        if (prevFaction && remaining.length === 0) prevFaction.isAlive = false;
+      }
+      const { color, accent } = hueColor(def.appearance?.robeHue ?? 1);
+      const fac = {
+        name: facName,
+        rulerId: null,
+        color,
+        accent,
+        isPlayer: true,
+        isAlive: true,
+        alliances: [],
+        atWar: [],
+        reputation: 60
+      };
+      state.factions[facName] = fac;
+      const prevPlayer = state.factions[state.playerFaction];
+      if (prevPlayer) prevPlayer.isPlayer = false;
+      state.playerFaction = facName;
+      const ruler = addCustom(def, facName, cityId, true);
+      fac.rulerId = ruler.id;
+      city.faction = facName;
+      city.governor = ruler.id;
+      city.troops = Math.max(city.troops, 6e3);
+      city.gold = Math.max(city.gold, 6e3);
+      city.rice = Math.max(city.rice, 3e3);
+      state.selectedCity = cityId;
+      addLog(state, `${facName} \u65BC ${city.name} \u8209\u5175\uFF0C\u81EA\u8A02\u541B\u4E3B\u767B\u5834\u3002`, "good");
+    }
+    if (opts.customOfficers?.length) {
+      const targetCityId = (opts.customRuler ? state.selectedCity : findCapital(state, state.playerFaction)) ?? 3;
+      const city = state.cities[targetCityId];
+      let added = 0;
+      for (const def of opts.customOfficers) {
+        if (!def || !def.name) continue;
+        if (Object.values(state.officers).some((o) => o.name === def.name)) continue;
+        if (city.officers.length >= 10) break;
+        addCustom(def, state.playerFaction, targetCityId, false);
+        added++;
+      }
+      if (added > 0) addLog(state, `${added} \u540D\u81EA\u8A02\u6B66\u5C07\u52A0\u5165 ${city.name}\u3002`, "good");
+    }
+    state.selectedCity = state.selectedCity ?? findCapital(state, state.playerFaction);
+    const capId = state.selectedCity;
+    const cap = capId != null ? state.cities[capId] : null;
+    if (cap) {
+      if (typeof opts.startGold === "number" && Number.isFinite(opts.startGold)) {
+        cap.gold = Math.max(0, Math.min(999999, Math.round(opts.startGold)));
+      }
+      if (typeof opts.startRice === "number" && Number.isFinite(opts.startRice)) {
+        cap.rice = Math.max(0, Math.min(999999, Math.round(opts.startRice)));
+      }
+    }
+    addLog(state, `${sc.year}\u5E74 \u6B63\u6708\uFF0C${state.playerFaction}\u8ECD\u5D1B\u8D77\u65BC\u4E82\u4E16\u3002`, "info");
+    return state;
+  }
+  function findCapital(state, faction) {
+    const ruler = Object.values(state.officers).find((o) => o.faction === faction && state.factions[faction]?.rulerId === o.id);
+    if (ruler && ruler.city) return ruler.city;
+    const c = Object.values(state.cities).find((c2) => c2.faction === faction);
+    return c ? c.id : null;
+  }
+  function citiesOf(state, faction) {
+    return Object.values(state.cities).filter((c) => c.faction === faction);
+  }
+  function officersOf(state, faction) {
+    return Object.values(state.officers).filter((o) => o.faction === faction && o.status === "active");
+  }
+  function rulerOf(state, faction) {
+    const f = state.factions[faction];
+    return f?.rulerId != null ? state.officers[f.rulerId] : void 0;
+  }
+  function fmt(n) {
+    if (n >= 1e4) return (n / 1e4).toFixed(1).replace(/\.0$/, "") + "\u842C";
+    return String(Math.round(n));
+  }
+  function leadership(o) {
+    return Math.max(60, Math.min(150, Math.round(60 + o.stats.might * 0.45 + o.level * 4)));
+  }
+  function mobility(o) {
+    return Math.max(4, Math.min(10, Math.round(4 + o.stats.stamina / 40)));
+  }
+  function troopCapacity(o) {
+    return leadership(o) * 100;
+  }
+  function addOfficerToCity(state, city, officerId) {
+    if (!city || !state.officers[officerId]) return;
+    if (!city.officers.includes(officerId)) city.officers.push(officerId);
+    const o = state.officers[officerId];
+    o.city = city.id;
+  }
+  function removeOfficerFromCity(city, officerId) {
+    if (!city) return;
+    city.officers = city.officers.filter((id) => id !== officerId);
+    if (city.governor === officerId) city.governor = city.officers[0] ?? null;
+  }
+  function sanitizeState(state) {
+    if (!state || !state.cities || !state.officers) return 0;
+    let fixed = 0;
+    for (const city of Object.values(state.cities)) {
+      if (!Array.isArray(city.officers)) {
+        city.officers = [];
+        continue;
+      }
+      const seen = /* @__PURE__ */ new Set();
+      const kept = [];
+      for (const id of city.officers) {
+        const o = state.officers[id];
+        if (!o) {
+          fixed++;
+          continue;
+        }
+        if (o.status === "dead") {
+          fixed++;
+          continue;
+        }
+        if (seen.has(id)) {
+          fixed++;
+          continue;
+        }
+        seen.add(id);
+        kept.push(id);
+      }
+      if (kept.length !== city.officers.length) city.officers = kept;
+      if (city.governor != null && !city.officers.includes(city.governor)) {
+        city.governor = city.officers[0] ?? null;
+        fixed++;
+      }
+    }
+    const homeOf = /* @__PURE__ */ new Map();
+    for (const city of Object.values(state.cities)) {
+      for (const id of city.officers) homeOf.set(id, city.id);
+    }
+    for (const id of Object.keys(state.officers)) {
+      const oid = Number(id);
+      const o = state.officers[oid];
+      if (!o) continue;
+      if (o.status === "dead") continue;
+      const listed = homeOf.get(oid);
+      if (o.city != null) {
+        const c = state.cities[o.city];
+        if (c && c.faction === o.faction && listed !== o.city) {
+          if (listed != null) {
+            const old = state.cities[listed];
+            if (old) {
+              old.officers = old.officers.filter((x) => x !== oid);
+              fixed++;
+            }
+          }
+          if (!c.officers.includes(oid)) {
+            c.officers.push(oid);
+            fixed++;
+          }
+          homeOf.set(oid, o.city);
+        } else if (!c) {
+          o.city = null;
+        }
+      } else if (listed != null) {
+        o.city = listed;
+      }
+    }
+    return fixed;
+  }
+
   // app/src/store.ts
   var Store = class {
     constructor(data, assets) {
@@ -1098,7 +1564,13 @@
         const raw = localStorage.getItem("rotk3hd2d.save." + slot);
         if (!raw) return null;
         const obj = JSON.parse(raw);
-        return obj.state;
+        const state = obj.state;
+        try {
+          sanitizeState(state);
+        } catch (e) {
+          console.warn("sanitize failed", e);
+        }
+        return state;
       } catch {
         return null;
       }
@@ -1121,14 +1593,14 @@
     if (html != null) node.innerHTML = html;
     return node;
   }
-  function fmt(n) {
+  function fmt2(n) {
     if (n == null || !isFinite(n)) return "\u2014";
     return Math.round(n).toLocaleString("zh-Hant");
   }
   function fmtWan(n) {
     if (n == null || !isFinite(n)) return "\u2014";
     if (Math.abs(n) >= 1e4) return (n / 1e4).toFixed(n % 1e4 === 0 ? 0 : 1) + "\u842C";
-    return fmt(n);
+    return fmt2(n);
   }
   function clamp(n, min, max) {
     return Math.max(min, Math.min(max, n));
@@ -1296,7 +1768,7 @@
   }
   function bar(label, value, max, cls = "", suffix = "") {
     const p = clamp(value / max * 100, 0, 100);
-    return `<div class="stat-bar ${cls}"><div class="sb-head"><span>${esc(label)}</span><b>${fmt(value)}${suffix}</b></div><div class="sb-track"><i style="width:${p}%"></i></div></div>`;
+    return `<div class="stat-bar ${cls}"><div class="sb-head"><span>${esc(label)}</span><b>${fmt2(value)}${suffix}</b></div><div class="sb-track"><i style="width:${p}%"></i></div></div>`;
   }
 
   // app/src/gamepad.ts
@@ -1794,12 +2266,37 @@
     const city = state.cities[cityId];
     if (!city) return [];
     const ids = city.officers?.length ? city.officers : Object.values(state.officers).filter((o) => o.city === cityId && o.faction).map((o) => o.id);
-    return ids.map((id) => state.officers[id]).filter((o) => !!o && o.status !== "dead").sort((a, b) => b.level - a.level || b.stats.intellect + b.stats.might - a.stats.intellect - a.stats.might);
+    const seen = /* @__PURE__ */ new Set();
+    const list = [];
+    for (const id of ids) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const o = state.officers[id];
+      if (o && o.status !== "dead") list.push(o);
+    }
+    return list.sort((a, b) => b.level - a.level || b.stats.intellect + b.stats.might - a.stats.intellect - a.stats.might);
+  }
+  function cityOfficersAway(state, cityId) {
+    const out = [];
+    const seen = /* @__PURE__ */ new Set();
+    for (const army of state.armies || []) {
+      if (army.state === "destroyed") continue;
+      if (army.fromCity !== cityId) continue;
+      for (const id of army.officerIds) {
+        if (seen.has(id)) continue;
+        const o = state.officers[id];
+        if (o && o.status !== "dead" && o.status !== "captured") {
+          seen.add(id);
+          out.push(o);
+        }
+      }
+    }
+    return out;
   }
   function availableOfficers(state, cityId) {
     return cityOfficers(state, cityId).filter((o) => !state.spentOfficers.includes(o.id) && o.status === "active" && o.faction === state.playerFaction);
   }
-  function rulerOf(state, faction) {
+  function rulerOf2(state, faction) {
     const f = state.factions[faction];
     if (!f) return null;
     if (f.rulerId != null) return state.officers[f.rulerId] || null;
@@ -1826,7 +2323,7 @@
   function officerBattleAttack(o) {
     return Math.round(o.stats.might * 0.7 + derivedCommand(o) * 0.5);
   }
-  var WEAPONS = [
+  var WEAPONS3 = [
     { name: "\u624B\u5200", kind: "\u528D", price: 1e3, power: 4, weight: 1 },
     { name: "\u77ED\u528D", kind: "\u528D", price: 1800, power: 8, weight: 2 },
     { name: "\u4E03\u661F\u528D", kind: "\u528D", price: 3200, power: 14, weight: 2 },
@@ -2019,7 +2516,7 @@
       os.level = manual.level ? Number(manual.level) : clamp(1 + Math.round((os.stats.intellect + os.stats.might + os.stats.virtue) / 150), 1, 12);
       os.civilRank = manual.bunkan ? Number(manual.bunkan) : Math.round(os.stats.intellect * 1.1);
       os.militaryRank = manual.bukan ? Number(manual.bukan) : Math.round(os.stats.might * 1.1);
-      os.weapon = WEAPONS[clamp(Math.floor((os.stats.might + os.level * 8) / 60), 0, WEAPONS.length - 1)].name;
+      os.weapon = WEAPONS3[clamp(Math.floor((os.stats.might + os.level * 8) / 60), 0, WEAPONS3.length - 1)].name;
       os.morale = city.morale;
       os.skills = [];
       if (os.stats.intellect >= 80) os.skills.push("\u706B\u8A08");
@@ -2055,7 +2552,7 @@
     ];
     return state;
   }
-  function addLog(state, text, tone2 = "info") {
+  function addLog2(state, text, tone2 = "info") {
     state.log.unshift({ id: (state.log[0]?.id || 0) + 1, year: state.year, month: state.month, text, tone: tone2 });
     if (state.log.length > 200) state.log.length = 200;
   }
@@ -2763,7 +3260,7 @@
     const rows = Object.values(state.factions).map((f) => {
       const cities = factionCities(state, f.name);
       const officers = factionOfficers(state, f.name);
-      const ruler = rulerOf(state, f.name);
+      const ruler = rulerOf2(state, f.name);
       const rel = f.name === player ? "\u672C\u8ECD" : relations(state, player, f.name);
       return { f, cities: cities.length, officers: officers.length, ruler, rel };
     }).filter((r) => r.cities > 0 || r.officers > 0 || r.f.name === player).sort((a, b) => b.cities - a.cities || b.officers - a.officers);
@@ -2996,9 +3493,9 @@
             <span>${esc(c.region)}</span>
             <span style="color:${factionColor(app, c.faction)}">${esc(c.faction || "\u7A7A\u57CE")}</span>
             <span>${esc(gov?.name || "\u2014")}</span>
-            <span class="num">${fmt(c.troops)}</span>
-            <span class="num">${fmt(c.gold)}</span>
-            <span class="num">${fmt(c.rice)}</span>
+            <span class="num">${fmt2(c.troops)}</span>
+            <span class="num">${fmt2(c.gold)}</span>
+            <span class="num">${fmt2(c.rice)}</span>
             <span><button class="mini-btn" data-city-id="${c.id}" type="button">\u67E5\u770B</button></span>
           </div>`;
       }).join("")}
@@ -3031,8 +3528,8 @@
         <button class="sys-item danger" data-act="title" type="button"><b>\u56DE\u5230\u6A19\u984C</b><span>\u8FD4\u56DE\u6A19\u984C\u756B\u9762</span></button>
       </div>`
     });
-    const layer = app.modal.layer.lastElementChild;
-    layer.querySelectorAll(".sys-item").forEach((b) => b.addEventListener("click", () => {
+    const layer2 = app.modal.layer.lastElementChild;
+    layer2.querySelectorAll(".sys-item").forEach((b) => b.addEventListener("click", () => {
       const act = b.dataset.act;
       if (act === "save") {
         app.modal.closeAll();
@@ -3226,8 +3723,8 @@
     FORMATIONS: () => FORMATIONS,
     MONTH_NAMES: () => MONTH_NAMES,
     TACTICS: () => TACTICS,
-    WEAPONS: () => WEAPONS2,
-    addLog: () => addLog2,
+    WEAPONS: () => WEAPONS,
+    addLog: () => addLog,
     advanceMonth: () => advanceMonth,
     applyCommand: () => applyCommand,
     armiesOf: () => armiesOf,
@@ -3252,7 +3749,7 @@
     findCapital: () => findCapital,
     finishDomesticPhase: () => finishDomesticPhase,
     finishMarchPhase: () => finishMarchPhase,
-    fmt: () => fmt2,
+    fmt: () => fmt,
     gameOver: () => gameOver,
     getActiveBattle: () => getActiveBattle,
     getActiveDuel: () => getActiveDuel,
@@ -3263,401 +3760,13 @@
     officersOf: () => officersOf,
     previewPath: () => previewPath,
     retreat: () => retreat,
-    rulerOf: () => rulerOf2,
+    rulerOf: () => rulerOf,
     setMonthCategory: () => setMonthCategory,
     settleBattle: () => settleBattle,
     settleDuel: () => settleDuel,
     troopCapacity: () => troopCapacity,
     unificationScore: () => unificationScore
   });
-
-  // app/src/engine/rules.ts
-  var COMMANDS = [
-    { id: "develop", category: "domestic", name: "\u958B\u767C", description: "\u6295\u5165\u9810\u7B97\u8208\u4FEE\u6C34\u5229\u3001\u958B\u58BE\u8FB2\u7530\uFF0C\u63D0\u5347\u7522\u696D\u503C\uFF08\u4E0A\u9650999\uFF09\u3002", target: "amount" },
-    { id: "transfer", category: "domestic", name: "\u8ABF\u52D5", description: "\u5728\u672C\u52E2\u529B\u57CE\u6C60\u9593\u8ABF\u52D5\u6B66\u5C07\u3001\u5175\u529B\u8207\u7269\u8CC7\u3002", target: "city", cost: { gold: 100 } },
-    { id: "intel", category: "domestic", name: "\u60C5\u5831", description: "\u8ABF\u67E5\u672C\u57CE\u6216\u9130\u8FD1\u6575\u57CE\u7684\u8A73\u7D30\u60C5\u5831\u3002", target: "enemyCity", cost: { gold: 50 } },
-    { id: "welfare", category: "domestic", name: "\u798F\u5229", description: "\u6295\u5165\u9810\u7B97\u8CD1\u6FDF\u767E\u59D3\uFF0C\u63D0\u5347\u7D71\u6CBB\u5EA6\u8207\u6B66\u5C07\u5FE0\u8AA0\u3002", target: "amount" },
-    { id: "appoint", category: "domestic", name: "\u4EFB\u547D", description: "\u4EFB\u547D\u672C\u57CE\u592A\u5B88\u3002", target: "officer" },
-    { id: "tax", category: "domestic", name: "\u7A05\u7387", description: "\u8ABF\u6574\u7A05\u7387\uFF0820%~60%\uFF09\uFF0C\u7A05\u9AD8\u5247\u6C11\u6028\u7D2F\u7A4D\u3002", target: "amount" },
-    { id: "educate", category: "domestic", name: "\u6559\u80B2", description: "\u57F9\u990A\u6B66\u5C07\uFF0C\u63D0\u5347\u6587\u5B98\u7D1A/\u6B66\u5B98\u7D1A\u8207\u80FD\u529B\u3002", target: "officer", cost: { gold: 300 } },
-    { id: "transport", category: "domestic", name: "\u904B\u8F38", description: "\u5411\u672C\u52E2\u529B\u5176\u4ED6\u57CE\u6C60\u904B\u9001\u91D1\u8207\u7C73\u3002", target: "city", cost: { gold: 50 } },
-    { id: "alliance", category: "diplomacy", name: "\u540C\u76DF", description: "\u6D3E\u9063\u4F7F\u8005\u7DE0\u7D50\u540C\u76DF\u3002", target: "city", cost: { gold: 500 } },
-    { id: "scheme", category: "diplomacy", name: "\u8A08\u7B56", description: "\u96E2\u9593\u3001\u6697\u6BBA\u3001\u706B\u8A08\uFF0C\u524A\u5F31\u6575\u570B\u3002", target: "enemyCity", cost: { gold: 400 } },
-    { id: "diplomacyIntel", category: "diplomacy", name: "\u60C5\u5831", description: "\u8ABF\u67E5\u5404\u570B\u5916\u4EA4\u95DC\u4FC2\u8207\u570B\u529B\u3002", target: "none", cost: { gold: 100 } },
-    { id: "borrow", category: "diplomacy", name: "\u501F\u6B3E", description: "\u5411\u4ED6\u570B\u501F\u8CB8\u9322\u7CE7\uFF0C\u65E5\u5F8C\u9700\u511F\u9084\u3002", target: "amount" },
-    { id: "repay", category: "diplomacy", name: "\u9084\u6B3E", description: "\u511F\u9084\u501F\u6B3E\uFF0C\u7DAD\u6301\u4FE1\u7528\u3002", target: "amount" },
-    { id: "recruit", category: "military", name: "\u5FB5\u5175", description: "\u62DB\u52DF\u65B0\u5175\uFF1A\u6BCF 100 \u5175\u9700 300 \u91D1\uFF083 \u91D1/\u5175\uFF09\uFF0C\u4E26\u6D88\u8017\u4EBA\u53E3\u3002", target: "amount" },
-    { id: "weapons", category: "military", name: "\u6B66\u5668", description: "\u4EE5\u9810\u7B97\u8CFC\u7F6E\u5175\u5668\uFF08\u7D04 10 \u91D1/\u4EF6\uFF09\uFF0C\u63D0\u5347\u90E8\u968A\u6230\u529B\u3002", target: "amount" },
-    { id: "militaryIntel", category: "military", name: "\u60C5\u5831", description: "\u5075\u5BDF\u6575\u57CE\u5175\u99AC\u8207\u9632\u79A6\u3002", target: "enemyCity", cost: { gold: 50 } },
-    { id: "talent", category: "military", name: "\u4EBA\u6750", description: "\u63A2\u7D22\u5728\u91CE\u6B66\u5C07\uFF0C\u6216\u62C9\u650F\u6575\u5C07\u3002", target: "none", cost: { gold: 200 } },
-    { id: "defend", category: "military", name: "\u9632\u885B", description: "\u6295\u5165\u9810\u7B97\u52A0\u56FA\u57CE\u9632\uFF0C\u63D0\u5347\u9632\u79A6\u7387\u3002", target: "amount" },
-    { id: "train", category: "military", name: "\u8A13\u7DF4", description: "\u64CD\u7DF4\u5175\u99AC\uFF1A\u8CBB\u7528\uFF1D\u58EB\u5175\u6578\xD70.1 \u91D1\uFF0C\u58EB\u6C23\u63D0\u5347\u3002", target: "none" }
-  ];
-  var FORMATIONS = {
-    fishscale: { id: "fishscale", name: "\u9B5A\u9C57", desc: "\u524D\u7AEF\u5C16\u92B3\u3001\u7A81\u64CA\u529B\u5F37\uFF0C\u9069\u5408\u9A0E\u5175\u7A81\u7834\u3002", attackMod: 0.18, defenseMod: -0.05, vsCavalry: 0.1 },
-    crane: { id: "crane", name: "\u9DB4\u7FFC", desc: "\u5169\u7FFC\u5F35\u958B\uFF0C\u64C5\u9577\u5305\u593E\u6575\u8ECD\u3002", attackMod: 0.12, defenseMod: 0.02, vsCavalry: 0.02 },
-    square: { id: "square", name: "\u65B9\u5713", desc: "\u7A69\u5982\u78D0\u77F3\uFF0C\u9632\u79A6\u529B\u6700\u9AD8\u3002", attackMod: -0.08, defenseMod: 0.2, vsCavalry: -0.05 },
-    crescent: { id: "crescent", name: "\u5043\u6708", desc: "\u4E2D\u8ECD\u7A81\u51FA\uFF0C\u5DE6\u53F3\u547C\u61C9\u3002", attackMod: 0.15, defenseMod: 0.04, vsCavalry: 0.06 },
-    longsnake: { id: "longsnake", name: "\u9577\u86C7", desc: "\u7E31\u968A\u63A8\u9032\uFF0C\u6A5F\u52D5\u9748\u6D3B\u3002", attackMod: 0.08, defenseMod: -0.02, vsCavalry: 0.12 }
-  };
-  var TACTICS = {
-    fire: { name: "\u706B\u8A08", desc: "\u711A\u71D2\u6575\u9663\uFF0C\u6575\u4EBA\u58EB\u6C23\u5927\u964D\u3002", cost: 0 },
-    rockslide: { name: "\u843D\u77F3", desc: "\u5C71\u9053\u8A2D\u4F0F\uFF0C\u6575\u5175\u5927\u640D\u3002", cost: 0 },
-    stonewall: { name: "\u6B62\u77F3", desc: "\u58D8\u77F3\u64DA\u5B88\uFF0C\u6575\u8ECD\u7121\u6CD5\u524D\u9032\u3002", cost: 0 },
-    provoke: { name: "\u6311\u767A", desc: "\u8A98\u6575\u51FA\u6230\uFF0C\u6575\u8ECD\u4E8C\u65E5\u4E0D\u5F97\u884C\u52D5\u3002", cost: 0 },
-    persuade: { name: "\u8AAC\u5F97", desc: "\u52F8\u964D\u6575\u5C07\uFF0C\u6575\u5C07\u53EF\u80FD\u5012\u6208\u3002", cost: 0 },
-    chain: { name: "\u9023\u74B0", desc: "\u9435\u9396\u9023\u821F\uFF0C\u6575\u8ECD\u7121\u6CD5\u884C\u52D5\u3002", cost: 0 },
-    siege: { name: "\u653B\u57CE", desc: "\u5168\u8ECD\u653B\u6253\u57CE\u9580\uFF0C\u57CE\u9632\u5927\u964D\u3002", cost: 0 }
-  };
-  var WEAPONS2 = {
-    "\u7C21\u93A7": { name: "\u7C21\u93A7", attack: 0, defense: 5, price: 0 },
-    "\u93A7": { name: "\u93A7", attack: 3, defense: 18, price: 1e3 },
-    "\u62D0\u7A81\u69CD": { name: "\u62D0\u7A81\u69CD", attack: 20, defense: 2, price: 2e3 },
-    "\u80A9\u5C16\u5200": { name: "\u80A9\u5C16\u5200", attack: 34, defense: 4, price: 3e3 }
-  };
-  var AI_PRESETS = {
-    1: { aggression: 0.45, economy: 0.85, combat: 0.92, schemeResist: 0.85, startGold: 0.9 },
-    2: { aggression: 0.7, economy: 1, combat: 1, schemeResist: 1, startGold: 1 },
-    3: { aggression: 0.95, economy: 1.18, combat: 1.1, schemeResist: 1.25, startGold: 1.12 }
-  };
-  var DIFFICULTY = AI_PRESETS;
-  function aiConfigOf(state) {
-    const custom = state.flags.aiConfig;
-    return custom ?? AI_PRESETS[state.difficulty] ?? AI_PRESETS[2];
-  }
-  var MONTH_NAMES = ["", "\u6B63\u6708", "\u4E8C\u6708", "\u4E09\u6708", "\u56DB\u6708", "\u4E94\u6708", "\u516D\u6708", "\u4E03\u6708", "\u516B\u6708", "\u4E5D\u6708", "\u5341\u6708", "\u5341\u4E00\u6708", "\u5341\u4E8C\u6708"];
-
-  // app/src/engine/state.ts
-  var logCounter = 1;
-  function mulberry32(seed) {
-    let a = seed >>> 0;
-    return function() {
-      a |= 0;
-      a = a + 1831565813 | 0;
-      let t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  function rand(state) {
-    if (!state.flags.__rng) state.flags.__rng = mulberry32(state.rngSeed);
-    return state.flags.__rng();
-  }
-  function randInt(state, lo, hi) {
-    return Math.floor(rand(state) * (hi - lo + 1)) + lo;
-  }
-  function addLog2(state, text, tone2 = "info") {
-    state.log.push({ id: logCounter++, year: state.year, month: state.month, text, tone: tone2 });
-    if (state.log.length > 400) state.log.splice(0, state.log.length - 400);
-  }
-  function scenarioOf(data, id) {
-    const s = data.scenarios.find((s2) => s2.id === id);
-    if (!s) throw new Error("scenario not found");
-    return s;
-  }
-  function officerLevel(o) {
-    const s = o.stats;
-    return Math.max(2, Math.min(7, Math.round((s.might + s.intellect) / 45) + 1));
-  }
-  function initialRanks(o, level) {
-    const m = o.manual || {};
-    const civil = m.civilRank ?? Math.round(o.stats.intellect * 0.9 + level * 8 + 10);
-    const military = m.militaryRank ?? Math.round(o.stats.might * 0.9 + level * 8 + 10);
-    return { civil: Math.min(999, civil), military: Math.min(999, military) };
-  }
-  function chooseWeapon(o) {
-    const might = o.stats.might;
-    if (might >= 125) return "\u80A9\u5C16\u5200";
-    if (might >= 105) return "\u62D0\u7A81\u69CD";
-    if (might >= 85) return "\u93A7";
-    return "\u7C21\u93A7";
-  }
-  function hueColor(hue) {
-    const h = hue % 12 * 30;
-    return {
-      color: `hsl(${h} 52% 42%)`,
-      accent: `hsl(${h} 60% 68%)`
-    };
-  }
-  function customOfficerState(def, faction, city, id, isRuler) {
-    const level = isRuler ? 6 : Math.max(2, Math.min(7, Math.round((def.stats.might + def.stats.intellect) / 45)));
-    const weapon = def.stats.might >= 125 ? "\u80A9\u5C16\u5200" : def.stats.might >= 105 ? "\u62D0\u7A81\u69CD" : def.stats.might >= 85 ? "\u93A7" : "\u7C21\u93A7";
-    return {
-      id,
-      name: def.name,
-      faction,
-      city,
-      stats: { ...def.stats },
-      loyalty: isRuler ? 100 : 80,
-      level,
-      civilRank: Math.round(def.stats.intellect * 0.9 + level * 8 + 10),
-      militaryRank: Math.round(def.stats.might * 0.9 + level * 8 + 10),
-      troops: isRuler ? 12e3 : Math.round(600 + level * 700 + def.stats.might * 18),
-      morale: 72,
-      weapon,
-      stamina: def.stats.stamina,
-      maxStamina: def.stats.stamina,
-      status: "active",
-      skills: [],
-      appearance: def.appearance,
-      portraitPath: def.portraitPath
-    };
-  }
-  function createNewGame(data, opts) {
-    const sc = scenarioOf(data, opts.scenarioId);
-    const seed = opts.seed ?? Math.floor(Math.random() * 1e9);
-    const state = {
-      scenarioId: sc.id,
-      startYear: sc.year,
-      year: sc.year,
-      month: 1,
-      turn: 1,
-      phase: "domestic",
-      playerFaction: opts.faction,
-      difficulty: opts.difficulty,
-      factions: {},
-      cities: {},
-      officers: {},
-      armies: [],
-      log: [],
-      selectedCity: null,
-      spentOfficers: [],
-      domesticDone: false,
-      marchDone: false,
-      unification: 0,
-      flags: {},
-      rngSeed: seed
-    };
-    state.flags.__rng = mulberry32(seed);
-    const factionNames = /* @__PURE__ */ new Set([...Object.values(sc.owners), ...sc.lords]);
-    for (const name of factionNames) {
-      const fd = data.factions.find((f) => f.name === name);
-      const st = {
-        name,
-        rulerId: null,
-        color: fd?.color ?? "#888",
-        accent: fd?.accent ?? "#ccc",
-        isPlayer: name === opts.faction,
-        isAlive: true,
-        alliances: [],
-        atWar: [],
-        reputation: 60
-      };
-      state.factions[name] = st;
-    }
-    for (const c of data.cities) {
-      const stat = sc.cityStats[c.id] ?? sc.cityStats[String(c.id)];
-      const faction = sc.owners[c.id] ?? sc.owners[String(c.id)] ?? null;
-      const city = {
-        id: c.id,
-        name: c.name,
-        region: c.region,
-        x: Math.round(c.x * 1e3),
-        y: Math.round(c.y * 1e3),
-        faction,
-        governor: null,
-        officers: [],
-        gold: stat?.gold ?? 3e3,
-        rice: stat?.rice ?? 2e3,
-        population: stat?.population ?? 15e4,
-        production: stat?.production ?? 15,
-        publicOrder: stat?.publicOrder ?? 60,
-        taxRate: stat?.taxRate ?? 40,
-        defense: stat?.defense ?? 25,
-        troops: stat?.troops ?? 2e3,
-        weapons: stat?.weapons ?? 100,
-        morale: stat?.morale ?? 65
-      };
-      state.cities[c.id] = city;
-    }
-    const officerData8 = /* @__PURE__ */ new Map();
-    data.officers.forEach((o) => officerData8.set(o.id, o));
-    for (const o of data.officers) {
-      const s = o.scenarios[String(sc.id)];
-      const level = officerLevel(o);
-      const ranks = initialRanks(o, level);
-      let faction = null;
-      let city = null;
-      if (s && s.kind === "lord") {
-        faction = o.name;
-        city = s.city ?? null;
-      } else if (s && s.kind === "subordinate") {
-        faction = s.faction ?? null;
-        city = s.city ?? null;
-      } else if (s && s.kind === "wild") {
-        faction = null;
-        city = s.city ?? null;
-      } else continue;
-      const isLord = s.kind === "lord";
-      const os = {
-        id: o.id,
-        name: o.name,
-        faction,
-        city,
-        stats: { ...o.stats },
-        loyalty: o.loyalty ?? (isLord ? 100 : 70),
-        level,
-        civilRank: ranks.civil,
-        militaryRank: ranks.military,
-        troops: isLord ? sc.id === 1 ? 12e3 : 15e3 : Math.round(600 + level * 700 + o.stats.might * 18),
-        morale: 70,
-        weapon: chooseWeapon(o),
-        stamina: o.stats.stamina,
-        maxStamina: o.stats.stamina,
-        status: "active",
-        skills: []
-      };
-      state.officers[o.id] = os;
-      if (city != null && state.cities[city]) {
-        if (faction) state.cities[city].officers.push(o.id);
-        if (isLord) {
-          const fac = city != null ? state.cities[city].faction : null;
-          if (fac && state.factions[fac]) state.factions[fac].rulerId = o.id;
-          if (city != null && state.cities[city].faction === faction) state.cities[city].governor = o.id;
-        }
-      }
-    }
-    for (const o of Object.values(state.officers)) {
-      if (o.faction && !o.city) o.faction = null;
-    }
-    for (const city of Object.values(state.cities)) {
-      if (!city.faction) continue;
-      const officers = city.officers.map((id) => state.officers[id]).filter((o) => o && o.faction === city.faction);
-      if (!officers.length) continue;
-      if (!city.governor || !city.officers.includes(city.governor)) {
-        officers.sort((a, b) => b.civilRank + b.militaryRank - (a.civilRank + a.militaryRank));
-        city.governor = officers[0].id;
-      }
-    }
-    const ai = opts.aiConfig ?? AI_PRESETS[opts.difficulty] ?? AI_PRESETS[2];
-    state.flags.aiConfig = ai;
-    state.flags.customDifficulty = !!opts.aiConfig;
-    if (ai.startGold !== 1) {
-      for (const c of Object.values(state.cities)) {
-        if (!c.faction || c.faction === opts.faction) continue;
-        c.gold = Math.round(c.gold * ai.startGold);
-        c.rice = Math.round(c.rice * ai.startGold);
-      }
-    }
-    let nextCustomId = 1e4;
-    const addCustom = (def, faction, cityId, isRuler) => {
-      const id = nextCustomId++;
-      const st = customOfficerState(def, faction, cityId, id, isRuler);
-      state.officers[id] = st;
-      state.cities[cityId].officers.push(id);
-      return st;
-    };
-    if (opts.customRuler) {
-      const def = opts.customRuler;
-      let facName = def.name && def.name.trim() ? def.name.trim() : "\u7121\u540D\u8ECD";
-      while (state.factions[facName]) facName = facName + "\u8ECD";
-      let cityId = opts.customCity && state.cities[opts.customCity] ? opts.customCity : null;
-      if (!cityId) {
-        const empty = Object.values(state.cities).find((c) => !c.faction);
-        cityId = empty ? empty.id : findCapital(state, opts.faction) ?? 3;
-      }
-      const city = state.cities[cityId];
-      if (city.faction && city.faction !== facName) {
-        const prev = city.faction;
-        const prevFaction = state.factions[prev];
-        for (const oid of [...city.officers]) {
-          const o = state.officers[oid];
-          if (!o) continue;
-          const refuge = Object.values(state.cities).find((c) => c.faction === prev && c.id !== city.id);
-          if (refuge) {
-            o.city = refuge.id;
-            refuge.officers.push(oid);
-          } else {
-            o.faction = null;
-            o.city = city.id;
-          }
-        }
-        city.officers = [];
-        const remaining = Object.values(state.cities).filter((c) => c.faction === prev && c.id !== city.id);
-        if (prevFaction && remaining.length === 0) prevFaction.isAlive = false;
-      }
-      const { color, accent } = hueColor(def.appearance?.robeHue ?? 1);
-      const fac = {
-        name: facName,
-        rulerId: null,
-        color,
-        accent,
-        isPlayer: true,
-        isAlive: true,
-        alliances: [],
-        atWar: [],
-        reputation: 60
-      };
-      state.factions[facName] = fac;
-      const prevPlayer = state.factions[state.playerFaction];
-      if (prevPlayer) prevPlayer.isPlayer = false;
-      state.playerFaction = facName;
-      const ruler = addCustom(def, facName, cityId, true);
-      fac.rulerId = ruler.id;
-      city.faction = facName;
-      city.governor = ruler.id;
-      city.troops = Math.max(city.troops, 6e3);
-      city.gold = Math.max(city.gold, 6e3);
-      city.rice = Math.max(city.rice, 3e3);
-      state.selectedCity = cityId;
-      addLog2(state, `${facName} \u65BC ${city.name} \u8209\u5175\uFF0C\u81EA\u8A02\u541B\u4E3B\u767B\u5834\u3002`, "good");
-    }
-    if (opts.customOfficers?.length) {
-      const targetCityId = (opts.customRuler ? state.selectedCity : findCapital(state, state.playerFaction)) ?? 3;
-      const city = state.cities[targetCityId];
-      let added = 0;
-      for (const def of opts.customOfficers) {
-        if (!def || !def.name) continue;
-        if (Object.values(state.officers).some((o) => o.name === def.name)) continue;
-        if (city.officers.length >= 10) break;
-        addCustom(def, state.playerFaction, targetCityId, false);
-        added++;
-      }
-      if (added > 0) addLog2(state, `${added} \u540D\u81EA\u8A02\u6B66\u5C07\u52A0\u5165 ${city.name}\u3002`, "good");
-    }
-    state.selectedCity = state.selectedCity ?? findCapital(state, state.playerFaction);
-    const capId = state.selectedCity;
-    const cap = capId != null ? state.cities[capId] : null;
-    if (cap) {
-      if (typeof opts.startGold === "number" && Number.isFinite(opts.startGold)) {
-        cap.gold = Math.max(0, Math.min(999999, Math.round(opts.startGold)));
-      }
-      if (typeof opts.startRice === "number" && Number.isFinite(opts.startRice)) {
-        cap.rice = Math.max(0, Math.min(999999, Math.round(opts.startRice)));
-      }
-    }
-    addLog2(state, `${sc.year}\u5E74 \u6B63\u6708\uFF0C${state.playerFaction}\u8ECD\u5D1B\u8D77\u65BC\u4E82\u4E16\u3002`, "info");
-    return state;
-  }
-  function findCapital(state, faction) {
-    const ruler = Object.values(state.officers).find((o) => o.faction === faction && state.factions[faction]?.rulerId === o.id);
-    if (ruler && ruler.city) return ruler.city;
-    const c = Object.values(state.cities).find((c2) => c2.faction === faction);
-    return c ? c.id : null;
-  }
-  function citiesOf(state, faction) {
-    return Object.values(state.cities).filter((c) => c.faction === faction);
-  }
-  function officersOf(state, faction) {
-    return Object.values(state.officers).filter((o) => o.faction === faction && o.status === "active");
-  }
-  function rulerOf2(state, faction) {
-    const f = state.factions[faction];
-    return f?.rulerId != null ? state.officers[f.rulerId] : void 0;
-  }
-  function fmt2(n) {
-    if (n >= 1e4) return (n / 1e4).toFixed(1).replace(/\.0$/, "") + "\u842C";
-    return String(Math.round(n));
-  }
-  function leadership(o) {
-    return Math.max(60, Math.min(150, Math.round(60 + o.stats.might * 0.45 + o.level * 4)));
-  }
-  function mobility(o) {
-    return Math.max(4, Math.min(10, Math.round(4 + o.stats.stamina / 40)));
-  }
-  function troopCapacity(o) {
-    return leadership(o) * 100;
-  }
 
   // app/src/engine/actions.ts
   var fail = (message) => ({ ok: false, message });
@@ -3696,7 +3805,7 @@
     const settle = (msg, events, officerId) => {
       state.spentOfficers.push(officer.id);
       if (cmd.cost?.gold) city.gold = Math.max(0, city.gold - cmd.cost.gold);
-      addLog2(state, `${officer.name}\u65BC${city.name}\u57F7\u884C\u300C${cmd.name}\u300D\uFF1A${msg}`);
+      addLog(state, `${officer.name}\u65BC${city.name}\u57F7\u884C\u300C${cmd.name}\u300D\uFF1A${msg}`);
       return { ok: true, message: msg, events, officerId };
     };
     const done = (msg, events = [], officerId) => settle(msg, events, officerId);
@@ -3768,9 +3877,8 @@
         const troops = Math.min(city.troops, 3e3);
         city.troops -= troops;
         targetCity.troops += troops;
-        city.officers = city.officers.filter((id) => id !== officer.id);
-        targetCity.officers.push(officer.id);
-        officer.city = targetCity.id;
+        removeOfficerFromCity(city, officer.id);
+        addOfficerToCity(state, targetCity, officer.id);
         if (city.governor === officer.id) city.governor = city.officers[0] ?? null;
         if (!targetCity.governor) targetCity.governor = officer.id;
         return done(`${officer.name} \u7387 ${troops} \u5175\u8ABF\u5F80 ${targetCity.name}`);
@@ -3881,8 +3989,8 @@
           const chance2 = clamp2(0.3 + officer.stats.virtue / 250 - t2.stats.virtue / 600, 0.08, 0.85);
           if (rand(state) < chance2) {
             t2.faction = faction;
-            city.officers.push(t2.id);
             t2.loyalty = 60;
+            addOfficerToCity(state, city, t2.id);
             return done(`\u767B\u7528 ${t2.name}`, [{ type: "officerJoin", text: t2.name }], t2.id);
           }
           return attempted(`${t2.name} \u5A49\u62D2\u4E86\u62DB\u652C`, t2.id);
@@ -3897,8 +4005,8 @@
           t.faction = faction;
           t.city = city.id;
           t.loyalty = 55;
-          target.officers = target.officers.filter((id) => id !== t.id);
-          city.officers.push(t.id);
+          removeOfficerFromCity(target, t.id);
+          addOfficerToCity(state, city, t.id);
           return done(`\u62C9\u650F ${t.name} \u6210\u529F`, [{ type: "officerJoin", text: t.name }], t.id);
         }
         return attempted(`\u62C9\u650F ${t.name} \u5931\u6557`, t.id);
@@ -4131,10 +4239,7 @@
             o.status = "active";
             o.loyalty = 45;
             const wc = Object.values(state.cities).find((c) => c.faction === winner.faction);
-            if (wc) {
-              o.city = wc.id;
-              wc.officers.push(o.id);
-            }
+            if (wc) addOfficerToCity(state, wc, o.id);
             events.push({ type: "officerJoin", text: `${o.name} \u6B78\u9806${winner.faction}` });
           }
         } else if (lost) {
@@ -4161,13 +4266,12 @@
               o.loyalty = 50;
               keep.push(oid);
               events.push({ type: "officerJoin", text: `${o.name} \u6B78\u9806${winner.faction}` });
-              addLog2(state, `${o.name} \u6B78\u9806${winner.faction}`, "good");
+              addLog(state, `${o.name} \u6B78\u9806${winner.faction}`, "good");
             } else {
               const refuge = Object.values(state.cities).find((c) => c.faction === o.faction && c.id !== city.id);
               if (refuge) {
-                o.city = refuge.id;
                 o.faction = prevFaction;
-                if (!refuge.officers.includes(oid)) refuge.officers.push(oid);
+                addOfficerToCity(state, refuge, oid);
               } else {
                 o.faction = null;
                 o.city = city.id;
@@ -4184,19 +4288,19 @@
         city.rice = Math.round(city.rice * 0.7);
         city.officers = keep;
         city.governor = city.officers[0] ?? null;
-        addLog2(state, `${winner.faction}\u653B\u9677${city.name}\uFF01`, "battle");
+        addLog(state, `${winner.faction}\u653B\u9677${city.name}\uFF01`, "battle");
         events.push({ type: "cityCapture", text: city.name });
         if (prevFaction) checkFactionAlive(state, prevFaction);
       } else if (winnerSide === "defender") {
         city.troops = Math.max(200, Math.round(battle.defender.troops));
         city.defense = Math.max(0, city.defense - 5);
-        addLog2(state, `${city.name}\u5B88\u4F4F\u4E86${battle.attacker.faction}\u8ECD\u7684\u9032\u653B`, "battle");
+        addLog(state, `${city.name}\u5B88\u4F4F\u4E86${battle.attacker.faction}\u8ECD\u7684\u9032\u653B`, "battle");
       }
     } else {
       if (winnerSide === "attacker") {
-        addLog2(state, `${winner.faction}\u8ECD\u65BC\u91CE\u6230\u64CA\u7834${loser.faction}\u8ECD`, "battle");
+        addLog(state, `${winner.faction}\u8ECD\u65BC\u91CE\u6230\u64CA\u7834${loser.faction}\u8ECD`, "battle");
       } else {
-        addLog2(state, `${winner.faction}\u8ECD\u64CA\u9000${loser.faction}\u8ECD`, "battle");
+        addLog(state, `${winner.faction}\u8ECD\u64CA\u9000${loser.faction}\u8ECD`, "battle");
       }
     }
     for (const oid of [...battle.attacker.officers, ...battle.defender.officers]) {
@@ -4221,10 +4325,7 @@
           city.troops += Math.round(army.troops * 0.4);
           for (const id of army.officerIds) {
             const o = state.officers[id];
-            if (o && o.status === "active") {
-              o.city = city.id;
-              city.officers.push(id);
-            }
+            if (o && o.status === "active") addOfficerToCity(state, city, id);
           }
           army.state = "destroyed";
         } else army.state = "idle";
@@ -4233,6 +4334,7 @@
       }
     }
     state.flags.activeBattle = null;
+    sanitizeState(state);
     checkGameEnd(state);
     return events;
   }
@@ -4249,7 +4351,7 @@
         o.city = home ? home.id : null;
         o.loyalty = 45;
       }
-      addLog2(state, `${faction}\u52E2\u529B\u6EC5\u4EA1`, "bad");
+      addLog(state, `${faction}\u52E2\u529B\u6EC5\u4EA1`, "bad");
     }
   }
   function cityById(state, id) {
@@ -4261,11 +4363,11 @@
     if (!playerFaction2) return;
     if (playerCities2.length === 0 || !playerFaction2.isAlive) {
       state.flags.gameOver = "defeat";
-      addLog2(state, "\u5927\u52E2\u5DF2\u53BB\u2026\u2026", "bad");
+      addLog(state, "\u5927\u52E2\u5DF2\u53BB\u2026\u2026", "bad");
     } else if (playerCities2.length === 40) {
       state.flags.gameOver = "victory";
       state.flags.endingTier = computeEndingTier(state);
-      addLog2(state, "\u5929\u4E0B\u7D71\u4E00\uFF01", "good");
+      addLog(state, "\u5929\u4E0B\u7D71\u4E00\uFF01", "good");
     }
   }
   function computeEndingTier(state) {
@@ -4351,7 +4453,7 @@
       supplyDays: Math.round((rice || 0) / Math.max(1, req.troops / 800))
     };
     state.armies.push(army);
-    addLog2(state, `${state.officers[req.officerIds[0]].name} \u7387 ${req.troops} \u5175\u81EA ${city.name} \u51FA\u9663`, "info");
+    addLog(state, `${state.officers[req.officerIds[0]].name} \u7387 ${req.troops} \u5175\u81EA ${city.name} \u51FA\u9663`, "info");
     const events = moveArmy(state, army);
     return { ok: true, message: "\u51FA\u9663", events, army };
   }
@@ -4416,7 +4518,7 @@
         );
         army.state = "battle";
         other.state = "battle";
-        addLog2(state, `${army.faction}\u8ECD\u8207${other.faction}\u8ECD\u65BC\u91CE\u5916\u4EA4\u92D2\uFF01`, "battle");
+        addLog(state, `${army.faction}\u8ECD\u8207${other.faction}\u8ECD\u65BC\u91CE\u5916\u4EA4\u92D2\uFF01`, "battle");
         return { type: "battle", data: { battleId: battle.id, terrain: "plain" } };
       }
     }
@@ -4427,15 +4529,9 @@
           city.faction = army.faction;
           city.troops = Math.max(300, Math.round(army.troops * 0.3));
           city.governor = army.officerIds[0];
-          for (const id of army.officerIds) {
-            const o = state.officers[id];
-            if (o) {
-              o.city = city.id;
-              city.officers.push(id);
-            }
-          }
+          for (const id of army.officerIds) addOfficerToCity(state, city, id);
           army.state = "destroyed";
-          addLog2(state, `${army.faction}\u8ECD\u9032\u4F54\u7A7A\u57CE ${city.name}`, "good");
+          addLog(state, `${army.faction}\u8ECD\u9032\u4F54\u7A7A\u57CE ${city.name}`, "good");
           return { type: "cityCapture", text: city.name };
         }
         if (city.faction !== army.faction) {
@@ -4447,7 +4543,7 @@
             city.id
           );
           army.state = "battle";
-          addLog2(state, `${army.faction}\u8ECD\u5175\u81E8 ${city.name} \u57CE\u4E0B\uFF01`, "battle");
+          addLog(state, `${army.faction}\u8ECD\u5175\u81E8 ${city.name} \u57CE\u4E0B\uFF01`, "battle");
           return { type: "battle", data: { battleId: battle.id, terrain: "city", cityId: city.id } };
         }
         army.state = "idle";
@@ -4577,7 +4673,7 @@
       state.armies.push(army);
       const evs = moveArmy(state, army);
       events.push(...evs);
-      addLog2(state, `${faction.name}\u8ECD\u81EA${from.name}\u51FA\u9663\uFF0C\u5175\u92D2\u76F4\u6307${target.name}`, "info");
+      addLog(state, `${faction.name}\u8ECD\u81EA${from.name}\u51FA\u9663\uFF0C\u5175\u92D2\u76F4\u6307${target.name}`, "info");
       const battle = getActiveBattle(state);
       if (battle) {
         autoResolve(state, battle);
@@ -4599,7 +4695,7 @@
         city.rice = 0;
         city.troops = Math.max(0, Math.round(city.troops * 0.93));
         city.morale = Math.max(10, city.morale - 3);
-        addLog2(state, `${city.name}\u5175\u7CE7\u4E0D\u8DB3\uFF0C\u58EB\u5352\u9003\u6563`, "bad");
+        addLog(state, `${city.name}\u5175\u7CE7\u4E0D\u8DB3\uFF0C\u58EB\u5352\u9003\u6563`, "bad");
       }
       if (city.taxRate > 50) city.publicOrder = Math.max(0, city.publicOrder - 1);
       else if (city.taxRate <= 40) city.publicOrder = Math.min(100, city.publicOrder + 0.5);
@@ -4641,11 +4737,11 @@
       }
     }
     if (state.month === 4 && gold > 0) {
-      addLog2(state, `\u56DB\u6708\u5FB5\u7A05\uFF1A\u5168\u570B\u5165\u91D1 ${gold}`, "good");
+      addLog(state, `\u56DB\u6708\u5FB5\u7A05\uFF1A\u5168\u570B\u5165\u91D1 ${gold}`, "good");
       events.push({ type: "toast", text: `\u56DB\u6708\u5FB5\u7A05\uFF1A\u91D1 +${gold}`, tone: "good" });
     }
     if (state.month === 10 && rice > 0) {
-      addLog2(state, `\u5341\u6708\u79CB\u6536\uFF1A\u5168\u570B\u5165\u7C73 ${rice}`, "good");
+      addLog(state, `\u5341\u6708\u79CB\u6536\uFF1A\u5168\u570B\u5165\u7C73 ${rice}`, "good");
       events.push({ type: "toast", text: `\u5341\u6708\u79CB\u6536\uFF1A\u7C73 +${rice}`, tone: "good" });
     }
     return events;
@@ -4688,10 +4784,7 @@
           home.rice += army.rice;
           for (const id of army.officerIds) {
             const o = state.officers[id];
-            if (o && o.status === "active") {
-              o.city = home.id;
-              home.officers.push(id);
-            }
+            if (o && o.status === "active") addOfficerToCity(state, home, id);
             if (o) o.troops = 0;
           }
           army.state = "destroyed";
@@ -4699,8 +4792,9 @@
       }
     }
     state.armies = state.armies.filter((a) => a.state !== "destroyed");
+    sanitizeState(state);
     state.unification = unificationScore(state);
-    addLog2(state, `${state.year}\u5E74 ${state.month}\u6708`, "info");
+    addLog(state, `${state.year}\u5E74 ${state.month}\u6708`, "info");
     events.push({ type: "monthChange", text: `${state.year}\u5E74${state.month}\u6708`, data: { phase: state.phase } });
     if (state.phase === "march") {
       const evs = continueArmies(state, state.playerFaction);
@@ -4739,7 +4833,7 @@
   function officerCombatValue(state, oid) {
     const o = state.officers[oid];
     if (!o) return 50;
-    const w = WEAPONS2[o.weapon] ?? WEAPONS2["\u7C21\u93A7"];
+    const w = WEAPONS[o.weapon] ?? WEAPONS["\u7C21\u93A7"];
     return o.stats.might * 2 + o.stats.stamina * 0.6 + o.level * 8 + w.attack * 0.8;
   }
   function offerDuel(state, side = "attacker") {
@@ -4775,8 +4869,8 @@
     const hitChance = [0.85, 0.7, 0.55][attackLevel];
     const baseDmg = [0.06, 0.1, 0.15][attackLevel];
     const logs = [`\u7B2C${duel.round}\u5408\uFF1A${oa.name}\u4F7F\u51FA${names[attackLevel]}\u653B\u64CA\uFF08\u6575\u7528${names[aiChoice]}\uFF09`];
-    const wA = WEAPONS2[oa.weapon] ?? WEAPONS2["\u7C21\u93A7"];
-    const wD = WEAPONS2[od.weapon] ?? WEAPONS2["\u7C21\u93A7"];
+    const wA = WEAPONS[oa.weapon] ?? WEAPONS["\u7C21\u93A7"];
+    const wD = WEAPONS[od.weapon] ?? WEAPONS["\u7C21\u93A7"];
     const powerA = officerCombatValue(state, oa.id) + wA.attack * 0.5;
     const powerD = officerCombatValue(state, od.id) + wD.attack * 0.5;
     if (rand(state) < hitChance) {
@@ -4827,7 +4921,7 @@
     if (loser) {
       if (rand(state) < 0.3) {
         loser.status = "dead";
-        addLog2(state, `${loser.name} \u9663\u524D\u843D\u99AC\u8EAB\u4EA1`, "battle");
+        addLog(state, `${loser.name} \u9663\u524D\u843D\u99AC\u8EAB\u4EA1`, "battle");
         const b = battle;
         if (b) {
           if (b.attacker.officers.includes(loserId)) b.attacker.officers = b.attacker.officers.filter((i) => i !== loserId);
@@ -4837,7 +4931,7 @@
       } else {
         loser.stamina = Math.max(1, Math.round(loser.maxStamina * 0.3));
         loser.status = "wounded";
-        addLog2(state, `${loser.name} \u8CA0\u50B7\u6557\u9000`, "battle");
+        addLog(state, `${loser.name} \u8CA0\u50B7\u6557\u9000`, "battle");
       }
     }
     state.flags.activeDuel = null;
@@ -4974,7 +5068,7 @@
           if (!city.officers.includes(lord.id)) city.officers.push(lord.id);
           city.governor = lord.id;
         }
-        addLog(state, `${opts.faction}\u8ECD\u65BC${city.name}\u7ACB\u8DB3\u3002`, "info");
+        addLog2(state, `${opts.faction}\u8ECD\u65BC${city.name}\u7ACB\u8DB3\u3002`, "info");
       }
     }
     if (state.selectedCity == null) {
@@ -4990,7 +5084,7 @@
     return { ok: false, message: msg };
   }
   function logEvent(state, text, tone2 = "info") {
-    addLog(state, text, tone2);
+    addLog2(state, text, tone2);
     return { type: "log", text, tone: tone2 };
   }
   function spendGold(app, cityId, amount) {
@@ -5265,7 +5359,7 @@
         break;
       }
       case "weapons": {
-        const weapon = WEAPONS.find((w) => w.name === req.option) || WEAPONS[1];
+        const weapon = WEAPONS3.find((w) => w.name === req.option) || WEAPONS3[1];
         const err = spendGold(app, city.id, weapon.price);
         if (err) return fail2(err);
         officer.weapon = weapon.name;
@@ -5382,7 +5476,7 @@
         }
       }
       const t = `\u56DB\u6708\u5FB5\u7A05\uFF0C\u5404\u57CE\u5171\u5165\u5E33 ${income} \u91D1\u3002`;
-      addLog(state, t, "good");
+      addLog2(state, t, "good");
       events.push({ type: "log", text: t, tone: "good" });
     }
     if (state.month === 10 || oldMonth === 10) {
@@ -5395,7 +5489,7 @@
         }
       }
       const t = `\u5341\u6708\u79CB\u6536\uFF0C\u5404\u57CE\u5171\u7372\u7C73 ${harvest}\u3002`;
-      addLog(state, t, "good");
+      addLog2(state, t, "good");
       events.push({ type: "log", text: t, tone: "good" });
     }
     for (const a of state.armies || []) {
@@ -5415,7 +5509,7 @@
     }
     state.unification = Math.round(Object.values(state.cities).filter((c) => c.faction === state.playerFaction).length / Object.keys(state.cities).length * 100);
     const label = `${state.year}\u5E74 ${state.month}\u6708\u3000${state.phase === "domestic" ? "\u8996\u5BDF\u60C5\u6CC1\u9762" : "\u884C\u8ECD\u9762"}\u958B\u59CB\u3002`;
-    addLog(state, label, "info");
+    addLog2(state, label, "info");
     events.push({ type: "log", text: label, tone: "info" });
     return events;
   }
@@ -5438,7 +5532,7 @@
       }
     }
     const t = `\u672C\u6708\u5167\u653F\u90E8\u7F72\u7D50\u675F\uFF0C\u9032\u5165\u884C\u8ECD\u9762\u3002\u8ACB\u6D3E\u51FA\u90E8\u968A\u3002`;
-    addLog(state, t, "info");
+    addLog2(state, t, "info");
     return [{ type: "log", text: t }, { type: "phaseChange", text: "march" }];
   }
   function finishMarchPhase2(app) {
@@ -5512,7 +5606,7 @@
     };
     state.armies.push(army);
     const t = `${officers.map((o) => o.name).join("\u3001")} \u7387 ${req.troops} \u5175\u81EA ${city.name} \u51FA\u9663\uFF0C\u8ECD\u8CC7\u91D1 ${req.gold}\u3001\u5175\u7CE7 ${req.rice}\u3002`;
-    addLog(state, t, "battle");
+    addLog2(state, t, "battle");
     return { ok: true, message: t, events: [{ type: "log", text: t, tone: "battle" }] };
   }
   function availableArmies2(app) {
@@ -5696,7 +5790,7 @@
       }
     } catch {
     }
-    return WEAPONS.map((w) => ({ value: w.name, label: w.name, desc: `${w.kind} \xB7 \u50F9\u683C ${w.price} \u91D1 \xB7 \u5F37\u5EA6 ${w.power}`, cost: w.price }));
+    return WEAPONS3.map((w) => ({ value: w.name, label: w.name, desc: `${w.kind} \xB7 \u50F9\u683C ${w.price} \u91D1 \xB7 \u5F37\u5EA6 ${w.power}`, cost: w.price }));
   }
   function monthCategoryOf(app) {
     const st = app.store.state;
@@ -6415,6 +6509,105 @@
     }
   };
 
+  // app/src/ui/marchFx.ts
+  var layer = null;
+  var busy = false;
+  function ensureLayer() {
+    if (layer && document.body.contains(layer)) return layer;
+    layer = document.createElement("div");
+    layer.className = "march-fx-layer";
+    layer.innerHTML = `<svg class="mfx-svg" width="100%" height="100%"><polyline class="mfx-shadow" points=""></polyline><polyline class="mfx-line" points=""></polyline><polygon class="mfx-arrow" points=""></polygon></svg>
+    <div class="mfx-token"><i class="mfx-banner"></i><i class="mfx-pole"></i></div>`;
+    document.body.appendChild(layer);
+    return layer;
+  }
+  function project(app, p) {
+    try {
+      const s = app.renderer.worldToScreen(p.x, p.y);
+      if (s && isFinite(s.x) && isFinite(s.y)) return s;
+    } catch {
+    }
+    return { x: p.x * window.innerWidth, y: p.y * window.innerHeight };
+  }
+  function playMarch(app, points, opts = {}) {
+    if (!points || points.length < 2) return Promise.resolve();
+    if (busy) return Promise.resolve();
+    const el2 = ensureLayer();
+    const svg = el2.querySelector("svg");
+    const shadow = el2.querySelector(".mfx-shadow");
+    const line = el2.querySelector(".mfx-line");
+    const arrow = el2.querySelector(".mfx-arrow");
+    const token = el2.querySelector(".mfx-token");
+    const banner = el2.querySelector(".mfx-banner");
+    const fac = opts.faction && app.store.state?.factions?.[opts.faction];
+    const color = fac?.color || "#c8a05a";
+    const accent = fac?.accent || "#ffe6ae";
+    token.style.setProperty("--mfx-color", color);
+    token.style.setProperty("--mfx-accent", accent);
+    let total = 0;
+    const segs = [];
+    for (let i = 1; i < points.length; i++) {
+      const d = Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+      segs.push(d);
+      total += d;
+    }
+    const duration = Math.max(700, Math.min(5e3, opts.duration ?? Math.round(total * 5200 + 700)));
+    const projected = points.map((p) => project(app, p));
+    const toPts = (pts) => pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    shadow.setAttribute("points", toPts(projected));
+    line.setAttribute("points", toPts(projected));
+    arrow.setAttribute("points", "0,0 0,0 0,0");
+    el2.classList.add("show");
+    busy = true;
+    return new Promise((resolve) => {
+      const t0 = performance.now();
+      const step = (now) => {
+        const raw = Math.min(1, (now - t0) / duration);
+        const p = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+        const proj = points.map((pt) => project(app, pt));
+        const travelled = [proj[0]];
+        const dist = total * p;
+        let acc = 0;
+        let cur = proj[0];
+        let dir = { x: 1, y: 0 };
+        for (let i = 1; i < points.length; i++) {
+          const seg = segs[i - 1];
+          if (seg <= 0) continue;
+          if (dist <= acc + seg) {
+            const k = (dist - acc) / seg;
+            const a = proj[i - 1], b = proj[i];
+            cur = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+            travelled.push(cur);
+            const len2 = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+            dir = { x: (b.x - a.x) / len2, y: (b.y - a.y) / len2 };
+            break;
+          }
+          acc += seg;
+          travelled.push(proj[i]);
+          cur = proj[i];
+          const len = Math.hypot(proj[i].x - proj[i - 1].x, proj[i].y - proj[i - 1].y) || 1;
+          dir = { x: (proj[i].x - proj[i - 1].x) / len, y: (proj[i].y - proj[i - 1].y) / len };
+        }
+        shadow.setAttribute("points", toPts(travelled));
+        line.setAttribute("points", toPts(travelled));
+        const ax = cur.x, ay = cur.y;
+        const nx = -dir.y, ny = dir.x;
+        const tip = { x: ax + dir.x * 22, y: ay + dir.y * 22 };
+        const b1 = { x: ax + nx * 9, y: ay + ny * 9 };
+        const b2 = { x: ax - nx * 9, y: ay - ny * 9 };
+        arrow.setAttribute("points", `${tip.x.toFixed(1)},${tip.y.toFixed(1)} ${b1.x.toFixed(1)},${b1.y.toFixed(1)} ${b2.x.toFixed(1)},${b2.y.toFixed(1)}`);
+        token.style.transform = `translate(${(cur.x - 16).toFixed(1)}px, ${(cur.y - 46).toFixed(1)}px)`;
+        if (raw < 1) requestAnimationFrame(step);
+        else {
+          el2.classList.remove("show");
+          busy = false;
+          resolve();
+        }
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
   // app/src/ui/command.ts
   var CMD_ICONS = {
     develop: "\u58BE",
@@ -6540,17 +6733,17 @@
         case "welfare":
         case "defend": {
           const max = Math.max(100, Math.min(c.gold, 3e4));
-          return { label: "\u9810\u7B97", unit: "\u91D1", min: 100, max, step: 100, default: Math.min(1e3, max), presets: [500, 1e3, 2e3, 5e3], hint: `\u57CE\u4E2D\u53EF\u52D5\u7528\u91D1 ${fmt(c.gold)}` };
+          return { label: "\u9810\u7B97", unit: "\u91D1", min: 100, max, step: 100, default: Math.min(1e3, max), presets: [500, 1e3, 2e3, 5e3], hint: `\u57CE\u4E2D\u53EF\u52D5\u7528\u91D1 ${fmt2(c.gold)}` };
         }
         case "educate": {
           const max = Math.max(10, Math.min(c.gold, 2e4));
-          return { label: "\u6559\u80B2\u8CBB", unit: "\u91D1", min: 10, max, step: 10, default: Math.min(300, max), presets: [100, 300, 500, 1e3], hint: `\u5FE0\u8AA0\u5EA6\u63D0\u5347\u91CF\u53D7\u77E5\u529B\u8207\u8CBB\u7528\u5F71\u97FF\uFF1B\u57CE\u4E2D\u91D1 ${fmt(c.gold)}` };
+          return { label: "\u6559\u80B2\u8CBB", unit: "\u91D1", min: 10, max, step: 10, default: Math.min(300, max), presets: [100, 300, 500, 1e3], hint: `\u5FE0\u8AA0\u5EA6\u63D0\u5347\u91CF\u53D7\u77E5\u529B\u8207\u8CBB\u7528\u5F71\u97FF\uFF1B\u57CE\u4E2D\u91D1 ${fmt2(c.gold)}` };
         }
         case "tax":
           return { label: "\u7A05\u7387", unit: "%", min: 0, max: 99, step: 1, default: c.taxRate, presets: [20, 40, 60, 80], hint: "\u7A05\u7387\u8D85\u904E 45 \u6642\uFF0C\u6536\u7A05\u6703\u964D\u4F4E\u7D71\u6CBB\u5EA6\u3002" };
         case "recruit": {
           const max = Math.max(300, Math.min(Math.floor(c.gold), 3e4));
-          return { label: "\u5FB5\u5175\u9810\u7B97", unit: "\u91D1", min: 300, max, step: 100, default: Math.min(3e3, max), presets: [1e3, 3e3, 5e3, 1e4], hint: `\u6BCF 100 \u5175\u9700 300 \u91D1 \xB7 \u53EF\u52D5\u7528\u91D1 ${fmt(c.gold)}` };
+          return { label: "\u5FB5\u5175\u9810\u7B97", unit: "\u91D1", min: 300, max, step: 100, default: Math.min(3e3, max), presets: [1e3, 3e3, 5e3, 1e4], hint: `\u6BCF 100 \u5175\u9700 300 \u91D1 \xB7 \u53EF\u52D5\u7528\u91D1 ${fmt2(c.gold)}` };
         }
         case "borrow": {
           const allies = s.factions[state.playerFaction].alliances;
@@ -6559,7 +6752,7 @@
         case "repay": {
           const loan = s.flags["loan"];
           const max = Math.max(100, Math.min(c.gold, Math.round(loan?.amount || 0)));
-          return { label: "\u9084\u6B3E\u91D1\u984D", unit: "\u91D1", min: 0, max, step: 100, default: Math.min(max, Math.round(loan?.amount || 0)), presets: [1e3, 3e3, 5e3], hint: loan ? `\u6B20 ${loan.faction} ${fmt(loan.amount)} \u91D1\uFF08\u542B\u606F\uFF09` : "\u76EE\u524D\u6C92\u6709\u501F\u6B3E" };
+          return { label: "\u9084\u6B3E\u91D1\u984D", unit: "\u91D1", min: 0, max, step: 100, default: Math.min(max, Math.round(loan?.amount || 0)), presets: [1e3, 3e3, 5e3], hint: loan ? `\u6B20 ${loan.faction} ${fmt2(loan.amount)} \u91D1\uFF08\u542B\u606F\uFF09` : "\u76EE\u524D\u6C92\u6709\u501F\u6B3E" };
         }
         default:
           return null;
@@ -6572,7 +6765,7 @@
         case "transport":
           return { label: "\u8F38\u9001\u7269\u8CC7", value: 1e4 };
         case "weapons":
-          return { label: "\u6B66\u5668\u50F9\u683C", value: WEAPONS.find((w) => w.name === d.weaponName)?.price || 0 };
+          return { label: "\u6B66\u5668\u50F9\u683C", value: WEAPONS3.find((w) => w.name === d.weaponName)?.price || 0 };
         case "scheme":
           return d.schemeType === "\u6697\u6BBA" ? { label: "\u6697\u6BBA\u8CBB\u7528", value: d.schemeMethod === "\u57CB\u4F0F\u4E4B\u6BD2" ? 800 : 1500 } : { label: "\u8A08\u7B56\u8CBB\u7528", value: 0 };
         case "train":
@@ -6616,7 +6809,7 @@
           <div class="cf-city">${flagHtml(app, c.faction)}<b class="serif">${esc(c.name)}</b><span>${esc(c.region)}</span></div>
           <div class="cf-steps">${stepsHtml}</div>
 
-          <div class="cf-resource"><span>\u91D1</span><b>${fmt(c.gold)}</b><span>\u7C73</span><b>${fmt(c.rice)}</b></div>
+          <div class="cf-resource"><span>\u91D1</span><b>${fmt2(c.gold)}</b><span>\u7C73</span><b>${fmt2(c.rice)}</b></div>
         </div>
         <div class="cf-body">${renderStep(step, s)}</div>
         <div class="cf-actions">
@@ -6702,7 +6895,7 @@
       <div class="cf-pick-head"><h3 class="serif">${esc(opt.title)}</h3></div>
       <div class="cf-options">
         ${opt.choices.map((ch) => `<button class="cf-option ${cur === ch.value ? "active" : ""}" data-opt="${key}" data-val="${esc(ch.value)}" type="button">
-          <div class="co-head"><b class="serif">${esc(ch.label)}</b>${ch.cost ? `<span class="co-cost">${fmt(ch.cost)} \u91D1</span>` : ""}</div>
+          <div class="co-head"><b class="serif">${esc(ch.label)}</b>${ch.cost ? `<span class="co-cost">${fmt2(ch.cost)} \u91D1</span>` : ""}</div>
           ${ch.desc ? `<p>${esc(ch.desc)}</p>` : ""}
           ${cur === ch.value ? '<span class="co-check">\u25C6 \u5DF2\u9078</span>' : ""}
         </button>`).join("")}
@@ -6751,7 +6944,7 @@
             <span class="cfc-name serif">${String(c.id).padStart(2, "0")} ${esc(c.name)}</span>
             <span class="cfc-region">${esc(c.region)}</span>
             <span class="cfc-faction" style="color:${factionColor(app, c.faction)}">${esc(c.faction || "\u7A7A\u57CE")}</span>
-            <span class="cfc-stats">\u5175 ${fmt(c.troops)} \xB7 \u91D1 ${fmtWan(c.gold)} \xB7 \u7C73 ${fmtWan(c.rice)} \xB7 \u9632 ${c.defense}%</span>
+            <span class="cfc-stats">\u5175 ${fmt2(c.troops)} \xB7 \u91D1 ${fmtWan(c.gold)} \xB7 \u7C73 ${fmtWan(c.rice)} \xB7 \u9632 ${c.defense}%</span>
           </button>`).join("")}</div>` : '<div class="cf-empty-block serif">\u6C92\u6709\u53EF\u9078\u64C7\u7684\u57CE\u6C60\u3002</div>'}`;
       }
       if (kind === "ownOfficer") {
@@ -6762,7 +6955,7 @@
           <button class="cf-officer ${draft.targetOfficer === o.id ? "active" : ""}" data-target-officer="${o.id}" type="button">
             ${portraitHtml(app, o.name, 42)}
             <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level} \xB7 ${o.faction ? "\u5FE0 " + o.loyalty : "\u5728\u91CE"}</small></div>
-            <div class="cfo-stats"><span>\u77E5 <b>${o.stats.intellect}</b></span><span>\u5FB3 <b>${o.stats.virtue}</b></span><span>\u5175 <b>${fmt(o.troops)}</b></span></div>
+            <div class="cfo-stats"><span>\u77E5 <b>${o.stats.intellect}</b></span><span>\u5FB3 <b>${o.stats.virtue}</b></span><span>\u5175 <b>${fmt2(o.troops)}</b></span></div>
           </button>`).join("")}</div>` : '<div class="cf-empty-block serif">\u6B64\u57CE\u66AB\u7121\u6B66\u5C07\u3002</div>'}`;
       }
       const enemy = Object.values(s.officers).filter((o) => o.faction && o.faction !== s.playerFaction && o.status !== "dead");
@@ -6773,7 +6966,7 @@
         return `<button class="cf-officer ${draft.targetOfficer === o.id ? "active" : ""}" data-target-officer="${o.id}" type="button">
           ${portraitHtml(app, o.name, 40)}
           <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>${esc(o.faction)}\u8ECD${ec ? " \xB7 " + esc(ec.name) : ""} \xB7 \u5FE0 ${o.loyalty}</small></div>
-          <div class="cfo-stats"><span>\u77E5 <b>${o.stats.intellect}</b></span><span>\u6B66 <b>${o.stats.might}</b></span><span>\u5175 <b>${fmt(o.troops)}</b></span></div>
+          <div class="cfo-stats"><span>\u77E5 <b>${o.stats.intellect}</b></span><span>\u6B66 <b>${o.stats.might}</b></span><span>\u5175 <b>${fmt2(o.troops)}</b></span></div>
         </button>`;
       }).join("")}</div>` : '<div class="cf-empty-block serif">\u76EE\u524D\u6C92\u6709\u53EF\u4F5C\u70BA\u76EE\u6A19\u7684\u6575\u65B9\u6B66\u5C07\u3002</div>'}`;
     }
@@ -6789,19 +6982,19 @@
       <div class="cf-amount">
         <button class="amt-btn" data-amt="-10" type="button">\u221210</button>
         <button class="amt-btn" data-amt="-1" type="button">\u2212</button>
-        <div class="amt-display serif"><b>${fmt(v)}</b><span>${esc(cfg.unit)}</span></div>
+        <div class="amt-display serif"><b>${fmt2(v)}</b><span>${esc(cfg.unit)}</span></div>
         <button class="amt-btn" data-amt="1" type="button">\uFF0B</button>
         <button class="amt-btn" data-amt="10" type="button">\uFF0B10</button>
       </div>
       <input class="amt-range" type="range" min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" value="${v}" data-amt-range />
       <div class="amt-presets">
-        ${cfg.presets.filter((p) => p >= cfg.min && p <= cfg.max).map((p) => `<button class="amt-preset ${v === p ? "active" : ""}" data-amt-set="${p}" type="button">${fmt(p)}</button>`).join("")}
-        <button class="amt-preset" data-amt-set="${cfg.max}" type="button">\u6700\u5927 ${fmt(cfg.max)}</button>
+        ${cfg.presets.filter((p) => p >= cfg.min && p <= cfg.max).map((p) => `<button class="amt-preset ${v === p ? "active" : ""}" data-amt-set="${p}" type="button">${fmt2(p)}</button>`).join("")}
+        <button class="amt-preset" data-amt-set="${cfg.max}" type="button">\u6700\u5927 ${fmt2(cfg.max)}</button>
       </div>
       <div class="amt-summary">
-        <div><span>\u6240\u9700\u91D1</span><b class="serif ${goldCost > s.cities[cityId].gold ? "bad" : ""}">${fmt(goldCost)}</b></div>
-        <div><span>\u57CE\u4E2D\u91D1</span><b class="serif">${fmt(s.cities[cityId].gold)}</b></div>
-        ${draft.commandId === "recruit" ? `<div><span>\u53EF\u5FB5\u5175\u6578</span><b class="serif">${fmt(Math.floor(v / 3 / 100) * 100)}</b></div>` : ""}
+        <div><span>\u6240\u9700\u91D1</span><b class="serif ${goldCost > s.cities[cityId].gold ? "bad" : ""}">${fmt2(goldCost)}</b></div>
+        <div><span>\u57CE\u4E2D\u91D1</span><b class="serif">${fmt2(s.cities[cityId].gold)}</b></div>
+        ${draft.commandId === "recruit" ? `<div><span>\u53EF\u5FB5\u5175\u6578</span><b class="serif">${fmt2(Math.floor(v / 3 / 100) * 100)}</b></div>` : ""}
         ${draft.commandId === "tax" ? `<div><span>\u6536\u5165\u5F71\u97FF</span><b class="serif">${v > 45 ? "\u7D71\u6CBB\u5EA6\u4E0B\u964D" : "\u5E73\u7A69"}</b></div>` : ""}
       </div>`;
     }
@@ -6840,8 +7033,8 @@
           ${officer ? `<div><span>\u57F7\u884C\u6B66\u5C07</span><b class="serif">${esc(officer.name)} <em>Lv${officer.level} \xB7 \u9AD4\u529B ${Math.round(officer.stamina)}</em></b></div>` : ""}
           ${targetCity ? `<div><span>\u76EE\u6A19\u57CE\u6C60</span><b class="serif">${esc(targetCity.name)}\uFF08${esc(targetCity.faction || "\u7A7A\u57CE")}\uFF09</b></div>` : ""}
           ${targetOfficer ? `<div><span>\u76EE\u6A19\u6B66\u5C07</span><b class="serif">${esc(targetOfficer.name)}\uFF08${esc(targetOfficer.faction || "\u5728\u91CE")}\u8ECD\uFF09</b></div>` : ""}
-          ${cfg ? `<div><span>${esc(cfg.label)}</span><b class="serif">${fmt(draft.amount)} ${cfg.unit}</b></div>` : ""}
-          ${(cost || draft.commandId === "recruit") && costValue ? `<div><span>${esc(costLabel)}</span><b class="serif ${notEnough ? "bad" : ""}">${fmt(costValue)} \u91D1${notEnough ? "\uFF08\u4E0D\u8DB3\uFF09" : ""}</b></div>` : ""}
+          ${cfg ? `<div><span>${esc(cfg.label)}</span><b class="serif">${fmt2(draft.amount)} ${cfg.unit}</b></div>` : ""}
+          ${(cost || draft.commandId === "recruit") && costValue ? `<div><span>${esc(costLabel)}</span><b class="serif ${notEnough ? "bad" : ""}">${fmt2(costValue)} \u91D1${notEnough ? "\uFF08\u4E0D\u8DB3\uFF09" : ""}</b></div>` : ""}
         </div>
         ${notEnough ? '<p class="cf-warn serif">\u57CE\u4E2D\u91D1\u4E0D\u8DB3</p>' : ""}
       </div>`;
@@ -7070,7 +7263,7 @@
         if (a == null || b == null) return;
         const d = b - a;
         if (!d) return;
-        diffs.push(`<div class="res-diff"><span>${label}</span><b class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : ""}${isPercent ? d.toFixed(0) : fmt(d)}${suffix}</b></div>`);
+        diffs.push(`<div class="res-diff"><span>${label}</span><b class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : ""}${isPercent ? d.toFixed(0) : fmt2(d)}${suffix}</b></div>`);
       };
       if (r.beforeCity && r.afterCity) {
         pushDiff("\u91D1", r.beforeCity.gold, r.afterCity.gold);
@@ -7119,11 +7312,11 @@
         ${intelCity ? `<div class="res-intel">
           <div class="ri-head">${flagHtml(app, intelCity.faction)}<b class="serif">${esc(intelCity.name)}</b><span>${esc(intelCity.region)} \xB7 ${esc(intelCity.faction || "\u7A7A\u57CE")}</span></div>
           <div class="ri-grid">
-            <div><span>\u91D1</span><b>${fmt(intelCity.gold)}</b></div><div><span>\u7C73</span><b>${fmt(intelCity.rice)}</b></div>
-            <div><span>\u6C11</span><b>${fmtWan(intelCity.population)}</b></div><div><span>\u7522\u696D\u503C</span><b>${fmt(intelCity.production)}</b></div>
-            <div><span>\u7D71\u6CBB\u5EA6</span><b>${fmt(intelCity.publicOrder)}</b></div><div><span>\u7A05\u7387</span><b>${fmt(intelCity.taxRate)}%</b></div>
-            <div><span>\u9632\u79A6\u7387</span><b>${fmt(intelCity.defense)}%</b></div><div><span>\u5175\u529B</span><b>${fmt(intelCity.troops)}</b></div>
-            <div><span>\u58EB\u6C23</span><b>${fmt(intelCity.morale)}</b></div><div><span>\u6B66\u5C07</span><b>${cityOfficers(getState(app), intelCity.id).length} \u540D</b></div>
+            <div><span>\u91D1</span><b>${fmt2(intelCity.gold)}</b></div><div><span>\u7C73</span><b>${fmt2(intelCity.rice)}</b></div>
+            <div><span>\u6C11</span><b>${fmtWan(intelCity.population)}</b></div><div><span>\u7522\u696D\u503C</span><b>${fmt2(intelCity.production)}</b></div>
+            <div><span>\u7D71\u6CBB\u5EA6</span><b>${fmt2(intelCity.publicOrder)}</b></div><div><span>\u7A05\u7387</span><b>${fmt2(intelCity.taxRate)}%</b></div>
+            <div><span>\u9632\u79A6\u7387</span><b>${fmt2(intelCity.defense)}%</b></div><div><span>\u5175\u529B</span><b>${fmt2(intelCity.troops)}</b></div>
+            <div><span>\u58EB\u6C23</span><b>${fmt2(intelCity.morale)}</b></div><div><span>\u6B66\u5C07</span><b>${cityOfficers(getState(app), intelCity.id).length} \u540D</b></div>
           </div>
           <div class="ri-officers">${cityOfficers(getState(app), intelCity.id).slice(0, 6).map((o) => `<span>${esc(o.name)} <em>Lv${o.level}</em></span>`).join("")}</div>
         </div>` : ""}
@@ -7242,7 +7435,7 @@
       const troops = cities.reduce((a, c) => a + c.troops, 0);
       const total = Object.keys(s.cities).length || 40;
       const p = clamp(cities.length / total * 100, 0, 100);
-      const ruler = rulerOf(s, s.playerFaction);
+      const ruler = rulerOf2(s, s.playerFaction);
       topEl.innerHTML = `
       <div class="ht-left">
         <div class="ht-date"><b class="serif">${s.year}</b><span>\u5E74</span><b class="ht-month serif">${monthLabel(s.month)}</b></div>
@@ -7324,7 +7517,7 @@
         promptEl.innerHTML = "";
         return;
       }
-      const ruler = rulerOf(s, s.playerFaction);
+      const ruler = rulerOf2(s, s.playerFaction);
       const city = currentCity();
       const line = s.phase === "domestic" ? city ? `${esc(city.name)}\u5DF2\u9078\u3002\u672C\u6708\u8981\u4E0B\u4F55\u547D\u4EE4\uFF1F` : "\u4E3B\u516C\uFF0C\u672C\u6708\u8981\u4E0B\u4F55\u547D\u4EE4\uFF1F" : "\u4E3B\u516C\uFF0C\u8981\u6D3E\u8AB0\u51FA\u9663\uFF1F";
       promptEl.innerHTML = `
@@ -7355,6 +7548,7 @@
       const isOwn = city.faction === s.playerFaction;
       const gov = city.governor != null ? s.officers[city.governor] : null;
       const officers = cityOfficers(s, city.id);
+      const away = cityOfficersAway(s, city.id);
       const spent = officers.filter((o) => s.spentOfficers.includes(o.id)).length;
       const accent = factionColor(app, city.faction);
       const banner = bgStyle(app, cityBackgroundKey(city.region));
@@ -7379,7 +7573,7 @@
         ${bar("\u9632\u79A6", city.defense, 100, "azure")}
       </div>
       <div class="cp-officers-h">
-        <div class="cph-head"><b class="serif">\u6B66\u5C07</b><span>${officers.length} \u540D${isOwn ? ` \xB7 \u53EF\u6D3E ${officers.length - spent}` : ""}</span><button class="mini-btn" data-act="officerRoster" data-scope="city" type="button">\u5168\u90E8</button></div>
+        <div class="cph-head"><b class="serif">\u6B66\u5C07</b><span>\u5728\u57CE ${officers.length}${away.length ? ` \xB7 \u51FA\u9663 ${away.length}` : ""}${isOwn ? ` \xB7 \u53EF\u6D3E ${Math.max(0, officers.length - spent)}` : ""}</span><button class="mini-btn" data-act="officerRoster" data-scope="city" type="button">\u5168\u90E8</button></div>
         <div class="cph-scroll">
           ${officers.length ? officers.map((o) => {
         const acted = s.spentOfficers.includes(o.id);
@@ -7468,12 +7662,25 @@
         actions: [
           { label: "\u518D\u60F3\u60F3", cls: "ghost" },
           { label: "\u78BA\u5B9A", primary: true, onClick: () => {
+            const before = (s.armies || []).filter((a) => a.faction === s.playerFaction && a.state !== "destroyed").map((a) => ({ id: a.id, x: a.x, y: a.y }));
             const events = isDomestic ? finishDomesticPhase2(app) : finishMarchPhase2(app);
             app.store.setState(s);
+            const moved = (s.armies || []).filter((a) => a.faction === s.playerFaction && a.state !== "destroyed").map((a) => {
+              const b = before.find((x) => x.id === a.id);
+              return b && (Math.abs(a.x - b.x) > 0.5 || Math.abs(a.y - b.y) > 0.5) ? { a, b } : null;
+            }).filter(Boolean);
             const nav = handleGameEvents(app, events);
             app.store.toast(isDomestic ? "\u9032\u5165\u884C\u8ECD\u9762\uFF0C\u8ACB\u6D3E\u5175\u51FA\u9663" : "\u6708\u672B\u7D50\u7B97\u5B8C\u6210\uFF0C\u8FCE\u4F86\u65B0\u7684\u4E00\u6708", "good");
             app.store.save("auto");
-            if (!nav.navigated) refreshAll();
+            if (nav.navigated) return;
+            refreshAll();
+            if (moved.length) {
+              let chained = Promise.resolve();
+              for (const m of moved) {
+                chained = chained.then(() => playMarch(app, [{ x: m.b.x, y: m.b.y }, { x: m.a.x, y: m.a.y }], { faction: s.playerFaction, duration: 1200 }).catch(() => void 0));
+              }
+              void chained;
+            }
           } }
         ]
       });
@@ -7529,7 +7736,7 @@
         width: 720,
         body: `<div class="army-mini-list">${s.armies.map((a) => {
           const names = a.officerIds.map((id) => s.officers[id]?.name).filter(Boolean).join("\u3001");
-          return `<div class="army-mini"><b class="serif">${esc(names || "\u90E8\u968A")}</b><span>\u5175 ${fmt(a.troops)} \xB7 \u91D1 ${fmt(a.gold)} \xB7 \u7C73 ${fmt(a.rice)} \xB7 \u72C0\u614B ${a.state}</span><span>\u76EE\u6A19\uFF1A${a.targetCity ? esc(s.cities[a.targetCity]?.name || "") : "\u884C\u8ECD\u4E2D"}</span></div>`;
+          return `<div class="army-mini"><b class="serif">${esc(names || "\u90E8\u968A")}</b><span>\u5175 ${fmt2(a.troops)} \xB7 \u91D1 ${fmt2(a.gold)} \xB7 \u7C73 ${fmt2(a.rice)} \xB7 \u72C0\u614B ${a.state}</span><span>\u76EE\u6A19\uFF1A${a.targetCity ? esc(s.cities[a.targetCity]?.name || "") : "\u884C\u8ECD\u4E2D"}</span></div>`;
         }).join("")}</div>`,
         actions: [{ label: "\u95DC\u9589", primary: true }]
       });
@@ -7631,7 +7838,7 @@
         case "intelCity": {
           const city = currentCity();
           if (!city) return;
-          app.store.toast(`${city.name}\uFF1A\u5175 ${fmt(city.troops)}\u30FB\u9632\u79A6 ${city.defense}%\u30FB\u592A\u5B88 ${city.governor != null ? s.officers[city.governor]?.name : "\u2014"}`, "info", 3600);
+          app.store.toast(`${city.name}\uFF1A\u5175 ${fmt2(city.troops)}\u30FB\u9632\u79A6 ${city.defense}%\u30FB\u592A\u5B88 ${city.governor != null ? s.officers[city.governor]?.name : "\u2014"}`, "info", 3600);
           break;
         }
       }
@@ -7721,7 +7928,7 @@
 
       <footer class="city-v2-foot">
         <button class="btn ghost" data-act="back" type="button">\u8FD4\u56DE\u5730\u5716</button>
-        <span class="cv-foot-info serif">${esc(city.region)} \xB7 \u5175 ${fmt(city.troops)} \xB7 \u9632\u79A6 ${city.defense}%</span>
+        <span class="cv-foot-info serif">${esc(city.region)} \xB7 \u5175 ${fmt2(city.troops)} \xB7 \u9632\u79A6 ${city.defense}%</span>
         <button class="btn" data-act="roster" type="button">\u6B66\u5C07\u540D\u518A</button>
       </footer>
     `;
@@ -7746,12 +7953,12 @@
         <section class="cv2-card cv2-numbers">
           <div class="cv2-card-head"><h3 class="serif">\u5E9C\u5EAB</h3><span>\u91D1\u7C73\u8207\u4EBA\u53E3</span></div>
           <div class="cv2-num-grid">
-            <div><span>\u91D1</span><b class="serif">${fmt(city.gold)}</b></div>
-            <div><span>\u7C73</span><b class="serif">${fmt(city.rice)}</b></div>
+            <div><span>\u91D1</span><b class="serif">${fmt2(city.gold)}</b></div>
+            <div><span>\u7C73</span><b class="serif">${fmt2(city.rice)}</b></div>
             <div><span>\u6C11</span><b class="serif">${fmtWan(city.population)}</b></div>
-            <div><span>\u7522\u696D\u503C</span><b class="serif">${fmt(city.production)}</b></div>
-            <div><span>\u5175\u529B</span><b class="serif">${fmt(city.troops)}</b></div>
-            <div><span>\u6B66\u5668</span><b class="serif">${fmt(city.weapons)}</b></div>
+            <div><span>\u7522\u696D\u503C</span><b class="serif">${fmt2(city.production)}</b></div>
+            <div><span>\u5175\u529B</span><b class="serif">${fmt2(city.troops)}</b></div>
+            <div><span>\u6B66\u5668</span><b class="serif">${fmt2(city.weapons)}</b></div>
           </div>
         </section>
         <section class="cv2-card cv2-govern">
@@ -7784,7 +7991,7 @@
               <span>\u6B66 <b>${o.stats.might}</b></span><span>\u77E5 <b>${o.stats.intellect}</b></span><span>\u5FB3 <b>${o.stats.virtue}</b></span><span>\u5FE0 <b>${o.faction ? o.loyalty : "\u2014"}</b></span>
             </div>
           </div>
-          <div class="cv2-o-army"><span>\u5175 ${fmt(o.troops)}</span><span>\u58EB\u6C23 ${fmt(o.morale)}</span><span>\u9AD4\u529B ${Math.round(o.stamina)}/${o.maxStamina}</span></div>
+          <div class="cv2-o-army"><span>\u5175 ${fmt2(o.troops)}</span><span>\u58EB\u6C23 ${fmt2(o.morale)}</span><span>\u9AD4\u529B ${Math.round(o.stamina)}/${o.maxStamina}</span></div>
         </button>`).join("") : '<p class="empty-tip">\u6B64\u57CE\u66AB\u7121\u6B66\u5C07\u99D0\u5B88\u3002</p>'}
     </div>`;
     }
@@ -7846,7 +8053,7 @@
           app.go("army", { cityId: city.id, returnTo: "main" });
           break;
         case "intel":
-          app.store.toast(`${city.name}\uFF1A\u5175 ${fmt(city.troops)} \xB7 \u9632\u79A6 ${city.defense}% \xB7 \u592A\u5B88 ${city.governor != null ? s.officers[city.governor]?.name : "\u2014"}`, "info", 3200);
+          app.store.toast(`${city.name}\uFF1A\u5175 ${fmt2(city.troops)} \xB7 \u9632\u79A6 ${city.defense}% \xB7 \u592A\u5B88 ${city.governor != null ? s.officers[city.governor]?.name : "\u2014"}`, "info", 3200);
           break;
       }
     }
@@ -7910,7 +8117,7 @@
       const od = officerData(app, id);
       const city = o.city != null ? s.cities[o.city] : null;
       const faction = o.faction ? s.factions[o.faction] : null;
-      const ruler = o.faction ? rulerOf(s, o.faction) : null;
+      const ruler = o.faction ? rulerOf2(s, o.faction) : null;
       const color = factionColor(app, o.faction);
       const isLord = faction?.rulerId === o.id || ruler?.id === o.id;
       const stamina = clamp(o.stamina / Math.max(1, o.maxStamina) * 100, 0, 100);
@@ -7944,8 +8151,8 @@
           <div class="of-ranks">
             <div class="of-rank"><span>\u5B98\u4F4D</span><b class="serif">${esc(isLord ? "\u541B\u4E3B" : office(o))}</b></div>
             <div class="of-rank"><span>\u7B49\u7D1A</span><b class="serif">${o.level}</b></div>
-            <div class="of-rank"><span>\u6587\u5B98\u7D1A</span><b class="serif">${fmt(o.civilRank)}</b></div>
-            <div class="of-rank"><span>\u6B66\u5B98\u7D1A</span><b class="serif">${fmt(o.militaryRank)}</b></div>
+            <div class="of-rank"><span>\u6587\u5B98\u7D1A</span><b class="serif">${fmt2(o.civilRank)}</b></div>
+            <div class="of-rank"><span>\u6B66\u5B98\u7D1A</span><b class="serif">${fmt2(o.militaryRank)}</b></div>
           </div>
           <div class="of-equipped">
             <span>\u6B66\u5668</span><b class="serif">${esc(o.weapon)}</b>
@@ -7971,8 +8178,8 @@
             <div class="oc-cell"><span>\u7D71\u7387\u529B</span><b class="serif">${derivedCommand(o)}</b></div>
             <div class="oc-cell"><span>\u6A5F\u52D5\u529B</span><b class="serif">${derivedMobility(o)}</b></div>
             <div class="oc-cell"><span>\u653B\u64CA\u529B</span><b class="serif">${officerBattleAttack(o)}</b></div>
-            <div class="oc-cell"><span>\u5175\u529B</span><b class="serif">${fmt(o.troops)}</b></div>
-            <div class="oc-cell"><span>\u58EB\u6C23</span><b class="serif">${fmt(o.morale)}</b></div>
+            <div class="oc-cell"><span>\u5175\u529B</span><b class="serif">${fmt2(o.troops)}</b></div>
+            <div class="oc-cell"><span>\u58EB\u6C23</span><b class="serif">${fmt2(o.morale)}</b></div>
             <div class="oc-cell"><span>\u6B66\u5668</span><b class="serif small">${esc(o.weapon)}</b></div>
           </div>
 
@@ -7989,8 +8196,8 @@
             <p>${scenarioInfo && scenarioInfo.kind === "lord" ? "\u672C\u5287\u672C\u4E2D\u70BA\u4E00\u65B9\u541B\u4E3B\uFF0C\u80F8\u61F7\u5929\u4E0B\u3002" : scenarioInfo && scenarioInfo.kind === "wild" ? "\u672C\u5287\u672C\u4E2D\u87C4\u4F0F\u65BC\u91CE\uFF0C\u53EF\u7D93\u300C\u4EBA\u6750\u300D\u63A2\u7D22\u767B\u7528\u3002" : "\u8FFD\u96A8\u4E3B\u541B\u5F81\u6230\uFF0C\u975C\u5F85\u5EFA\u529F\u7ACB\u696D\u4E4B\u6A5F\u3002"}</p>
             <div class="of-bio-tags">
               <span>\u767B\u5834\u5287\u672C ${s.scenarioId}</span>
-              <span>\u6587\u5B98\u7D1A ${fmt(o.civilRank)}</span>
-              <span>\u6B66\u5B98\u7D1A ${fmt(o.militaryRank)}</span>
+              <span>\u6587\u5B98\u7D1A ${fmt2(o.civilRank)}</span>
+              <span>\u6B66\u5B98\u7D1A ${fmt2(o.militaryRank)}</span>
               ${city ? `<span>\u6240\u5728 ${esc(city.name)}</span>` : ""}
             </div>
           </div>
@@ -8110,10 +8317,46 @@
       if (!s) return 0;
       return selectedOfficerIds.reduce((a, id) => a + (s.officers[id]?.troops || 0), 0);
     }
+    function selectedCapacity() {
+      const s = state();
+      if (!s) return 0;
+      return selectedOfficerIds.reduce((acc, id) => acc + (s.officers[id] ? troopCapacity(s.officers[id]) : 0), 0);
+    }
     function maxTroops() {
       const c = city();
       if (!c) return 0;
-      return Math.max(0, Math.min(c.troops, totalOfficerTroops() || c.troops));
+      const cap = selectedCapacity();
+      return Math.max(0, Math.min(c.troops, cap || c.troops));
+    }
+    function marchBudget() {
+      const s = state();
+      if (!s || !selectedOfficerIds.length) return 0;
+      return armyMovementBudget(s, { officerIds: selectedOfficerIds });
+    }
+    function armyStateLabel(st) {
+      switch (st) {
+        case "marching":
+          return "\u884C\u8ECD\u4E2D";
+        case "idle":
+          return "\u539F\u5730\u5F85\u547D";
+        case "battle":
+          return "\u4EA4\u6230\u4E2D";
+        case "destroyed":
+          return "\u6F70\u6563";
+        default:
+          return st;
+      }
+    }
+    function distanceTo(c) {
+      const from = city();
+      if (!from) return 0;
+      return Math.round(Math.hypot(c.x - from.x, c.y - from.y));
+    }
+    function monthsTo(c) {
+      const d = distanceTo(c);
+      const b = marchBudget();
+      if (!b || !d) return 1;
+      return Math.max(1, Math.ceil(d / b));
     }
     function supplyDays() {
       const soldierCost = Math.max(1, Math.round(troops / 100 + Math.max(1, selectedOfficerIds.length)));
@@ -8137,7 +8380,7 @@
       <header class="army-top">
         <button class="top-back" data-act="back" type="button">\u2190 \u8FD4\u56DE</button>
         <div class="army-title"><b class="serif">\u884C \u8ECD \u9762</b><span>${s.year}\u5E74 ${monthLabel(s.month)} \xB7 \u51FA\u9663\u7DE8\u6210</span></div>
-        <div class="army-sortie serif">\u5269\u9918\u51FA\u9663 <b>${availableArmies2(app)}</b> \u6B21<em>/ 3</em></div>
+        <div class="army-sortie serif">\u53EF\u51FA\u9663 <b>${availableArmies2(app)}</b> \u652F<em>/ 4</em></div>
       </header>
 
       <aside class="army-panel gold-frame">
@@ -8145,7 +8388,7 @@
           <div class="ap-head"><span class="serif">\u51FA\u9663\u57CE\u6C60</span><small>\u81EA\u672C\u8ECD\u57CE\u6C60\u6D3E\u5175</small></div>
           <div class="ap-cities">
             ${own.map((cc) => `<button class="ap-city ${cc.id === cityId ? "active" : ""}" data-city="${cc.id}" type="button">
-              ${flagHtml(app, cc.faction)}<b class="serif">${esc(cc.name)}</b><em>\u5175 ${fmt(cc.troops)}</em>
+              ${flagHtml(app, cc.faction)}<b class="serif">${esc(cc.name)}</b><em>\u5175 ${fmt2(cc.troops)}</em>
             </button>`).join("") || '<p class="ap-empty">\u76EE\u524D\u6C92\u6709\u53EF\u51FA\u9663\u7684\u57CE\u6C60</p>'}
           </div>
         </div>
@@ -8158,18 +8401,18 @@
         return `<button class="ap-off ${sel ? "active" : ""}" data-officer="${o.id}" type="button">
                 <span class="ap-check">${sel ? "\u2713" : ""}</span>
                 ${portraitHtml(app, o.name, 34)}
-                <span class="ap-off-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level} \xB7 \u5175 ${fmt(o.troops)}</small></span>
-                <span class="ap-off-moral">\u58EB\u6C23 ${o.morale}</span>
+                <span class="ap-off-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level} \xB7 \u7D71\u7387 ${fmt2(troopCapacity(o))}</small></span>
+                <span class="ap-off-moral">\u6B66 ${o.stats.might} \u77E5 ${o.stats.intellect}</span>
               </button>`;
       }).join("") : '<p class="ap-empty">\u6B64\u57CE\u6C92\u6709\u53EF\u51FA\u9663\u7684\u6B66\u5C07</p>'}
           </div>
         </div>
 
         <div class="ap-section">
-          <div class="ap-head"><span class="serif">\u5175\u529B</span><small>\u57CE\u4E2D\u53EF\u6D3E ${fmt(c?.troops || 0)}</small></div>
+          <div class="ap-head"><span class="serif">\u5175\u529B</span><small>\u57CE\u4E2D ${fmt2(c?.troops || 0)} \xB7 \u7D71\u7387\u4E0A\u9650 ${fmt2(selectedCapacity() || (c?.troops || 0))}</small></div>
           <div class="ap-slider-row">
             <input class="ap-range" type="range" min="0" max="${Math.max(100, max)}" step="100" value="${troops}" data-range="troops" />
-            <b class="ap-value serif">${fmt(troops)}</b>
+            <b class="ap-value serif">${fmt2(troops)}</b>
           </div>
           <div class="ap-quick">
             ${[0.25, 0.5, 0.75, 1].map((f) => `<button class="quick" data-quick="troops" data-f="${f}" type="button">${Math.round(f * 100)}%</button>`).join("")}
@@ -8179,30 +8422,45 @@
         <div class="ap-section ap-three">
           <div class="ap-money">
             <div class="ap-head"><span class="serif">\u8ECD\u8CC7\u91D1</span></div>
-            <div class="ap-slider-row"><input class="ap-range" type="range" min="0" max="${c?.gold || 0}" step="100" value="${gold}" data-range="gold" /><b class="ap-value serif">${fmt(gold)}</b></div>
-            <div class="ap-quick">${[0, 1e3, 3e3, 5e3].filter((v) => v <= (c?.gold || 0)).map((v) => `<button class="quick" data-set="gold" data-v="${v}" type="button">${v ? fmt(v) : "0"}</button>`).join("")}</div>
+            <div class="ap-slider-row"><input class="ap-range" type="range" min="0" max="${c?.gold || 0}" step="100" value="${gold}" data-range="gold" /><b class="ap-value serif">${fmt2(gold)}</b></div>
+            <div class="ap-quick">${[0, 1e3, 3e3, 5e3].filter((v) => v <= (c?.gold || 0)).map((v) => `<button class="quick" data-set="gold" data-v="${v}" type="button">${v ? fmt2(v) : "0"}</button>`).join("")}</div>
           </div>
           <div class="ap-money">
             <div class="ap-head"><span class="serif">\u5175\u7CE7</span></div>
-            <div class="ap-slider-row"><input class="ap-range" type="range" min="0" max="${c?.rice || 0}" step="50" value="${rice}" data-range="rice" /><b class="ap-value serif">${fmt(rice)}</b></div>
-            <div class="ap-quick">${[0, 500, 1e3, 2e3].filter((v) => v <= (c?.rice || 0)).map((v) => `<button class="quick" data-set="rice" data-v="${v}" type="button">${v ? fmt(v) : "0"}</button>`).join("")}</div>
-            <p class="ap-note">\u7D04\u53EF\u652F\u6490 <b>${supplyDays()}</b> \u65E5\uFF08\u65E5\u8017\u5175\u6578\xF7100\uFF0B\u6B66\u5C07\u6578\uFF09</p>
+            <div class="ap-slider-row"><input class="ap-range" type="range" min="0" max="${c?.rice || 0}" step="50" value="${rice}" data-range="rice" /><b class="ap-value serif">${fmt2(rice)}</b></div>
+            <div class="ap-quick">${[0, 500, 1e3, 2e3].filter((v) => v <= (c?.rice || 0)).map((v) => `<button class="quick" data-set="rice" data-v="${v}" type="button">${v ? fmt2(v) : "0"}</button>`).join("")}</div>
+            <p class="ap-note">\u53EF\u652F\u6490\u7D04 <b>${supplyDays()}</b> \u65E5</p>
           </div>
         </div>
 
-        <div class="ap-section">
-          <div class="ap-head"><span class="serif">\u76EE\u6A19\u57CE\u6C60</span><small>\u53EF\u7559\u7A7A\u81EA\u7531\u884C\u8ECD</small></div>
+        <div class="ap-section ap-target-sec">
+          <div class="ap-head"><span class="serif">\u76EE\u6A19\u57CE\u6C60</span><small>\u4F9D\u8DDD\u96E2\u6392\u5E8F \xB7 \u6309\u540D\u7A31\u4E0B\u65B9\u53EF\u770B\u60C5\u5831</small></div>
           <div class="ap-targets">
-            <button class="ap-target ${targetCity == null ? "active" : ""}" data-target="none" type="button">\u81EA\u7531\u884C\u8ECD</button>
-            ${Object.values(s.cities).filter((cc) => cc.faction !== s.playerFaction).sort((a, b) => a.id - b.id).slice(0, 14).map((cc) => `<button class="ap-target ${targetCity === cc.id ? "active" : ""}" data-target="${cc.id}" type="button">${flagHtml(app, cc.faction)}${esc(cc.name)}</button>`).join("")}
+            <button class="ap-target ${targetCity == null ? "active" : ""}" data-target="none" type="button"><b class="apt-name">\u81EA\u7531\u884C\u8ECD</b><span class="apt-meta">\u4E0D\u6307\u5B9A\u76EE\u6A19</span></button>
+            ${Object.values(s.cities).filter((cc) => cc.faction !== s.playerFaction).sort((a2, b2) => distanceTo(a2) - distanceTo(b2)).map((cc) => {
+        const cnt = (cc.officers || []).filter((id) => s.officers[id]).length;
+        const awayCnt = (s.armies || []).filter((ar) => ar.state !== "destroyed" && ar.fromCity === cc.id).reduce((n, ar) => n + ar.officerIds.length, 0);
+        return `<button class="ap-target ${targetCity === cc.id ? "active" : ""}" data-target="${cc.id}" type="button">
+                  <b class="apt-name">${flagHtml(app, cc.faction)}${esc(cc.name)}</b>
+                  <span class="apt-meta">${cc.faction ? "\u5175 " + fmt2(cc.troops) : "\u7A7A\u57CE"} \xB7 \u5C07 ${cnt}${awayCnt ? `(\u51FA\u9663${awayCnt})` : ""} \xB7 ${distanceTo(cc)}\u91CC</span>
+                </button>`;
+      }).join("")}
           </div>
+          ${target ? `<div class="ap-target-info">
+            <div class="ati-row"><span>\u76EE\u6A19</span><b>${esc(target.name)}</b></div>
+            <div class="ati-row"><span>\u52E2\u529B</span><b>${esc(target.faction || "\u7A7A\u57CE")}${target.faction ? "\u8ECD" : ""}</b></div>
+            <div class="ati-row"><span>\u5B88\u8ECD</span><b>${target.faction ? fmt2(target.troops) + " \u5175" : "\u7121"}</b></div>
+            <div class="ati-row"><span>\u5B88\u5C07</span><b>${(target.officers || []).filter((id) => s.officers[id]).length} \u540D</b></div>
+            <div class="ati-row"><span>\u9632\u79A6</span><b>${target.defense} \xB7 \u58EB\u6C23 ${target.morale}</b></div>
+            <div class="ati-row"><span>\u8DDD\u96E2</span><b>${distanceTo(target)} \u91CC \xB7 \u7D04 ${monthsTo(target)} \u500B\u6708</b></div>
+          </div>` : ""}
         </div>
 
         <div class="ap-foot">
           <div class="ap-route-info">
             <span class="serif">\u884C\u8ECD\u8DEF\u7DDA</span>
-            <b>${path.length ? path.length + " \u500B\u8DEF\u9EDE" : "\u76F4\u7DDA\u884C\u8ECD"}</b>
-            <em>${routeMode ? "\u5728\u5730\u5716\u4E0A\u9EDE\u9078\u8DEF\u5F91" : ""}</em>
+            <b>${path.length ? path.length + " \u500B\u8DEF\u9EDE" : target ? "\u76F4\u53D6 " + target.name : "\u81EA\u7531\u884C\u8ECD"}</b>
+            <em>${marchBudget() ? `\u672C\u6708\u53EF\u63A8\u9032 ${marchBudget()} \u91CC` : "\u9078\u64C7\u6B66\u5C07\u5F8C\u8A08\u7B97\u884C\u8ECD\u529B"}</em>
           </div>
           <div class="ap-actions">
             <button class="btn ghost small" data-act="clearPath" type="button">\u6E05\u9664\u8DEF\u7DDA</button>
@@ -8218,24 +8476,24 @@
           <div class="as-rows">
             <div><span>\u51FA\u9663\u57CE\u6C60</span><b>${esc(c?.name || "\u2014")}</b></div>
             <div><span>\u6B66\u5C07</span><b>${selectedOfficerIds.length ? selectedOfficerIds.map((id) => s.officers[id]?.name).filter(Boolean).join("\u3001") : "\u5C1A\u672A\u9078\u64C7"}</b></div>
-            <div><span>\u5175\u529B</span><b>${fmt(troops)}</b></div>
-            <div><span>\u8ECD\u8CC7\u91D1</span><b>${fmt(gold)}</b></div>
-            <div><span>\u5175\u7CE7</span><b>${fmt(rice)}\uFF08${supplyDays()} \u65E5\uFF09</b></div>
-            <div><span>\u76EE\u6A19</span><b>${esc(target?.name || "\u81EA\u7531\u884C\u8ECD")}</b></div>
-            <div><span>\u8DEF\u7DDA</span><b>${path.length ? path.length + " \u9EDE" : "\u76F4\u7DDA"}</b></div>
+            <div><span>\u5175\u529B</span><b>${fmt2(troops)}</b></div>
+            <div><span>\u8ECD\u8CC7\u91D1</span><b>${fmt2(gold)}</b></div>
+            <div><span>\u5175\u7CE7</span><b>${fmt2(rice)}\uFF08${supplyDays()} \u65E5\uFF09</b></div>
+            <div><span>\u76EE\u6A19</span><b>${esc(target?.name || "\u81EA\u7531\u884C\u8ECD")}${target ? `\uFF08${distanceTo(target)} \u91CC \xB7 \u7D04 ${monthsTo(target)} \u500B\u6708\uFF09` : ""}</b></div>
+            <div><span>\u884C\u8ECD\u529B</span><b>${marchBudget() ? marchBudget() + " \u91CC\uFF0F\u6708" : "\u2014"}</b></div>
           </div>
-          <div class="as-hint">${routeMode ? "\u5728\u5730\u5716\u7A7A\u767D\u8655\u9EDE\u64CA\u52A0\u5165\u8DEF\u9EDE\uFF0C\u96D9\u64CA\u6216\u6309\u300C\u7D50\u675F\u9078\u9EDE\u300D\u5B8C\u6210\u3002" : "\u9EDE\u64CA\u300C\u5730\u5716\u9078\u9EDE\u300D\u5F8C\u53EF\u5728\u5730\u5716\u4E0A\u898F\u5283\u884C\u8ECD\u8DEF\u7DDA\u3002"}</div>
+          <div class="as-hint">${routeMode ? "\u5728\u5730\u5716\u7A7A\u767D\u8655\u9EDE\u64CA\u52A0\u5165\u8DEF\u9EDE\uFF0C\u96D9\u64CA\u6216\u6309\u300C\u7D50\u675F\u9078\u9EDE\u300D\u5B8C\u6210\u3002" : ""}</div>
         </div>
         <div class="army-list gold-frame">
           <div class="as-head"><b class="serif">\u5DF2\u51FA\u9663\u90E8\u968A</b><span>${ownArmies.length} \u652F</span></div>
           <div class="al-rows">
-            ${ownArmies.length ? ownArmies.map((a) => `<div class="al-row"><b class="serif">${a.officerIds.map((id) => s.officers[id]?.name).filter(Boolean).join("\u3001") || "\u90E8\u968A"}</b><span>\u5175 ${fmt(a.troops)} \xB7 \u72C0\u614B ${a.state}</span></div>`).join("") : '<p class="al-empty">\u5C1A\u672A\u6D3E\u51FA\u90E8\u968A\u3002</p>'}
+            ${ownArmies.length ? ownArmies.map((a) => `<div class="al-row"><b class="serif">${a.officerIds.map((id) => s.officers[id]?.name).filter(Boolean).join("\u3001") || "\u90E8\u968A"}</b><span>\u5175 ${fmt2(a.troops)} \xB7 ${armyStateLabel(a.state)}${a.targetCity != null && s.cities[a.targetCity] ? " \xB7 \u76EE\u6A19 " + esc(s.cities[a.targetCity].name) : ""}</span></div>`).join("") : '<p class="al-empty">\u5C1A\u672A\u6D3E\u51FA\u90E8\u968A\u3002</p>'}
           </div>
         </div>
       </div>
 
       <div class="army-route-layer" id="army-route-layer"></div>
-      <div class="army-tip">${routeMode ? "\u3010\u8DEF\u7DDA\u898F\u5283\u4E2D\u3011\u9EDE\u64CA\u5730\u5716\u52A0\u9EDE \xB7 \u96D9\u64CA\u7D50\u675F \xB7 Esc \u53D6\u6D88" : "\u51FA\u9663\u5F8C\u90E8\u968A\u5C07\u65BC\u4E0B\u6708\u884C\u8ECD\u7D50\u7B97\u6642\u79FB\u52D5\uFF0C\u4E26\u53EF\u80FD\u8207\u6575\u8ECD\u63A5\u89F8\u3002"}</div>
+      <div class="army-tip">${routeMode ? "\u3010\u8DEF\u7DDA\u898F\u5283\u4E2D\u3011\u9EDE\u64CA\u5730\u5716\u52A0\u9EDE \xB7 \u96D9\u64CA\u7D50\u675F \xB7 Esc \u53D6\u6D88" : "\u51FA\u9663\u5F8C\u90E8\u968A\u7ACB\u523B\u6CBF\u8DEF\u7DDA\u63A8\u9032\uFF1B\u62B5\u9054\u57CE\u6C60\u6216\u906D\u9047\u6575\u8ECD\u7ACB\u5373\u7D50\u7B97\uFF0C\u5176\u9918\u8DEF\u7A0B\u65BC\u4E0B\u6708\u7E8C\u884C\u3002"}</div>
     `;
       bind();
       drawPath();
@@ -8319,17 +8577,17 @@
       }));
     }
     function drawPath() {
-      const layer = el2.querySelector("#army-route-layer");
-      if (!layer) return;
-      layer.style.display = rendererMode ? "none" : "";
+      const layer2 = el2.querySelector("#army-route-layer");
+      if (!layer2) return;
+      layer2.style.display = rendererMode ? "none" : "";
       if (!path.length) {
-        layer.innerHTML = "";
+        layer2.innerHTML = "";
         return;
       }
       const pts = path.map((p) => `${p.sx},${p.sy}`).join(" ");
       const cityPoint = cityScreenPoint();
       const start = cityPoint ? `${cityPoint.x},${cityPoint.y}` : "";
-      layer.innerHTML = `<svg class="army-route-svg" width="100%" height="100%">
+      layer2.innerHTML = `<svg class="army-route-svg" width="100%" height="100%">
       <polyline points="${cityPoint ? start + " " : ""}${pts}" class="route-line-shadow"/>
       <polyline points="${cityPoint ? start + " " : ""}${pts}" class="route-line"/>
       ${path.map((p, i) => `<g class="route-node" transform="translate(${p.sx} ${p.sy})"><circle r="10"/><text y="4">${i + 1}</text></g>`).join("")}
@@ -8382,10 +8640,11 @@
       const summary = el2.querySelector(".army-summary .as-rows div:last-child b");
       if (summary) summary.textContent = path.length ? path.length + " \u9EDE" : "\u76F4\u7DDA";
     }
-    function doDispatch() {
+    let dispatching = false;
+    async function doDispatch() {
       const s = state();
       const c = city();
-      if (!s || !c) return;
+      if (!s || !c || dispatching) return;
       if (!selectedOfficerIds.length) {
         app.store.toast("\u8ACB\u9078\u64C7\u51FA\u9663\u6B66\u5C07", "bad");
         return;
@@ -8417,22 +8676,34 @@
         finalPath = t ? [{ x: t.x, y: t.y }] : [];
       }
       const req = { cityId: c.id, officerIds: selectedOfficerIds, troops, gold, rice, path: finalPath, targetCity: targetCity ?? void 0 };
+      const originX = c.x, originY = c.y;
+      const faction = s.playerFaction;
+      dispatching = true;
       const { result, fallback } = dispatchArmy2(app, req);
       app.store.setState(s);
       if (!result.ok) {
+        dispatching = false;
         app.store.toast(result.message, "bad", 3600);
         return;
       }
+      routeMode = false;
+      selectedOfficerIds = [];
+      const army = result.army;
+      path = [];
+      dispatching = false;
       app.store.toast(result.message || "\u90E8\u968A\u5DF2\u51FA\u9663", "good", 3600);
       app.store.save("auto");
-      routeMode = false;
-      path = [];
-      selectedOfficerIds = [];
-      const nav = handleGameEvents(app, result.events);
-      if (!nav.navigated) {
-        app.nav.returnTo = "main";
-        app.go("main");
+      app.nav.returnTo = "main";
+      app.go("main");
+      if (!fallback) {
+        const pts = [{ x: originX, y: originY }, ...finalPath];
+        if (army && typeof army.x === "number" && typeof army.y === "number") pts.push({ x: army.x, y: army.y });
+        try {
+          await playMarch(app, pts, { faction });
+        } catch {
+        }
       }
+      handleGameEvents(app, result.events);
     }
     function textOverflow(a, b) {
       return a > b;
@@ -8531,646 +8802,24 @@
   }
 
   // app/src/data/zh-hans.json
-  var zh_hans_default = {
-    \u4E26: "\u5E76",
-    \u4E7E: "\u5E72",
-    \u4E82: "\u4E71",
-    \u4E9E: "\u4E9A",
-    \u4F54: "\u5360",
-    \u4F75: "\u5E76",
-    \u4F86: "\u6765",
-    \u4FC2: "\u7CFB",
-    \u5009: "\u4ED3",
-    \u500B: "\u4E2A",
-    \u5074: "\u4FA7",
-    \u5075: "\u4FA6",
-    \u5091: "\u6770",
-    \u5099: "\u5907",
-    \u50B3: "\u4F20",
-    \u50B5: "\u503A",
-    \u50B7: "\u4F24",
-    \u50BE: "\u503E",
-    \u50C5: "\u4EC5",
-    \u50C9: "\u4F65",
-    \u50F9: "\u4EF7",
-    \u5100: "\u4EEA",
-    \u511F: "\u507F",
-    \u512A: "\u4F18",
-    \u5132: "\u50A8",
-    \u5147: "\u51F6",
-    \u5152: "\u513F",
-    \u5157: "\u5156",
-    \u5167: "\u5185",
-    \u5169: "\u4E24",
-    \u518A: "\u518C",
-    \u5191: "\u80C4",
-    \u51DC: "\u51DB",
-    \u51F1: "\u51EF",
-    \u5225: "\u522B",
-    \u522A: "\u5220",
-    \u5247: "\u5219",
-    \u524E: "\u5239",
-    \u525B: "\u521A",
-    \u5283: "\u5212",
-    \u5287: "\u5267",
-    \u5289: "\u5218",
-    \u528D: "\u5251",
-    \u52D5: "\u52A8",
-    \u52D9: "\u52A1",
-    \u52DD: "\u80DC",
-    \u52E2: "\u52BF",
-    \u52F3: "\u52CB",
-    \u52F8: "\u529D",
-    \u5340: "\u533A",
-    \u537B: "\u5374",
-    \u53C3: "\u53C2",
-    \u53E2: "\u4E1B",
-    \u5433: "\u5434",
-    \u5442: "\u5415",
-    \u554F: "\u95EE",
-    \u555F: "\u542F",
-    \u55AC: "\u4E54",
-    \u55AE: "\u5355",
-    \u55CE: "\u5417",
-    \u5617: "\u5C1D",
-    \u56B4: "\u4E25",
-    \u570B: "\u56FD",
-    \u570D: "\u56F4",
-    \u5712: "\u56ED",
-    \u5713: "\u5706",
-    \u5716: "\u56FE",
-    \u5718: "\u56E2",
-    \u57F7: "\u6267",
-    \u5805: "\u575A",
-    \u5831: "\u62A5",
-    \u5834: "\u573A",
-    \u584A: "\u5757",
-    \u5875: "\u5C18",
-    \u58BE: "\u57A6",
-    \u58D3: "\u538B",
-    \u58D8: "\u5792",
-    \u58EF: "\u58EE",
-    \u58FA: "\u58F6",
-    \u58FD: "\u5BFF",
-    \u5920: "\u591F",
-    \u5922: "\u68A6",
-    \u593E: "\u5939",
-    \u5950: "\u5942",
-    \u596A: "\u593A",
-    \u599D: "\u5986",
-    \u5AAF: "\u59AB",
-    \u5AFB: "\u5A34",
-    \u5B0C: "\u5A07",
-    \u5B6B: "\u5B59",
-    \u5B78: "\u5B66",
-    \u5BAE: "\u5BAB",
-    \u5BE6: "\u5B9E",
-    \u5BE7: "\u5B81",
-    \u5BE9: "\u5BA1",
-    \u5BEB: "\u5199",
-    \u5BEC: "\u5BBD",
-    \u5BF5: "\u5BA0",
-    \u5C07: "\u5C06",
-    \u5C0B: "\u5BFB",
-    \u5C0D: "\u5BF9",
-    \u5C0E: "\u5BFC",
-    \u5C5C: "\u5C49",
-    \u5C64: "\u5C42",
-    \u5C6C: "\u5C5E",
-    \u5CF6: "\u5C9B",
-    \u5DBA: "\u5CAD",
-    \u5E25: "\u5E05",
-    \u5E2B: "\u5E08",
-    \u5E33: "\u5E10",
-    \u5E36: "\u5E26",
-    \u5E40: "\u5E27",
-    \u5E58: "\u5E3B",
-    \u5E5F: "\u5E1C",
-    \u5E79: "\u5E72",
-    \u5E7E: "\u51E0",
-    \u5EAB: "\u5E93",
-    \u5EE3: "\u5E7F",
-    \u5EEC: "\u5E90",
-    \u5F35: "\u5F20",
-    \u5F37: "\u5F3A",
-    \u5F48: "\u5F39",
-    \u5F8C: "\u540E",
-    \u5F91: "\u5F84",
-    \u5F9E: "\u4ECE",
-    \u5FA9: "\u590D",
-    \u5FB5: "\u5F81",
-    \u60E1: "\u6076",
-    \u614B: "\u6001",
-    \u616E: "\u8651",
-    \u6182: "\u5FE7",
-    \u61B2: "\u5BAA",
-    \u61C9: "\u5E94",
-    \u61F7: "\u6000",
-    \u61F8: "\u60AC",
-    \u6230: "\u6218",
-    \u6232: "\u620F",
-    \u633E: "\u631F",
-    \u6372: "\u5377",
-    \u63A1: "\u91C7",
-    \u63DA: "\u626C",
-    \u63DB: "\u6362",
-    \u63EE: "\u6325",
-    \u640D: "\u635F",
-    \u6416: "\u6447",
-    \u6436: "\u62A2",
-    \u6490: "\u6491",
-    \u64A5: "\u62E8",
-    \u64AB: "\u629A",
-    \u64C1: "\u62E5",
-    \u64C7: "\u62E9",
-    \u64CA: "\u51FB",
-    \u64CB: "\u6321",
-    \u64D4: "\u62C5",
-    \u64DA: "\u636E",
-    \u64E0: "\u6324",
-    \u64EC: "\u62DF",
-    \u64F4: "\u6269",
-    \u64FE: "\u6270",
-    \u650F: "\u62E2",
-    \u652C: "\u63FD",
-    \u6557: "\u8D25",
-    \u6575: "\u654C",
-    \u6578: "\u6570",
-    \u6582: "\u655B",
-    \u65B7: "\u65AD",
-    \u65BC: "\u4E8E",
-    \u6607: "\u5347",
-    \u6642: "\u65F6",
-    \u6649: "\u664B",
-    \u6688: "\u6655",
-    \u66AB: "\u6682",
-    \u66C4: "\u6654",
-    \u66C9: "\u6653",
-    \u66F8: "\u4E66",
-    \u6703: "\u4F1A",
-    \u6771: "\u4E1C",
-    \u687F: "\u6746",
-    \u689D: "\u6761",
-    \u689F: "\u67AD",
-    \u68E7: "\u6808",
-    \u694A: "\u6768",
-    \u696D: "\u4E1A",
-    \u6975: "\u6781",
-    \u69AE: "\u8363",
-    \u69CD: "\u67AA",
-    \u6A02: "\u4E50",
-    \u6A11: "\u6881",
-    \u6A13: "\u697C",
-    \u6A19: "\u6807",
-    \u6A23: "\u6837",
-    \u6A38: "\u6734",
-    \u6A39: "\u6811",
-    \u6A4B: "\u6865",
-    \u6A5F: "\u673A",
-    \u6A62: "\u692D",
-    \u6A6B: "\u6A2A",
-    \u6A94: "\u6863",
-    \u6AA2: "\u68C0",
-    \u6B04: "\u680F",
-    \u6B0A: "\u6743",
-    \u6B16: "\u6984",
-    \u6B3D: "\u94A6",
-    \u6B78: "\u5F52",
-    \u6B98: "\u6B8B",
-    \u6BBA: "\u6740",
-    \u6BBC: "\u58F3",
-    \u6C23: "\u6C14",
-    \u6C7A: "\u51B3",
-    \u6C92: "\u6CA1",
-    \u6CC1: "\u51B5",
-    \u6D87: "\u6CFE",
-    \u6DBC: "\u51C9",
-    \u6DE8: "\u51C0",
-    \u6DF5: "\u6E0A",
-    \u6DFA: "\u6D45",
-    \u6E1B: "\u51CF",
-    \u6E2C: "\u6D4B",
-    \u6E96: "\u51C6",
-    \u6EAB: "\u6E29",
-    \u6EC5: "\u706D",
-    \u6EFE: "\u6EDA",
-    \u6EFF: "\u6EE1",
-    \u6F22: "\u6C49",
-    \u6F38: "\u6E10",
-    \u6F3F: "\u6D46",
-    \u6F64: "\u6DA6",
-    \u6F70: "\u6E83",
-    \u6FA4: "\u6CFD",
-    \u6FC3: "\u6D53",
-    \u6FD5: "\u6E7F",
-    \u6FDF: "\u6D4E",
-    \u700F: "\u6D4F",
-    \u7058: "\u6EE9",
-    \u70BA: "\u4E3A",
-    \u7121: "\u65E0",
-    \u7159: "\u70DF",
-    \u7165: "\u7115",
-    \u71D2: "\u70E7",
-    \u71DF: "\u8425",
-    \u71FC: "\u70EC",
-    \u720D: "\u70C1",
-    \u721B: "\u70C2",
-    \u722D: "\u4E89",
-    \u723A: "\u7237",
-    \u7246: "\u5899",
-    \u727D: "\u7275",
-    \u72C0: "\u72B6",
-    \u7336: "\u72B9",
-    \u7368: "\u72EC",
-    \u7372: "\u83B7",
-    \u73FE: "\u73B0",
-    \u749D: "\u{2AEFA}",
-    \u74B0: "\u73AF",
-    \u74CA: "\u743C",
-    \u74DA: "\u74D2",
-    \u7522: "\u4EA7",
-    \u7562: "\u6BD5",
-    \u756B: "\u753B",
-    \u7570: "\u5F02",
-    \u7576: "\u5F53",
-    \u7587: "\u7574",
-    \u758A: "\u53E0",
-    \u7621: "\u75AE",
-    \u767C: "\u53D1",
-    \u76BA: "\u76B1",
-    \u76DC: "\u76D7",
-    \u76E1: "\u5C3D",
-    \u76E4: "\u76D8",
-    \u773E: "\u4F17",
-    \u77EF: "\u77EB",
-    \u78BA: "\u786E",
-    \u78DA: "\u7816",
-    \u790E: "\u7840",
-    \u797F: "\u7984",
-    \u7995: "\u794E",
-    \u79A6: "\u5FA1",
-    \u79AE: "\u793C",
-    \u7A05: "\u7A0E",
-    \u7A2E: "\u79CD",
-    \u7A31: "\u79F0",
-    \u7A4D: "\u79EF",
-    \u7A69: "\u7A33",
-    \u7ABA: "\u7AA5",
-    \u7BC0: "\u8282",
-    \u7BC4: "\u8303",
-    \u7BC9: "\u7B51",
-    \u7C1E: "\u7BAA",
-    \u7C21: "\u7B80",
-    \u7C4C: "\u7B79",
-    \u7C64: "\u7B7E",
-    \u7CE7: "\u7CAE",
-    \u7D00: "\u7EAA",
-    \u7D04: "\u7EA6",
-    \u7D05: "\u7EA2",
-    \u7D0B: "\u7EB9",
-    \u7D14: "\u7EAF",
-    \u7D17: "\u7EB1",
-    \u7D18: "\u7EAE",
-    \u7D19: "\u7EB8",
-    \u7D1A: "\u7EA7",
-    \u7D30: "\u7EC6",
-    \u7D39: "\u7ECD",
-    \u7D42: "\u7EC8",
-    \u7D44: "\u7EC4",
-    \u7D50: "\u7ED3",
-    \u7D55: "\u7EDD",
-    \u7D61: "\u7EDC",
-    \u7D66: "\u7ED9",
-    \u7D71: "\u7EDF",
-    \u7D72: "\u4E1D",
-    \u7D93: "\u7ECF",
-    \u7D9C: "\u7EFC",
-    \u7DA0: "\u7EFF",
-    \u7DAD: "\u7EF4",
-    \u7DB2: "\u7F51",
-    \u7DB4: "\u7F00",
-    \u7DB8: "\u7EB6",
-    \u7DBB: "\u7EFD",
-    \u7DDA: "\u7EBF",
-    \u7DE0: "\u7F14",
-    \u7DE3: "\u7F18",
-    \u7DE8: "\u7F16",
-    \u7DE9: "\u7F13",
-    \u7DF4: "\u7EC3",
-    \u7E23: "\u53BF",
-    \u7E2B: "\u7F1D",
-    \u7E2E: "\u7F29",
-    \u7E31: "\u7EB5",
-    \u7E37: "\u7F15",
-    \u7E3D: "\u603B",
-    \u7E3E: "\u7EE9",
-    \u7E61: "\u7EE3",
-    \u7E69: "\u7EF3",
-    \u7E6A: "\u7ED8",
-    \u7E6B: "\u7CFB",
-    \u7E7C: "\u7EE7",
-    \u7E8C: "\u7EED",
-    \u7E93: "\u7F28",
-    \u7F75: "\u9A82",
-    \u7F85: "\u7F57",
-    \u7FA9: "\u4E49",
-    \u7FD2: "\u4E60",
-    \u806F: "\u8054",
-    \u8072: "\u58F0",
-    \u8077: "\u804C",
-    \u8085: "\u8083",
-    \u8108: "\u8109",
-    \u812B: "\u8131",
-    \u8166: "\u8111",
-    \u8173: "\u811A",
-    \u819A: "\u80A4",
-    \u81A0: "\u80F6",
-    \u81C9: "\u8138",
-    \u81E8: "\u4E34",
-    \u8207: "\u4E0E",
-    \u8208: "\u5174",
-    \u8209: "\u4E3E",
-    \u820A: "\u65E7",
-    \u8332: "\u5179",
-    \u834A: "\u8346",
-    \u838A: "\u5E84",
-    \u83EF: "\u534E",
-    \u842C: "\u4E07",
-    \u8449: "\u53F6",
-    \u84CB: "\u76D6",
-    \u8523: "\u848B",
-    \u858A: "\u84DF",
-    \u85CD: "\u84DD",
-    \u85DD: "\u827A",
-    \u8607: "\u82CF",
-    \u862D: "\u5170",
-    \u8655: "\u5904",
-    \u865B: "\u865A",
-    \u865C: "\u864F",
-    \u865F: "\u53F7",
-    \u866F: "\u866C",
-    \u87A2: "\u8424",
-    \u87C4: "\u86F0",
-    \u87EC: "\u8749",
-    \u883B: "\u86EE",
-    \u8853: "\u672F",
-    \u885B: "\u536B",
-    \u885D: "\u51B2",
-    \u88DC: "\u8865",
-    \u88DD: "\u88C5",
-    \u88FD: "\u5236",
-    \u8907: "\u590D",
-    \u896F: "\u886C",
-    \u8972: "\u88AD",
-    \u898B: "\u89C1",
-    \u898F: "\u89C4",
-    \u8996: "\u89C6",
-    \u89AA: "\u4EB2",
-    \u89BA: "\u89C9",
-    \u89BD: "\u89C8",
-    \u89C0: "\u89C2",
-    \u89F8: "\u89E6",
-    \u8A02: "\u8BA2",
-    \u8A08: "\u8BA1",
-    \u8A0A: "\u8BAF",
-    \u8A0E: "\u8BA8",
-    \u8A13: "\u8BAD",
-    \u8A18: "\u8BB0",
-    \u8A2D: "\u8BBE",
-    \u8A31: "\u8BB8",
-    \u8A3B: "\u6CE8",
-    \u8A55: "\u8BC4",
-    \u8A61: "\u8BE9",
-    \u8A62: "\u8BE2",
-    \u8A66: "\u8BD5",
-    \u8A72: "\u8BE5",
-    \u8A73: "\u8BE6",
-    \u8A8C: "\u5FD7",
-    \u8A8D: "\u8BA4",
-    \u8A98: "\u8BF1",
-    \u8A9E: "\u8BED",
-    \u8AA0: "\u8BDA",
-    \u8AA4: "\u8BEF",
-    \u8AAA: "\u8BF4",
-    \u8AAC: "\u8BF4",
-    \u8AB0: "\u8C01",
-    \u8ABF: "\u8C03",
-    \u8ACB: "\u8BF7",
-    \u8AEB: "\u8C0F",
-    \u8AF6: "\u8C0C",
-    \u8AF8: "\u8BF8",
-    \u8B00: "\u8C0B",
-    \u8B16: "\u8C21",
-    \u8B19: "\u8C26",
-    \u8B39: "\u8C28",
-    \u8B49: "\u8BC1",
-    \u8B58: "\u8BC6",
-    \u8B5A: "\u8C2D",
-    \u8B6F: "\u8BD1",
-    \u8B70: "\u8BAE",
-    \u8B77: "\u62A4",
-    \u8B80: "\u8BFB",
-    \u8B8A: "\u53D8",
-    \u8B92: "\u8C17",
-    \u8B93: "\u8BA9",
-    \u8C4E: "\u7AD6",
-    \u8C50: "\u4E30",
-    \u8CA0: "\u8D1F",
-    \u8CA2: "\u8D21",
-    \u8CAA: "\u8D2A",
-    \u8CB4: "\u8D35",
-    \u8CB7: "\u4E70",
-    \u8CB8: "\u8D37",
-    \u8CBB: "\u8D39",
-    \u8CBC: "\u8D34",
-    \u8CC0: "\u8D3A",
-    \u8CC1: "\u8D32",
-    \u8CC4: "\u8D3F",
-    \u8CC7: "\u8D44",
-    \u8CC8: "\u8D3E",
-    \u8CCA: "\u8D3C",
-    \u8CD1: "\u8D48",
-    \u8CE2: "\u8D24",
-    \u8CEA: "\u8D28",
-    \u8CF4: "\u8D56",
-    \u8CFC: "\u8D2D",
-    \u8D08: "\u8D60",
-    \u8D0A: "\u8D5E",
-    \u8D99: "\u8D75",
-    \u8DE1: "\u8FF9",
-    \u8E64: "\u8E2A",
-    \u8EC0: "\u8EAF",
-    \u8ECA: "\u8F66",
-    \u8ECD: "\u519B",
-    \u8EDF: "\u8F6F",
-    \u8EEB: "\u8F78",
-    \u8EF8: "\u8F74",
-    \u8F03: "\u8F83",
-    \u8F09: "\u8F7D",
-    \u8F14: "\u8F85",
-    \u8F15: "\u8F7B",
-    \u8F29: "\u8F88",
-    \u8F2A: "\u8F6E",
-    \u8F2F: "\u8F91",
-    \u8F38: "\u8F93",
-    \u8F49: "\u8F6C",
-    \u8FAD: "\u8F9E",
-    \u8FAF: "\u8FA9",
-    \u8FB2: "\u519C",
-    \u9019: "\u8FD9",
-    \u9023: "\u8FDE",
-    \u9031: "\u5468",
-    \u9032: "\u8FDB",
-    \u904A: "\u6E38",
-    \u904B: "\u8FD0",
-    \u904E: "\u8FC7",
-    \u9054: "\u8FBE",
-    \u905C: "\u900A",
-    \u9060: "\u8FDC",
-    \u9069: "\u9002",
-    \u9077: "\u8FC1",
-    \u9078: "\u9009",
-    \u907A: "\u9057",
-    \u907C: "\u8FBD",
-    \u9081: "\u8FC8",
-    \u9084: "\u8FD8",
-    \u908A: "\u8FB9",
-    \u908F: "\u903B",
-    \u9112: "\u90B9",
-    \u9127: "\u9093",
-    \u9130: "\u90BB",
-    \u919C: "\u4E11",
-    \u91D8: "\u9489",
-    \u91DD: "\u9488",
-    \u91F5: "\u9497",
-    \u9215: "\u94AE",
-    \u9257: "\u94B3",
-    \u9280: "\u94F6",
-    \u9285: "\u94DC",
-    \u92B3: "\u9510",
-    \u92D2: "\u950B",
-    \u92EA: "\u94FA",
-    \u9304: "\u5F55",
-    \u9322: "\u94B1",
-    \u9326: "\u9526",
-    \u9328: "\u951A",
-    \u932F: "\u9519",
-    \u9375: "\u952E",
-    \u937E: "\u949F",
-    \u9396: "\u9501",
-    \u939A: "\u9524",
-    \u93A7: "\u94E0",
-    \u93E1: "\u955C",
-    \u9418: "\u949F",
-    \u9419: "\u956B",
-    \u9435: "\u94C1",
-    \u9577: "\u957F",
-    \u9580: "\u95E8",
-    \u9583: "\u95EA",
-    \u9589: "\u95ED",
-    \u958B: "\u5F00",
-    \u9593: "\u95F4",
-    \u95A5: "\u9600",
-    \u95BB: "\u960E",
-    \u95CA: "\u9614",
-    \u95DC: "\u5173",
-    \u95DE: "\u961A",
-    \u9663: "\u9635",
-    \u9670: "\u9634",
-    \u9673: "\u9648",
-    \u9678: "\u9646",
-    \u967D: "\u9633",
-    \u968A: "\u961F",
-    \u969B: "\u9645",
-    \u96A8: "\u968F",
-    \u96AA: "\u9669",
-    \u96B1: "\u9690",
-    \u96B4: "\u9647",
-    \u96B8: "\u96B6",
-    \u96D6: "\u867D",
-    \u96D9: "\u53CC",
-    \u96DC: "\u6742",
-    \u96E2: "\u79BB",
-    \u96E3: "\u96BE",
-    \u96F2: "\u4E91",
-    \u96FB: "\u7535",
-    \u9727: "\u96FE",
-    \u9748: "\u7075",
-    \u975C: "\u9759",
-    \u9766: "\u817C",
-    \u97C1: "\u7F30",
-    \u97CB: "\u97E6",
-    \u97D3: "\u97E9",
-    \u97D9: "\u97EA",
-    \u97FF: "\u54CD",
-    \u9801: "\u9875",
-    \u9802: "\u9876",
-    \u9805: "\u9879",
-    \u9806: "\u987A",
-    \u9808: "\u987B",
-    \u980C: "\u9882",
-    \u9810: "\u9884",
-    \u9818: "\u9886",
-    \u982D: "\u5934",
-    \u9838: "\u9888",
-    \u9846: "\u9897",
-    \u984C: "\u9898",
-    \u984D: "\u989D",
-    \u984F: "\u989C",
-    \u9858: "\u613F",
-    \u985E: "\u7C7B",
-    \u9867: "\u987E",
-    \u986F: "\u663E",
-    \u9874: "\u98A7",
-    \u98A8: "\u98CE",
-    \u98AF: "\u98D2",
-    \u98C4: "\u98D8",
-    \u98DB: "\u98DE",
-    \u98FD: "\u9971",
-    \u990A: "\u517B",
-    \u9918: "\u4F59",
-    \u99AC: "\u9A6C",
-    \u99B4: "\u9A6F",
-    \u99D0: "\u9A7B",
-    \u99D5: "\u9A7E",
-    \u99F1: "\u9A86",
-    \u9A0E: "\u9A91",
-    \u9A2D: "\u9A98",
-    \u9A30: "\u817E",
-    \u9A41: "\u9A9C",
-    \u9A43: "\u9AA0",
-    \u9A45: "\u9A71",
-    \u9A4D: "\u9A81",
-    \u9A55: "\u9A84",
-    \u9A57: "\u9A8C",
-    \u9AD4: "\u4F53",
-    \u9AEE: "\u53D1",
-    \u9B0D: "\u80E1",
-    \u9B1A: "\u987B",
-    \u9B22: "\u9B13",
-    \u9B25: "\u6597",
-    \u9B31: "\u90C1",
-    \u9B5A: "\u9C7C",
-    \u9B6F: "\u9C81",
-    \u9B74: "\u9C82",
-    \u9B91: "\u9C8D",
-    \u9C57: "\u9CDE",
-    \u9CF4: "\u9E23",
-    \u9CF6: "\u9E22",
-    \u9DB4: "\u9E64",
-    \u9DD9: "\u9E37",
-    \u9EB4: "\u66F2",
-    \u9EC3: "\u9EC4",
-    \u9EDE: "\u70B9",
-    \u9F4A: "\u9F50",
-    \u9F61: "\u9F84",
-    \u9F8D: "\u9F99",
-    \u9F90: "\u5E9E"
-  };
+  var zh_hans_default = { \u4E26: "\u5E76", \u4E82: "\u4E71", \u4E9E: "\u4E9A", \u4F54: "\u5360", \u4F75: "\u5E76", \u4F86: "\u6765", \u4FC2: "\u7CFB", \u5009: "\u4ED3", \u500B: "\u4E2A", \u5074: "\u4FA7", \u5075: "\u4FA6", \u5091: "\u6770", \u5099: "\u5907", \u50B3: "\u4F20", \u50B5: "\u503A", \u50B7: "\u4F24", \u50BE: "\u503E", \u50C5: "\u4EC5", \u50C9: "\u4F65", \u50F9: "\u4EF7", \u5100: "\u4EEA", \u511F: "\u507F", \u512A: "\u4F18", \u5132: "\u50A8", \u5147: "\u51F6", \u5152: "\u513F", \u5157: "\u5156", \u5167: "\u5185", \u5169: "\u4E24", \u518A: "\u518C", \u5191: "\u80C4", \u51DC: "\u51DB", \u51F1: "\u51EF", \u5225: "\u522B", \u522A: "\u5220", \u5247: "\u5219", \u524E: "\u5239", \u525B: "\u521A", \u5283: "\u5212", \u5287: "\u5267", \u5289: "\u5218", \u528D: "\u5251", \u52D5: "\u52A8", \u52D9: "\u52A1", \u52DD: "\u80DC", \u52E2: "\u52BF", \u52F3: "\u52CB", \u52F8: "\u529D", \u5340: "\u533A", \u537B: "\u5374", \u53C3: "\u53C2", \u53E2: "\u4E1B", \u5433: "\u5434", \u5442: "\u5415", \u554F: "\u95EE", \u555F: "\u542F", \u55AC: "\u4E54", \u55AE: "\u5355", \u55CE: "\u5417", \u5617: "\u5C1D", \u56B4: "\u4E25", \u570B: "\u56FD", \u570D: "\u56F4", \u5712: "\u56ED", \u5713: "\u5706", \u5716: "\u56FE", \u5718: "\u56E2", \u57F7: "\u6267", \u5805: "\u575A", \u5831: "\u62A5", \u5834: "\u573A", \u584A: "\u5757", \u5875: "\u5C18", \u58BE: "\u57A6", \u58D3: "\u538B", \u58D8: "\u5792", \u58EF: "\u58EE", \u58FA: "\u58F6", \u58FD: "\u5BFF", \u5920: "\u591F", \u5922: "\u68A6", \u593E: "\u5939", \u5950: "\u5942", \u596A: "\u593A", \u599D: "\u5986", \u5AAF: "\u59AB", \u5AFB: "\u5A34", \u5B0C: "\u5A07", \u5B6B: "\u5B59", \u5B78: "\u5B66", \u5BAE: "\u5BAB", \u5BE6: "\u5B9E", \u5BE7: "\u5B81", \u5BE9: "\u5BA1", \u5BEB: "\u5199", \u5BEC: "\u5BBD", \u5BF5: "\u5BA0", \u5C07: "\u5C06", \u5C0B: "\u5BFB", \u5C0D: "\u5BF9", \u5C0E: "\u5BFC", \u5C5C: "\u5C49", \u5C64: "\u5C42", \u5C6C: "\u5C5E", \u5CF6: "\u5C9B", \u5DBA: "\u5CAD", \u5E25: "\u5E05", \u5E2B: "\u5E08", \u5E33: "\u5E10", \u5E36: "\u5E26", \u5E40: "\u5E27", \u5E58: "\u5E3B", \u5E5F: "\u5E1C", \u5E79: "\u5E72", \u5E7E: "\u51E0", \u5EAB: "\u5E93", \u5EE3: "\u5E7F", \u5EEC: "\u5E90", \u5F35: "\u5F20", \u5F37: "\u5F3A", \u5F48: "\u5F39", \u5F8C: "\u540E", \u5F91: "\u5F84", \u5F9E: "\u4ECE", \u5FA9: "\u590D", \u5FB5: "\u5F81", \u60E1: "\u6076", \u614B: "\u6001", \u616E: "\u8651", \u6182: "\u5FE7", \u61B2: "\u5BAA", \u61C9: "\u5E94", \u61F7: "\u6000", \u61F8: "\u60AC", \u6230: "\u6218", \u6232: "\u620F", \u633E: "\u631F", \u6372: "\u5377", \u63A1: "\u91C7", \u63DA: "\u626C", \u63DB: "\u6362", \u63EE: "\u6325", \u640D: "\u635F", \u6416: "\u6447", \u6436: "\u62A2", \u6490: "\u6491", \u64A5: "\u62E8", \u64AB: "\u629A", \u64C1: "\u62E5", \u64C7: "\u62E9", \u64CA: "\u51FB", \u64CB: "\u6321", \u64D4: "\u62C5", \u64DA: "\u636E", \u64E0: "\u6324", \u64EC: "\u62DF", \u64F4: "\u6269", \u64FE: "\u6270", \u650F: "\u62E2", \u652C: "\u63FD", \u6557: "\u8D25", \u6575: "\u654C", \u6578: "\u6570", \u6582: "\u655B", \u65B7: "\u65AD", \u65BC: "\u4E8E", \u6607: "\u5347", \u6642: "\u65F6", \u6649: "\u664B", \u6688: "\u6655", \u66AB: "\u6682", \u66C4: "\u6654", \u66C9: "\u6653", \u66F8: "\u4E66", \u6703: "\u4F1A", \u6771: "\u4E1C", \u687F: "\u6746", \u689D: "\u6761", \u689F: "\u67AD", \u68E7: "\u6808", \u694A: "\u6768", \u696D: "\u4E1A", \u6975: "\u6781", \u69AE: "\u8363", \u69CD: "\u67AA", \u6A02: "\u4E50", \u6A11: "\u6881", \u6A13: "\u697C", \u6A19: "\u6807", \u6A23: "\u6837", \u6A38: "\u6734", \u6A39: "\u6811", \u6A4B: "\u6865", \u6A5F: "\u673A", \u6A62: "\u692D", \u6A6B: "\u6A2A", \u6A94: "\u6863", \u6AA2: "\u68C0", \u6B04: "\u680F", \u6B0A: "\u6743", \u6B16: "\u6984", \u6B3D: "\u94A6", \u6B78: "\u5F52", \u6B98: "\u6B8B", \u6BBA: "\u6740", \u6BBC: "\u58F3", \u6C23: "\u6C14", \u6C7A: "\u51B3", \u6C92: "\u6CA1", \u6CC1: "\u51B5", \u6D87: "\u6CFE", \u6DBC: "\u51C9", \u6DE8: "\u51C0", \u6DF5: "\u6E0A", \u6DFA: "\u6D45", \u6E1B: "\u51CF", \u6E2C: "\u6D4B", \u6E96: "\u51C6", \u6EAB: "\u6E29", \u6EC5: "\u706D", \u6EFE: "\u6EDA", \u6EFF: "\u6EE1", \u6F22: "\u6C49", \u6F38: "\u6E10", \u6F3F: "\u6D46", \u6F64: "\u6DA6", \u6F70: "\u6E83", \u6FA4: "\u6CFD", \u6FC3: "\u6D53", \u6FD5: "\u6E7F", \u6FDF: "\u6D4E", \u700F: "\u6D4F", \u7058: "\u6EE9", \u70BA: "\u4E3A", \u7121: "\u65E0", \u7159: "\u70DF", \u7165: "\u7115", \u71D2: "\u70E7", \u71DF: "\u8425", \u71FC: "\u70EC", \u720D: "\u70C1", \u721B: "\u70C2", \u722D: "\u4E89", \u723A: "\u7237", \u7246: "\u5899", \u727D: "\u7275", \u72C0: "\u72B6", \u7336: "\u72B9", \u7368: "\u72EC", \u7372: "\u83B7", \u73FE: "\u73B0", \u749D: "\u{2AEFA}", \u74B0: "\u73AF", \u74CA: "\u743C", \u74DA: "\u74D2", \u7522: "\u4EA7", \u7562: "\u6BD5", \u756B: "\u753B", \u7570: "\u5F02", \u7576: "\u5F53", \u7587: "\u7574", \u758A: "\u53E0", \u7621: "\u75AE", \u767C: "\u53D1", \u76BA: "\u76B1", \u76DC: "\u76D7", \u76E1: "\u5C3D", \u76E4: "\u76D8", \u773E: "\u4F17", \u77EF: "\u77EB", \u78BA: "\u786E", \u78DA: "\u7816", \u790E: "\u7840", \u797F: "\u7984", \u7995: "\u794E", \u79A6: "\u5FA1", \u79AE: "\u793C", \u7A05: "\u7A0E", \u7A2E: "\u79CD", \u7A31: "\u79F0", \u7A4D: "\u79EF", \u7A69: "\u7A33", \u7ABA: "\u7AA5", \u7BC0: "\u8282", \u7BC4: "\u8303", \u7BC9: "\u7B51", \u7C1E: "\u7BAA", \u7C21: "\u7B80", \u7C4C: "\u7B79", \u7C64: "\u7B7E", \u7CE7: "\u7CAE", \u7D00: "\u7EAA", \u7D04: "\u7EA6", \u7D05: "\u7EA2", \u7D0B: "\u7EB9", \u7D14: "\u7EAF", \u7D17: "\u7EB1", \u7D18: "\u7EAE", \u7D19: "\u7EB8", \u7D1A: "\u7EA7", \u7D30: "\u7EC6", \u7D39: "\u7ECD", \u7D42: "\u7EC8", \u7D44: "\u7EC4", \u7D50: "\u7ED3", \u7D55: "\u7EDD", \u7D61: "\u7EDC", \u7D66: "\u7ED9", \u7D71: "\u7EDF", \u7D72: "\u4E1D", \u7D93: "\u7ECF", \u7D9C: "\u7EFC", \u7DA0: "\u7EFF", \u7DAD: "\u7EF4", \u7DB2: "\u7F51", \u7DB4: "\u7F00", \u7DB8: "\u7EB6", \u7DBB: "\u7EFD", \u7DDA: "\u7EBF", \u7DE0: "\u7F14", \u7DE3: "\u7F18", \u7DE8: "\u7F16", \u7DE9: "\u7F13", \u7DF4: "\u7EC3", \u7E23: "\u53BF", \u7E2B: "\u7F1D", \u7E2E: "\u7F29", \u7E31: "\u7EB5", \u7E37: "\u7F15", \u7E3D: "\u603B", \u7E3E: "\u7EE9", \u7E61: "\u7EE3", \u7E69: "\u7EF3", \u7E6A: "\u7ED8", \u7E6B: "\u7CFB", \u7E7C: "\u7EE7", \u7E8C: "\u7EED", \u7E93: "\u7F28", \u7F75: "\u9A82", \u7F85: "\u7F57", \u7FA9: "\u4E49", \u7FD2: "\u4E60", \u806F: "\u8054", \u8072: "\u58F0", \u8077: "\u804C", \u8085: "\u8083", \u8108: "\u8109", \u812B: "\u8131", \u8166: "\u8111", \u8173: "\u811A", \u819A: "\u80A4", \u81A0: "\u80F6", \u81C9: "\u8138", \u81E8: "\u4E34", \u8207: "\u4E0E", \u8208: "\u5174", \u8209: "\u4E3E", \u820A: "\u65E7", \u8332: "\u5179", \u834A: "\u8346", \u838A: "\u5E84", \u83EF: "\u534E", \u842C: "\u4E07", \u8449: "\u53F6", \u84CB: "\u76D6", \u8523: "\u848B", \u858A: "\u84DF", \u85CD: "\u84DD", \u85DD: "\u827A", \u8607: "\u82CF", \u862D: "\u5170", \u8655: "\u5904", \u865B: "\u865A", \u865C: "\u864F", \u865F: "\u53F7", \u866F: "\u866C", \u87A2: "\u8424", \u87C4: "\u86F0", \u87EC: "\u8749", \u883B: "\u86EE", \u8853: "\u672F", \u885B: "\u536B", \u885D: "\u51B2", \u88DC: "\u8865", \u88DD: "\u88C5", \u88FD: "\u5236", \u8907: "\u590D", \u896F: "\u886C", \u8972: "\u88AD", \u898B: "\u89C1", \u898F: "\u89C4", \u8996: "\u89C6", \u89AA: "\u4EB2", \u89BA: "\u89C9", \u89BD: "\u89C8", \u89C0: "\u89C2", \u89F8: "\u89E6", \u8A02: "\u8BA2", \u8A08: "\u8BA1", \u8A0A: "\u8BAF", \u8A0E: "\u8BA8", \u8A13: "\u8BAD", \u8A18: "\u8BB0", \u8A2D: "\u8BBE", \u8A31: "\u8BB8", \u8A3B: "\u6CE8", \u8A55: "\u8BC4", \u8A61: "\u8BE9", \u8A62: "\u8BE2", \u8A66: "\u8BD5", \u8A72: "\u8BE5", \u8A73: "\u8BE6", \u8A8C: "\u5FD7", \u8A8D: "\u8BA4", \u8A98: "\u8BF1", \u8A9E: "\u8BED", \u8AA0: "\u8BDA", \u8AA4: "\u8BEF", \u8AAA: "\u8BF4", \u8AAC: "\u8BF4", \u8AB0: "\u8C01", \u8ABF: "\u8C03", \u8ACB: "\u8BF7", \u8AEB: "\u8C0F", \u8AF6: "\u8C0C", \u8AF8: "\u8BF8", \u8B00: "\u8C0B", \u8B16: "\u8C21", \u8B19: "\u8C26", \u8B39: "\u8C28", \u8B49: "\u8BC1", \u8B58: "\u8BC6", \u8B5A: "\u8C2D", \u8B6F: "\u8BD1", \u8B70: "\u8BAE", \u8B77: "\u62A4", \u8B80: "\u8BFB", \u8B8A: "\u53D8", \u8B92: "\u8C17", \u8B93: "\u8BA9", \u8C4E: "\u7AD6", \u8C50: "\u4E30", \u8CA0: "\u8D1F", \u8CA2: "\u8D21", \u8CAA: "\u8D2A", \u8CB4: "\u8D35", \u8CB7: "\u4E70", \u8CB8: "\u8D37", \u8CBB: "\u8D39", \u8CBC: "\u8D34", \u8CC0: "\u8D3A", \u8CC1: "\u8D32", \u8CC4: "\u8D3F", \u8CC7: "\u8D44", \u8CC8: "\u8D3E", \u8CCA: "\u8D3C", \u8CD1: "\u8D48", \u8CE2: "\u8D24", \u8CEA: "\u8D28", \u8CF4: "\u8D56", \u8CFC: "\u8D2D", \u8D08: "\u8D60", \u8D0A: "\u8D5E", \u8D99: "\u8D75", \u8DE1: "\u8FF9", \u8E64: "\u8E2A", \u8EC0: "\u8EAF", \u8ECA: "\u8F66", \u8ECD: "\u519B", \u8EDF: "\u8F6F", \u8EEB: "\u8F78", \u8EF8: "\u8F74", \u8F03: "\u8F83", \u8F09: "\u8F7D", \u8F14: "\u8F85", \u8F15: "\u8F7B", \u8F29: "\u8F88", \u8F2A: "\u8F6E", \u8F2F: "\u8F91", \u8F38: "\u8F93", \u8F49: "\u8F6C", \u8FAD: "\u8F9E", \u8FAF: "\u8FA9", \u8FB2: "\u519C", \u9019: "\u8FD9", \u9023: "\u8FDE", \u9031: "\u5468", \u9032: "\u8FDB", \u904A: "\u6E38", \u904B: "\u8FD0", \u904E: "\u8FC7", \u9054: "\u8FBE", \u905C: "\u900A", \u9060: "\u8FDC", \u9069: "\u9002", \u9077: "\u8FC1", \u9078: "\u9009", \u907A: "\u9057", \u907C: "\u8FBD", \u9081: "\u8FC8", \u9084: "\u8FD8", \u908A: "\u8FB9", \u908F: "\u903B", \u9112: "\u90B9", \u9127: "\u9093", \u9130: "\u90BB", \u919C: "\u4E11", \u91D8: "\u9489", \u91DD: "\u9488", \u91F5: "\u9497", \u9215: "\u94AE", \u9257: "\u94B3", \u9280: "\u94F6", \u9285: "\u94DC", \u92B3: "\u9510", \u92D2: "\u950B", \u92EA: "\u94FA", \u9304: "\u5F55", \u9322: "\u94B1", \u9326: "\u9526", \u9328: "\u951A", \u932F: "\u9519", \u9375: "\u952E", \u937E: "\u949F", \u9396: "\u9501", \u939A: "\u9524", \u93A7: "\u94E0", \u93E1: "\u955C", \u9418: "\u949F", \u9419: "\u956B", \u9435: "\u94C1", \u9577: "\u957F", \u9580: "\u95E8", \u9583: "\u95EA", \u9589: "\u95ED", \u958B: "\u5F00", \u9593: "\u95F4", \u95A5: "\u9600", \u95BB: "\u960E", \u95CA: "\u9614", \u95DC: "\u5173", \u95DE: "\u961A", \u9663: "\u9635", \u9670: "\u9634", \u9673: "\u9648", \u9678: "\u9646", \u967D: "\u9633", \u968A: "\u961F", \u969B: "\u9645", \u96A8: "\u968F", \u96AA: "\u9669", \u96B1: "\u9690", \u96B4: "\u9647", \u96B8: "\u96B6", \u96D6: "\u867D", \u96D9: "\u53CC", \u96DC: "\u6742", \u96E2: "\u79BB", \u96E3: "\u96BE", \u96F2: "\u4E91", \u96FB: "\u7535", \u9727: "\u96FE", \u9748: "\u7075", \u975C: "\u9759", \u9766: "\u817C", \u97C1: "\u7F30", \u97CB: "\u97E6", \u97D3: "\u97E9", \u97D9: "\u97EA", \u97FF: "\u54CD", \u9801: "\u9875", \u9802: "\u9876", \u9805: "\u9879", \u9806: "\u987A", \u9808: "\u987B", \u980C: "\u9882", \u9810: "\u9884", \u9818: "\u9886", \u982D: "\u5934", \u9838: "\u9888", \u9846: "\u9897", \u984C: "\u9898", \u984D: "\u989D", \u984F: "\u989C", \u9858: "\u613F", \u985E: "\u7C7B", \u9867: "\u987E", \u986F: "\u663E", \u9874: "\u98A7", \u98A8: "\u98CE", \u98AF: "\u98D2", \u98C4: "\u98D8", \u98DB: "\u98DE", \u98FD: "\u9971", \u990A: "\u517B", \u9918: "\u4F59", \u99AC: "\u9A6C", \u99B4: "\u9A6F", \u99D0: "\u9A7B", \u99D5: "\u9A7E", \u99F1: "\u9A86", \u9A0E: "\u9A91", \u9A2D: "\u9A98", \u9A30: "\u817E", \u9A41: "\u9A9C", \u9A43: "\u9AA0", \u9A45: "\u9A71", \u9A4D: "\u9A81", \u9A55: "\u9A84", \u9A57: "\u9A8C", \u9AD4: "\u4F53", \u9AEE: "\u53D1", \u9B0D: "\u80E1", \u9B1A: "\u987B", \u9B22: "\u9B13", \u9B25: "\u6597", \u9B31: "\u90C1", \u9B5A: "\u9C7C", \u9B6F: "\u9C81", \u9B74: "\u9C82", \u9B91: "\u9C8D", \u9C57: "\u9CDE", \u9CF4: "\u9E23", \u9CF6: "\u9E22", \u9DB4: "\u9E64", \u9DD9: "\u9E37", \u9EC3: "\u9EC4", \u9EDE: "\u70B9", \u9F4A: "\u9F50", \u9F61: "\u9F84", \u9F8D: "\u9F99", \u9F90: "\u5E9E" };
+
+  // app/src/data/zh-names.json
+  var zh_names_default = { \u4E0D\u97CB: "\u4E0D\u97E6", \u4E14\u862D: "\u4E14\u5170", \u4EE3\u7E23: "\u4EE3\u53BF", \u4FAF\u9078: "\u4FAF\u9009", \u5085\u50C9: "\u5085\u4F65", \u516C\u5B6B\u74DA: "\u516C\u5B59\u74D2", \u516C\u5B6B\u8D8A: "\u516C\u5B59\u8D8A", \u5178\u97CB: "\u5178\u97E6", \u51CC\u7D71: "\u51CC\u7EDF", \u5289\u5099: "\u5218\u5907", \u5289\u5148: "\u5218\u5148", \u5289\u5C01: "\u5218\u5C01", \u5289\u5CB1: "\u5218\u5CB1", \u5289\u5DF4: "\u5218\u5DF4", \u5289\u5EA6: "\u5218\u5EA6", \u5289\u66C4: "\u5218\u6654", \u5289\u7109: "\u5218\u7109", \u5289\u7426: "\u5218\u7426", \u5289\u742E: "\u5218\u742E", \u5289\u7441: "\u5218\u7441", \u5289\u748B: "\u5218\u748B", \u5289\u749D: "\u5218\u{2AEFA}", \u5289\u7E47: "\u5218\u7E47", \u5289\u8868: "\u5218\u8868", \u53F8\u99AC\u61FF: "\u53F8\u9A6C\u61FF", \u5433\u61FF: "\u5434\u61FF", \u5433\u6566: "\u5434\u6566", \u5433\u666F: "\u5434\u666F", \u5433\u73ED: "\u5434\u73ED", \u5433\u862D: "\u5434\u5170", \u5442\u516C: "\u5415\u516C", \u5442\u51F1: "\u5415\u51EF", \u5442\u5CB1: "\u5415\u5CB1", \u5442\u5E03: "\u5415\u5E03", \u5442\u5EE3: "\u5415\u5E7F", \u5442\u7BC4: "\u5415\u8303", \u5442\u8499: "\u5415\u8499", \u5442\u8654: "\u5415\u8654", \u5468\u5009: "\u5468\u4ED3", \u5468\u9B74: "\u5468\u9C82", \u55AE\u7D93: "\u5355\u7ECF", \u56B4\u767D\u864E: "\u4E25\u767D\u864E", \u56B4\u7DB2: "\u4E25\u7F51", \u56B4\u984F: "\u4E25\u989C", \u58FD\u6625: "\u5BFF\u6625", \u590F\u4FAF\u6DF5: "\u590F\u4FAF\u6E0A", \u590F\u4FAF\u862D: "\u590F\u4FAF\u5170", \u5927\u55AC: "\u5927\u4E54", \u59DC\u7DAD: "\u59DC\u7EF4", \u5AAF\u89BD: "\u59AB\u89C8", \u5B5F\u9054: "\u5B5F\u8FBE", \u5B6B\u4E7E: "\u5B59\u4E7E", \u5B6B\u5321: "\u5B59\u5321", \u5B6B\u5805: "\u5B59\u575A", \u5B6B\u5950: "\u5B59\u5942", \u5B6B\u5C1A\u9999: "\u5B59\u5C1A\u9999", \u5B6B\u6853: "\u5B59\u6853", \u5B6B\u6B0A: "\u5B59\u6743", \u5B6B\u745C: "\u5B59\u745C", \u5B6B\u768E: "\u5B59\u768E", \u5B6B\u793C: "\u5B59\u793C", \u5B6B\u7B56: "\u5B59\u7B56", \u5B6B\u7FCA: "\u5B59\u7FCA", \u5B6B\u89C0: "\u5B59\u89C2", \u5B6B\u8CC1: "\u5B59\u8D32", \u5B6B\u8F14: "\u5B59\u8F85", \u5B6B\u975C: "\u5B59\u9759", \u5B6B\u97F6: "\u5B59\u97F6", \u5B8B\u61B2: "\u5B8B\u5BAA", \u5B97\u9810: "\u5B97\u9884", \u5B9B\u6EAB: "\u5B9B\u6E29", \u5BE9\u914D: "\u5BA1\u914D", \u5C0F\u55AC: "\u5C0F\u4E54", \u5C39\u79AE: "\u5C39\u793C", \u5E73\u967D: "\u5E73\u9633", \u5EFA\u696D: "\u5EFA\u4E1A", \u5F35\u4EFB: "\u5F20\u4EFB", \u5F35\u5141: "\u5F20\u5141", \u5F35\u52F3: "\u5F20\u52CB", \u5F35\u5DB7: "\u5F20\u5DB7", \u5F35\u662D: "\u5F20\u662D", \u5F35\u677E: "\u5F20\u677E", \u5F35\u694A: "\u5F20\u6768", \u5F35\u6A6B: "\u5F20\u6A2A", \u5F35\u6B66: "\u5F20\u6B66", \u5F35\u6E08: "\u5F20\u6E08", \u5F35\u6EAB: "\u5F20\u6E29", \u5F35\u71D5: "\u5F20\u71D5", \u5F35\u7D18: "\u5F20\u7EAE", \u5F35\u7E61: "\u5F20\u7EE3", \u5F35\u7FFC: "\u5F20\u7FFC", \u5F35\u82DE: "\u5F20\u82DE", \u5F35\u864E: "\u5F20\u864E", \u5F35\u885B: "\u5F20\u536B", \u5F35\u8D85: "\u5F20\u8D85", \u5F35\u907C: "\u5F20\u8FBD", \u5F35\u9088: "\u5F20\u9088", \u5F35\u90C3: "\u5F20\u90C3", \u5F35\u98DB: "\u5F20\u98DE", \u5F35\u9B6F: "\u5F20\u9C81", \u6587\u919C: "\u6587\u4E11", \u662F\u5100: "\u662F\u4EEA", \u6649\u967D: "\u664B\u9633", \u66F9\u7D14: "\u66F9\u7EAF", \u6731\u64DA: "\u6731\u636E", \u6731\u7570: "\u6731\u5F02", \u6731\u9748: "\u6731\u7075", \u674E\u56B4: "\u674E\u4E25", \u674E\u7570: "\u674E\u5F02", \u674E\u8085: "\u674E\u8083", \u6881\u8208: "\u6881\u5174", \u694A\u4EFB: "\u6768\u4EFB", \u694A\u4FEE: "\u6768\u4FEE", \u694A\u5100: "\u6768\u4EEA", \u694A\u5949: "\u6768\u5949", \u694A\u5F18: "\u6768\u5F18", \u694A\u61F7: "\u6768\u6000", \u694A\u6602: "\u6768\u6602", \u694A\u677E: "\u6768\u677E", \u694A\u79CB: "\u6768\u79CB", \u6A02\u9032: "\u4E50\u8FDB", \u6A4B\u7441: "\u6865\u7441", \u6B65\u9A2D: "\u6B65\u9A98", \u6B66\u5B89\u570B: "\u6B66\u5B89\u56FD", \u6B66\u967D: "\u6B66\u9633", \u6D1B\u967D: "\u6D1B\u9633", \u6DF3\u4E8E\u74CA: "\u6DF3\u4E8E\u743C", \u6EFF\u5BF5: "\u6EE1\u5BA0", \u6F22\u4E2D: "\u6C49\u4E2D", \u6FEE\u967D: "\u6FEE\u9633", \u7126\u89F8: "\u7126\u89E6", \u725B\u8F14: "\u725B\u8F85", \u727D\u62DB: "\u7275\u62DB", \u7518\u5BE7: "\u7518\u5B81", \u7530\u7587: "\u7530\u7574", \u7530\u8C50: "\u7530\u4E30", \u7559\u8D0A: "\u7559\u8D5E", \u7A0B\u9280: "\u7A0B\u94F6", \u7C21\u96CD: "\u7B80\u96CD", \u7D00\u9748: "\u7EAA\u7075", \u80E1\u7D9C: "\u80E1\u7EFC", \u80E1\u8ECA\u5152: "\u80E1\u8F66\u513F", \u80E1\u8EEB: "\u80E1\u8F78", \u81E8\u6649: "\u4E34\u664B", \u81E8\u6D87: "\u4E34\u6CFE", \u81E8\u6DC4: "\u4E34\u6DC4", \u81E8\u6E58: "\u4E34\u6E58", \u8340\u8AF6: "\u8340\u8C0C", \u83EF\u6B46: "\u534E\u6B46", \u83EF\u96C4: "\u534E\u96C4", \u8463\u8972: "\u8463\u88AD", \u8523\u6B3D: "\u848B\u94A6", \u8523\u742C: "\u848B\u742C", \u858A\u7E23: "\u84DF\u53BF", \u859B\u7D9C: "\u859B\u7EFC", \u8607\u98DB: "\u82CF\u98DE", \u885B\u8332: "\u536B\u5179", \u8881\u7D39: "\u8881\u7ECD", \u8881\u8853: "\u8881\u672F", \u8881\u8B5A: "\u8881\u8C2D", \u8944\u967D: "\u8944\u9633", \u8A31\u6538: "\u8BB8\u6538", \u8A31\u660C: "\u8BB8\u660C", \u8A31\u803D: "\u8BB8\u803D", \u8A31\u891A: "\u8BB8\u891A", \u8A31\u8CA2: "\u8BB8\u8D21", \u8AF8\u845B\u4EAE: "\u8BF8\u845B\u4EAE", \u8AF8\u845B\u606A: "\u8BF8\u845B\u606A", \u8AF8\u845B\u747E: "\u8BF8\u845B\u747E", \u8B5A\u96C4: "\u8C2D\u96C4", \u8C82\u87EC: "\u8C82\u8749", \u8CBB\u7995: "\u8D39\u794E", \u8CC0\u9F4A: "\u8D3A\u9F50", \u8CC8\u83EF: "\u8D3E\u534E", \u8CC8\u8A61: "\u8D3E\u8BE9", \u8CC8\u9035: "\u8D3E\u9035", \u8CC8\u9F8D: "\u8D3E\u9F99", \u8D99\u96F2: "\u8D75\u4E91", \u8D99\u97D9: "\u8D75\u97EA", \u8F9B\u8A55: "\u8F9B\u8BC4", \u9022\u7D00: "\u9022\u7EAA", \u90ED\u5716: "\u90ED\u56FE", \u9102\u7165: "\u9102\u7115", \u9127\u7FA9: "\u9093\u4E49", \u9127\u827E: "\u9093\u827E", \u9127\u829D: "\u9093\u829D", \u9127\u8CE2: "\u9093\u8D24", \u937E\u6703: "\u949F\u4F1A", \u937E\u7E47: "\u949F\u7E47", \u9577\u5B89: "\u957F\u5B89", \u95BB\u5703: "\u960E\u5703", \u95BB\u884C: "\u960E\u884C", \u95BB\u8C61: "\u960E\u8C61", \u95DC\u5E73: "\u5173\u5E73", \u95DC\u7FBD: "\u5173\u7FBD", \u95DC\u8208: "\u5173\u5174", \u95DC\u9756: "\u5173\u9756", \u95DE\u6FA4: "\u961A\u6CFD", \u9673\u5230: "\u9648\u5230", \u9673\u5B6B: "\u9648\u5B59", \u9673\u5BAE: "\u9648\u5BAB", \u9673\u5F0F: "\u9648\u5F0F", \u9673\u6B66: "\u9648\u6B66", \u9673\u7433: "\u9648\u7433", \u9673\u767B: "\u9648\u767B", \u9673\u862D: "\u9648\u5170", \u9673\u9707: "\u9648\u9707", \u9676\u8B19: "\u9676\u8C26", \u9678\u6297: "\u9646\u6297", \u9678\u7E3E: "\u9646\u7EE9", \u9678\u905C: "\u9646\u900A", \u96F2\u5357: "\u4E91\u5357", \u96F7\u9285: "\u96F7\u94DC", \u97D3\u5D69: "\u97E9\u5D69", \u97D3\u66B9: "\u97E9\u66B9", \u97D3\u7384: "\u97E9\u7384", \u97D3\u7576: "\u97E9\u5F53", \u97D3\u9042: "\u97E9\u9042", \u97D3\u99A5: "\u97E9\u99A5", \u984F\u826F: "\u989C\u826F", \u9867\u96CD: "\u987E\u96CD", \u99AC\u4F11: "\u9A6C\u4F11", \u99AC\u5CB1: "\u9A6C\u5CB1", \u99AC\u5FE0: "\u9A6C\u5FE0", \u99AC\u73A9: "\u9A6C\u73A9", \u99AC\u826F: "\u9A6C\u826F", \u99AC\u8B16: "\u9A6C\u8C21", \u99AC\u8D85: "\u9A6C\u8D85", \u99AC\u9075: "\u9A6C\u9075", \u99AC\u9435: "\u9A6C\u94C1", \u99AC\u9A30: "\u9A6C\u817E", \u99F1\u7D71: "\u9A86\u7EDF", \u9AD8\u5E79: "\u9AD8\u5E72", \u9AD8\u89BD: "\u9AD8\u89C8", \u9AD8\u9806: "\u9AD8\u987A", \u9B4F\u7E8C: "\u9B4F\u7EED", \u9B6F\u8085: "\u9C81\u8083", \u9B91\u4FE1: "\u9C8D\u4FE1", \u9EB4\u7FA9: "\u9EB4\u4E49", \u9EC3\u5FE0: "\u9EC4\u5FE0", \u9EC3\u6708\u82F1: "\u9EC4\u6708\u82F1", \u9EC3\u6B0A: "\u9EC4\u6743", \u9EC3\u7956: "\u9EC4\u7956", \u9EC3\u84CB: "\u9EC4\u76D6", \u9F8D\u7DE8: "\u9F99\u7F16", \u9F90\u5FB7: "\u5E9E\u5FB7", \u9F90\u7D71: "\u5E9E\u7EDF" };
 
   // app/src/i18n.ts
   var KEY = "rotk3hd2d.locale";
   var MAP = zh_hans_default;
+  var NAME_PAIRS = zh_names_default;
+  var NAME_INDEX = (() => {
+    const out = {};
+    for (const trad of Object.keys(NAME_PAIRS)) {
+      const head = trad[0];
+      (out[head] || (out[head] = [])).push(trad);
+    }
+    for (const k of Object.keys(out)) out[k].sort((a, b) => b.length - a.length);
+    return out;
+  })();
   function getLocale() {
     try {
       const q = new URLSearchParams(location.search);
@@ -9193,7 +8842,25 @@
     if (!text) return text;
     if (getLocale() !== "zh-Hans") return text;
     let out = "";
-    for (const ch of text) out += MAP[ch] || ch;
+    for (let i = 0; i < text.length; i++) {
+      const bucket = NAME_INDEX[text[i]];
+      let matched = null;
+      if (bucket) {
+        for (const trad of bucket) {
+          if (text.startsWith(trad, i)) {
+            matched = trad;
+            break;
+          }
+        }
+      }
+      if (matched) {
+        out += NAME_PAIRS[matched];
+        i += matched.length - 1;
+        continue;
+      }
+      const ch = text[i];
+      out += MAP[ch] || ch;
+    }
     return out;
   }
   var ATTRS = ["placeholder", "title", "aria-label", "alt"];
@@ -11692,6 +11359,7 @@ void main() {
     return "#" + (1 << 24 | clamp5(r, 0, 255) << 16 | clamp5(g, 0, 255) << 8 | clamp5(b, 0, 255)).toString(16).slice(1);
   }
   function rgba(hex, a) {
+    if (typeof hex !== "string" || !hex) return "rgba(200,170,110," + a + ")";
     let h = hex.replace("#", "");
     if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
     const n = parseInt(h, 16);
@@ -11899,6 +11567,7 @@ void main() {
       __publicField(this, "modelCities", []);
       __publicField(this, "modelArmies", []);
       __publicField(this, "armyAnim", /* @__PURE__ */ new Map());
+      __publicField(this, "marchFx", null);
       __publicField(this, "importanceCacheKey", "");
       __publicField(this, "hoverCity", null);
       __publicField(this, "pathMode", false);
@@ -12228,6 +11897,7 @@ void main() {
       if (st?.armies) {
         for (const a of st.armies) {
           if (a.state === "destroyed") continue;
+          if (this.marchFx && this.marchFx.armyId === a.id) continue;
           const fc = this.factionColor(a.faction);
           armies.push({
             id: a.id,
@@ -12300,6 +11970,9 @@ void main() {
       }
     }
     updateAnimations(dt) {
+      if (this.marchFx && !this.marchFx.done && this.time - this.marchFx.start >= this.marchFx.dur / 1e3) {
+        this.marchFx.done = true;
+      }
       for (const a of this.modelArmies) {
         const anim = this.armyAnim.get(a.id);
         if (!anim) continue;
@@ -12606,7 +12279,79 @@ void main() {
         if (it.kind === "city") this.drawCitySprite(ctx3, it.city, it.sx, it.sy, sc, w, h);
         else this.drawArmySprite(ctx3, it.army, it.sx, it.sy, sc);
       }
+      this.drawMarchFx(ctx3, sc, ox, oy);
       ctx3.restore();
+    }
+    /** 行軍演出：沿路線畫虛線箭頭，並讓部隊旗幟由出發城推進到目的地。 */
+    drawMarchFx(ctx3, sc, ox, oy) {
+      const f = this.marchFx;
+      if (!f || !f.pts.length) return;
+      const p = Math.max(0, Math.min(1, (this.time - f.start) / (f.dur / 1e3)));
+      const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const pts = f.pts;
+      let total = 0;
+      for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      const dist = total * eased;
+      let acc = 0;
+      let pos = { x: pts[0].x, y: pts[0].y };
+      const traveled = [{ x: pts[0].x, y: pts[0].y }];
+      for (let i = 1; i < pts.length; i++) {
+        const seg = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+        if (seg <= 0) continue;
+        if (dist <= acc + seg) {
+          const k = (dist - acc) / seg;
+          pos = { x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * k, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * k };
+          traveled.push(pos);
+          break;
+        }
+        acc += seg;
+        traveled.push({ x: pts[i].x, y: pts[i].y });
+        pos = { x: pts[i].x, y: pts[i].y };
+      }
+      const linePts = traveled.map((pt) => ({ x: pt.x * sc + ox, y: pt.y * sc + oy }));
+      if (linePts.length >= 2) {
+        drawFlowingPath(ctx3, linePts, this.time, { color: f.accent, width: Math.max(2.4, 3.4 * sc * 0.6), dash: 10, flow: true, alpha: 0.98, dots: 7 });
+      }
+      const sx = pos.x * sc + ox, sy = pos.y * sc + oy;
+      const prev = traveled.length > 1 ? traveled[traveled.length - 2] : null;
+      if (prev) {
+        const ang = Math.atan2(pos.y - prev.y, pos.x - prev.x);
+        ctx3.save();
+        ctx3.translate(sx, sy);
+        ctx3.rotate(ang);
+        ctx3.fillStyle = rgba(f.accent, 0.95);
+        ctx3.beginPath();
+        ctx3.moveTo(6, 0);
+        ctx3.lineTo(-14, 7);
+        ctx3.lineTo(-14, -7);
+        ctx3.closePath();
+        ctx3.fill();
+        ctx3.restore();
+      }
+      const size = 34 * Math.max(0.7, sc * 0.9);
+      ctx3.save();
+      ctx3.globalAlpha = 0.5;
+      ctx3.drawImage(this.shadowTex, sx - size * 0.4, sy - size * 0.1, size * 0.8, size * 0.18);
+      ctx3.globalAlpha = 1;
+      const bob = Math.sin(this.time * 8) * 2;
+      drawFlag(ctx3, sx + size * 0.12, sy - size * 0.34 + bob, Math.max(3.2, size * 0.1), f.color, f.accent, this.time, 1.7);
+      ctx3.fillStyle = rgba(f.color, 0.95);
+      ctx3.fillRect(sx - size * 0.03, sy - size * 0.34 + bob, Math.max(1.6, size * 0.045), size * 0.34);
+      for (let i = 0; i < 5; i++) {
+        const ph = (this.time * 1.6 + i / 5) % 1;
+        ctx3.globalAlpha = 0.28 * (1 - ph);
+        const dx = sx - Math.cos(0.5) * ph * size * 0.7 + (i - 2) * 2;
+        const dy = sy + ph * size * 0.18;
+        ctx3.beginPath();
+        ctx3.arc(dx, dy, size * (0.06 + ph * 0.1), 0, Math.PI * 2);
+        ctx3.fillStyle = "rgba(200,186,156,1)";
+        ctx3.fill();
+      }
+      ctx3.restore();
+      if (f.done) {
+        this.marchFx = null;
+        f.resolve();
+      }
     }
     drawCitySprite(ctx3, c, sx, sy, sc, w, h) {
       const spH = c.spriteH * sc;
@@ -13142,6 +12887,20 @@ void main() {
       this.pathCursor = null;
       this.canvas.style.cursor = "grab";
       this.dispatch("rotk:pathcancel", {});
+    }
+    /** 行軍演出：points 為 0..1 歸一化世界座標（起點城 → 目的地）。 */
+    playMarch(points, opts) {
+      const norm = (points || []).map((p) => ({ x: toWorldUnits(p.x), y: toWorldUnits(p.y) }));
+      if (norm.length < 2) return Promise.resolve();
+      let len = 0;
+      for (let i = 1; i < norm.length; i++) len += Math.hypot(norm[i].x - norm[i - 1].x, norm[i].y - norm[i - 1].y);
+      const fc = opts && opts.faction ? this.factionColor(opts.faction) : null;
+      const dcolor = fc && fc.color || "#c8a05a";
+      const daccent = fc && fc.accent || "#ffe1a8";
+      const dur = Math.max(700, Math.min(4200, opts && opts.duration || Math.round(len * 5.2 + 650)));
+      return new Promise((resolve) => {
+        this.marchFx = { pts: norm, start: this.time, dur, color: dcolor, accent: daccent, armyId: opts && opts.armyId || null, resolve, done: false };
+      });
     }
     setInteractive(v) {
       this.interactive = v;
@@ -15344,7 +15103,7 @@ void main() {
             <div class="bc-id"><b class="serif">${esc(atkC.name)}</b><small>\u7E3D\u5927\u5C07 \xB7 ${esc(FORMATIONS2.find((f) => f.id === b.attacker.formation)?.name || "")}\u4E4B\u9663</small></div>
           </div>
           <div class="bc-bars">
-            <div class="bc-bar"><span>\u5175\u529B</span><div class="bc-track"><i class="atk-troop" style="width:${clamp(b.attacker.troops / initialAtk * 100, 0, 100)}%"></i></div><b class="atk-troops">${fmt(b.attacker.troops)}</b></div>
+            <div class="bc-bar"><span>\u5175\u529B</span><div class="bc-track"><i class="atk-troop" style="width:${clamp(b.attacker.troops / initialAtk * 100, 0, 100)}%"></i></div><b class="atk-troops">${fmt2(b.attacker.troops)}</b></div>
             <div class="bc-bar"><span>\u58EB\u6C23</span><div class="bc-track morale"><i class="atk-morale" style="width:${clamp(b.attacker.morale, 0, 100)}%"></i></div><b class="atk-morale-v">${Math.round(b.attacker.morale)}</b></div>
           </div>
         </div>
@@ -15356,7 +15115,7 @@ void main() {
             <div class="bc-id"><b class="serif">${esc(defC.name)}</b><small>\u7E3D\u5927\u5C07 \xB7 ${esc(FORMATIONS2.find((f) => f.id === b.defender.formation)?.name || "")}\u4E4B\u9663</small></div>
           </div>
           <div class="bc-bars">
-            <div class="bc-bar"><span>\u5175\u529B</span><div class="bc-track"><i class="def-troop" style="width:${clamp(b.defender.troops / initialDef * 100, 0, 100)}%"></i></div><b class="def-troops">${fmt(b.defender.troops)}</b></div>
+            <div class="bc-bar"><span>\u5175\u529B</span><div class="bc-track"><i class="def-troop" style="width:${clamp(b.defender.troops / initialDef * 100, 0, 100)}%"></i></div><b class="def-troops">${fmt2(b.defender.troops)}</b></div>
             <div class="bc-bar"><span>\u58EB\u6C23</span><div class="bc-track morale"><i class="def-morale" style="width:${clamp(b.defender.morale, 0, 100)}%"></i></div><b class="def-morale-v">${Math.round(b.defender.morale)}</b></div>
           </div>
         </div>
@@ -15459,9 +15218,9 @@ void main() {
       set(".def-troop", b.defender.troops / initialDef * 100);
       set(".def-morale", b.defender.morale);
       const at = el2.querySelector(".atk-troops");
-      if (at) at.textContent = fmt(b.attacker.troops);
+      if (at) at.textContent = fmt2(b.attacker.troops);
       const dt = el2.querySelector(".def-troops");
-      if (dt) dt.textContent = fmt(b.defender.troops);
+      if (dt) dt.textContent = fmt2(b.defender.troops);
       const am = el2.querySelector(".atk-morale-v");
       if (am) am.textContent = String(Math.round(b.attacker.morale));
       const dm = el2.querySelector(".def-morale-v");
@@ -15472,7 +15231,7 @@ void main() {
       if (!host) return;
       const node = document.createElement("div");
       node.className = "dmg-float " + (side === "defender" ? "on-enemy" : "on-own");
-      node.textContent = "-" + fmt(value);
+      node.textContent = "-" + fmt2(value);
       node.style.left = (side === "defender" ? 58 + Math.random() * 26 : 16 + Math.random() * 26) + "%";
       node.style.top = 34 + Math.random() * 30 + "%";
       host.appendChild(node);
@@ -15529,11 +15288,11 @@ void main() {
       b.log = logs.map((l) => l.text);
       const atkC = commander("attacker"), defC = commander("defender");
       if (mode === "attack") {
-        addLog3(`${atkC.name}\u8ECD \u7A81\u64CA\uFF01${defC.name}\u8ECD \u640D\u5931 ${fmt(atkDamage)} \u5175\u3002`, "battle");
+        addLog3(`${atkC.name}\u8ECD \u7A81\u64CA\uFF01${defC.name}\u8ECD \u640D\u5931 ${fmt2(atkDamage)} \u5175\u3002`, "battle");
       } else {
         addLog3(`${atkC.name}\u8ECD \u56FA\u5B88\u9663\u5730\uFF0C\u6575\u8ECD\u5F37\u653B\u3002`, "info");
       }
-      if (Math.random() < 0.75) addLog3(`${defC.name}\u8ECD \u53CD\u64CA\uFF0C\u6211\u8ECD\u640D\u5931 ${fmt(defDamage)} \u5175\u3002`, "bad");
+      if (Math.random() < 0.75) addLog3(`${defC.name}\u8ECD \u53CD\u64CA\uFF0C\u6211\u8ECD\u640D\u5931 ${fmt2(defDamage)} \u5175\u3002`, "bad");
       floatDamage("defender", atkDamage);
       floatDamage("attacker", defDamage);
       shake("defender");
@@ -15671,12 +15430,12 @@ void main() {
             const d = Math.round(b.defender.troops * 0.12);
             b.defender.troops -= d;
             b.defender.morale = clamp(b.defender.morale - 12, 0, 100);
-            addLog3(`\u706B\u8A08\u6210\u529F\uFF01\u6575\u8ECD\u640D\u5931 ${fmt(d)} \u5175\uFF0C\u58EB\u6C23\u5927\u8DCC\u3002`, "good");
+            addLog3(`\u706B\u8A08\u6210\u529F\uFF01\u6575\u8ECD\u640D\u5931 ${fmt2(d)} \u5175\uFF0C\u58EB\u6C23\u5927\u8DCC\u3002`, "good");
             floatDamage("defender", d);
           } else if (t.id === "rockslide") {
             const d = Math.round(b.defender.troops * 0.1);
             b.defender.troops -= d;
-            addLog3(`\u843D\u77F3\u6210\u529F\uFF01\u6575\u8ECD\u6B7B\u50B7 ${fmt(d)}\u3002`, "good");
+            addLog3(`\u843D\u77F3\u6210\u529F\uFF01\u6575\u8ECD\u6B7B\u50B7 ${fmt2(d)}\u3002`, "good");
             floatDamage("defender", d);
           } else if (t.id === "persuade") {
             addLog3("\u8AAC\u5F97\u6210\u529F\uFF01\u6575\u8ECD\u4E00\u90E8\u5012\u6208\uFF0C\u6575\u8ECD\u58EB\u6C23\u74E6\u89E3\u3002", "good");
@@ -15790,9 +15549,9 @@ void main() {
         <h2 class="serif">${win ? "\u5927 \u7372 \u5168 \u52DD" : "\u6557 \u8D70"}</h2>
         <p class="rp-sub">${win ? "\u6575\u8ECD\u6F70\u6563\uFF0C\u6211\u8ECD\u5A01\u9707\u56DB\u65B9\u3002" : "\u6211\u8ECD\u529B\u6230\u4E0D\u6575\uFF0C\u66AB\u4E14\u9000\u56DE\u3002"}</p>
         <div class="rp-stats">
-          <div><span>\u6211\u8ECD\u640D\u5931</span><b class="serif">${fmt(atkLoss)}</b></div>
-          <div><span>\u6575\u8ECD\u640D\u5931</span><b class="serif">${fmt(defLoss)}</b></div>
-          <div><span>\u6B98\u5B58\u5175\u529B</span><b class="serif">${fmt(b.attacker.troops)}</b></div>
+          <div><span>\u6211\u8ECD\u640D\u5931</span><b class="serif">${fmt2(atkLoss)}</b></div>
+          <div><span>\u6575\u8ECD\u640D\u5931</span><b class="serif">${fmt2(defLoss)}</b></div>
+          <div><span>\u6B98\u5B58\u5175\u529B</span><b class="serif">${fmt2(b.attacker.troops)}</b></div>
           ${win && city ? `<div><span>\u596A\u53D6\u57CE\u6C60</span><b class="serif">${esc(city.name)}</b></div>` : ""}
           ${win && captured.length ? `<div><span>\u4FD8\u865C\u6B66\u5C07</span><b class="serif">${captured.map((o) => esc(o.name)).join("\u3001")}</b></div>` : ""}
         </div>
@@ -15858,7 +15617,7 @@ void main() {
     let finished = false;
     let manual = true;
     let active = false;
-    let busy = false;
+    let busy2 = false;
     let engineMode = false;
     let duelView = null;
     let viewCanvas = null;
@@ -16062,8 +15821,8 @@ void main() {
     function strike(kind) {
       const d = getDuel();
       const st = s();
-      if (!d || !st || finished || busy) return;
-      busy = true;
+      if (!d || !st || finished || busy2) return;
+      busy2 = true;
       const a = st.officers[d.attackerOfficer], b = st.officers[d.defenderOfficer];
       if (engineMode) {
         const level = kind === "high" ? 0 : kind === "low" ? 2 : 1;
@@ -16090,7 +15849,7 @@ void main() {
               finish(winner, "ko");
             }
           }
-          busy = false;
+          busy2 = false;
         }, 300);
         return;
       }
@@ -16123,7 +15882,7 @@ void main() {
         setTimeout(() => {
           if (d.defenderHp <= 0) {
             finish("attacker");
-            busy = false;
+            busy2 = false;
             return;
           }
           const counter = Math.random() < clamp(b.stats.might / 220, 0.15, 0.7);
@@ -16135,14 +15894,14 @@ void main() {
             hpUpdate();
             if (d.attackerHp <= 0) {
               finish("defender");
-              busy = false;
+              busy2 = false;
               return;
             }
           }
           if (d.round > 12) {
             finish(d.attackerHp >= d.defenderHp ? "attacker" : "defender");
           }
-          busy = false;
+          busy2 = false;
         }, 320);
       }, 260);
     }
@@ -16644,7 +16403,7 @@ void main() {
       const score = Number(app.nav.score ?? (app.store.state ? 0 : 0));
       const cities = Object.values(s.cities).filter((c) => c.faction === s.playerFaction);
       const officers = factionOfficers(s, s.playerFaction);
-      const ruler = rulerOf(s, s.playerFaction);
+      const ruler = rulerOf2(s, s.playerFaction);
       const unifyScore = Math.round(cities.reduce((a, c) => a + c.publicOrder * 0.4 + c.production * 0.6, 0));
       const bg = bgStyle(app, defeat ? "defeat_bg" : "victory_bg");
       const totalPop = cities.reduce((a, c) => a + c.population, 0);
@@ -16672,7 +16431,7 @@ void main() {
           </div>
           <div class="ending-stats">
             <div><span>\u7D71\u4E00\u5929\u4E0B</span><b class="serif">40 / 40 \u57CE</b></div>
-            <div><span>\u7D71\u4E00\u5EA6</span><b class="serif">${fmt(unifyScore)}</b></div>
+            <div><span>\u7D71\u4E00\u5EA6</span><b class="serif">${fmt2(unifyScore)}</b></div>
             <div><span>\u9EBE\u4E0B\u6B66\u5C07</span><b class="serif">${officers.length} \u540D</b></div>
             <div><span>\u5168\u570B\u4EBA\u53E3</span><b class="serif">${fmtWan(totalPop)}</b></div>
             <div><span>\u7E3D\u5175\u529B</span><b class="serif">${fmtWan(totalTroops)}</b></div>

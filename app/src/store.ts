@@ -1,6 +1,7 @@
 import type { GameData, GameState, GameEvent } from './types';
 import type { AssetBank } from './assets';
 import { registerCustomOfficer } from './portraits';
+import { sanitizeState } from './engine/state';
 
 export type ScreenId = 'title' | 'scenario' | 'main' | 'city' | 'army' | 'battle' | 'duel' | 'officer' | 'ending' | 'help';
 
@@ -67,7 +68,9 @@ export class Store {
       const raw = localStorage.getItem('rotk3hd2d.save.' + slot);
       if (!raw) return null;
       const obj = JSON.parse(raw);
-      return obj.state as GameState;
+      const state = obj.state as GameState;
+      try { sanitizeState(state); } catch (e) { console.warn('sanitize failed', e); }
+      return state;
     } catch { return null; }
   }
   hasSave(slot = 'auto'): boolean { return !!localStorage.getItem('rotk3hd2d.save.' + slot); }

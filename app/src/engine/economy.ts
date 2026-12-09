@@ -1,5 +1,5 @@
 import type { GameState, GameEvent, CityState } from '../types';
-import { addLog, rand, citiesOf } from './state';
+import {addLog, rand, citiesOf, addOfficerToCity, sanitizeState } from './state';
 import { aiDomesticTurn, aiMarchTurn } from './ai';
 import { supplyArmies, continueArmies, armiesOf } from './march';
 import { checkGameEnd } from './battle';
@@ -101,7 +101,7 @@ export function advanceMonth(state: GameState): GameEvent[] {
         home.rice += army.rice;
         for (const id of army.officerIds) {
           const o = state.officers[id];
-          if (o && o.status === 'active') { o.city = home.id; home.officers.push(id); }
+          if (o && o.status === 'active') addOfficerToCity(state, home, id);
           if (o) o.troops = 0;
         }
         army.state = 'destroyed';
@@ -109,6 +109,7 @@ export function advanceMonth(state: GameState): GameEvent[] {
     }
   }
   state.armies = state.armies.filter(a => a.state !== 'destroyed');
+  sanitizeState(state);
   state.unification = unificationScore(state);
   addLog(state, `${state.year}年 ${state.month}月`, 'info');
   events.push({ type: 'monthChange', text: `${state.year}年${state.month}月`, data: { phase: state.phase } });

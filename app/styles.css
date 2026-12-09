@@ -2613,3 +2613,55 @@ button.gp-focus, .btn.gp-focus, .pg-card.gp-focus, .sv-lord.gp-focus{background-
   .main-screen>.hud-left .cc-body{display:none}
   .main-screen>.hud-prompt{display:none}
 }
+
+/* 出陣中的武將卡 */
+.cph-card.away{opacity:.78;border-style:dashed}
+.cph-card.away .cph-acted{background:rgba(90,120,170,.9);color:#e6f0ff}
+
+/* 行軍面：目標城池清單與情報 */
+.ap-target-sec .ap-targets{display:flex;flex-direction:column;gap:5px;max-height:262px;overflow-y:auto;padding-right:4px}
+.ap-targets .ap-target{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left}
+.apt-name{display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:19px;letter-spacing:.08em}
+.apt-meta{font-size:14.5px;color:#9c8c6b;letter-spacing:.02em}
+.ap-target.active .apt-name{color:#ffe6b0}
+.ap-target.active .apt-meta{color:#e0c48a}
+.ap-target-info{margin-top:9px;padding:9px 10px;border:1px solid rgba(216,179,106,.28);background:rgba(216,179,106,.06);display:flex;flex-direction:column;gap:4px}
+.ati-row{display:flex;justify-content:space-between;font-size:16px;color:#c9b48a}
+.ati-row b{font-family:var(--serif);color:#f0dcb4;font-weight:500}
+
+/* 行軍面：主要操作固定可見 + 目標清單高度收斂 */
+.army-screen>.army-panel{padding-bottom:6px}
+.army-screen>.army-panel .ap-foot{position:sticky;bottom:-6px;z-index:4;margin-top:6px;padding:8px 0 6px;
+  background:linear-gradient(180deg,rgba(18,13,9,.92) 0%,rgba(10,8,6,.99) 55%,rgba(10,8,6,1) 100%);
+  box-shadow:0 -12px 20px rgba(0,0,0,.45)}
+.army-screen>.army-panel .ap-targets{max-height:180px}
+.army-screen>.army-panel .ap-officers{max-height:196px;overflow-y:auto}
+
+/* 行軍面：目標城池改為緊湊雙欄，更多資訊一屏可見 */
+.army-screen>.army-panel .ap-targets{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:168px;overflow-y:auto}
+.army-screen>.army-panel .ap-target{padding:4px 6px;gap:0}
+.army-screen>.army-panel .apt-name{font-size:17px;gap:4px}
+.army-screen>.army-panel .apt-meta{font-size:13px;line-height:1.3}
+.army-screen>.army-panel .ap-officers{max-height:150px;overflow-y:auto}
+.army-screen>.army-panel .ap-off{padding:4px 6px}
+.army-screen>.army-panel .ap-target-info{max-height:132px;overflow-y:auto}
+
+/* ===== 行軍演出疊層 ===== */
+.march-fx-layer{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .18s ease}
+.march-fx-layer.show{opacity:1}
+.march-fx-layer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mfx-shadow{fill:none;stroke:rgba(28,18,8,.75);stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.mfx-line{fill:none;stroke:#ffe9b8;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;
+  stroke-dasharray:12 9;filter:drop-shadow(0 0 7px rgba(255,222,150,.95));animation:mfx-dash 1.1s linear infinite}
+@keyframes mfx-dash{to{stroke-dashoffset:-42}}
+.mfx-arrow{fill:#ffe9b8;filter:drop-shadow(0 0 6px rgba(255,214,130,.9))}
+.mfx-token{position:absolute;left:0;top:0;width:32px;height:46px;will-change:transform;pointer-events:none;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.mfx-pole{position:absolute;left:6px;top:6px;width:3px;height:38px;background:linear-gradient(180deg,#f2e2bd,#8a6a3a)}
+.mfx-banner{position:absolute;left:9px;top:6px;width:20px;height:15px;background:var(--mfx-color,#c8a05a);
+  border:1px solid var(--mfx-accent,#ffe6ae);border-radius:1px;
+  clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+@media (max-width: 900px){
+  .mfx-line{stroke-width:3.2}
+  .mfx-token{transform-origin:center}
+}

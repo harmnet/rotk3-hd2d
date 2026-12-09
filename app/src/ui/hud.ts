@@ -1,8 +1,9 @@
 // ===== 主界面 HUD：頂欄、命令列、城池面板、系統列、地圖圖釘 =====
 import type { UiApp, ScreenView } from './core';
 import { esc, fmt, fmtWan, monthLabel, portraitHtml, flagHtml, factionColor, factionAccent, bar, clamp, statLine, bgStyle } from './core';
-import { playerCities, factionCities, cityOfficers, availableOfficers, rulerOf, officerData, logToneLabel, getState, cityBackgroundKey } from './state';
+import { playerCities, factionCities, cityOfficers, cityOfficersAway, availableOfficers, rulerOf, officerData, logToneLabel, getState, cityBackgroundKey } from './state';
 import { MapLayer } from './mapLayer';
+import { playMarch } from './marchFx';
 import { finishDomesticPhase, finishMarchPhase, availableArmies, mockBattle, mockDuel, engineReady, debtOf, gameOverInfo, handleGameEvents, battleApi, monthCategoryOf } from './engineBridge';
 import { openOfficerRoster, openCityRoster, openFactionPanel, openLogPanel, openSaveLoadPanel, openSettingsPanel, openHelpPanel, openAboutPanel, openSystemMenu } from './system';
 import { openCommandFlow, openCategoryChooser } from './command';
@@ -194,6 +195,7 @@ export function createMainScreen(app: UiApp): ScreenView {
     const isOwn = city.faction === s.playerFaction;
     const gov = city.governor != null ? s.officers[city.governor] : null;
     const officers = cityOfficers(s, city.id);
+    const away = cityOfficersAway(s, city.id);
     const spent = officers.filter(o => s.spentOfficers.includes(o.id)).length;
     const accent = factionColor(app, city.faction);
     const banner = bgStyle(app, cityBackgroundKey(city.region));
@@ -218,7 +220,7 @@ export function createMainScreen(app: UiApp): ScreenView {
         ${bar('防禦', city.defense, 100, 'azure')}
       </div>
       <div class="cp-officers-h">
-        <div class="cph-head"><b class="serif">武將</b><span>${officers.length} 名${isOwn ? ` · 可派 ${officers.length - spent}` : ''}</span><button class="mini-btn" data-act="officerRoster" data-scope="city" type="button">全部</button></div>
+        <div class="cph-head"><b class="serif">武將</b><span>在城 ${officers.length}${away.length ? ` · 出陣 ${away.length}` : ''}${isOwn ? ` · 可派 ${Math.max(0, officers.length - spent)}` : ''}</span><button class="mini-btn" data-act="officerRoster" data-scope="city" type="button">全部</button></div>
         <div class="cph-scroll">
           ${officers.length ? officers.map(o => {
             const acted = s.spentOfficers.includes(o.id);
@@ -311,12 +313,28 @@ export function createMainScreen(app: UiApp): ScreenView {
       actions: [
         { label: '再想想', cls: 'ghost' },
         { label: '確定', primary: true, onClick: () => {
+          const before = (s.armies || [])
+            .filter(a => a.faction === s.playerFaction && a.state !== 'destroyed')
+            .map(a => ({ id: a.id, x: a.x, y: a.y }));
           const events = isDomestic ? finishDomesticPhase(app) : finishMarchPhase(app);
           app.store.setState(s);
+          const moved = (s.armies || [])
+            .filter(a => a.faction === s.playerFaction && a.state !== 'destroyed')
+            .map(a => { const b = before.find(x => x.id === a.id); return b && (Math.abs(a.x - b.x) > 0.5 || Math.abs(a.y - b.y) > 0.5) ? { a, b } : null; })
+            .filter(Boolean) as { a: { id: string; x: number; y: number; path?: { x: number; y: number }[] }; b: { id: string; x: number; y: number } }[];
           const nav = handleGameEvents(app, events);
           app.store.toast(isDomestic ? '進入行軍面，請派兵出陣' : '月末結算完成，迎來新的一月', 'good');
           app.store.save('auto');
-          if (!nav.navigated) refreshAll();
+          if (nav.navigated) return;
+          // 月末行軍演出：已出陣部隊推進
+          refreshAll();
+          if (moved.length) {
+            let chained = Promise.resolve();
+            for (const m of moved) {
+              chained = chained.then(() => playMarch(app, [{ x: m.b.x, y: m.b.y }, { x: m.a.x, y: m.a.y }], { faction: s.playerFaction, duration: 1200 }).catch(() => undefined)) as Promise<unknown>;
+            }
+            void chained;
+          }
         } },
       ],
     });
