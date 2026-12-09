@@ -231,7 +231,13 @@ export function createMainScreen(app: UiApp): ScreenView {
               <span class="cph-meta"><i>忠 ${o.faction ? o.loyalty : '—'}</i><i>體 ${Math.round(o.stamina)}</i></span>
               ${acted ? '<em class="cph-acted">已行動</em>' : ''}
             </button>`;
-          }).join('') : '<div class="cpo-empty">此城暫無武將駐守</div>'}
+          }).join('') : ''}
+          ${away.map(o => '<button class="cph-card away" data-act="officer" data-officer="' + o.id + '" data-city="' + city.id + '" type="button">' +
+              portraitHtml(app, o.name, 52) +
+              '<b class="serif">' + esc(o.name) + '</b><small>Lv' + o.level + '</small>' +
+              '<span class="cph-meta"><i>忠 ' + (o.faction ? o.loyalty : '—') + '</i><i>體 ' + Math.round(o.stamina) + '</i></span>' +
+              '<em class="cph-acted">出陣中</em></button>').join('')}
+          ${officers.length || away.length ? '' : '<div class="cpo-empty">' + (city.faction ? '此城暫無武將駐守' : '空城 · 無守軍') + '</div>'}
         </div>
       </div>
       <footer class="cp-actions">

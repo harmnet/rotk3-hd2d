@@ -7584,7 +7584,9 @@
               <span class="cph-meta"><i>\u5FE0 ${o.faction ? o.loyalty : "\u2014"}</i><i>\u9AD4 ${Math.round(o.stamina)}</i></span>
               ${acted ? '<em class="cph-acted">\u5DF2\u884C\u52D5</em>' : ""}
             </button>`;
-      }).join("") : '<div class="cpo-empty">\u6B64\u57CE\u66AB\u7121\u6B66\u5C07\u99D0\u5B88</div>'}
+      }).join("") : ""}
+          ${away.map((o) => '<button class="cph-card away" data-act="officer" data-officer="' + o.id + '" data-city="' + city.id + '" type="button">' + portraitHtml(app, o.name, 52) + '<b class="serif">' + esc(o.name) + "</b><small>Lv" + o.level + '</small><span class="cph-meta"><i>\u5FE0 ' + (o.faction ? o.loyalty : "\u2014") + "</i><i>\u9AD4 " + Math.round(o.stamina) + '</i></span><em class="cph-acted">\u51FA\u9663\u4E2D</em></button>').join("")}
+          ${officers.length || away.length ? "" : '<div class="cpo-empty">' + (city.faction ? "\u6B64\u57CE\u66AB\u7121\u6B66\u5C07\u99D0\u5B88" : "\u7A7A\u57CE \xB7 \u7121\u5B88\u8ECD") + "</div>"}
         </div>
       </div>
       <footer class="cp-actions">
