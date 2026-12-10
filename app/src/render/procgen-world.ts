@@ -403,78 +403,60 @@ function mountainGlyph(ctx: CanvasRenderingContext2D, x: number, y: number, w: n
 }
 
 function drawMountainRanges(ctx: CanvasRenderingContext2D, size: number, seed: number): void {
-  // 水墨皴法：沿山脈走向加墨線與短皴，增加筆觸感
+  // 古地圖工筆風：沿山脊畫細密皴紋（短弧線），濃淡分層
   const rnd = mulberry32(seed + 4321);
   ctx.save();
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   for (const range of RANGES) {
-    const sm = smoothPolyline(range.pts, 14);
-    const passes = 3;
-    for (let k = 0; k < passes; k++) {
-      const alpha = 0.10 + k * 0.05;
-      ctx.strokeStyle = 'rgba(48,44,38,' + alpha + ')';
-      ctx.lineWidth = Math.max(1, size * (0.0016 + k * 0.0006));
-      ctx.beginPath();
-      for (let i2 = 0; i2 < sm.length; i2++) {
-        const p = sm[i2];
-        const jx = (rnd() - 0.5) * range.width * 0.9;
-        const jy = (rnd() - 0.5) * range.width * 0.9;
-        const x = clamp(p[0] + jx, 0.005, 0.995) * size;
-        const y = clamp(p[1] + jy, 0.005, 0.995) * size;
-        if (i2 === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
-    // 短皴（斜向筆觸）
-    const strokes = Math.round(range.width * size * 2.2);
-    for (let i3 = 0; i3 < strokes; i3++) {
+    const sm = smoothPolyline(range.pts, 18);
+    const pts = sm.map(([x, y]) => ({ x, y }));
+    const strokes = Math.max(220, Math.round(range.width * size * 3.4));
+    for (let k = 0; k < strokes; k++) {
       const t = rnd();
-      const idx = Math.min(sm.length - 1, Math.floor(t * sm.length));
-      const p = sm[idx];
-      const len = size * (0.004 + rnd() * 0.009);
-      const ang = -0.9 + rnd() * 0.5;
-      ctx.strokeStyle = 'rgba(52,48,42,' + (0.06 + rnd() * 0.08) + ')';
-      ctx.lineWidth = Math.max(0.8, size * 0.0012);
-      const x = clamp(p[0] + (rnd() - 0.5) * range.width, 0, 1) * size;
-      const y = clamp(p[1] + (rnd() - 0.5) * range.width, 0, 1) * size;
+      const fi = t * (pts.length - 1);
+      const i0 = Math.floor(fi);
+      const i1 = Math.min(pts.length - 1, i0 + 1);
+      const f = fi - i0;
+      const ax = pts[i0].x, ay = pts[i0].y;
+      const bx = pts[i1].x, by = pts[i1].y;
+      const tx = bx - ax, ty = by - ay;
+      const tl = Math.hypot(tx, ty) || 1;
+      const ux = tx / tl, uy = ty / tl;
+      const nx = -uy, ny = ux;
+      const cx = ax + tx * f, cy = ay + ty * f;
+      const spread = range.width * (rnd() * 2.2 - 0.8);
+      const px = cx + nx * spread, py = cy + ny * spread;
+      const len = range.width * size * (0.05 + rnd() * 0.12);
+      // 皴紋方向：沿山勢斜切
+      const ang = Math.atan2(uy, ux) + (rnd() - 0.5) * 1.1;
+      const sx = px * size, sy = py * size;
+      const ex = sx + Math.cos(ang) * len, ey = sy + Math.sin(ang) * len;
+      const mx = (sx + ex) / 2 + nx * len * 0.18 * (rnd() - 0.5);
+      const my = (sy + ey) / 2 + ny * len * 0.18 * (rnd() - 0.5);
+      const edge = Math.min(1, Math.abs(spread) / (range.width * 0.9));
+      const a = (0.22 + rnd() * 0.26) * (1 - edge * 0.3);
+      ctx.strokeStyle = 'rgba(52,48,42,' + a.toFixed(3) + ')';
+      ctx.lineWidth = Math.max(0.9, size * (0.0009 + rnd() * 0.0012));
       ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+      ctx.moveTo(sx, sy);
+      ctx.quadraticCurveTo(mx, my, ex, ey);
       ctx.stroke();
     }
-  }
-  // 山嵐：在水墨山脈間掃幾道淡霧，營造留白層次
-  for (const range of RANGES) {
-    const sm = smoothPolyline(range.pts, 8);
-    for (let i4 = 0; i4 < sm.length; i4 += 2) {
-      const p = sm[i4];
-      const cx = p[0] * size, cy = p[1] * size;
-      const rad = size * range.width * (1.1 + rnd() * 0.9);
-      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
-      g.addColorStop(0, 'rgba(244,246,242,0.20)');
-      g.addColorStop(1, 'rgba(244,246,242,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rad, rad * 0.55, 0, 0, Math.PI * 2);
-      ctx.fill();
+    // 主脊：濃墨一筆
+    ctx.strokeStyle = 'rgba(44,40,34,0.22)';
+    ctx.lineWidth = Math.max(1.1, size * 0.0016);
+    ctx.beginPath();
+    for (let i2 = 0; i2 < pts.length; i2++) {
+      const p = pts[i2];
+      const x = clamp(p.x + (rnd() - 0.5) * range.width * 0.25, 0, 1) * size;
+      const y = clamp(p.y + (rnd() - 0.5) * range.width * 0.25, 0, 1) * size;
+      if (i2 === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
+    ctx.stroke();
   }
   ctx.restore();
-}function drawForestsFull(ctx: CanvasRenderingContext2D, size: number, seed: number): void {
-  const rnd = mulberry32(seed + 8181);
-  for (const f of FORESTS) {
-    const count = Math.round(f.rx * f.ry * 9200 * f.density);
-    for (let i = 0; i < count; i++) {
-      const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd());
-      const u = clamp(f.x + Math.cos(a) * f.rx * rr, 0.01, 0.99);
-      const v = clamp(f.y + Math.sin(a) * f.ry * rr, 0.01, 0.99);
-      const s = size * (0.0018 + rnd() * 0.0022);
-      drawTree(ctx, u * size, v * size, s, rnd, f.conifer);
-    }
-  }
 }
-
 function drawFarmlands(ctx: CanvasRenderingContext2D, size: number, seed: number): void {
   const rnd = mulberry32(seed + 6547);
   // 沿河平原的田地拼布
@@ -512,6 +494,20 @@ function drawFarmlands(ctx: CanvasRenderingContext2D, size: number, seed: number
   }
 }
 
+function drawForestsFull(ctx: CanvasRenderingContext2D, size: number, seed: number): void {
+  const rnd = mulberry32(seed + 8181);
+  for (const f of FORESTS) {
+    const count = Math.round(f.rx * f.ry * 9200 * f.density);
+    for (let i = 0; i < count; i++) {
+      const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd());
+      const u = clamp(f.x + Math.cos(a) * f.rx * rr, 0.01, 0.99);
+      const v = clamp(f.y + Math.sin(a) * f.ry * rr, 0.01, 0.99);
+      const s = size * (0.0018 + rnd() * 0.0022);
+      drawTree(ctx, u * size, v * size, s, rnd, f.conifer);
+    }
+  }
+}
+
 function drawRiversFull(ctx: CanvasRenderingContext2D, size: number, seed: number): void {
   const rnd = mulberry32(seed + 2222);
   ctx.save();
@@ -539,7 +535,39 @@ function drawRiversFull(ctx: CanvasRenderingContext2D, size: number, seed: numbe
     ctx.strokeStyle = 'rgba(226,236,238,0.5)';
     ctx.lineWidth = Math.max(0.8, w * 0.2);
     ctx.stroke(p);
-  }
+    // 古地圖水紋：河道兩側細波線 + 短波紋
+    ctx.strokeStyle = 'rgba(66,92,106,0.8)';
+    ctx.lineWidth = Math.max(0.8, size * 0.0011);
+    const off = w * 0.55;
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      for (let i2 = 0; i2 < sm.length; i2++) {
+        const [x, y] = sm[i2];
+        const [px2, py2] = sm[Math.max(0, i2 - 1)];
+        const [nx2, ny2] = sm[Math.min(sm.length - 1, i2 + 1)];
+        const tx = nx2 - px2, ty = ny2 - py2;
+        const tl = Math.hypot(tx, ty) || 1;
+        const wob = Math.sin(i2 * 0.9 + side) * size * 0.0016;
+        const ox = (x * size) + (-ty / tl) * (off * side + wob);
+        const oy = (y * size) + (tx / tl) * (off * side + wob);
+        if (i2 === 0) ctx.moveTo(ox, oy); else ctx.lineTo(ox, oy);
+      }
+      ctx.stroke();
+    }
+    // 短波紋（垂直河道的細線）
+    ctx.strokeStyle = 'rgba(74,102,116,0.5)';
+    for (let i3 = 3; i3 < sm.length - 2; i3 += 5) {
+      const [x, y] = sm[i3];
+      const [px3, py3] = sm[i3 - 1];
+      const tx = x - px3, ty = y - py3;
+      const tl = Math.hypot(tx, ty) || 1;
+      const nx3 = -ty / tl, ny3 = tx / tl;
+      const half = w * 0.26;
+      ctx.beginPath();
+      ctx.moveTo(x * size - nx3 * half, y * size - ny3 * half);
+      ctx.lineTo(x * size + nx3 * half, y * size + ny3 * half);
+      ctx.stroke();
+    }  }
   // 湖
   for (const l of LAKES) {
     ctx.beginPath();
