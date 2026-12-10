@@ -8,7 +8,15729 @@
   var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
   // app/src/data/game-data.json
-  var game_data_default = { cities: [{ id: 1, name: "\u8944\u5E73", region: "\u5E7D\u5DDE", x: 0.899, y: 0.047, neighbors: [2, 5, 4] }, { id: 2, name: "\u858A\u7E23", region: "\u5E7D\u5DDE", x: 0.733, y: 0.065, neighbors: [3, 1, 4] }, { id: 3, name: "\u4EE3\u7E23", region: "\u5E7D\u5DDE", x: 0.606, y: 0.115, neighbors: [13, 4, 2] }, { id: 4, name: "\u4FE1\u90FD", region: "\u5180\u5DDE", x: 0.668, y: 0.222, neighbors: [7, 5, 3] }, { id: 5, name: "\u81E8\u6DC4", region: "\u9752\u5DDE", x: 0.775, y: 0.248, neighbors: [4, 6, 7] }, { id: 6, name: "\u4E0B\u90B3", region: "\u5F90\u5DDE", x: 0.797, y: 0.365, neighbors: [5, 9, 8] }, { id: 7, name: "\u6FEE\u967D", region: "\u5157\u5DDE", x: 0.657, y: 0.289, neighbors: [4, 24, 5] }, { id: 8, name: "\u5EFA\u696D", region: "\u63DA\u5DDE", x: 0.881, y: 0.494, neighbors: [9, 10, 6] }, { id: 9, name: "\u58FD\u6625", region: "\u63DA\u5DDE", x: 0.747, y: 0.482, neighbors: [15, 6, 8] }, { id: 10, name: "\u5EFA\u5B89", region: "\u63DA\u5DDE", x: 0.842, y: 0.628, neighbors: [11, 8, 9] }, { id: 11, name: "\u5357\u660C", region: "\u63DA\u5DDE", x: 0.724, y: 0.618, neighbors: [10, 17, 9] }, { id: 12, name: "\u756A\u79BA", region: "\u4EA4\u5DDE", x: 0.697, y: 0.782, neighbors: [19, 11, 10] }, { id: 13, name: "\u6649\u967D", region: "\u5E76\u5DDE", x: 0.518, y: 0.163, neighbors: [21, 3, 14] }, { id: 14, name: "\u6D1B\u967D", region: "\u53F8\u96B8", x: 0.529, y: 0.311, neighbors: [24, 21, 22] }, { id: 15, name: "\u5B89\u57CE", region: "\u8C6B\u5DDE(\u63A8\u5B9A)", x: 0.627, y: 0.462, neighbors: [17, 24, 16] }, { id: 16, name: "\u65B0\u91CE", region: "\u834A\u5DDE", x: 0.518, y: 0.467, neighbors: [26, 15, 18] }, { id: 17, name: "\u6C5F\u590F", region: "\u834A\u5DDE", x: 0.609, y: 0.551, neighbors: [15, 18, 16] }, { id: 18, name: "\u6C5F\u9675", region: "\u834A\u5DDE", x: 0.512, y: 0.587, neighbors: [26, 17, 16] }, { id: 19, name: "\u81E8\u6E58", region: "\u834A\u5DDE", x: 0.583, y: 0.69, neighbors: [18, 17, 12] }, { id: 20, name: "\u5408\u6D66", region: "\u4EA4\u5DDE", x: 0.466, y: 0.8, neighbors: [28, 19, 18] }, { id: 21, name: "\u5E73\u967D", region: "\u5E76\u5DDE", x: 0.492, y: 0.231, neighbors: [13, 22, 14] }, { id: 22, name: "\u81E8\u6649", region: "\u53F8\u96B8", x: 0.424, y: 0.284, neighbors: [23, 21, 14] }, { id: 23, name: "\u9577\u5B89", region: "\u53F8\u96B8", x: 0.371, y: 0.339, neighbors: [22, 25, 31] }, { id: 24, name: "\u8A31\u660C", region: "\u8C6B\u5DDE", x: 0.593, y: 0.364, neighbors: [14, 7, 15] }, { id: 25, name: "\u897F\u57CE", region: "\u834A\u5DDE", x: 0.364, y: 0.442, neighbors: [23, 27, 31] }, { id: 26, name: "\u8944\u967D", region: "\u834A\u5DDE", x: 0.464, y: 0.51, neighbors: [16, 27, 18] }, { id: 27, name: "\u6C38\u5B89", region: "\u834A\u5DDE", x: 0.389, y: 0.549, neighbors: [26, 25, 18] }, { id: 28, name: "\u4E14\u862D", region: "\u76CA\u5DDE", x: 0.329, y: 0.725, neighbors: [32, 33, 20] }, { id: 29, name: "\u9F8D\u7DE8", region: "\u4EA4\u5DDE", x: 0.247, y: 0.917, neighbors: [33, 28, 40] }, { id: 30, name: "\u81E8\u6D87", region: "\u6DBC\u5DDE", x: 0.298, y: 0.217, neighbors: [23, 22, 36] }, { id: 31, name: "\u6F22\u4E2D", region: "\u76CA\u5DDE", x: 0.265, y: 0.379, neighbors: [23, 25, 30] }, { id: 32, name: "\u6C5F\u5DDE", region: "\u76CA\u5DDE", x: 0.265, y: 0.592, neighbors: [27, 28, 25] }, { id: 33, name: "\u5B9B\u6EAB", region: "\u76CA\u5DDE", x: 0.197, y: 0.805, neighbors: [29, 39, 40] }, { id: 34, name: "\u59D1\u81E7", region: "\u6DBC\u5DDE", x: 0.067, y: 0.063, neighbors: [35, 36, 30] }, { id: 35, name: "\u897F\u90FD", region: "\u6DBC\u5DDE", x: 0.048, y: 0.174, neighbors: [36, 34, 30] }, { id: 36, name: "\u8944\u6B66", region: "\u6DBC\u5DDE", x: 0.138, y: 0.234, neighbors: [35, 30, 34] }, { id: 37, name: "\u6210\u90FD", region: "\u76CA\u5DDE", x: 0.089, y: 0.474, neighbors: [38, 31, 32] }, { id: 38, name: "\u6B66\u967D", region: "\u76CA\u5DDE", x: 0.079, y: 0.536, neighbors: [37, 39, 32] }, { id: 39, name: "\u96F2\u5357", region: "\u76CA\u5DDE", x: 0.09, y: 0.717, neighbors: [40, 33, 38] }, { id: 40, name: "\u4E0D\u97CB", region: "\u76CA\u5DDE", x: 0.056, y: 0.819, neighbors: [39, 33, 29] }], villages: [{ x: 0.237, y: 0.169 }, { x: 0.709, y: 0.384 }, { x: 0.209, y: 0.458 }, { x: 0.434, y: 0.666 }, { x: 0.808, y: 0.746 }, { x: 0.127, y: 0.838 }], factions: [{ name: "\u516C\u5B6B\u74DA", color: "#556774", accent: "#b9cad6" }, { name: "\u5289\u5099", color: "#3f8f5f", accent: "#9fd6b4" }, { name: "\u5289\u7109", color: "#8b2e2e", accent: "#e3adad" }, { name: "\u5289\u8868", color: "#2b7a8c", accent: "#9fd6e2" }, { name: "\u58EB\u71EE", color: "#17796a", accent: "#a3dbd0" }, { name: "\u5B54\u878D", color: "#2e86c1", accent: "#b1d7f2" }, { name: "\u5B6B\u5805", color: "#b23a2f", accent: "#eba79c" }, { name: "\u5F35\u9B6F", color: "#7d3c98", accent: "#d4b3e6" }, { name: "\u66F9\u64CD", color: "#3a5f9e", accent: "#9db9ea" }, { name: "\u738B\u6717", color: "#1f8a78", accent: "#a3e2d6" }, { name: "\u8463\u5353", color: "#5e3a72", accent: "#bda6cf" }, { name: "\u8881\u7D39", color: "#a9892f", accent: "#ead9a0" }, { name: "\u8881\u8853", color: "#b7950b", accent: "#f2dd97" }, { name: "\u9676\u8B19", color: "#8a5a2b", accent: "#e2c3a0" }, { name: "\u99AC\u9A30", color: "#a85a24", accent: "#eec09f" }, { name: "\u5289\u748B", color: "#7d6608", accent: "#dfce8d" }, { name: "\u5B6B\u6B0A", color: "#c0392b", accent: "#f0a396" }], officers: [{ id: 1, name: "\u4F0A\u7C4D", kana: "\u30A4\u30BB\u30AD", stats: { stamina: 46, might: 25, intellect: 90, virtue: 77, loyalty: 76 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 27 } }, manual: {} }, { id: 2, name: "\u5C39\u6977", kana: "\u30A4\u30F3\u30AB\u30A4", stats: { stamina: 63, might: 60, intellect: 48, virtue: 51, loyalty: 66 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 3 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 3, name: "\u4E8E\u7981", kana: "\u30A6\u30AD\u30F3", stats: { stamina: 92, might: 95, intellect: 48, virtue: 58, loyalty: 91 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 22 } }, manual: {} }, { id: 4, name: "\u8881\u7199", kana: "\u30A8\u30F3\u30AD", stats: { stamina: 67, might: 75, intellect: 51, virtue: 61, loyalty: 82 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 2 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 5, name: "\u8881\u7D39", kana: "\u30A8\u30F3\u30B7\u30E7\u30A6", stats: { stamina: 65, might: 50, intellect: 68, virtue: 59, loyalty: null }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 4 }, "2": { kind: "lord", faction: null, city: 1 }, "3": { kind: "absent", faction: null, city: null } }, manual: { sta: 65, might: 50, intel: 88, virt: 59, bunkan: 170, bukan: 110 } }, { id: 6, name: "\u8881\u5C1A", kana: "\u30A8\u30F3\u30B7\u30E7\u30A6", stats: { stamina: 78, might: 80, intellect: 71, virtue: 60, loyalty: 95 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 2 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 7, name: "\u8881\u8B5A", kana: "\u30A8\u30F3\u30BF\u30F3", stats: { stamina: 80, might: 71, intellect: 31, virtue: 43, loyalty: 75 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 8, name: "\u95BB\u5703", kana: "\u30A8\u30F3\u30DB", stats: { stamina: 54, might: 34, intellect: 80, virtue: 58, loyalty: 70 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 36 } }, manual: {} }, { id: 9, name: "\u738B\u6977", kana: "\u30AA\u30A6\u30AB\u30A4", stats: { stamina: 62, might: 61, intellect: 88, virtue: 75, loyalty: 76 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 9 } }, manual: {} }, { id: 10, name: "\u738B\u7CB2", kana: "\u30AA\u30A6\u30B5\u30F3", stats: { stamina: 61, might: 39, intellect: 91, virtue: 50, loyalty: 52 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 7 } }, manual: {} }, { id: 11, name: "\u738B\u4FEE", kana: "\u30AA\u30A6\u30B7\u30E5\u30A6", stats: { stamina: 52, might: 42, intellect: 77, virtue: 70, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 7 } }, manual: {} }, { id: 12, name: "\u738B\u5FE0", kana: "\u30AA\u30A6\u30C1\u30E5\u30A6", stats: { stamina: 72, might: 81, intellect: 54, virtue: 60, loyalty: 63 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 13, name: "\u738B\u5E73", kana: "\u30AA\u30A6\u30D8\u30A4", stats: { stamina: 85, might: 89, intellect: 65, virtue: 70, loyalty: 65 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 28 } }, manual: {} }, { id: 14, name: "\u738B\u752B", kana: "\u30AA\u30A6\u30DB", stats: { stamina: 72, might: 58, intellect: 79, virtue: 76, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 25 } }, manual: {} }, { id: 15, name: "\u738B\u7D2F", kana: "\u30AA\u30A6\u30EB\u30A4", stats: { stamina: 62, might: 30, intellect: 74, virtue: 75, loyalty: 88 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 32 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 16, name: "\u84AF\u8D8A", kana: "\u30AB\u30A4\u30A8\u30C4", stats: { stamina: 53, might: 47, intellect: 85, virtue: 61, loyalty: 70 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 17, name: "\u84AF\u826F", kana: "\u30AB\u30A4\u30EA\u30E7\u30A6", stats: { stamina: 60, might: 57, intellect: 89, virtue: 72, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "wild", faction: null, city: 16 }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 17 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 18, name: "\u8CC8\u83EF", kana: "\u30AB\u30AB", stats: { stamina: 72, might: 73, intellect: 53, virtue: 63, loyalty: 75 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 20 } }, manual: {} }, { id: 19, name: "\u83EF\u6B46", kana: "\u30AB\u30AD\u30F3", stats: { stamina: 66, might: 55, intellect: 78, virtue: 88, loyalty: 31 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 } }, manual: {} }, { id: 20, name: "\u8CC8\u8A61", kana: "\u30AB\u30AF", stats: { stamina: 70, might: 27, intellect: 118, virtue: 65, loyalty: 71 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 14 }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 14 } }, manual: { sta: 70, might: 27, intel: 118, virt: 65, bunkan: 130, bukan: 40 } }, { id: 21, name: "\u90ED\u5716", kana: "\u30AB\u30AF\u30C8", stats: { stamina: 48, might: 46, intellect: 83, virtue: 42, loyalty: 56 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 3 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 22, name: "\u90ED\u5609", kana: "\u30AB\u30AB", stats: { stamina: 45, might: 39, intellect: 128, virtue: 73, loyalty: 82 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 14 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 23, name: "\u9102\u7165", kana: "\u30AC\u30AF\u30AB\u30F3", stats: { stamina: 87, might: 91, intellect: 37, virtue: 70, loyalty: 64 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 32 }, "3": { kind: "wild", faction: null, city: 39 } }, manual: {} }, { id: 24, name: "\u90ED\u6C5C", kana: "\u30AB\u30AF\u30B7", stats: { stamina: 76, might: 78, intellect: 41, virtue: 39, loyalty: 52 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 23 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 25, name: "\u6A02\u9032", kana: "\u30AC\u30AF\u30B7\u30F3", stats: { stamina: 85, might: 92, intellect: 54, virtue: 66, loyalty: 82 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 14 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 } }, manual: {} }, { id: 26, name: "\u90ED\u6DEE", kana: "\u30AB\u30AF\u30EF\u30A4", stats: { stamina: 71, might: 75, intellect: 90, virtue: 86, loyalty: 92 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 23 } }, manual: {} }, { id: 27, name: "\u590F\u4FAF\u6DF5", kana: "\u30AB\u30B3\u30A6\u30A8\u30F3", stats: { stamina: 88, might: 89, intellect: 46, virtue: 76, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u66F9\u64CD", city: 7 }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 23 } }, manual: {} }, { id: 28, name: "\u590F\u4FAF\u60C7", kana: "\u30AB\u30B3\u30A6\u30C8\u30F3", stats: { stamina: 95, might: 109, intellect: 61, virtue: 77, loyalty: 95 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u66F9\u64CD", city: 7 }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 } }, manual: { sta: 95, might: 109, intel: 61, virt: 77, bunkan: 50, bukan: 130 } }, { id: 29, name: "\u590F\u4FAF\u9738", kana: "\u30AB\u30B3\u30A6\u30CF", stats: { stamina: 80, might: 82, intellect: 77, virtue: 73, loyalty: 62 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 23 } }, manual: {} }, { id: 30, name: "\u590F\u4FAF\u862D", kana: "\u30AB\u30B3\u30A6\u30E9\u30F3", stats: { stamina: 72, might: 73, intellect: 59, virtue: 56, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 24 } }, manual: {} }, { id: 31, name: "\u83EF\u96C4", kana: "\u30AB\u30E6\u30A6", stats: { stamina: 110, might: 98, intellect: 42, virtue: 65, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 22 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 32, name: "\u95DC\u7FBD", kana: "\u30AB\u30F3\u30A6", stats: { stamina: 126, might: 130, intellect: 89, virtue: 95, loyalty: 99 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u5099", city: 3 }, "2": { kind: "subordinate", faction: "\u5289\u5099", city: 16 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 16 } }, manual: { sta: 127, might: 130, intel: 89, virt: 95, bunkan: 40, bukan: 40 } }, { id: 33, name: "\u95DC\u5E73", kana: "\u30AB\u30F3\u30DA\u30A4", stats: { stamina: 89, might: 96, intellect: 75, virtue: 89, loyalty: 99 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 16 } }, manual: {} }, { id: 34, name: "\u97D3\u7384", kana: "\u30AB\u30F3\u30B2\u30F3", stats: { stamina: 65, might: 31, intellect: 52, virtue: 26, loyalty: 42 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 18 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 35, name: "\u97D3\u9042", kana: "\u30AB\u30F3\u30B9\u30A4", stats: { stamina: 87, might: 80, intellect: 76, virtue: 79, loyalty: 85 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u99AC\u9A30", city: 36 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 35 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 36, name: "\u95DE\u6FA4", kana: "\u30AB\u30F3\u30BF\u30AF", stats: { stamina: 76, might: 44, intellect: 92, virtue: 90, loyalty: 93 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 } }, manual: {} }, { id: 37, name: "\u97D3\u7576", kana: "\u30AB\u30F3\u30C8\u30A6", stats: { stamina: 98, might: 87, intellect: 77, virtue: 82, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5B6B\u5805", city: 19 }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 38, name: "\u7518\u5BE7", kana: "\u30AB\u30F3\u30CD\u30A4", stats: { stamina: 108, might: 118, intellect: 94, virtue: 65, loyalty: 94 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 18 } }, manual: {} }, { id: 39, name: "\u7C21\u96CD", kana: "\u30AB\u30F3\u30E8\u30A6", stats: { stamina: 76, might: 65, intellect: 85, virtue: 87, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 16 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 28 } }, manual: {} }, { id: 40, name: "\u984F\u826F", kana: "\u30AC\u30F3\u30EA\u30E7\u30A6", stats: { stamina: 112, might: 118, intellect: 51, virtue: 64, loyalty: 91 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 41, name: "\u9B4F\u5EF6", kana: "\u30AE\u30A8\u30F3", stats: { stamina: 99, might: 108, intellect: 55, virtue: 76, loyalty: 82 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 31 } }, manual: {} }, { id: 42, name: "\u725B\u91D1", kana: "\u30AE\u30E5\u30A6\u30AD\u30F3", stats: { stamina: 83, might: 83, intellect: 62, virtue: 63, loyalty: 70 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 6 } }, manual: {} }, { id: 43, name: "\u8A31\u891A", kana: "\u30AD\u30E7\u30C1\u30E7", stats: { stamina: 120, might: 134, intellect: 45, virtue: 65, loyalty: 88 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 14 } }, manual: { sta: 120, might: 125, intel: 42, virt: 85, bunkan: 10, bukan: 95 } }, { id: 44, name: "\u8A31\u6538", kana: "\u30AD\u30E7\u30E6\u30A6", stats: { stamina: 48, might: 53, intellect: 82, virtue: 40, loyalty: 46 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 7 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 45, name: "\u5AAF\u89BD", kana: "\u30AE\u30E9\u30F3", stats: { stamina: 60, might: 65, intellect: 20, virtue: 31, loyalty: 25 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 8 } }, manual: {} }, { id: 46, name: "\u865E\u7FFB", kana: "\u30B0\u30DB\u30F3", stats: { stamina: 62, might: 41, intellect: 80, virtue: 60, loyalty: 69 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 10 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 11 } }, manual: {} }, { id: 47, name: "\u56B4\u984F", kana: "\u30B2\u30F3\u30AC\u30F3", stats: { stamina: 85, might: 95, intellect: 85, virtue: 85, loyalty: 98 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 37 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 32 } }, manual: {} }, { id: 48, name: "\u5433\u61FF", kana: "\u30B4\u30A4", stats: { stamina: 89, might: 91, intellect: 52, virtue: 70, loyalty: 72 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 38 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 27 } }, manual: {} }, { id: 49, name: "\u9EC3\u84CB", kana: "\u30B3\u30A6\u30AC\u30A4", stats: { stamina: 80, might: 85, intellect: 80, virtue: 86, loyalty: 98 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5B6B\u5805", city: 19 }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 11 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 18 } }, manual: { sta: 80, might: 85, intel: 80, virt: 86, bunkan: 110, bukan: 160 } }, { id: 50, name: "\u9AD8\u5E79", kana: "\u30B3\u30A6\u30AB\u30F3", stats: { stamina: 75, might: 73, intellect: 54, virtue: 68, loyalty: 65 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 1 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 51, name: "\u4FAF\u6210", kana: "\u30B3\u30A6\u30BB\u30A4", stats: { stamina: 77, might: 79, intellect: 42, virtue: 50, loyalty: 46 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 13 } }, manual: {} }, { id: 52, name: "\u4FAF\u9078", kana: "\u30B3\u30A6\u30BB\u30F3", stats: { stamina: 82, might: 86, intellect: 58, virtue: 62, loyalty: 50 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 34 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 34 } }, manual: {} }, { id: 53, name: "\u9EC3\u7956", kana: "\u30B3\u30A6\u30BD", stats: { stamina: 80, might: 75, intellect: 57, virtue: 36, loyalty: 62 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 17 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 54, name: "\u9EC3\u5FE0", kana: "\u30B3\u30A6\u30C1\u30E5\u30A6", stats: { stamina: 97, might: 120, intellect: 77, virtue: 95, loyalty: 95 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u8868", city: 16 }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 18 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 31 } }, manual: { sta: 97, might: 120, intel: 77, virt: 95, bunkan: 100, bukan: 230 } }, { id: 55, name: "\u9AD8\u89BD", kana: "\u30B3\u30A6\u30E9\u30F3", stats: { stamina: 85, might: 83, intellect: 64, virtue: 60, loyalty: 50 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 21 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 56, name: "\u80E1\u8EEB", kana: "\u30B3\u30B7\u30F3", stats: { stamina: 72, might: 75, intellect: 38, virtue: 51, loyalty: 62 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 21 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 57, name: "\u9867\u96CD", kana: "\u30B3\u30E8\u30A6", stats: { stamina: 68, might: 56, intellect: 92, virtue: 88, loyalty: 84 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 12 } }, manual: {} }, { id: 58, name: "\u5433\u862D", kana: "\u30B4\u30E9\u30F3", stats: { stamina: 75, might: 78, intellect: 45, virtue: 65, loyalty: 60 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 32 }, "3": { kind: "wild", faction: null, city: 32 } }, manual: {} }, { id: 59, name: "\u8521\u7441", kana: "\u30B5\u30A4\u30DC\u30A6", stats: { stamina: 60, might: 73, intellect: 52, virtue: 30, loyalty: 23 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u8868", city: 16 }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 60, name: "\u53F8\u99AC\u61FF", kana: "\u30B7\u30D0\u30A4", stats: { stamina: 62, might: 42, intellect: 137, virtue: 86, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 23 } }, manual: { sta: 62, might: 38, intel: 133, virt: 86, bunkan: 170, bukan: 35 } }, { id: 61, name: "\u5468\u5584", kana: "\u30B7\u30E5\u30A6\u30BC\u30F3", stats: { stamina: 89, might: 80, intellect: 72, virtue: 77, loyalty: 96 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 10 }, "3": { kind: "wild", faction: null, city: 10 } }, manual: {} }, { id: 62, name: "\u5468\u5009", kana: "\u30B7\u30E5\u30A6\u30BD\u30A6", stats: { stamina: 95, might: 88, intellect: 51, virtue: 70, loyalty: 95 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 16 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 16 } }, manual: {} }, { id: 63, name: "\u5468\u6CF0", kana: "\u30B7\u30E5\u30A6\u30BF\u30A4", stats: { stamina: 92, might: 89, intellect: 63, virtue: 63, loyalty: 73 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 11 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 } }, manual: {} }, { id: 64, name: "\u5468\u9B74", kana: "\u30B7\u30E5\u30A6\u30DB\u30A6", stats: { stamina: 70, might: 54, intellect: 85, virtue: 70, loyalty: 85 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 11 } }, manual: {} }, { id: 65, name: "\u5468\u745C", kana: "\u30B7\u30E5\u30A6\u30E6", stats: { stamina: 85, might: 94, intellect: 132, virtue: 93, loyalty: 99 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 19 }, "3": { kind: "absent", faction: null, city: null } }, manual: { sta: 86, might: 92, intel: 128, virt: 93, bunkan: 105, bukan: 100 } }, { id: 66, name: "\u6731\u6853", kana: "\u30B7\u30E5\u30AB\u30F3", stats: { stamina: 83, might: 91, intellect: 83, virtue: 70, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 19 } }, manual: {} }, { id: 67, name: "\u6731\u7136", kana: "\u30B7\u30E5\u30BC\u30F3", stats: { stamina: 72, might: 82, intellect: 76, virtue: 72, loyalty: 83 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 26 } }, manual: {} }, { id: 68, name: "\u6731\u6CBB", kana: "\u30B7\u30E5\u30C1", stats: { stamina: 78, might: 75, intellect: 69, virtue: 80, loyalty: 85 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5B6B\u5805", city: 19 }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 } }, manual: {} }, { id: 69, name: "\u6731\u9748", kana: "\u30B7\u30E5\u30EC\u30A4", stats: { stamina: 79, might: 83, intellect: 65, virtue: 72, loyalty: 76 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 6 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 21 } }, manual: {} }, { id: 70, name: "\u8340\u5F67", kana: "\u30B8\u30E5\u30F3\u30A4\u30AF", stats: { stamina: 68, might: 39, intellect: 124, virtue: 82, loyalty: 95 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 }, "3": { kind: "absent", faction: null, city: null } }, manual: { sta: 68, might: 37, intel: 121, virt: 82, bunkan: 150, bukan: 35 } }, { id: 71, name: "\u8340\u8AF6", kana: "\u30B8\u30E5\u30F3\u30B7\u30F3", stats: { stamina: 65, might: 30, intellect: 82, virtue: 70, loyalty: 72 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 2 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 72, name: "\u8340\u6538", kana: "\u30B8\u30E5\u30F3\u30E6\u30A6", stats: { stamina: 70, might: 42, intellect: 103, virtue: 80, loyalty: 93 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 73, name: "\u8523\u742C", kana: "\u30B7\u30E7\u30A6\u30A8\u30F3", stats: { stamina: 75, might: 57, intellect: 89, virtue: 90, loyalty: 98 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 38 } }, manual: {} }, { id: 74, name: "\u5F90\u6804", kana: "\u30B8\u30E7\u30A8\u30A4", stats: { stamina: 85, might: 87, intellect: 62, virtue: 60, loyalty: 75 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 14 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 75, name: "\u8AF8\u845B\u747E", kana: "\u30B7\u30E7\u30AB\u30C4\u30AD\u30F3", stats: { stamina: 61, might: 35, intellect: 105, virtue: 96, loyalty: 89 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 17 } }, manual: {} }, { id: 76, name: "\u8AF8\u845B\u4EAE", kana: "\u30B7\u30E7\u30AB\u30C4\u30EA\u30E7\u30A6", stats: { stamina: 68, might: 50, intellect: 149, virtue: 95, loyalty: 99 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 37 } }, manual: { sta: 68, might: 48, intel: 141, virt: 95, bunkan: 120, bukan: 20 } }, { id: 77, name: "\u5F90\u6643", kana: "\u30B8\u30E7\u30B3\u30A6", stats: { stamina: 95, might: 113, intellect: 63, virtue: 78, loyalty: 96 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 } }, manual: {} }, { id: 78, name: "\u5F90\u5EB6", kana: "\u30B8\u30E7\u30B7\u30E7", stats: { stamina: 80, might: 80, intellect: 117, virtue: 88, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 17 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 } }, manual: {} }, { id: 79, name: "\u5F90\u76DB", kana: "\u30B8\u30E7\u30BB\u30A4", stats: { stamina: 81, might: 85, intellect: 53, virtue: 71, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 20 } }, manual: {} }, { id: 80, name: "\u5BE9\u914D", kana: "\u30B7\u30F3\u30D1\u30A4", stats: { stamina: 51, might: 40, intellect: 88, virtue: 52, loyalty: 87 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 3 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 81, name: "\u8F9B\u6BD8", kana: "\u30B7\u30F3\u30D4", stats: { stamina: 52, might: 43, intellect: 85, virtue: 60, loyalty: 56 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 2 } }, manual: {} }, { id: 82, name: "\u8F9B\u8A55", kana: "\u30B7\u30F3\u30D4\u30E7\u30A6", stats: { stamina: 54, might: 50, intellect: 87, virtue: 65, loyalty: 78 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 83, name: "\u5168\u742E", kana: "\u30BC\u30F3\u30BD\u30A6", stats: { stamina: 80, might: 85, intellect: 77, virtue: 75, loyalty: 72 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 18 } }, manual: {} }, { id: 84, name: "\u66F9\u4F11", kana: "\u30BD\u30A6\u30AD\u30E5\u30A6", stats: { stamina: 87, might: 89, intellect: 77, virtue: 80, loyalty: 98 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 6 } }, manual: {} }, { id: 85, name: "\u66F9\u6D2A", kana: "\u30BD\u30A6\u30B3\u30A6", stats: { stamina: 94, might: 92, intellect: 46, virtue: 74, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u66F9\u64CD", city: 7 }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 14 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 22 } }, manual: {} }, { id: 86, name: "\u66F9\u5F70", kana: "\u30BD\u30A6\u30B7\u30E7\u30A6", stats: { stamina: 96, might: 97, intellect: 54, virtue: 71, loyalty: 92 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 14 } }, manual: {} }, { id: 87, name: "\u66F9\u690D", kana: "\u30BD\u30A6\u30B7\u30E7\u30AF", stats: { stamina: 65, might: 62, intellect: 92, virtue: 88, loyalty: 89 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 } }, manual: {} }, { id: 88, name: "\u66F9\u771F", kana: "\u30BD\u30A6\u30B7\u30F3", stats: { stamina: 84, might: 88, intellect: 80, virtue: 88, loyalty: 99 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 } }, manual: {} }, { id: 89, name: "\u66F9\u4EC1", kana: "\u30BD\u30A6\u30B8\u30F3", stats: { stamina: 92, might: 90, intellect: 50, virtue: 77, loyalty: 93 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u66F9\u64CD", city: 7 }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 21 } }, manual: {} }, { id: 90, name: "\u66F9\u4E15", kana: "\u30BD\u30A6\u30D2", stats: { stamina: 86, might: 87, intellect: 80, virtue: 80, loyalty: 98 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 30 } }, manual: {} }, { id: 91, name: "\u6CAE\u6388", kana: "\u30BD\u30B8\u30E5", stats: { stamina: 62, might: 52, intellect: 91, virtue: 80, loyalty: 95 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 7 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 92, name: "\u8607\u98DB", kana: "\u30BD\u30D2", stats: { stamina: 70, might: 72, intellect: 63, virtue: 86, loyalty: 75 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 25 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 93, name: "\u5B6B\u6853", kana: "\u30BD\u30F3\u30AB\u30F3", stats: { stamina: 88, might: 92, intellect: 73, virtue: 73, loyalty: 94 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 } }, manual: {} }, { id: 94, name: "\u5B6B\u4E7E", kana: "\u30BD\u30F3\u30B1\u30F3", stats: { stamina: 76, might: 76, intellect: 91, virtue: 88, loyalty: 96 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u5099", city: 16 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 32 } }, manual: {} }, { id: 95, name: "\u5B6B\u5805", kana: "\u30BD\u30F3\u30B1\u30F3", stats: { stamina: 83, might: 90, intellect: 76, virtue: 87, loyalty: null }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 19 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: { sta: 83, might: 90, intel: 76, virt: 87, bunkan: 90, bukan: 150 } }, { id: 96, name: "\u5B6B\u793C", kana: "\u30BD\u30F3\u30EC\u30A4", stats: { stamina: 72, might: 78, intellect: 80, virtue: 70, loyalty: 72 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 } }, manual: {} }, { id: 97, name: "\u592A\u53F2\u6148", kana: "\u30BF\u30A4\u30B7\u30B8", stats: { stamina: 96, might: 122, intellect: 83, virtue: 94, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 }, "3": { kind: "absent", faction: null, city: null } }, manual: { sta: 96, might: 117, intel: 80, virt: 94, bunkan: 40, bukan: 90 } }, { id: 98, name: "\u8B5A\u96C4", kana: "\u30BF\u30F3\u30E6\u30A6", stats: { stamina: 76, might: 82, intellect: 63, virtue: 70, loyalty: 78 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 } }, manual: {} }, { id: 99, name: "\u5F35\u5141", kana: "\u30C1\u30E7\u30A6\u30A4\u30F3", stats: { stamina: 71, might: 75, intellect: 63, virtue: 39, loyalty: 52 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u8868", city: 16 }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 25 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 100, name: "\u8D99\u96F2", kana: "\u30C1\u30E7\u30A6\u30A6\u30F3", stats: { stamina: 120, might: 131, intellect: 83, virtue: 92, loyalty: 98 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 16 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 27 } }, manual: { sta: 120, might: 128, intel: 81, virt: 92, bunkan: 30, bukan: 65 } }, { id: 101, name: "\u5F35\u864E", kana: "\u30C1\u30E7\u30A6\u30B3", stats: { stamina: 87, might: 86, intellect: 78, virtue: 75, loyalty: 89 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 6 } }, manual: {} }, { id: 102, name: "\u5F35\u90C3", kana: "\u30C1\u30E7\u30A6\u30B3\u30A6", stats: { stamina: 93, might: 99, intellect: 52, virtue: 62, loyalty: 77 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 7 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 36 } }, manual: {} }, { id: 103, name: "\u5F35\u7D18", kana: "\u30C1\u30E7\u30A6\u30B3\u30A6", stats: { stamina: 68, might: 69, intellect: 112, virtue: 85, loyalty: 89 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 104, name: "\u5F35\u6E08", kana: "\u30C1\u30E7\u30A6\u30B5\u30A4", stats: { stamina: 85, might: 83, intellect: 62, virtue: 53, loyalty: 68 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 23 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 105, name: "\u5F35\u662D", kana: "\u30C1\u30E7\u30A6\u30B7\u30E7\u30A6", stats: { stamina: 70, might: 73, intellect: 121, virtue: 86, loyalty: 88 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 } }, manual: {} }, { id: 106, name: "\u5F35\u677E", kana: "\u30C1\u30E7\u30A6\u30B7\u30E7\u30A6", stats: { stamina: 62, might: 55, intellect: 104, virtue: 83, loyalty: 91 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 37 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 107, name: "\u5F35\u4EFB", kana: "\u30C1\u30E7\u30A6\u30B8\u30F3", stats: { stamina: 64, might: 75, intellect: 72, virtue: 70, loyalty: 82 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 37 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 108, name: "\u5F35\u98DB", kana: "\u30C1\u30E7\u30A6\u30D2", stats: { stamina: 132, might: 135, intellect: 40, virtue: 44, loyalty: 99 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u5099", city: 3 }, "2": { kind: "subordinate", faction: "\u5289\u5099", city: 16 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 27 } }, manual: { sta: 132, might: 135, intel: 40, virt: 44, bunkan: 20, bukan: 70 } }, { id: 109, name: "\u5F35\u907C", kana: "\u30C1\u30E7\u30A6\u30EA\u30E7\u30A6", stats: { stamina: 97, might: 104, intellect: 91, virtue: 92, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 } }, manual: { sta: 97, might: 101, intel: 88, virt: 82, bunkan: 80, bukan: 150 } }, { id: 110, name: "\u5F35\u9B6F", kana: "\u30C1\u30E7\u30A6\u30ED", stats: { stamina: 63, might: 54, intellect: 66, virtue: 75, loyalty: 72 }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 31 }, "2": { kind: "lord", faction: null, city: 31 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 35 } }, manual: {} }, { id: 111, name: "\u9673\u5F0F", kana: "\u30C1\u30F3\u30B7\u30AD", stats: { stamina: 79, might: 82, intellect: 69, virtue: 76, loyalty: 82 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 31 } }, manual: {} }, { id: 112, name: "\u9673\u9707", kana: "\u30C1\u30F3\u30B7\u30F3", stats: { stamina: 71, might: 64, intellect: 84, virtue: 84, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 21 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 113, name: "\u9673\u767B", kana: "\u30C1\u30F3\u30C8\u30A6", stats: { stamina: 75, might: 75, intellect: 88, virtue: 80, loyalty: 79 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 6 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 114, name: "\u9673\u6B66", kana: "\u30C1\u30F3\u30D6", stats: { stamina: 83, might: 83, intellect: 65, virtue: 65, loyalty: 72 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 10 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 115, name: "\u9673\u7433", kana: "\u30C1\u30F3\u30EA\u30F3", stats: { stamina: 52, might: 48, intellect: 95, virtue: 73, loyalty: 56 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 5 } }, manual: {} }, { id: 116, name: "\u7A0B\u6631", kana: "\u30C6\u30A4\u30A4\u30AF", stats: { stamina: 67, might: 52, intellect: 115, virtue: 80, loyalty: 89 }, loyalty: null, scenarios: { "1": { kind: "wild", faction: null, city: 7 }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 6 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 14 } }, manual: {} }, { id: 117, name: "\u7A0B\u9280", kana: "\u30C6\u30A4\u30AE\u30F3", stats: { stamina: 80, might: 85, intellect: 51, virtue: 72, loyalty: 83 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u99AC\u9A30", city: 35 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 34 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 118, name: "\u7A0B\u666E", kana: "\u30C6\u30A4\u30D5", stats: { stamina: 88, might: 90, intellect: 79, virtue: 85, loyalty: 91 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5B6B\u5805", city: 19 }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 11 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 17 } }, manual: {} }, { id: 119, name: "\u4E01\u5949", kana: "\u30C6\u30A4\u30DB\u30A6", stats: { stamina: 94, might: 94, intellect: 80, virtue: 87, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 19 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 18 } }, manual: {} }, { id: 120, name: "\u7530\u7587", kana: "\u30C7\u30F3\u30C1\u30E5\u30A6", stats: { stamina: 72, might: 68, intellect: 70, virtue: 80, loyalty: 73 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 1 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 121, name: "\u7530\u8C50", kana: "\u30C7\u30F3\u30DB\u30A6", stats: { stamina: 63, might: 51, intellect: 87, virtue: 63, loyalty: 76 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 122, name: "\u8463\u5141", kana: "\u30C8\u30A6\u30A4\u30F3", stats: { stamina: 48, might: 44, intellect: 91, virtue: 87, loyalty: 85 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 32 } }, manual: {} }, { id: 123, name: "\u9127\u829D", kana: "\u30C8\u30A6\u30B7", stats: { stamina: 80, might: 76, intellect: 91, virtue: 87, loyalty: 96 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 37 } }, manual: {} }, { id: 124, name: "\u8463\u8972", kana: "\u30C8\u30A6\u30B7\u30E5\u30A6", stats: { stamina: 87, might: 88, intellect: 62, virtue: 78, loyalty: 85 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 20 } }, manual: {} }, { id: 125, name: "\u8463\u5353", kana: "\u30C8\u30A6\u30BF\u30AF", stats: { stamina: 81, might: 78, intellect: 65, virtue: 37, loyalty: null }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 14 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: { sta: 81, might: 78, intel: 65, virt: 37, bunkan: 175, bukan: 180 } }, { id: 126, name: "\u99AC\u73A9", kana: "\u30D0\u30AC\u30F3", stats: { stamina: 84, might: 82, intellect: 70, virtue: 77, loyalty: 87 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u99AC\u9A30", city: 36 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 34 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 127, name: "\u99AC\u9075", kana: "\u30D0\u30B8\u30E5\u30F3", stats: { stamina: 80, might: 79, intellect: 66, virtue: 70, loyalty: 85 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 30 } }, manual: {} }, { id: 128, name: "\u99AC\u8B16", kana: "\u30D0\u30B7\u30E7\u30AF", stats: { stamina: 76, might: 71, intellect: 90, virtue: 72, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 31 } }, manual: { sta: 76, might: 70, intel: 89, virt: 72, bunkan: 70, bukan: 20 } }, { id: 129, name: "\u99AC\u5CB1", kana: "\u30D0\u30BF\u30A4", stats: { stamina: 89, might: 90, intellect: 71, virtue: 85, loyalty: 91 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u99AC\u9A30", city: 35 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 35 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 25 } }, manual: {} }, { id: 130, name: "\u99AC\u5FE0", kana: "\u30D0\u30C1\u30E5\u30A6", stats: { stamina: 85, might: 88, intellect: 79, virtue: 81, loyalty: 92 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 26 } }, manual: {} }, { id: 131, name: "\u99AC\u8D85", kana: "\u30D0\u30C1\u30E7\u30A6", stats: { stamina: 114, might: 132, intellect: 81, virtue: 88, loyalty: 95 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 30 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 25 } }, manual: { sta: 114, might: 127, intel: 78, virt: 88, bunkan: 20, bukan: 70 } }, { id: 132, name: "\u99AC\u9A30", kana: "\u30D0\u30C8\u30A6", stats: { stamina: 83, might: 81, intellect: 75, virtue: 93, loyalty: null }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 35 }, "2": { kind: "lord", faction: null, city: 30 }, "3": { kind: "absent", faction: null, city: null } }, manual: { sta: 83, might: 81, intel: 75, virt: 93, bunkan: 90, bukan: 130 } }, { id: 133, name: "\u99AC\u826F", kana: "\u30D0\u30EA\u30E7\u30A6", stats: { stamina: 70, might: 52, intellect: 100, virtue: 91, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 28 } }, manual: {} }, { id: 134, name: "\u6F58\u748B", kana: "\u30CF\u30F3\u30B7\u30E7\u30A6", stats: { stamina: 85, might: 88, intellect: 54, virtue: 60, loyalty: 84 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 26 } }, manual: {} }, { id: 135, name: "\u8CBB\u7995", kana: "\u30D2\u30A4", stats: { stamina: 72, might: 73, intellect: 94, virtue: 89, loyalty: 93 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 39 } }, manual: {} }, { id: 136, name: "\u7CDC\u7AFA", kana: "\u30D3\u30B8\u30AF", stats: { stamina: 65, might: 55, intellect: 90, virtue: 84, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u5099", city: 16 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 25 } }, manual: {} }, { id: 137, name: "\u7CDC\u82B3", kana: "\u30D3\u30DB\u30A6", stats: { stamina: 72, might: 66, intellect: 83, virtue: 75, loyalty: 66 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 27 } }, manual: {} }, { id: 138, name: "\u6587\u919C", kana: "\u30D6\u30F3\u30B7\u30E5\u30A6", stats: { stamina: 108, might: 119, intellect: 64, virtue: 68, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 139, name: "\u6587\u8058", kana: "\u30D6\u30F3\u30DA\u30A4", stats: { stamina: 82, might: 85, intellect: 72, virtue: 72, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 17 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 4 } }, manual: {} }, { id: 140, name: "\u9022\u7D00", kana: "\u30DB\u30A6\u30AD", stats: { stamina: 70, might: 61, intellect: 82, virtue: 43, loyalty: 65 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 21 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 141, name: "\u9B91\u4FE1", kana: "\u30DB\u30A6\u30B7\u30F3", stats: { stamina: 75, might: 76, intellect: 78, virtue: 83, loyalty: 75 }, loyalty: null, scenarios: { "1": { kind: "wild", faction: null, city: 23 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 142, name: "\u6CD5\u6B63", kana: "\u30DB\u30A6\u30BB\u30A4", stats: { stamina: 63, might: 60, intellect: 93, virtue: 80, loyalty: 82 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 38 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 38 } }, manual: {} }, { id: 143, name: "\u9F90\u5FB7", kana: "\u30DB\u30A6\u30C8\u30AF", stats: { stamina: 88, might: 112, intellect: 65, virtue: 73, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "wild", faction: null, city: 35 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 36 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 22 } }, manual: {} }, { id: 144, name: "\u5B5F\u9054", kana: "\u30E2\u30A6\u30BF\u30C4", stats: { stamina: 65, might: 79, intellect: 87, virtue: 53, loyalty: 71 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 38 }, "3": { kind: "wild", faction: null, city: 38 } }, manual: {} }, { id: 145, name: "\u694A\u5100", kana: "\u30E8\u30A6\u30AE", stats: { stamina: 78, might: 80, intellect: 90, virtue: 55, loyalty: 88 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 27 } }, manual: {} }, { id: 146, name: "\u694A\u79CB", kana: "\u30E8\u30A6\u30B7\u30E5\u30A6", stats: { stamina: 84, might: 87, intellect: 60, virtue: 68, loyalty: 72 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 36 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 30 } }, manual: {} }, { id: 147, name: "\u674E\u7570", kana: "\u30EA\u30A4", stats: { stamina: 89, might: 94, intellect: 63, virtue: 72, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 } }, manual: {} }, { id: 148, name: "\u674E\u5095", kana: "\u30EA\u30AB\u30AF", stats: { stamina: 80, might: 82, intellect: 73, virtue: 38, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 22 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 149, name: "\u9678\u7E3E", kana: "\u30EA\u30AF\u30BB\u30AD", stats: { stamina: 61, might: 60, intellect: 87, virtue: 78, loyalty: 75 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 29 } }, manual: {} }, { id: 150, name: "\u9678\u905C", kana: "\u30EA\u30AF\u30BD\u30F3", stats: { stamina: 78, might: 85, intellect: 114, virtue: 82, loyalty: 88 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 17 } }, manual: {} }, { id: 151, name: "\u674E\u56B4", kana: "\u30EA\u30B2\u30F3", stats: { stamina: 95, might: 97, intellect: 88, virtue: 76, loyalty: 85 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 37 } }, manual: {} }, { id: 152, name: "\u674E\u5112", kana: "\u30EA\u30B8\u30E5", stats: { stamina: 62, might: 65, intellect: 92, virtue: 67, loyalty: 83 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 14 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 153, name: "\u674E\u8085", kana: "\u30EA\u30B7\u30E5\u30AF", stats: { stamina: 73, might: 63, intellect: 81, virtue: 65, loyalty: 62 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 21 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 154, name: "\u674E\u5178", kana: "\u30EA\u30C6\u30F3", stats: { stamina: 87, might: 94, intellect: 86, virtue: 85, loyalty: 88 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 } }, manual: {} }, { id: 155, name: "\u5289\u748B", kana: "\u30EA\u30E5\u30A6\u30B7\u30E7\u30A6", stats: { stamina: 53, might: 59, intellect: 67, virtue: 70, loyalty: null }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "lord", faction: null, city: 32 }, "3": { kind: "absent", faction: null, city: null } }, manual: { sta: 53, might: 57, intel: 64, virt: 70, bunkan: 80, bukan: 30 } }, { id: 156, name: "\u5289\u8868", kana: "\u30EA\u30E5\u30A6\u30D2\u30E7\u30A6", stats: { stamina: 62, might: 65, intellect: 82, virtue: 75, loyalty: null }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 16 }, "2": { kind: "lord", faction: null, city: 17 }, "3": { kind: "absent", faction: null, city: null } }, manual: { sta: 62, might: 85, intel: 82, virt: 75, bunkan: 110, bukan: 50 } }, { id: 157, name: "\u5289\u5C01", kana: "\u30EA\u30E5\u30A6\u30DB\u30A6", stats: { stamina: 82, might: 87, intellect: 80, virtue: 82, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 25 } }, manual: {} }, { id: 158, name: "\u5289\u66C4", kana: "\u30EA\u30E5\u30A6\u30E8\u30A6", stats: { stamina: 65, might: 63, intellect: 84, virtue: 80, loyalty: 87 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 3 } }, manual: {} }, { id: 159, name: "\u5ED6\u5316", kana: "\u30EA\u30E7\u30A6\u30AB", stats: { stamina: 87, might: 86, intellect: 79, virtue: 86, loyalty: 90 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 16 } }, manual: {} }, { id: 160, name: "\u51CC\u7D71", kana: "\u30EA\u30E7\u30A6\u30C8\u30A6", stats: { stamina: 93, might: 98, intellect: 71, virtue: 78, loyalty: 75 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 10 } }, manual: {} }, { id: 161, name: "\u6881\u8208", kana: "\u30EA\u30E7\u30A6\u30B3\u30A6", stats: { stamina: 78, might: 82, intellect: 76, virtue: 68, loyalty: 81 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 35 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 162, name: "\u5442\u5EE3", kana: "\u30EA\u30E7\u30B3\u30A6", stats: { stamina: 81, might: 84, intellect: 71, virtue: 52, loyalty: 45 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 7 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 163, name: "\u5442\u516C", kana: "\u30EA\u30E7\u30B3\u30A6", stats: { stamina: 73, might: 75, intellect: 67, virtue: 73, loyalty: 80 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 164, name: "\u5442\u7BC4", kana: "\u30EA\u30E7\u30CF\u30F3", stats: { stamina: 76, might: 75, intellect: 90, virtue: 53, loyalty: 76 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 11 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 17 } }, manual: {} }, { id: 165, name: "\u5442\u5E03", kana: "\u30EA\u30E7\u30D5", stats: { stamina: 138, might: 140, intellect: 47, virtue: 36, loyalty: 25 }, loyalty: null, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 14 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: { sta: 138, might: 140, intel: 47, virt: 36, bunkan: 45, bukan: 150 } }, { id: 166, name: "\u5442\u8499", kana: "\u30EA\u30E7\u30E2\u30A6", stats: { stamina: 82, might: 83, intellect: 77, virtue: 86, loyalty: 92 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 19 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 26 } }, manual: {} }, { id: 167, name: "\u9B6F\u8085", kana: "\u30ED\u30B7\u30E5\u30AF", stats: { stamina: 79, might: 81, intellect: 104, virtue: 97, loyalty: 98 }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 10 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 } }, manual: { sta: 79, might: 80, intel: 100, virt: 97, bunkan: 80, bukan: 60 } }, { id: 168, name: "\u5289\u5099", kana: "\u30EA\u30E5\u30A6\u30D3", stats: { stamina: 81, might: 89, intellect: 82, virtue: 99, loyalty: null }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 3 }, "2": { kind: "lord", faction: null, city: 16 }, "3": { kind: "lord", faction: null, city: 16 } }, manual: {} }, { id: 169, name: "\u66F9\u64CD", kana: "\u30BD\u30A6\u30BD\u30A6", stats: { stamina: 85, might: 88, intellect: 89, virtue: 87, loyalty: null }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 7 }, "2": { kind: "lord", faction: null, city: 5 }, "3": { kind: "lord", faction: null, city: 2 } }, manual: {} }, { id: 170, name: "\u5B6B\u6B0A", kana: "\u30BD\u30F3\u30B1\u30F3", stats: { stamina: 80, might: 80, intellect: 96, virtue: 91, loyalty: null }, loyalty: null, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "lord", faction: null, city: 8 }, "3": { kind: "lord", faction: null, city: 8 } }, manual: {} }, { id: 300, name: "\u9F90\u7D71", kana: "\u30DB\u30A6\u30C8\u30A6", stats: { stamina: 62, might: 42, intellect: 132, virtue: 88 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 16 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u919C\u9762\u77ED\u9B1A\uFF0C\u6FC3\u7709\u6380\u9F3B\uFF0C\u8910\u888D\u845B\u5DFE\uFF0C\u795E\u60C5\u5B64\u50B2" }, { id: 301, name: "\u9EC3\u6B0A", kana: "\u30B3\u30A6\u30B1\u30F3", stats: { stamina: 82, might: 88, intellect: 92, virtue: 85 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 32 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 31 } }, manual: {}, appearance: "\u4E2D\u5E74\u5112\u5C07\uFF0C\u4E09\u7E37\u9577\u9B1A\uFF0C\u9752\u888D\u8EDF\u7532\uFF0C\u76EE\u5149\u6C89\u975C" }, { id: 302, name: "\u5289\u5DF4", kana: "\u30EA\u30E5\u30A6\u30CF", stats: { stamina: 55, might: 38, intellect: 108, virtue: 80 }, loyalty: 82, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 37 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 37 } }, manual: {}, appearance: "\u6E05\u7626\u6587\u58EB\uFF0C\u77ED\u9B1A\u5E03\u51A0\uFF0C\u7D20\u767D\u9577\u888D\uFF0C\u795E\u8272\u77DC\u6301" }, { id: 303, name: "\u674E\u6062", kana: "\u30EA\u30AB\u30A4", stats: { stamina: 78, might: 80, intellect: 90, virtue: 86 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 33 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 39 } }, manual: {}, appearance: "\u5357\u4E2D\u8C6A\u5091\uFF0C\u9ED1\u9B1A\u9435\u7532\uFF0C\u76AE\u9774\u4F69\u5200\uFF0C\u76EE\u5149\u7CBE\u608D" }, { id: 304, name: "\u5442\u51F1", kana: "\u30EA\u30E7\u30AC\u30A4", stats: { stamina: 72, might: 70, intellect: 88, virtue: 92 }, loyalty: 95, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 40 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 39 } }, manual: {}, appearance: "\u897F\u5357\u6587\u540F\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u624B\u6301\u7AF9\u7C21\uFF0C\u6C23\u5EA6\u525B\u6B63" }, { id: 305, name: "\u5F35\u7FFC", kana: "\u30C1\u30E7\u30A6\u30E8\u30AF", stats: { stamina: 88, might: 90, intellect: 80, virtue: 80 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 32 } }, manual: {}, appearance: "\u4E2D\u5E74\u6B66\u5C07\uFF0C\u77ED\u9B1A\u9ED1\u7532\uFF0C\u80A9\u62AB\u7D05\u5DFE\uFF0C\u795E\u60C5\u525B\u6BC5" }, { id: 306, name: "\u5F35\u5DB7", kana: "\u30C1\u30E7\u30A6\u30AE\u30E7\u30AF", stats: { stamina: 85, might: 88, intellect: 78, virtue: 83 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 38 } }, manual: {}, appearance: "\u5DDD\u4E2D\u608D\u5C07\uFF0C\u866F\u9AEF\u8D64\u7532\uFF0C\u8170\u61F8\u96D9\u5200\uFF0C\u76EE\u5149\u5982\u70AC" }, { id: 307, name: "\u970D\u5CFB", kana: "\u30AB\u30AF\u30B7\u30E5\u30F3", stats: { stamina: 88, might: 90, intellect: 76, virtue: 85 }, loyalty: 92, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 31 } }, manual: {}, appearance: "\u5B88\u57CE\u540D\u5C07\uFF0C\u6FC3\u9B1A\u91CD\u7532\uFF0C\u624B\u6301\u9577\u69CD\uFF0C\u6C89\u7A69\u5982\u5C71" }, { id: 308, name: "\u9673\u5230", kana: "\u30C1\u30F3\u30C8\u30A6", stats: { stamina: 90, might: 92, intellect: 76, virtue: 88 }, loyalty: 95, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u5099", city: 16 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 27 } }, manual: {}, appearance: "\u767D\u6BE6\u7D71\u9818\uFF0C\u9280\u7532\u767D\u7E93\uFF0C\u9762\u7121\u8868\u60C5\uFF0C\u6C23\u52E2\u51DC\u7136" }, { id: 309, name: "\u5085\u5F64", kana: "\u30D5\u30C8\u30A6", stats: { stamina: 82, might: 85, intellect: 60, virtue: 82 }, loyalty: 96, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 38 } }, manual: {}, appearance: "\u5FE0\u52C7\u8001\u5C07\uFF0C\u82B1\u767D\u77ED\u9B1A\uFF0C\u7384\u7532\u7D05\u888D\uFF0C\u76EE\u9732\u6C7A\u7136" }, { id: 310, name: "\u5085\u50C9", kana: "\u30D5\u30BB\u30F3", stats: { stamina: 80, might: 86, intellect: 68, virtue: 85 }, loyalty: 95, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 31 } }, manual: {}, appearance: "\u9752\u5E74\u5C0F\u5C07\uFF0C\u767D\u9762\u7121\u9B1A\uFF0C\u9280\u7070\u93A7\u7532\uFF0C\u773C\u795E\u5805\u5B9A" }, { id: 311, name: "\u95DC\u8208", kana: "\u30AB\u30F3\u30B3\u30A6", stats: { stamina: 95, might: 100, intellect: 72, virtue: 85 }, loyalty: 97, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 16 } }, manual: {}, appearance: "\u5C11\u5E74\u82F1\u6B66\uFF0C\u9762\u5982\u51A0\u7389\uFF0C\u7DA0\u888D\u9280\u7532\uFF0C\u7709\u76EE\u542B\u5A01" }, { id: 312, name: "\u5F35\u82DE", kana: "\u30C1\u30E7\u30A6\u30DB\u30A6", stats: { stamina: 96, might: 102, intellect: 55, virtue: 80 }, loyalty: 96, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 27 } }, manual: {}, appearance: "\u9ED1\u81C9\u58EF\u6F22\uFF0C\u8C79\u982D\u74B0\u773C\uFF0C\u9ED1\u9435\u91CD\u7532\uFF0C\u6027\u60C5\u66B4\u70C8" }, { id: 313, name: "\u5B97\u9810", kana: "\u30BD\u30A6\u30E8", stats: { stamina: 70, might: 68, intellect: 85, virtue: 88 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 31 } }, manual: {}, appearance: "\u8001\u6210\u6587\u81E3\uFF0C\u7070\u767D\u9577\u9B1A\uFF0C\u6DF1\u9752\u5B98\u888D\uFF0C\u8209\u6B62\u5F9E\u5BB9" }, { id: 314, name: "\u970D\u5F0B", kana: "\u30AB\u30AF\u30E8\u30AF", stats: { stamina: 78, might: 76, intellect: 85, virtue: 90 }, loyalty: 92, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 37 } }, manual: {}, appearance: "\u5357\u7586\u9752\u5E74\uFF0C\u675F\u9AEE\u9280\u51A0\uFF0C\u9752\u7532\u767D\u888D\uFF0C\u76EE\u5149\u6E05\u6717" }, { id: 315, name: "\u5433\u73ED", kana: "\u30B4\u30CF\u30F3", stats: { stamina: 88, might: 90, intellect: 70, virtue: 80 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 37 } }, manual: {}, appearance: "\u5916\u621A\u6B66\u5C07\uFF0C\u77ED\u9B1A\u95CA\u9762\uFF0C\u8D6D\u7D05\u6230\u7532\uFF0C\u8072\u5982\u6D2A\u9418" }, { id: 316, name: "\u8463\u548C", kana: "\u30C8\u30A6\u30EF", stats: { stamina: 65, might: 55, intellect: 88, virtue: 92 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 37 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 37 } }, manual: {}, appearance: "\u6E05\u5EC9\u6587\u5B98\uFF0C\u82B1\u767D\u9B1A\u9AEF\uFF0C\u7070\u888D\u5E03\u5C65\uFF0C\u795E\u60C5\u6EAB\u539A" }, { id: 317, name: "\u59DC\u7DAD", kana: "\u30AD\u30E7\u30A6\u30A4", stats: { stamina: 88, might: 105, intellect: 118, virtue: 86 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 23 } }, manual: {}, appearance: "\u5929\u6C34\u4FCA\u5091\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9280\u7532\u85CD\u888D\uFF0C\u76EE\u5149\u92B3\u5229" }, { id: 318, name: "\u9EC3\u6708\u82F1", kana: "\u30B3\u30A6\u30B2\u30C4\u30A8\u30A4", stats: { stamina: 50, might: 25, intellect: 120, virtue: 88 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 18 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 37 } }, manual: {}, appearance: "\u834A\u5DDE\u624D\u5973\uFF0C\u9EC3\u9AEE\u7D20\u7C2A\uFF0C\u6DE1\u9752\u5E03\u8863\uFF0C\u624B\u57F7\u6A5F\u5DE7\u6728\u9CF6" }, { id: 319, name: "\u51B7\u82DE", kana: "\u30EC\u30A4\u30DB\u30A6", stats: { stamina: 80, might: 84, intellect: 55, virtue: 55 }, loyalty: 70, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 32 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5DDD\u4E2D\u6B66\u592B\uFF0C\u6EFF\u81C9\u6A6B\u8089\uFF0C\u9ED1\u7532\u76AE\u76D4\uFF0C\u795E\u8272\u6840\u9A41" }, { id: 320, name: "\u5289\u749D", kana: "\u30EA\u30E5\u30A6\u30AB\u30A4", stats: { stamina: 78, might: 82, intellect: 65, virtue: 70 }, loyalty: 80, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 37 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u8700\u5730\u5C07\u9818\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u7070\u7532\u7D05\u7E93\uFF0C\u76EE\u5149\u5014\u5F37" }, { id: 321, name: "\u9127\u8CE2", kana: "\u30C8\u30A6\u30B1\u30F3", stats: { stamina: 76, might: 78, intellect: 60, virtue: 60 }, loyalty: 65, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 38 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u9752\u5E74\u504F\u5C07\uFF0C\u7626\u524A\u77ED\u9B1A\uFF0C\u8910\u7532\u6301\u77DB\uFF0C\u9762\u9732\u7336\u7591" }, { id: 322, name: "\u96F7\u9285", kana: "\u30E9\u30A4\u30C9\u30A6", stats: { stamina: 82, might: 86, intellect: 58, virtue: 65 }, loyalty: 72, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 32 }, "3": { kind: "subordinate", faction: "\u5289\u5099", city: 31 } }, manual: {}, appearance: "\u897F\u5DDD\u731B\u58EB\uFF0C\u7D61\u816E\u9ED1\u9B1A\uFF0C\u9435\u7532\u8D64\u5DFE\uFF0C\u6027\u60C5\u7C97\u8C6A" }, { id: 323, name: "\u694A\u61F7", kana: "\u30E8\u30A6\u30AB\u30A4", stats: { stamina: 75, might: 78, intellect: 55, virtue: 55 }, loyalty: 65, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 37 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u767D\u6C34\u5B88\u5C07\uFF0C\u516B\u5B57\u77ED\u9B1A\uFF0C\u9752\u7070\u8F15\u7532\uFF0C\u773C\u795E\u7CBE\u660E" }, { id: 324, name: "\u9AD8\u6C9B", kana: "\u30B3\u30A6\u30CF\u30A4", stats: { stamina: 76, might: 80, intellect: 52, virtue: 50 }, loyalty: 60, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 37 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u767D\u6C34\u526F\u5C07\uFF0C\u5713\u81C9\u6FC3\u7709\uFF0C\u6697\u7D05\u76AE\u7532\uFF0C\u8209\u6B62\u7C97\u9B6F" }, { id: 325, name: "\u8D99\u97D9", kana: "\u30C1\u30E7\u30A6\u30A4", stats: { stamina: 70, might: 65, intellect: 78, virtue: 45 }, loyalty: 60, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u7109", city: 37 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6771\u5DDE\u5175\u9996\uFF0C\u77ED\u9B1A\u51B7\u9762\uFF0C\u6DF1\u7070\u5B98\u888D\uFF0C\u76EE\u5149\u9670\u6C89" }, { id: 326, name: "\u8CC8\u9F8D", kana: "\u30AB\u30EA\u30E5\u30A6", stats: { stamina: 68, might: 72, intellect: 62, virtue: 65 }, loyalty: 70, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u7109", city: 38 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u76CA\u5DDE\u820A\u5C07\uFF0C\u82B1\u767D\u77ED\u9B1A\uFF0C\u8D6D\u8272\u6230\u888D\uFF0C\u795E\u8272\u4E0D\u7518" }, { id: 327, name: "\u5289\u7441", kana: "\u30EA\u30E5\u30A6\u30DC\u30A6", stats: { stamina: 60, might: 58, intellect: 60, virtue: 70 }, loyalty: 75, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u748B", city: 38 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u76CA\u5DDE\u5B97\u5BA4\uFF0C\u767D\u9762\u7121\u9B1A\uFF0C\u7D2B\u888D\u7389\u51A0\uFF0C\u8209\u6B62\u6587\u5F31" }, { id: 328, name: "\u5178\u97CB", kana: "\u30C6\u30F3\u30A4", stats: { stamina: 112, might: 128, intellect: 40, virtue: 62 }, loyalty: 85, scenarios: { "1": { kind: "wild", faction: null, city: 7 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u53E4\u4E4B\u60E1\u4F86\uFF0C\u864E\u80CC\u718A\u8170\uFF0C\u9ED1\u9435\u91CD\u7532\uFF0C\u624B\u6301\u96D9\u621F" }, { id: 329, name: "\u66F9\u7D14", kana: "\u30BD\u30A6\u30B8\u30E5\u30F3", stats: { stamina: 85, might: 92, intellect: 75, virtue: 80 }, loyalty: 92, scenarios: { "1": { kind: "subordinate", faction: "\u66F9\u64CD", city: 7 }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u66F9\u6C0F\u864E\u9A0E\uFF0C\u9ED1\u7532\u7D05\u888D\uFF0C\u77ED\u9B1A\u51B7\u9762\uFF0C\u9A0E\u59FF\u77EF\u5065" }, { id: 330, name: "\u66F9\u6602", kana: "\u30BD\u30A6\u30B3\u30A6", stats: { stamina: 80, might: 78, intellect: 70, virtue: 88 }, loyalty: 95, scenarios: { "1": { kind: "subordinate", faction: "\u66F9\u64CD", city: 7 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u66F9\u5BB6\u9577\u5B50\uFF0C\u767D\u9762\u6EAB\u96C5\uFF0C\u7D20\u9280\u7532\u888D\uFF0C\u76EE\u5149\u4EC1\u539A" }, { id: 331, name: "\u66F9\u5B89\u6C11", kana: "\u30BD\u30A6\u30A2\u30F3\u30DF\u30F3", stats: { stamina: 65, might: 62, intellect: 50, virtue: 60 }, loyalty: 85, scenarios: { "1": { kind: "subordinate", faction: "\u66F9\u64CD", city: 7 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u66F9\u6C0F\u5B50\u59EA\uFF0C\u5713\u81C9\u5C11\u5E74\uFF0C\u9752\u5E03\u8F15\u7532\uFF0C\u795E\u60C5\u62D8\u8B39" }, { id: 332, name: "\u590F\u4FAF\u5C1A", kana: "\u30AB\u30B3\u30A6\u30B7\u30E7\u30A6", stats: { stamina: 82, might: 88, intellect: 78, virtue: 75 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 23 } }, manual: {}, appearance: "\u590F\u4FAF\u5B97\u89AA\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u7384\u7532\u767D\u888D\uFF0C\u76EE\u5149\u6C89\u8457" }, { id: 333, name: "\u590F\u4FAF\u7384", kana: "\u30AB\u30B3\u30A6\u30B2\u30F3", stats: { stamina: 62, might: 58, intellect: 100, virtue: 78 }, loyalty: 80, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 } }, manual: {}, appearance: "\u6E05\u4FCA\u540D\u58EB\uFF0C\u767D\u9762\u7121\u9B1A\uFF0C\u5EE3\u8896\u7384\u888D\uFF0C\u795E\u60C5\u50B2\u7136" }, { id: 334, name: "\u5F35\u7E61", kana: "\u30C1\u30E7\u30A6\u30B7\u30E5\u30A6", stats: { stamina: 95, might: 102, intellect: 72, virtue: 55 }, loyalty: 60, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 23 }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5317\u5730\u9A4D\u5C07\uFF0C\u864E\u76EE\u77ED\u9B1A\uFF0C\u9280\u7532\u767D\u888D\uFF0C\u6C23\u5EA6\u527D\u608D" }, { id: 335, name: "\u80E1\u8ECA\u5152", kana: "\u30B3\u30B7\u30E3\u30B8", stats: { stamina: 88, might: 92, intellect: 50, virtue: 45 }, loyalty: 60, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 23 }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u897F\u6DBC\u529B\u58EB\uFF0C\u8180\u5927\u8170\u5713\uFF0C\u76AE\u7532\u77ED\u5200\uFF0C\u9762\u5E36\u6A6B\u6C23" }, { id: 336, name: "\u725B\u8F14", kana: "\u30AE\u30E5\u30A6\u30DB", stats: { stamina: 75, might: 78, intellect: 50, virtue: 40 }, loyalty: 65, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 23 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u8463\u5353\u5973\u5A7F\uFF0C\u6FC3\u9B1A\u95CA\u9762\uFF0C\u9ED1\u7532\u9435\u76D4\uFF0C\u795E\u60C5\u8CAA\u72E0" }, { id: 337, name: "\u6A0A\u7A20", kana: "\u30CF\u30F3\u30C1\u30E5\u30A6", stats: { stamina: 82, might: 85, intellect: 55, virtue: 50 }, loyalty: 70, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 23 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u897F\u6DBC\u608D\u5C07\uFF0C\u866F\u9AEF\u8C79\u773C\uFF0C\u7384\u9435\u93A7\u7532\uFF0C\u6BBA\u6C23\u9A30\u9A30" }, { id: 338, name: "\u6BB5\u7168", kana: "\u30C0\u30F3\u30AB\u30A4", stats: { stamina: 70, might: 65, intellect: 78, virtue: 72 }, loyalty: 75, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 23 }, "2": { kind: "wild", faction: null, city: 23 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u897F\u6DBC\u8001\u5C07\uFF0C\u7070\u767D\u9577\u9B1A\uFF0C\u8910\u8272\u820A\u7532\uFF0C\u76EE\u5149\u5BE9\u614E" }, { id: 339, name: "\u5F35\u694A", kana: "\u30C1\u30E7\u30A6\u30E8\u30A6", stats: { stamina: 78, might: 82, intellect: 65, virtue: 60 }, loyalty: 70, scenarios: { "1": { kind: "wild", faction: null, city: 21 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6CB3\u5167\u592A\u5B88\uFF0C\u77ED\u9B1A\u9577\u9762\uFF0C\u9752\u7532\u7D05\u888D\uFF0C\u8209\u6B62\u8C6A\u723D" }, { id: 340, name: "\u694A\u5949", kana: "\u30E8\u30A6\u30DB\u30A6", stats: { stamina: 78, might: 85, intellect: 55, virtue: 40 }, loyalty: 55, scenarios: { "1": { kind: "wild", faction: null, city: 21 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u767D\u6CE2\u820A\u5E25\uFF0C\u9ED1\u9762\u77ED\u9B1A\uFF0C\u7834\u820A\u9435\u7532\uFF0C\u773C\u795E\u6840\u9A41" }, { id: 341, name: "\u97D3\u66B9", kana: "\u30AB\u30F3\u30BB\u30F3", stats: { stamina: 72, might: 78, intellect: 45, virtue: 30 }, loyalty: 50, scenarios: { "1": { kind: "wild", faction: null, city: 21 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u767D\u6CE2\u8CCA\u9996\uFF0C\u7626\u524A\u5C16\u81C9\uFF0C\u7070\u8910\u76AE\u7532\uFF0C\u795E\u60C5\u72E1\u9EE0" }, { id: 342, name: "\u9AD8\u9806", kana: "\u30B3\u30A6\u30B8\u30E5\u30F3", stats: { stamina: 92, might: 108, intellect: 70, virtue: 80 }, loyalty: 90, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 14 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u9677\u9663\u7D71\u9818\uFF0C\u6C89\u9ED8\u51B7\u9762\uFF0C\u9ED1\u9435\u91CD\u7532\uFF0C\u624B\u6301\u9577\u77DB" }, { id: 343, name: "\u9673\u5BAE", kana: "\u30C1\u30F3\u30AD\u30E5\u30A6", stats: { stamina: 65, might: 55, intellect: 112, virtue: 70 }, loyalty: 60, scenarios: { "1": { kind: "wild", faction: null, city: 7 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u525B\u76F4\u8B00\u58EB\uFF0C\u4E09\u7E37\u77ED\u9B1A\uFF0C\u9752\u888D\u65B9\u5DFE\uFF0C\u76EE\u5149\u70AF\u7136" }, { id: 344, name: "\u9B4F\u7E8C", kana: "\u30AE\u30BE\u30AF", stats: { stamina: 75, might: 78, intellect: 55, virtue: 45 }, loyalty: 50, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 14 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5442\u5E03\u90E8\u5C07\uFF0C\u77ED\u9B1A\u95CA\u9762\uFF0C\u7070\u7532\u76AE\u76D4\uFF0C\u795E\u8272\u6E38\u79FB" }, { id: 345, name: "\u5B8B\u61B2", kana: "\u30BD\u30A6\u30B1\u30F3", stats: { stamina: 78, might: 82, intellect: 50, virtue: 40 }, loyalty: 50, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 14 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5442\u5E03\u820A\u90E8\uFF0C\u6FC3\u7709\u65B9\u81C9\uFF0C\u9ED1\u7532\u9577\u5200\uFF0C\u8209\u6B62\u7C97\u8C6A" }, { id: 346, name: "\u90DD\u840C", kana: "\u30AB\u30AF\u30DC\u30A6", stats: { stamina: 75, might: 80, intellect: 45, virtue: 40 }, loyalty: 50, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 22 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6CB3\u5167\u608D\u5352\uFF0C\u6EFF\u81C9\u9B0D\u6E23\uFF0C\u8910\u7532\u77ED\u65A7\uFF0C\u76EE\u5149\u6D6E\u8E81" }, { id: 347, name: "\u66F9\u6027", kana: "\u30BD\u30A6\u30BB\u30A4", stats: { stamina: 72, might: 78, intellect: 55, virtue: 45 }, loyalty: 50, scenarios: { "1": { kind: "subordinate", faction: "\u8463\u5353", city: 22 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5442\u5E03\u8ECD\u6821\uFF0C\u7626\u9577\u51B7\u9762\uFF0C\u9752\u7070\u8F15\u7532\uFF0C\u64C5\u5C04\u5584\u6230" }, { id: 348, name: "\u81E7\u9738", kana: "\u30BE\u30A6\u30CF", stats: { stamina: 85, might: 100, intellect: 70, virtue: 60 }, loyalty: 70, scenarios: { "1": { kind: "wild", faction: null, city: 5 }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 } }, manual: {}, appearance: "\u6CF0\u5C71\u8C6A\u5E25\uFF0C\u864E\u76EE\u866F\u9AEF\uFF0C\u9ED1\u7532\u7D05\u888D\uFF0C\u6C23\u52E2\u96C4\u70C8" }, { id: 349, name: "\u5B6B\u89C0", kana: "\u30BD\u30F3\u30AB\u30F3", stats: { stamina: 78, might: 85, intellect: 60, virtue: 50 }, loyalty: 65, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6CF0\u5C71\u9A4D\u5C07\uFF0C\u77ED\u9B1A\u9ED1\u9762\uFF0C\u8910\u7532\u9577\u69CD\uFF0C\u6027\u60C5\u525B\u70C8" }, { id: 350, name: "\u5433\u6566", kana: "\u30B4\u30C8\u30F3", stats: { stamina: 75, might: 80, intellect: 50, virtue: 45 }, loyalty: 55, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6CF0\u5C71\u6B66\u4EBA\uFF0C\u5713\u81C9\u6FC3\u7709\uFF0C\u7070\u7532\u8170\u5200\uFF0C\u6C89\u9ED8\u5BE1\u8A00" }, { id: 351, name: "\u5C39\u79AE", kana: "\u30A4\u30F3\u30E9\u30A4", stats: { stamina: 74, might: 82, intellect: 50, virtue: 45 }, loyalty: 55, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6CF0\u5C71\u504F\u5C07\uFF0C\u7626\u524A\u77ED\u9B1A\uFF0C\u9752\u7532\u6301\u77DB\uFF0C\u76EE\u5149\u92B3\u5229" }, { id: 352, name: "\u5F35\u71D5", kana: "\u30C1\u30E7\u30A6\u30A8\u30F3", stats: { stamina: 88, might: 95, intellect: 70, virtue: 65 }, loyalty: 70, scenarios: { "1": { kind: "wild", faction: null, city: 4 }, "2": { kind: "wild", faction: null, city: 4 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 4 } }, manual: {}, appearance: "\u9ED1\u5C71\u7D71\u5E25\uFF0C\u77EF\u5065\u7CBE\u608D\uFF0C\u7070\u9ED1\u8F15\u7532\uFF0C\u76EE\u5149\u9748\u52D5" }, { id: 353, name: "\u4E8E\u6BD2", kana: "\u30A6\u30C9\u30AF", stats: { stamina: 78, might: 82, intellect: 45, virtue: 30 }, loyalty: 50, scenarios: { "1": { kind: "wild", faction: null, city: 4 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u9ED1\u5C71\u8CCA\u5C07\uFF0C\u84EC\u9AEE\u57A2\u9762\uFF0C\u7834\u721B\u76AE\u7532\uFF0C\u795E\u8272\u51F6\u608D" }, { id: 354, name: "\u772D\u56FA", kana: "\u30B1\u30A4\u30B3", stats: { stamina: 76, might: 80, intellect: 50, virtue: 35 }, loyalty: 50, scenarios: { "1": { kind: "wild", faction: null, city: 4 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u9ED1\u5C71\u5C0F\u5E25\uFF0C\u77ED\u9B1A\u51B7\u9762\uFF0C\u96DC\u8272\u76AE\u7532\uFF0C\u8209\u6B62\u7C97\u91CE" }, { id: 355, name: "\u5289\u5CB1", kana: "\u30EA\u30E5\u30A6\u30BF\u30A4", stats: { stamina: 65, might: 60, intellect: 72, virtue: 70 }, loyalty: 65, scenarios: { "1": { kind: "wild", faction: null, city: 24 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6F22\u5BA4\u5B97\u89AA\uFF0C\u9577\u9B1A\u65B9\u81C9\uFF0C\u6731\u7D05\u5B98\u888D\uFF0C\u795E\u60C5\u77DC\u8CB4" }, { id: 356, name: "\u6A4B\u7441", kana: "\u30AD\u30E7\u30A6\u30DC\u30A6", stats: { stamina: 70, might: 68, intellect: 60, virtue: 75 }, loyalty: 70, scenarios: { "1": { kind: "wild", faction: null, city: 24 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6771\u90E1\u592A\u5B88\uFF0C\u4E09\u7E37\u9577\u9B1A\uFF0C\u9752\u888D\u7389\u5E36\uFF0C\u8209\u6B62\u5112\u96C5" }, { id: 357, name: "\u738B\u5321", kana: "\u30AA\u30A6\u30AD\u30E7\u30A6", stats: { stamina: 72, might: 75, intellect: 55, virtue: 60 }, loyalty: 65, scenarios: { "1": { kind: "wild", faction: null, city: 13 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6CB3\u5167\u540D\u58EB\uFF0C\u77ED\u9B1A\u9577\u8EAB\uFF0C\u7384\u8272\u5B98\u888D\uFF0C\u610F\u6C23\u98A8\u767C" }, { id: 358, name: "\u5F35\u9088", kana: "\u30C1\u30E7\u30A6\u30D0\u30AF", stats: { stamina: 68, might: 65, intellect: 72, virtue: 65 }, loyalty: 55, scenarios: { "1": { kind: "wild", faction: null, city: 15 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u9673\u7559\u540D\u58EB\uFF0C\u6E05\u7626\u9577\u9B1A\uFF0C\u7D20\u888D\u5E45\u5DFE\uFF0C\u795E\u8272\u8907\u96DC" }, { id: 359, name: "\u5F35\u8D85", kana: "\u30C1\u30E7\u30A6\u30C1\u30E7\u30A6", stats: { stamina: 70, might: 72, intellect: 60, virtue: 60 }, loyalty: 60, scenarios: { "1": { kind: "wild", faction: null, city: 15 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u9673\u7559\u8C6A\u5091\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9752\u7532\u4F69\u528D\uFF0C\u8209\u6B62\u723D\u6717" }, { id: 360, name: "\u885B\u8332", kana: "\u30A8\u30A4\u30B8", stats: { stamina: 78, might: 80, intellect: 72, virtue: 85 }, loyalty: 85, scenarios: { "1": { kind: "subordinate", faction: "\u66F9\u64CD", city: 7 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u9673\u7559\u7FA9\u58EB\uFF0C\u6FC3\u9B1A\u91CD\u7532\uFF0C\u624B\u6301\u5927\u5200\uFF0C\u5FE0\u6BC5\u6C89\u96C4" }, { id: 361, name: "\u97D3\u99A5", kana: "\u30AB\u30F3\u30D5\u30AF", stats: { stamina: 60, might: 50, intellect: 65, virtue: 45 }, loyalty: 50, scenarios: { "1": { kind: "wild", faction: null, city: 4 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5180\u5DDE\u820A\u7267\uFF0C\u80A5\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u7389\u51A0\uFF0C\u795E\u8272\u602F\u61E6" }, { id: 362, name: "\u6DF3\u4E8E\u74CA", kana: "\u30B8\u30E5\u30F3\u30A6\u30B1\u30A4", stats: { stamina: 82, might: 85, intellect: 55, virtue: 45 }, loyalty: 60, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 7 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u8881\u8ECD\u5BBF\u5C07\uFF0C\u55DC\u9152\u7D05\u9762\uFF0C\u9ED1\u7532\u9577\u77DB\uFF0C\u8209\u6B62\u72C2\u50B2" }, { id: 363, name: "\u9EB4\u7FA9", kana: "\u30AD\u30AF\u30AE", stats: { stamina: 80, might: 98, intellect: 88, virtue: 55 }, loyalty: 60, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6DBC\u5DDE\u608D\u5C07\uFF0C\u51B7\u9762\u77ED\u9B1A\uFF0C\u7384\u7532\u767D\u888D\uFF0C\u5584\u7528\u5F37\u5F29" }, { id: 364, name: "\u727D\u62DB", kana: "\u30B1\u30F3\u30B7\u30E7\u30A6", stats: { stamina: 78, might: 85, intellect: 90, virtue: 80 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 4 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 4 } }, manual: {}, appearance: "\u5E7D\u5DDE\u5112\u5C07\uFF0C\u77ED\u9B1A\u9577\u9762\uFF0C\u9752\u7532\u6587\u888D\uFF0C\u76EE\u5149\u6C89\u6BC5" }, { id: 365, name: "\u7126\u89F8", kana: "\u30B7\u30E7\u30A6\u30B7\u30E7\u30AF", stats: { stamina: 74, might: 80, intellect: 55, virtue: 50 }, loyalty: 55, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 2 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5E7D\u5DDE\u6821\u5C09\uFF0C\u5713\u81C9\u9B0D\u6E23\uFF0C\u8910\u7532\u77ED\u5200\uFF0C\u6027\u60C5\u7C97\u76F4" }, { id: 366, name: "\u90ED\u63F4", kana: "\u30AB\u30AF\u30A8\u30F3", stats: { stamina: 76, might: 82, intellect: 65, virtue: 55 }, loyalty: 60, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u8881\u7D39", city: 21 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u8881\u6C0F\u5916\u5C07\uFF0C\u6FC3\u7709\u77ED\u9B1A\uFF0C\u9ED1\u7532\u7D05\u7E93\uFF0C\u6C23\u52E2\u51CC\u4EBA" }, { id: 367, name: "\u8463\u662D", kana: "\u30C8\u30A6\u30B7\u30E7\u30A6", stats: { stamina: 58, might: 45, intellect: 105, virtue: 75 }, loyalty: 80, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 14 } }, manual: {}, appearance: "\u66F9\u9B4F\u8B00\u81E3\uFF0C\u6E05\u7626\u9577\u9B1A\uFF0C\u6DF1\u9752\u5B98\u888D\uFF0C\u76EE\u5149\u6DF1\u6C89" }, { id: 368, name: "\u6EFF\u5BF5", kana: "\u30DE\u30F3\u30C1\u30E7\u30A6", stats: { stamina: 68, might: 60, intellect: 102, virtue: 85 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 } }, manual: {}, appearance: "\u57F7\u6CD5\u540D\u81E3\uFF0C\u65B9\u81C9\u77ED\u9B1A\uFF0C\u7384\u8272\u5B98\u888D\uFF0C\u795E\u60C5\u56B4\u5CFB" }, { id: 369, name: "\u674E\u901A", kana: "\u30EA\u30C4\u30A6", stats: { stamina: 82, might: 90, intellect: 65, virtue: 70 }, loyalty: 80, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 15 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6C5F\u590F\u8C6A\u5091\uFF0C\u864E\u80CC\u77ED\u9B1A\uFF0C\u9ED1\u7532\u9577\u5200\uFF0C\u52C7\u70C8\u679C\u6C7A" }, { id: 370, name: "\u5442\u8654", kana: "\u30EA\u30E7\u30B1\u30F3", stats: { stamina: 78, might: 84, intellect: 70, virtue: 72 }, loyalty: 75, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 6 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 6 } }, manual: {}, appearance: "\u5157\u5DDE\u6B66\u5C07\uFF0C\u6FC3\u9B1A\u95CA\u9762\uFF0C\u8910\u8272\u93A7\u7532\uFF0C\u6C89\u7A69\u5E79\u7DF4" }, { id: 371, name: "\u6BDB\u73A0", kana: "\u30E2\u30A6\u30AB\u30A4", stats: { stamina: 55, might: 45, intellect: 92, virtue: 85 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6E05\u5EC9\u6587\u81E3\uFF0C\u7626\u9762\u77ED\u9B1A\uFF0C\u7D20\u767D\u5B98\u888D\uFF0C\u76EE\u5149\u6E05\u6B63" }, { id: 372, name: "\u5D14\u7430", kana: "\u30B5\u30A4\u30A8\u30F3", stats: { stamina: 60, might: 50, intellect: 98, virtue: 88 }, loyalty: 80, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6E05\u6B63\u540D\u58EB\uFF0C\u9577\u9B1A\u7F8E\u9AEF\uFF0C\u9752\u888D\u9AD8\u51A0\uFF0C\u5100\u614B\u5A01\u91CD" }, { id: 373, name: "\u694A\u4FEE", kana: "\u30E8\u30A6\u30B7\u30E5\u30A6", stats: { stamina: 45, might: 40, intellect: 105, virtue: 55 }, loyalty: 60, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 } }, manual: {}, appearance: "\u624D\u5B50\u5E55\u50DA\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u7389\u5E36\uFF0C\u7709\u5B87\u98DB\u63DA" }, { id: 374, name: "\u8CC8\u9035", kana: "\u30AB\u30AD", stats: { stamina: 62, might: 60, intellect: 98, virtue: 80 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 14 } }, manual: {}, appearance: "\u6CB3\u6771\u80FD\u81E3\uFF0C\u7626\u9577\u77ED\u9B1A\uFF0C\u8D6D\u8272\u5B98\u888D\uFF0C\u76EE\u5149\u679C\u6C7A" }, { id: 375, name: "\u937E\u7E47", kana: "\u30B7\u30E7\u30A6\u30E8\u30A6", stats: { stamina: 55, might: 30, intellect: 112, virtue: 85 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 23 } }, manual: {}, appearance: "\u66F8\u6CD5\u540D\u5BB6\uFF0C\u4E09\u7E37\u9577\u9B1A\uFF0C\u7D2B\u888D\u7389\u51A0\uFF0C\u6C23\u5EA6\u96CD\u5BB9" }, { id: 376, name: "\u937E\u6703", kana: "\u30B7\u30E7\u30A6\u30AB\u30A4", stats: { stamina: 65, might: 70, intellect: 110, virtue: 55 }, loyalty: 70, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 23 } }, manual: {}, appearance: "\u5C11\u5E74\u624D\u4FCA\uFF0C\u767D\u9762\u7121\u9B1A\uFF0C\u9326\u888D\u7389\u51A0\uFF0C\u795E\u8272\u81EA\u8CA0" }, { id: 377, name: "\u9127\u827E", kana: "\u30C8\u30A6\u30AC\u30A4", stats: { stamina: 78, might: 92, intellect: 118, virtue: 80 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 15 } }, manual: {}, appearance: "\u5BD2\u9580\u540D\u5C07\uFF0C\u53E3\u5403\u8C8C\u6A38\uFF0C\u7070\u7532\u820A\u888D\uFF0C\u76EE\u5149\u5805\u5FCD" }, { id: 378, name: "\u90DD\u662D", kana: "\u30AB\u30AF\u30B7\u30E7\u30A6", stats: { stamina: 85, might: 92, intellect: 92, virtue: 85 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 23 } }, manual: {}, appearance: "\u9673\u5009\u5B88\u5C07\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9ED1\u7532\u9435\u76D4\uFF0C\u795E\u8272\u525B\u6BC5" }, { id: 379, name: "\u5B6B\u7B56", kana: "\u30BD\u30F3\u30B5\u30AF", stats: { stamina: 100, might: 115, intellect: 85, virtue: 80 }, loyalty: 95, scenarios: { "1": { kind: "subordinate", faction: "\u5B6B\u5805", city: 19 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6C5F\u6771\u5C0F\u9738\u738B\uFF0C\u82F1\u59FF\u52C3\u767C\uFF0C\u9280\u7532\u7D05\u888D\uFF0C\u76EE\u82E5\u6717\u661F" }, { id: 380, name: "\u5B6B\u975C", kana: "\u30BD\u30F3\u30BB\u30A4", stats: { stamina: 72, might: 70, intellect: 82, virtue: 85 }, loyalty: 88, scenarios: { "1": { kind: "subordinate", faction: "\u5B6B\u5805", city: 19 }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5B6B\u6C0F\u9577\u8F29\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u8209\u6B62\u6C89\u7A69\uFF0C\u5584\u64AB\u90E8\u773E" }, { id: 381, name: "\u5B6B\u8CC1", kana: "\u30BD\u30F3\u30D5\u30F3", stats: { stamina: 78, might: 80, intellect: 70, virtue: 80 }, loyalty: 85, scenarios: { "1": { kind: "subordinate", faction: "\u5B6B\u5805", city: 19 }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 11 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5B6B\u6C0F\u5B97\u5C07\uFF0C\u6FC3\u9B1A\u9ED1\u7532\uFF0C\u6301\u77DB\u7ACB\u99AC\uFF0C\u5FE0\u539A\u525B\u76F4" }, { id: 382, name: "\u5B6B\u8F14", kana: "\u30BD\u30F3\u30DB", stats: { stamina: 75, might: 78, intellect: 68, virtue: 75 }, loyalty: 80, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 11 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5B97\u5BA4\u6B66\u5C07\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9752\u7532\u7D05\u7E93\uFF0C\u795E\u8272\u51DD\u91CD" }, { id: 383, name: "\u5B6B\u768E", kana: "\u30BD\u30F3\u30B3\u30A6", stats: { stamina: 82, might: 85, intellect: 75, virtue: 80 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 17 } }, manual: {}, appearance: "\u5B6B\u6C0F\u864E\u5C07\uFF0C\u82F1\u6B66\u77ED\u9B1A\uFF0C\u9280\u7532\u767D\u888D\uFF0C\u76EE\u5149\u679C\u6C7A" }, { id: 384, name: "\u5B6B\u5950", kana: "\u30BD\u30F3\u30AB\u30F3", stats: { stamina: 78, might: 80, intellect: 70, virtue: 78 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 10 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 19 } }, manual: {}, appearance: "\u5B97\u5BA4\u5112\u5C07\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9752\u7532\u9577\u888D\uFF0C\u8209\u6B62\u6EAB\u96C5" }, { id: 385, name: "\u5B6B\u745C", kana: "\u30BD\u30F3\u30E6", stats: { stamina: 80, might: 82, intellect: 72, virtue: 80 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 10 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u4E39\u967D\u5B97\u5E25\uFF0C\u6FC3\u7709\u77ED\u9B1A\uFF0C\u9ED1\u7532\u7D05\u888D\uFF0C\u6027\u60C5\u8C6A\u723D" }, { id: 386, name: "\u5B6B\u97F6", kana: "\u30BD\u30F3\u30B7\u30E7\u30A6", stats: { stamina: 85, might: 88, intellect: 76, virtue: 82 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 } }, manual: {}, appearance: "\u4EAC\u53E3\u5BBF\u5C07\uFF0C\u864E\u76EE\u866F\u9AEF\uFF0C\u9435\u7532\u9577\u69CD\uFF0C\u5A01\u98A8\u51DC\u51DC" }, { id: 387, name: "\u5B6B\u7FCA", kana: "\u30BD\u30F3\u30E8\u30AF", stats: { stamina: 85, might: 90, intellect: 55, virtue: 60 }, loyalty: 75, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5B6B\u6C0F\u9A4D\u5C07\uFF0C\u8C79\u982D\u74B0\u773C\uFF0C\u9ED1\u7532\u77ED\u65A7\uFF0C\u6027\u60C5\u66B4\u8E81" }, { id: 388, name: "\u5B6B\u5321", kana: "\u30BD\u30F3\u30AD\u30E7\u30A6", stats: { stamina: 70, might: 72, intellect: 60, virtue: 70 }, loyalty: 80, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5B6B\u6C0F\u5C11\u5B50\uFF0C\u5713\u81C9\u5C11\u5E74\uFF0C\u9752\u888D\u8F15\u7532\uFF0C\u8209\u6B62\u9766\u8146" }, { id: 389, name: "\u5433\u666F", kana: "\u30B4\u30B1\u30A4", stats: { stamina: 78, might: 78, intellect: 70, virtue: 80 }, loyalty: 88, scenarios: { "1": { kind: "subordinate", faction: "\u5B6B\u5805", city: 19 }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5B6B\u6C0F\u59FB\u89AA\uFF0C\u6FC3\u9B1A\u91CD\u7532\uFF0C\u624B\u6301\u5927\u5200\uFF0C\u5FE0\u52C7\u6C89\u7A69" }, { id: 390, name: "\u5F90\u7428", kana: "\u30B8\u30E7\u30B3\u30F3", stats: { stamina: 76, might: 80, intellect: 65, virtue: 75 }, loyalty: 85, scenarios: { "1": { kind: "subordinate", faction: "\u5B6B\u5805", city: 19 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6C5F\u6771\u5B97\u59FB\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9280\u7070\u93A7\u7532\uFF0C\u52C7\u5065\u5584\u6230" }, { id: 391, name: "\u7956\u8302", kana: "\u30BD\u30E2", stats: { stamina: 78, might: 82, intellect: 60, virtue: 80 }, loyalty: 90, scenarios: { "1": { kind: "subordinate", faction: "\u5B6B\u5805", city: 19 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5B6B\u5805\u89AA\u885B\uFF0C\u6EFF\u81C9\u866F\u9AEF\uFF0C\u8D64\u8272\u982D\u5DFE\uFF0C\u5FE0\u70C8\u525B\u731B" }, { id: 392, name: "\u8523\u6B3D", kana: "\u30B7\u30E7\u30A6\u30AD\u30F3", stats: { stamina: 88, might: 92, intellect: 72, virtue: 80 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 18 } }, manual: {}, appearance: "\u6C5F\u6771\u5BBF\u5C07\uFF0C\u864E\u80CC\u77ED\u9B1A\uFF0C\u9ED1\u7532\u9577\u77DB\uFF0C\u6C89\u6BC5\u5BE1\u8A00" }, { id: 393, name: "\u51CC\u64CD", kana: "\u30EA\u30E7\u30A6\u30BD\u30A6", stats: { stamina: 85, might: 90, intellect: 60, virtue: 70 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 19 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u51CC\u7D71\u4E4B\u7236\uFF0C\u96C4\u58EF\u866F\u9AEF\uFF0C\u8D64\u7532\u767D\u888D\uFF0C\u52C7\u731B\u8F15\u6575" }, { id: 394, name: "\u5442\u5CB1", kana: "\u30EA\u30E7\u30BF\u30A4", stats: { stamina: 85, might: 88, intellect: 82, virtue: 85 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 11 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 20 } }, manual: {}, appearance: "\u6C5F\u6771\u8001\u5C07\uFF0C\u7070\u767D\u9577\u9B1A\uFF0C\u9752\u7532\u6230\u888D\uFF0C\u76EE\u5149\u6DF1\u9060" }, { id: 395, name: "\u8CC0\u9F4A", kana: "\u30AC\u30BB\u30A4", stats: { stamina: 88, might: 92, intellect: 84, virtue: 80 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 10 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 10 } }, manual: {}, appearance: "\u5C71\u8D8A\u540D\u5C07\uFF0C\u77ED\u9B1A\u95CA\u9762\uFF0C\u9ED1\u7532\u9326\u888D\uFF0C\u6C23\u5EA6\u5A01\u56B4" }, { id: 396, name: "\u5168\u67D4", kana: "\u30BC\u30F3\u30B8\u30E5\u30A6", stats: { stamina: 72, might: 75, intellect: 70, virtue: 78 }, loyalty: 82, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 10 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 19 } }, manual: {}, appearance: "\u6842\u967D\u592A\u5B88\uFF0C\u9577\u9B1A\u6E05\u7626\uFF0C\u9752\u888D\u8EDF\u7532\uFF0C\u8209\u6B62\u6EAB\u548C" }, { id: 397, name: "\u6731\u64DA", kana: "\u30B7\u30E5\u30AD\u30E7", stats: { stamina: 70, might: 65, intellect: 82, virtue: 85 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 } }, manual: {}, appearance: "\u5433\u90E1\u540D\u58EB\uFF0C\u767D\u9762\u9577\u9B1A\uFF0C\u7D2B\u888D\u7389\u5E36\uFF0C\u98A8\u5EA6\u5112\u96C5" }, { id: 398, name: "\u99F1\u7D71", kana: "\u30E9\u30AF\u30C8\u30A6", stats: { stamina: 72, might: 70, intellect: 88, virtue: 88 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 10 } }, manual: {}, appearance: "\u6703\u7A3D\u6587\u540F\uFF0C\u6E05\u7626\u77ED\u9B1A\uFF0C\u7D20\u9752\u5B98\u888D\uFF0C\u5FC3\u7E6B\u767E\u59D3" }, { id: 399, name: "\u5F35\u6EAB", kana: "\u30C1\u30E7\u30A6\u30AA\u30F3", stats: { stamina: 65, might: 60, intellect: 92, virtue: 80 }, loyalty: 82, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 } }, manual: {}, appearance: "\u5433\u4E2D\u624D\u4FCA\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u9AD8\u51A0\uFF0C\u795E\u8272\u6E05\u6717" }, { id: 400, name: "\u6B65\u9A2D", kana: "\u30DB\u30B7\u30C4", stats: { stamina: 75, might: 78, intellect: 90, virtue: 82 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 11 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 12 } }, manual: {}, appearance: "\u6DEE\u9670\u540D\u58EB\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u624B\u63E1\u5175\u66F8\uFF0C\u6C89\u975C\u591A\u8B00" }, { id: 401, name: "\u859B\u7D9C", kana: "\u30BB\u30C4\u30BD\u30A6", stats: { stamina: 60, might: 50, intellect: 88, virtue: 80 }, loyalty: 82, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 29 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 12 } }, manual: {}, appearance: "\u4EA4\u5DDE\u6587\u81E3\uFF0C\u7626\u524A\u77ED\u9B1A\uFF0C\u7D20\u888D\u5E03\u51A0\uFF0C\u535A\u5B78\u591A\u8B58" }, { id: 402, name: "\u8AF8\u845B\u606A", kana: "\u30B7\u30E7\u30AB\u30C4\u30AB\u30AF", stats: { stamina: 70, might: 75, intellect: 115, virtue: 60 }, loyalty: 75, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 } }, manual: {}, appearance: "\u8AF8\u845B\u4E4B\u59EA\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u7389\u51A0\uFF0C\u6043\u624D\u50B2\u7269" }, { id: 403, name: "\u6731\u7570", kana: "\u30B7\u30E5\u30A4", stats: { stamina: 82, might: 88, intellect: 72, virtue: 70 }, loyalty: 82, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 18 } }, manual: {}, appearance: "\u6731\u6C0F\u5C11\u5C07\uFF0C\u82F1\u6B66\u77ED\u9B1A\uFF0C\u9280\u7532\u767D\u888D\uFF0C\u679C\u92B3\u597D\u52DD" }, { id: 404, name: "\u7559\u8D0A", kana: "\u30EA\u30E5\u30A6\u30B5\u30F3", stats: { stamina: 85, might: 90, intellect: 70, virtue: 78 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 } }, manual: {}, appearance: "\u6771\u5433\u9A4D\u5C07\uFF0C\u9ED1\u9762\u866F\u9AEF\uFF0C\u8D64\u7532\u9577\u5200\uFF0C\u5FE0\u52C7\u525B\u70C8" }, { id: 405, name: "\u9678\u6297", kana: "\u30EA\u30AF\u30B3\u30A6", stats: { stamina: 82, might: 85, intellect: 112, virtue: 88 }, loyalty: 92, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 17 } }, manual: {}, appearance: "\u9678\u905C\u4E4B\u5B50\uFF0C\u6E05\u4FCA\u77ED\u9B1A\uFF0C\u767D\u888D\u9280\u7532\uFF0C\u6C89\u6BC5\u591A\u8B00" }, { id: 406, name: "\u80E1\u7D9C", kana: "\u30B3\u30BD\u30A6", stats: { stamina: 68, might: 65, intellect: 90, virtue: 82 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 } }, manual: {}, appearance: "\u5B6B\u6B0A\u5E55\u50DA\uFF0C\u77ED\u9B1A\u6E05\u7626\uFF0C\u9752\u888D\u57F7\u7C21\uFF0C\u6A5F\u654F\u5E79\u7DF4" }, { id: 407, name: "\u662F\u5100", kana: "\u30B7\u30AE", stats: { stamina: 62, might: 55, intellect: 88, virtue: 85 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 9 } }, manual: {}, appearance: "\u6771\u5433\u8001\u81E3\uFF0C\u82B1\u767D\u9577\u9B1A\uFF0C\u7D20\u8272\u5B98\u888D\uFF0C\u8B39\u614E\u5BE1\u8A00" }, { id: 408, name: "\u5289\u7426", kana: "\u30EA\u30E5\u30A6\u30AD", stats: { stamina: 65, might: 60, intellect: 75, virtue: 80 }, loyalty: 85, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u834A\u5DDE\u9577\u5B50\uFF0C\u6E05\u7626\u6182\u9B31\uFF0C\u9752\u888D\u7389\u51A0\uFF0C\u795E\u8272\u4E0D\u5B89" }, { id: 409, name: "\u5289\u742E", kana: "\u30EA\u30E5\u30A6\u30BD\u30A6", stats: { stamina: 58, might: 50, intellect: 60, virtue: 55 }, loyalty: 70, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 5 } }, manual: {}, appearance: "\u834A\u5DDE\u5E7C\u5B50\uFF0C\u767D\u80D6\u602F\u61E6\uFF0C\u9326\u888D\u7389\u5E36\uFF0C\u76EE\u5149\u9583\u720D" }, { id: 410, name: "\u8521\u548C", kana: "\u30B5\u30A4\u30AB", stats: { stamina: 70, might: 72, intellect: 55, virtue: 40 }, loyalty: 60, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u8521\u6C0F\u5B97\u89AA\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u7070\u7532\u6301\u77DB\uFF0C\u795E\u8272\u6D6E\u8E81" }, { id: 411, name: "\u8521\u4E2D", kana: "\u30B5\u30A4\u30C1\u30E5\u30A6", stats: { stamina: 68, might: 70, intellect: 50, virtue: 40 }, loyalty: 55, scenarios: { "1": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u8521\u6C0F\u504F\u5C07\uFF0C\u7626\u9577\u77ED\u9B1A\uFF0C\u8910\u7532\u8170\u5200\uFF0C\u8209\u6B62\u8F15\u6D6E" }, { id: 412, name: "\u738B\u5A01", kana: "\u30AA\u30A6\u30A4", stats: { stamina: 78, might: 80, intellect: 65, virtue: 70 }, loyalty: 80, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 17 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u834A\u5DDE\u6B66\u5C07\uFF0C\u6FC3\u9B1A\u91CD\u7532\uFF0C\u624B\u6301\u9577\u5200\uFF0C\u5FE0\u52C7\u6C89\u8457" }, { id: 413, name: "\u9127\u7FA9", kana: "\u30C8\u30A6\u30AE", stats: { stamina: 70, might: 68, intellect: 70, virtue: 70 }, loyalty: 75, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 18 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u834A\u5DDE\u6587\u540F\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u624B\u6367\u6587\u66F8\uFF0C\u795E\u8272\u8B39\u614E" }, { id: 414, name: "\u5289\u5148", kana: "\u30EA\u30E5\u30A6\u30BB\u30F3", stats: { stamina: 72, might: 65, intellect: 85, virtue: 80 }, loyalty: 82, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 17 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 } }, manual: {}, appearance: "\u834A\u5DDE\u5225\u99D5\uFF0C\u4E09\u7E37\u9577\u9B1A\uFF0C\u6DF1\u9752\u5B98\u888D\uFF0C\u5584\u65BC\u8FAD\u4EE4" }, { id: 415, name: "\u97D3\u5D69", kana: "\u30AB\u30F3\u30B9\u30A6", stats: { stamina: 70, might: 60, intellect: 85, virtue: 75 }, loyalty: 78, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 18 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 } }, manual: {}, appearance: "\u834A\u5DDE\u5F9E\u4E8B\uFF0C\u82B1\u767D\u77ED\u9B1A\uFF0C\u7D20\u888D\u5E03\u51A0\uFF0C\u8001\u6210\u6301\u91CD" }, { id: 416, name: "\u5085\u5DFD", kana: "\u30D5\u30BD\u30F3", stats: { stamina: 60, might: 50, intellect: 90, virtue: 55 }, loyalty: 60, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5289\u8868", city: 26 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 24 } }, manual: {}, appearance: "\u834A\u5DDE\u8AAA\u5BA2\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u7389\u5E36\uFF0C\u5DE7\u8A00\u5584\u8FAF" }, { id: 417, name: "\u5F35\u6B66", kana: "\u30C1\u30E7\u30A6\u30D6", stats: { stamina: 76, might: 80, intellect: 50, virtue: 40 }, loyalty: 50, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 17 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6C5F\u590F\u76DC\u9B41\uFF0C\u6EFF\u81C9\u9B0D\u6E23\uFF0C\u7834\u820A\u76AE\u7532\uFF0C\u795E\u8272\u5147\u608D" }, { id: 418, name: "\u9673\u5B6B", kana: "\u30C1\u30F3\u30BD\u30F3", stats: { stamina: 74, might: 78, intellect: 45, virtue: 35 }, loyalty: 50, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 17 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6C5F\u590F\u8CCA\u9996\uFF0C\u7626\u524A\u9ED1\u9762\uFF0C\u96DC\u7532\u77ED\u5200\uFF0C\u76EE\u5149\u9583\u720D" }, { id: 419, name: "\u99AC\u4F11", kana: "\u30D0\u30AD\u30E5\u30A6", stats: { stamina: 82, might: 88, intellect: 62, virtue: 80 }, loyalty: 90, scenarios: { "1": { kind: "subordinate", faction: "\u99AC\u9A30", city: 35 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 35 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u99AC\u9A30\u6B21\u5B50\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9280\u7532\u767D\u888D\uFF0C\u82F1\u6C23\u52C3\u52C3" }, { id: 420, name: "\u99AC\u9435", kana: "\u30D0\u30C6\u30C4", stats: { stamina: 80, might: 86, intellect: 58, virtue: 78 }, loyalty: 88, scenarios: { "1": { kind: "subordinate", faction: "\u99AC\u9A30", city: 35 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 35 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u99AC\u9A30\u5E7C\u5B50\uFF0C\u6FC3\u7709\u65B9\u81C9\uFF0C\u8D64\u7532\u7D05\u7E93\uFF0C\u52C7\u5065\u5C11\u8A00" }, { id: 421, name: "\u674E\u582A", kana: "\u30EA\u30AB\u30F3", stats: { stamina: 80, might: 85, intellect: 55, virtue: 60 }, loyalty: 65, scenarios: { "1": { kind: "subordinate", faction: "\u99AC\u9A30", city: 36 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 30 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u95DC\u4E2D\u8ECD\u95A5\uFF0C\u77ED\u9B1A\u9ED1\u9762\uFF0C\u8910\u7532\u9577\u5200\uFF0C\u6027\u60C5\u5F6A\u608D" }, { id: 422, name: "\u5F35\u6A6B", kana: "\u30C1\u30E7\u30A6\u30AA\u30A6", stats: { stamina: 78, might: 84, intellect: 58, virtue: 62 }, loyalty: 65, scenarios: { "1": { kind: "subordinate", faction: "\u99AC\u9A30", city: 36 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 30 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u95DC\u4E2D\u608D\u5C07\uFF0C\u866F\u9AEF\u95CA\u9762\uFF0C\u7384\u7532\u6301\u77DB\uFF0C\u6840\u9A41\u4E0D\u99B4" }, { id: 423, name: "\u6210\u5B9C", kana: "\u30BB\u30A4\u30AE", stats: { stamina: 76, might: 82, intellect: 55, virtue: 60 }, loyalty: 65, scenarios: { "1": { kind: "subordinate", faction: "\u99AC\u9A30", city: 36 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 34 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u897F\u6DBC\u5C07\u9818\uFF0C\u7626\u9577\u77ED\u9B1A\uFF0C\u7070\u7532\u8D64\u5DFE\uFF0C\u76EE\u5149\u92B3\u5229" }, { id: 424, name: "\u95BB\u884C", kana: "\u30A8\u30F3\u30B3\u30A6", stats: { stamina: 80, might: 85, intellect: 70, virtue: 65 }, loyalty: 70, scenarios: { "1": { kind: "subordinate", faction: "\u99AC\u9A30", city: 36 }, "2": { kind: "subordinate", faction: "\u99AC\u9A30", city: 36 }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 22 } }, manual: {}, appearance: "\u97D3\u9042\u5916\u7525\uFF0C\u51B7\u9762\u77ED\u9B1A\uFF0C\u9ED1\u7532\u9577\u69CD\uFF0C\u52C7\u6BC5\u679C\u6C7A" }, { id: 425, name: "\u56B4\u7DB2", kana: "\u30B2\u30F3\u30E2\u30A6", stats: { stamina: 85, might: 90, intellect: 65, virtue: 75 }, loyalty: 85, scenarios: { "1": { kind: "subordinate", faction: "\u516C\u5B6B\u74DA", city: 2 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u767D\u99AC\u7FA9\u5F9E\uFF0C\u767D\u888D\u767D\u7532\uFF0C\u77ED\u9B1A\u51B7\u9762\uFF0C\u9A0E\u5C04\u7CBE\u7D55" }, { id: 426, name: "\u7530\u6977", kana: "\u30C7\u30F3\u30AB\u30A4", stats: { stamina: 75, might: 78, intellect: 65, virtue: 70 }, loyalty: 80, scenarios: { "1": { kind: "subordinate", faction: "\u516C\u5B6B\u74DA", city: 2 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5E7D\u5DDE\u5C07\u9818\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9752\u7532\u7D05\u7E93\uFF0C\u6C89\u7A69\u6301\u91CD" }, { id: 427, name: "\u55AE\u7D93", kana: "\u30BF\u30F3\u30B1\u30A4", stats: { stamina: 72, might: 75, intellect: 60, virtue: 65 }, loyalty: 75, scenarios: { "1": { kind: "subordinate", faction: "\u516C\u5B6B\u74DA", city: 2 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5E7D\u5DDE\u6821\u5C09\uFF0C\u6FC3\u7709\u77ED\u9B1A\uFF0C\u8910\u7532\u9577\u77DB\uFF0C\u6027\u683C\u525B\u76F4" }, { id: 428, name: "\u516C\u5B6B\u8D8A", kana: "\u30B3\u30A6\u30BD\u30F3\u30A8\u30C4", stats: { stamina: 70, might: 75, intellect: 58, virtue: 70 }, loyalty: 90, scenarios: { "1": { kind: "subordinate", faction: "\u516C\u5B6B\u74DA", city: 2 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u516C\u5B6B\u65CF\u5F1F\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9280\u7532\u767D\u888D\uFF0C\u5F85\u4EBA\u548C\u5584" }, { id: 429, name: "\u95DC\u9756", kana: "\u30AB\u30F3\u30BB\u30A4", stats: { stamina: 60, might: 55, intellect: 80, virtue: 65 }, loyalty: 75, scenarios: { "1": { kind: "subordinate", faction: "\u516C\u5B6B\u74DA", city: 2 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u516C\u5B6B\u5E55\u50DA\uFF0C\u6E05\u7626\u9577\u9B1A\uFF0C\u9752\u888D\u65B9\u5DFE\uFF0C\u9577\u65BC\u8B00\u5283" }, { id: 430, name: "\u7530\u8C6B", kana: "\u30C7\u30F3\u30E8", stats: { stamina: 78, might: 85, intellect: 90, virtue: 80 }, loyalty: 85, scenarios: { "1": { kind: "subordinate", faction: "\u516C\u5B6B\u74DA", city: 2 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u66F9\u64CD", city: 2 } }, manual: {}, appearance: "\u5E7D\u5DDE\u5112\u5C07\uFF0C\u77ED\u9B1A\u9577\u9762\uFF0C\u9752\u7532\u6587\u888D\uFF0C\u76EE\u5149\u6C89\u9060" }, { id: 431, name: "\u6B66\u5B89\u570B", kana: "\u30D6\u30A2\u30F3\u30B3\u30AF", stats: { stamina: 82, might: 88, intellect: 55, virtue: 80 }, loyalty: 85, scenarios: { "1": { kind: "subordinate", faction: "\u5B54\u878D", city: 5 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5317\u6D77\u52C7\u58EB\uFF0C\u864E\u80CC\u718A\u8170\uFF0C\u9ED1\u9435\u91CD\u7532\uFF0C\u624B\u6301\u9435\u939A" }, { id: 432, name: "\u66F9\u8C79", kana: "\u30BD\u30A6\u30D2\u30E7\u30A6", stats: { stamina: 65, might: 68, intellect: 55, virtue: 50 }, loyalty: 60, scenarios: { "1": { kind: "subordinate", faction: "\u9676\u8B19", city: 6 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5F90\u5DDE\u820A\u5C07\uFF0C\u5713\u81C9\u77ED\u9B1A\uFF0C\u8910\u7532\u8170\u5200\uFF0C\u6027\u60C5\u602F\u61E6" }, { id: 433, name: "\u8A31\u803D", kana: "\u30AD\u30E7\u30BF\u30F3", stats: { stamina: 62, might: 60, intellect: 58, virtue: 60 }, loyalty: 65, scenarios: { "1": { kind: "subordinate", faction: "\u9676\u8B19", city: 6 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5F90\u5DDE\u90FD\u5C09\uFF0C\u7626\u9577\u77ED\u9B1A\uFF0C\u9752\u7532\u6301\u77DB\uFF0C\u5584\u89C0\u98A8\u8272" }, { id: 434, name: "\u7B2E\u878D", kana: "\u30B5\u30AF\u30E6\u30A6", stats: { stamina: 70, might: 72, intellect: 65, virtue: 20 }, loyalty: 50, scenarios: { "1": { kind: "subordinate", faction: "\u9676\u8B19", city: 6 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u4E39\u967D\u8C6A\u5F37\uFF0C\u80A5\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u50E7\u73E0\uFF0C\u795E\u8272\u8CAA\u623E" }, { id: 435, name: "\u5468\u6615", kana: "\u30B7\u30E5\u30A6\u30AD\u30F3", stats: { stamina: 70, might: 75, intellect: 65, virtue: 70 }, loyalty: 75, scenarios: { "1": { kind: "subordinate", faction: "\u738B\u6717", city: 10 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6703\u7A3D\u540D\u58EB\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u624B\u6301\u66F8\u5377\uFF0C\u6587\u6B66\u517C\u8CC7" }, { id: 436, name: "\u5F35\u52F3", kana: "\u30C1\u30E7\u30A6\u30AF\u30F3", stats: { stamina: 78, might: 88, intellect: 55, virtue: 50 }, loyalty: 65, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u8853", city: 9 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u8881\u8853\u5927\u5C07\uFF0C\u6FC3\u9B1A\u95CA\u9762\uFF0C\u9ED1\u7532\u9577\u77DB\uFF0C\u52C7\u800C\u5BE1\u8B00" }, { id: 437, name: "\u7D00\u9748", kana: "\u30AD\u30EC\u30A4", stats: { stamina: 88, might: 94, intellect: 60, virtue: 55 }, loyalty: 70, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u8853", city: 9 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6DEE\u5357\u731B\u5C07\uFF0C\u864E\u76EE\u866F\u9AEF\uFF0C\u7384\u7532\u4E09\u5C16\u5200\uFF0C\u5A01\u731B\u51FA\u540D" }, { id: 438, name: "\u9673\u862D", kana: "\u30C1\u30F3\u30E9\u30F3", stats: { stamina: 75, might: 78, intellect: 50, virtue: 45 }, loyalty: 55, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u8853", city: 9 }, "2": { kind: "wild", faction: null, city: 9 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5EEC\u6C5F\u504F\u5C07\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u7070\u7532\u6301\u5200\uFF0C\u53CD\u8986\u7121\u5E38" }, { id: 439, name: "\u96F7\u8584", kana: "\u30E9\u30A4\u30CF\u30AF", stats: { stamina: 72, might: 76, intellect: 48, virtue: 45 }, loyalty: 55, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u8853", city: 9 }, "2": { kind: "wild", faction: null, city: 9 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6DEE\u5357\u6B66\u592B\uFF0C\u6EFF\u81C9\u9B0D\u6E23\uFF0C\u8910\u7532\u77ED\u77DB\uFF0C\u6027\u60C5\u7C97\u9119" }, { id: 440, name: "\u694A\u5F18", kana: "\u30E8\u30A6\u30B3\u30A6", stats: { stamina: 60, might: 55, intellect: 80, virtue: 60 }, loyalty: 70, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u8853", city: 9 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u8881\u8853\u5E55\u50DA\uFF0C\u6E05\u7626\u77ED\u9B1A\uFF0C\u9752\u888D\u57F7\u7C21\uFF0C\u5584\u65BC\u9022\u8FCE" }, { id: 441, name: "\u95BB\u8C61", kana: "\u30A8\u30F3\u30B7\u30E7\u30A6", stats: { stamina: 58, might: 50, intellect: 82, virtue: 65 }, loyalty: 72, scenarios: { "1": { kind: "subordinate", faction: "\u8881\u8853", city: 9 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6DEE\u5357\u6587\u81E3\uFF0C\u4E09\u7E37\u9577\u9B1A\uFF0C\u7D20\u888D\u5E03\u51A0\uFF0C\u6562\u65BC\u76F4\u8AEB" }, { id: 442, name: "\u694A\u6602", kana: "\u30E8\u30A6\u30B3\u30A6", stats: { stamina: 78, might: 85, intellect: 60, virtue: 55 }, loyalty: 70, scenarios: { "1": { kind: "subordinate", faction: "\u5F35\u9B6F", city: 31 }, "2": { kind: "subordinate", faction: "\u5F35\u9B6F", city: 31 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6F22\u4E2D\u608D\u5C07\uFF0C\u6FC3\u9B1A\u9ED1\u7532\uFF0C\u624B\u6301\u5927\u5200\uFF0C\u51F6\u608D\u597D\u6230" }, { id: 443, name: "\u694A\u4EFB", kana: "\u30E8\u30A6\u30B8\u30F3", stats: { stamina: 76, might: 82, intellect: 62, virtue: 60 }, loyalty: 72, scenarios: { "1": { kind: "subordinate", faction: "\u5F35\u9B6F", city: 31 }, "2": { kind: "subordinate", faction: "\u5F35\u9B6F", city: 31 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6F22\u4E2D\u6B66\u5C07\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9435\u7532\u9577\u77DB\uFF0C\u52C7\u6BC5\u6C89\u7A69" }, { id: 444, name: "\u694A\u677E", kana: "\u30E8\u30A6\u30B7\u30E7\u30A6", stats: { stamina: 55, might: 40, intellect: 65, virtue: 20 }, loyalty: 50, scenarios: { "1": { kind: "subordinate", faction: "\u5F35\u9B6F", city: 31 }, "2": { kind: "subordinate", faction: "\u5F35\u9B6F", city: 31 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6F22\u4E2D\u4F5E\u81E3\uFF0C\u7626\u524A\u77ED\u9B1A\uFF0C\u9326\u888D\u7389\u5E36\uFF0C\u8CAA\u8CC4\u5584\u8B92" }, { id: 445, name: "\u5F35\u885B", kana: "\u30C1\u30E7\u30A6\u30A8\u30A4", stats: { stamina: 80, might: 86, intellect: 65, virtue: 60 }, loyalty: 75, scenarios: { "1": { kind: "subordinate", faction: "\u5F35\u9B6F", city: 31 }, "2": { kind: "subordinate", faction: "\u5F35\u9B6F", city: 31 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5F35\u9B6F\u4E4B\u5F1F\uFF0C\u864E\u80CC\u77ED\u9B1A\uFF0C\u9ED1\u7532\u7D05\u888D\uFF0C\u52C7\u731B\u8E81\u9032" }, { id: 446, name: "\u58EB\u58F9", kana: "\u30B7\u30A4\u30C4", stats: { stamina: 62, might: 58, intellect: 70, virtue: 70 }, loyalty: 85, scenarios: { "1": { kind: "subordinate", faction: "\u58EB\u71EE", city: 20 }, "2": { kind: "subordinate", faction: "\u58EB\u71EE", city: 20 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 20 } }, manual: {}, appearance: "\u4EA4\u5DDE\u5B97\u5BA4\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u8209\u6B62\u5112\u96C5\uFF0C\u5584\u7406\u653F\u52D9" }, { id: 447, name: "\u58EB\u6B66", kana: "\u30B7\u30E0", stats: { stamina: 60, might: 55, intellect: 65, virtue: 68 }, loyalty: 82, scenarios: { "1": { kind: "subordinate", faction: "\u58EB\u71EE", city: 20 }, "2": { kind: "subordinate", faction: "\u58EB\u71EE", city: 20 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 29 } }, manual: {}, appearance: "\u4EA4\u5DDE\u6B66\u5C07\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9752\u7070\u8F15\u7532\uFF0C\u6C89\u9ED8\u5BE1\u8A00" }, { id: 448, name: "\u58EB\u5FBD", kana: "\u30B7\u30AD", stats: { stamina: 55, might: 50, intellect: 62, virtue: 55 }, loyalty: 70, scenarios: { "1": { kind: "subordinate", faction: "\u58EB\u71EE", city: 20 }, "2": { kind: "subordinate", faction: "\u58EB\u71EE", city: 29 }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 29 } }, manual: {}, appearance: "\u4EA4\u5DDE\u5C11\u723A\uFF0C\u767D\u9762\u7121\u9B1A\uFF0C\u9326\u888D\u7389\u51A0\uFF0C\u6027\u60C5\u9A55\u7E31" }, { id: 449, name: "\u7BA1\u4EA5", kana: "\u30AB\u30F3\u30AC\u30A4", stats: { stamina: 80, might: 90, intellect: 50, virtue: 40 }, loyalty: 60, scenarios: { "1": { kind: "wild", faction: null, city: 5 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u9EC3\u5DFE\u6E20\u5E25\uFF0C\u866F\u9AEF\u9ED1\u9762\uFF0C\u7834\u820A\u76AE\u7532\uFF0C\u624B\u6301\u9577\u5200" }, { id: 450, name: "\u56B4\u767D\u864E", kana: "\u30B2\u30F3\u30CF\u30AF\u30B3", stats: { stamina: 72, might: 80, intellect: 55, virtue: 50 }, loyalty: 60, scenarios: { "1": { kind: "wild", faction: null, city: 8 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6C5F\u6771\u5C71\u8CCA\uFF0C\u864E\u76EE\u77ED\u9B1A\uFF0C\u96DC\u8272\u76AE\u7532\uFF0C\u527D\u608D\u597D\u9B25" }, { id: 451, name: "\u5289\u7E47", kana: "\u30EA\u30E5\u30A6\u30E8\u30A6", stats: { stamina: 70, might: 68, intellect: 80, virtue: 75 }, loyalty: 78, scenarios: { "1": { kind: "wild", faction: null, city: 8 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6F22\u5BA4\u5B97\u89AA\uFF0C\u9577\u9B1A\u6E05\u7626\uFF0C\u6731\u7D05\u5B98\u888D\uFF0C\u529B\u4E0D\u5F9E\u5FC3" }, { id: 452, name: "\u8A31\u8CA2", kana: "\u30AD\u30E7\u30B3\u30A6", stats: { stamina: 62, might: 58, intellect: 72, virtue: 55 }, loyalty: 65, scenarios: { "1": { kind: "wild", faction: null, city: 8 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u5433\u90E1\u592A\u5B88\uFF0C\u7626\u9577\u77ED\u9B1A\uFF0C\u9752\u888D\u9AD8\u51A0\uFF0C\u795E\u8272\u9670\u6C89" }, { id: 453, name: "\u91D1\u65CB", kana: "\u30AD\u30F3\u30BB\u30F3", stats: { stamina: 72, might: 75, intellect: 65, virtue: 65 }, loyalty: 70, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 19 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6B66\u9675\u592A\u5B88\uFF0C\u6FC3\u9B1A\u65B9\u81C9\uFF0C\u9752\u7532\u9577\u77DB\uFF0C\u525B\u610E\u81EA\u7528" }, { id: 454, name: "\u5289\u5EA6", kana: "\u30EA\u30E5\u30A6\u30C9", stats: { stamina: 65, might: 60, intellect: 70, virtue: 72 }, loyalty: 75, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "wild", faction: null, city: 19 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u96F6\u9675\u592A\u5B88\uFF0C\u9577\u9B1A\u6E05\u7626\uFF0C\u7D20\u888D\u8EDF\u7532\uFF0C\u602F\u61E6\u591A\u616E" }, { id: 455, name: "\u8C82\u87EC", kana: "\u30C1\u30E7\u30A6\u30BB\u30F3", stats: { stamina: 55, might: 25, intellect: 70, virtue: 65 }, loyalty: 80, scenarios: { "1": { kind: "wild", faction: null, city: 14 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u7D55\u8272\u6B4C\u59EC\uFF0C\u9ED1\u9AEE\u73E0\u91F5\uFF0C\u7D05\u7D17\u821E\u8863\uFF0C\u773C\u6CE2\u542B\u6101" }, { id: 456, name: "\u5927\u55AC", kana: "\u30C0\u30A4\u30AD\u30E7\u30A6", stats: { stamina: 45, might: 20, intellect: 70, virtue: 90 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6C5F\u6771\u4F73\u4EBA\uFF0C\u96F2\u9B22\u73E0\u91F5\uFF0C\u6DE1\u9752\u7F85\u88D9\uFF0C\u6EAB\u5A49\u7AEF\u838A" }, { id: 457, name: "\u5C0F\u55AC", kana: "\u30B7\u30E7\u30A6\u30AD\u30E7\u30A6", stats: { stamina: 45, might: 20, intellect: 75, virtue: 90 }, loyalty: 88, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 19 }, "3": { kind: "absent", faction: null, city: null } }, manual: {}, appearance: "\u6C5F\u6771\u4F73\u4EBA\uFF0C\u7D05\u599D\u7389\u7C2A\uFF0C\u6DFA\u7D05\u7D17\u88D9\uFF0C\u9748\u79C0\u5B0C\u4FCF" }, { id: 458, name: "\u5B6B\u5C1A\u9999", kana: "\u30BD\u30F3\u30B7\u30E7\u30A6\u30B3\u30A6", stats: { stamina: 75, might: 80, intellect: 70, virtue: 82 }, loyalty: 90, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "subordinate", faction: "\u5B6B\u6B0A", city: 8 } }, manual: {}, appearance: "\u5B6B\u6C0F\u90E1\u4E3B\uFF0C\u77ED\u9AEE\u675F\u5DFE\uFF0C\u8D64\u7D05\u8F15\u7532\uFF0C\u5F13\u99AC\u98AF\u723D" }, { id: 459, name: "\u795D\u878D", kana: "\u30B7\u30E5\u30AF\u30E6\u30A6", stats: { stamina: 85, might: 92, intellect: 60, virtue: 70 }, loyalty: 80, scenarios: { "1": { kind: "absent", faction: null, city: null }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "wild", faction: null, city: 39 } }, manual: {}, appearance: "\u5357\u883B\u592B\u4EBA\uFF0C\u53E4\u9285\u819A\u8272\uFF0C\u7D05\u9ED1\u76AE\u7532\uFF0C\u8170\u61F8\u98DB\u5200" }, { id: 9e3, name: "\u516C\u5B6B\u74DA", kana: "", stats: { stamina: 78, might: 76, intellect: 70, virtue: 72 }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 2 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 9001, name: "\u5289\u7109", kana: "", stats: { stamina: 78, might: 76, intellect: 70, virtue: 72 }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 37 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 9002, name: "\u58EB\u71EE", kana: "", stats: { stamina: 78, might: 76, intellect: 70, virtue: 72 }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 20 }, "2": { kind: "lord", faction: null, city: 20 }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 9003, name: "\u5B54\u878D", kana: "", stats: { stamina: 78, might: 76, intellect: 70, virtue: 72 }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 5 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 9004, name: "\u738B\u6717", kana: "", stats: { stamina: 78, might: 76, intellect: 70, virtue: 72 }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 10 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 9005, name: "\u8881\u8853", kana: "", stats: { stamina: 78, might: 76, intellect: 70, virtue: 72 }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 9 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }, { id: 9006, name: "\u9676\u8B19", kana: "", stats: { stamina: 78, might: 76, intellect: 70, virtue: 72 }, loyalty: null, scenarios: { "1": { kind: "lord", faction: null, city: 6 }, "2": { kind: "absent", faction: null, city: null }, "3": { kind: "absent", faction: null, city: null } }, manual: {} }], scenarios: [{ id: 1, year: 189, title: "\u6843\u5712\u7D50\u7FA9", subtitle: "\u653B\u7565\u672C\u6807\u9898\u65C1\u6807\u6CE8\u300C184\u5E74\uFF5E\u300D\uFF08\u9EC4\u5DFE\u4E4B\u4E71\u5E74\u4EE3\uFF09\uFF0C\u5B9E\u9645\u5F00\u5C40\u5E74\u4EFD\u4E3A 189 \u5E74\uFF08\u8BF4\u660E\u4E66 P.7 \u521D\u59CB\u8BBE\u5B9A\u753B\u9762\uFF1A189\u5E74/200\u5E74/215\u5E74\uFF09", lords: ["\u5289\u5099", "\u66F9\u64CD", "\u8463\u5353", "\u8881\u7D39", "\u5B6B\u5805", "\u5289\u8868", "\u99AC\u9A30"], owners: { "2": "\u516C\u5B6B\u74DA", "3": "\u5289\u5099", "4": "\u8881\u7D39", "5": "\u5B54\u878D", "6": "\u9676\u8B19", "7": "\u66F9\u64CD", "9": "\u8881\u8853", "10": "\u738B\u6717", "14": "\u8463\u5353", "16": "\u5289\u8868", "19": "\u5B6B\u5805", "20": "\u58EB\u71EE", "21": "\u8463\u5353", "22": "\u8463\u5353", "23": "\u8463\u5353", "26": "\u5289\u8868", "31": "\u5F35\u9B6F", "35": "\u99AC\u9A30", "36": "\u99AC\u9A30", "37": "\u5289\u7109", "38": "\u5289\u7109" }, officers: [{ officerId: 4, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 5, faction: "\u8881\u7D39", city: 4, kind: "lord" }, { officerId: 7, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 16, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 17, faction: null, city: 16, kind: "wild" }, { officerId: 20, faction: "\u8463\u5353", city: 14, kind: "subordinate" }, { officerId: 24, faction: "\u8463\u5353", city: 23, kind: "subordinate" }, { officerId: 27, faction: "\u66F9\u64CD", city: 7, kind: "subordinate" }, { officerId: 28, faction: "\u66F9\u64CD", city: 7, kind: "subordinate" }, { officerId: 31, faction: "\u8463\u5353", city: 22, kind: "subordinate" }, { officerId: 32, faction: "\u5289\u5099", city: 3, kind: "subordinate" }, { officerId: 35, faction: "\u99AC\u9A30", city: 36, kind: "subordinate" }, { officerId: 37, faction: "\u5B6B\u5805", city: 19, kind: "subordinate" }, { officerId: 40, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 49, faction: "\u5B6B\u5805", city: 19, kind: "subordinate" }, { officerId: 53, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 54, faction: "\u5289\u8868", city: 16, kind: "subordinate" }, { officerId: 56, faction: "\u8463\u5353", city: 21, kind: "subordinate" }, { officerId: 59, faction: "\u5289\u8868", city: 16, kind: "subordinate" }, { officerId: 68, faction: "\u5B6B\u5805", city: 19, kind: "subordinate" }, { officerId: 74, faction: "\u8463\u5353", city: 14, kind: "subordinate" }, { officerId: 85, faction: "\u66F9\u64CD", city: 7, kind: "subordinate" }, { officerId: 89, faction: "\u66F9\u64CD", city: 7, kind: "subordinate" }, { officerId: 95, faction: "\u5B6B\u5805", city: 19, kind: "lord" }, { officerId: 99, faction: "\u5289\u8868", city: 16, kind: "subordinate" }, { officerId: 104, faction: "\u8463\u5353", city: 23, kind: "subordinate" }, { officerId: 108, faction: "\u5289\u5099", city: 3, kind: "subordinate" }, { officerId: 110, faction: "\u5F35\u9B6F", city: 31, kind: "lord" }, { officerId: 116, faction: null, city: 7, kind: "wild" }, { officerId: 117, faction: "\u99AC\u9A30", city: 35, kind: "subordinate" }, { officerId: 118, faction: "\u5B6B\u5805", city: 19, kind: "subordinate" }, { officerId: 121, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 125, faction: "\u8463\u5353", city: 14, kind: "lord" }, { officerId: 126, faction: "\u99AC\u9A30", city: 36, kind: "subordinate" }, { officerId: 129, faction: "\u99AC\u9A30", city: 35, kind: "subordinate" }, { officerId: 132, faction: "\u99AC\u9A30", city: 35, kind: "lord" }, { officerId: 138, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 141, faction: null, city: 23, kind: "wild" }, { officerId: 143, faction: null, city: 35, kind: "wild" }, { officerId: 148, faction: "\u8463\u5353", city: 22, kind: "subordinate" }, { officerId: 152, faction: "\u8463\u5353", city: 14, kind: "subordinate" }, { officerId: 153, faction: "\u8463\u5353", city: 21, kind: "subordinate" }, { officerId: 156, faction: "\u5289\u8868", city: 16, kind: "lord" }, { officerId: 163, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 165, faction: "\u8463\u5353", city: 14, kind: "subordinate" }, { officerId: 168, faction: "\u5289\u5099", city: 3, kind: "lord" }, { officerId: 169, faction: "\u66F9\u64CD", city: 7, kind: "lord" }, { officerId: 325, faction: "\u5289\u7109", city: 37, kind: "subordinate" }, { officerId: 326, faction: "\u5289\u7109", city: 38, kind: "subordinate" }, { officerId: 328, faction: null, city: 7, kind: "wild" }, { officerId: 329, faction: "\u66F9\u64CD", city: 7, kind: "subordinate" }, { officerId: 330, faction: "\u66F9\u64CD", city: 7, kind: "subordinate" }, { officerId: 331, faction: "\u66F9\u64CD", city: 7, kind: "subordinate" }, { officerId: 334, faction: "\u8463\u5353", city: 23, kind: "subordinate" }, { officerId: 335, faction: "\u8463\u5353", city: 23, kind: "subordinate" }, { officerId: 336, faction: "\u8463\u5353", city: 23, kind: "subordinate" }, { officerId: 337, faction: "\u8463\u5353", city: 23, kind: "subordinate" }, { officerId: 338, faction: "\u8463\u5353", city: 23, kind: "subordinate" }, { officerId: 339, faction: null, city: 21, kind: "wild" }, { officerId: 340, faction: null, city: 21, kind: "wild" }, { officerId: 341, faction: null, city: 21, kind: "wild" }, { officerId: 342, faction: "\u8463\u5353", city: 14, kind: "subordinate" }, { officerId: 343, faction: null, city: 7, kind: "wild" }, { officerId: 344, faction: "\u8463\u5353", city: 14, kind: "subordinate" }, { officerId: 345, faction: "\u8463\u5353", city: 14, kind: "subordinate" }, { officerId: 346, faction: "\u8463\u5353", city: 22, kind: "subordinate" }, { officerId: 347, faction: "\u8463\u5353", city: 22, kind: "subordinate" }, { officerId: 348, faction: null, city: 5, kind: "wild" }, { officerId: 352, faction: null, city: 4, kind: "wild" }, { officerId: 353, faction: null, city: 4, kind: "wild" }, { officerId: 354, faction: null, city: 4, kind: "wild" }, { officerId: 355, faction: null, city: 24, kind: "wild" }, { officerId: 356, faction: null, city: 24, kind: "wild" }, { officerId: 357, faction: null, city: 13, kind: "wild" }, { officerId: 358, faction: null, city: 15, kind: "wild" }, { officerId: 359, faction: null, city: 15, kind: "wild" }, { officerId: 360, faction: "\u66F9\u64CD", city: 7, kind: "subordinate" }, { officerId: 361, faction: null, city: 4, kind: "wild" }, { officerId: 362, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 363, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 379, faction: "\u5B6B\u5805", city: 19, kind: "subordinate" }, { officerId: 380, faction: "\u5B6B\u5805", city: 19, kind: "subordinate" }, { officerId: 381, faction: "\u5B6B\u5805", city: 19, kind: "subordinate" }, { officerId: 389, faction: "\u5B6B\u5805", city: 19, kind: "subordinate" }, { officerId: 390, faction: "\u5B6B\u5805", city: 19, kind: "subordinate" }, { officerId: 391, faction: null, city: 19, kind: "wild" }, { officerId: 410, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 411, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 419, faction: "\u99AC\u9A30", city: 35, kind: "subordinate" }, { officerId: 420, faction: "\u99AC\u9A30", city: 35, kind: "subordinate" }, { officerId: 421, faction: "\u99AC\u9A30", city: 36, kind: "subordinate" }, { officerId: 422, faction: "\u99AC\u9A30", city: 36, kind: "subordinate" }, { officerId: 423, faction: "\u99AC\u9A30", city: 36, kind: "subordinate" }, { officerId: 424, faction: "\u99AC\u9A30", city: 36, kind: "subordinate" }, { officerId: 425, faction: "\u516C\u5B6B\u74DA", city: 2, kind: "subordinate" }, { officerId: 426, faction: "\u516C\u5B6B\u74DA", city: 2, kind: "subordinate" }, { officerId: 427, faction: "\u516C\u5B6B\u74DA", city: 2, kind: "subordinate" }, { officerId: 428, faction: "\u516C\u5B6B\u74DA", city: 2, kind: "subordinate" }, { officerId: 429, faction: "\u516C\u5B6B\u74DA", city: 2, kind: "subordinate" }, { officerId: 430, faction: "\u516C\u5B6B\u74DA", city: 2, kind: "subordinate" }, { officerId: 431, faction: "\u5B54\u878D", city: 5, kind: "subordinate" }, { officerId: 432, faction: "\u9676\u8B19", city: 6, kind: "subordinate" }, { officerId: 433, faction: "\u9676\u8B19", city: 6, kind: "subordinate" }, { officerId: 434, faction: "\u9676\u8B19", city: 6, kind: "subordinate" }, { officerId: 435, faction: "\u738B\u6717", city: 10, kind: "subordinate" }, { officerId: 436, faction: "\u8881\u8853", city: 9, kind: "subordinate" }, { officerId: 437, faction: "\u8881\u8853", city: 9, kind: "subordinate" }, { officerId: 438, faction: "\u8881\u8853", city: 9, kind: "subordinate" }, { officerId: 439, faction: "\u8881\u8853", city: 9, kind: "subordinate" }, { officerId: 440, faction: "\u8881\u8853", city: 9, kind: "subordinate" }, { officerId: 441, faction: "\u8881\u8853", city: 9, kind: "subordinate" }, { officerId: 442, faction: "\u5F35\u9B6F", city: 31, kind: "subordinate" }, { officerId: 443, faction: "\u5F35\u9B6F", city: 31, kind: "subordinate" }, { officerId: 444, faction: "\u5F35\u9B6F", city: 31, kind: "subordinate" }, { officerId: 445, faction: "\u5F35\u9B6F", city: 31, kind: "subordinate" }, { officerId: 446, faction: "\u58EB\u71EE", city: 20, kind: "subordinate" }, { officerId: 447, faction: "\u58EB\u71EE", city: 20, kind: "subordinate" }, { officerId: 448, faction: "\u58EB\u71EE", city: 20, kind: "subordinate" }, { officerId: 449, faction: null, city: 5, kind: "wild" }, { officerId: 450, faction: null, city: 8, kind: "wild" }, { officerId: 451, faction: null, city: 8, kind: "wild" }, { officerId: 452, faction: null, city: 8, kind: "wild" }, { officerId: 455, faction: null, city: 14, kind: "wild" }, { officerId: 9e3, faction: "\u516C\u5B6B\u74DA", city: 2, kind: "lord" }, { officerId: 9001, faction: "\u5289\u7109", city: 37, kind: "lord" }, { officerId: 9002, faction: "\u58EB\u71EE", city: 20, kind: "lord" }, { officerId: 9003, faction: "\u5B54\u878D", city: 5, kind: "lord" }, { officerId: 9004, faction: "\u738B\u6717", city: 10, kind: "lord" }, { officerId: 9005, faction: "\u8881\u8853", city: 9, kind: "lord" }, { officerId: 9006, faction: "\u9676\u8B19", city: 6, kind: "lord" }], cityStats: { "1": { gold: 1380, rice: 510, population: 186e3, production: 15, publicOrder: 71, taxRate: 40, defense: 28, troops: 724, weapons: 28, morale: 70 }, "2": { gold: 5600, rice: 2400, population: 284e3, production: 22, publicOrder: 57, taxRate: 40, defense: 32, troops: 6204, weapons: 344, morale: 66 }, "3": { gold: 8e3, rice: 3e3, population: 38e4, production: 30, publicOrder: 57, taxRate: 40, defense: 46, troops: 10050, weapons: 558, morale: 76 }, "4": { gold: 6500, rice: 3200, population: 424e3, production: 33, publicOrder: 56, taxRate: 40, defense: 61, troops: 13461, weapons: 747, morale: 77 }, "5": { gold: 6500, rice: 3200, population: 505e3, production: 39, publicOrder: 72, taxRate: 40, defense: 57, troops: 14797, weapons: 822, morale: 73 }, "6": { gold: 6500, rice: 3200, population: 513e3, production: 40, publicOrder: 69, taxRate: 40, defense: 46, troops: 11616, weapons: 645, morale: 64 }, "7": { gold: 5600, rice: 2400, population: 266e3, production: 21, publicOrder: 71, taxRate: 40, defense: 42, troops: 8122, weapons: 451, morale: 72 }, "8": { gold: 1950, rice: 960, population: 484e3, production: 38, publicOrder: 67, taxRate: 40, defense: 45, troops: 2424, weapons: 96, morale: 76 }, "9": { gold: 5600, rice: 2400, population: 326e3, production: 25, publicOrder: 61, taxRate: 40, defense: 35, troops: 6579, weapons: 365, morale: 75 }, "10": { gold: 5600, rice: 2400, population: 307e3, production: 24, publicOrder: 69, taxRate: 40, defense: 30, troops: 8131, weapons: 451, morale: 72 }, "11": { gold: 1380, rice: 510, population: 141e3, production: 11, publicOrder: 59, taxRate: 40, defense: 29, troops: 493, weapons: 20, morale: 78 }, "12": { gold: 1380, rice: 510, population: 124e3, production: 10, publicOrder: 63, taxRate: 40, defense: 22, troops: 316, weapons: 20, morale: 77 }, "13": { gold: 1680, rice: 720, population: 309e3, production: 24, publicOrder: 57, taxRate: 40, defense: 34, troops: 1623, weapons: 64, morale: 75 }, "14": { gold: 6500, rice: 3200, population: 494e3, production: 39, publicOrder: 72, taxRate: 40, defense: 59, troops: 15074, weapons: 837, morale: 66 }, "15": { gold: 1680, rice: 720, population: 294e3, production: 23, publicOrder: 60, taxRate: 40, defense: 33, troops: 1597, weapons: 63, morale: 78 }, "16": { gold: 5600, rice: 2400, population: 294e3, production: 23, publicOrder: 69, taxRate: 40, defense: 33, troops: 6152, weapons: 341, morale: 70 }, "17": { gold: 1680, rice: 720, population: 226e3, production: 18, publicOrder: 57, taxRate: 40, defense: 44, troops: 1676, weapons: 67, morale: 69 }, "18": { gold: 1680, rice: 720, population: 284e3, production: 22, publicOrder: 71, taxRate: 40, defense: 36, troops: 1181, weapons: 47, morale: 64 }, "19": { gold: 5600, rice: 2400, population: 268e3, production: 21, publicOrder: 62, taxRate: 40, defense: 38, troops: 6895, weapons: 383, morale: 64 }, "20": { gold: 4600, rice: 1700, population: 112e3, production: 9, publicOrder: 69, taxRate: 40, defense: 23, troops: 2684, weapons: 149, morale: 63 }, "21": { gold: 5600, rice: 2400, population: 305e3, production: 24, publicOrder: 69, taxRate: 40, defense: 46, troops: 7002, weapons: 389, morale: 66 }, "22": { gold: 5600, rice: 2400, population: 235e3, production: 18, publicOrder: 64, taxRate: 40, defense: 41, troops: 4348, weapons: 241, morale: 71 }, "23": { gold: 6500, rice: 3200, population: 502e3, production: 39, publicOrder: 67, taxRate: 40, defense: 47, troops: 12376, weapons: 687, morale: 63 }, "24": { gold: 1950, rice: 960, population: 475e3, production: 37, publicOrder: 72, taxRate: 40, defense: 57, troops: 2743, weapons: 109, morale: 74 }, "25": { gold: 1680, rice: 720, population: 297e3, production: 23, publicOrder: 56, taxRate: 40, defense: 38, troops: 1611, weapons: 64, morale: 69 }, "26": { gold: 6500, rice: 3200, population: 432e3, production: 34, publicOrder: 72, taxRate: 40, defense: 49, troops: 10045, weapons: 558, morale: 70 }, "27": { gold: 1680, rice: 720, population: 236e3, production: 18, publicOrder: 65, taxRate: 40, defense: 45, troops: 1669, weapons: 66, morale: 67 }, "28": { gold: 1380, rice: 510, population: 184e3, production: 14, publicOrder: 55, taxRate: 40, defense: 23, troops: 640, weapons: 25, morale: 72 }, "29": { gold: 1380, rice: 510, population: 11e4, production: 9, publicOrder: 57, taxRate: 40, defense: 28, troops: 378, weapons: 20, morale: 66 }, "30": { gold: 1380, rice: 510, population: 135e3, production: 11, publicOrder: 60, taxRate: 40, defense: 19, troops: 546, weapons: 21, morale: 63 }, "31": { gold: 5600, rice: 2400, population: 276e3, production: 22, publicOrder: 59, taxRate: 40, defense: 44, troops: 4364, weapons: 242, morale: 63 }, "32": { gold: 1680, rice: 720, population: 293e3, production: 23, publicOrder: 62, taxRate: 40, defense: 41, troops: 1003, weapons: 40, morale: 70 }, "33": { gold: 1380, rice: 510, population: 18e4, production: 14, publicOrder: 64, taxRate: 40, defense: 20, troops: 447, weapons: 20, morale: 67 }, "34": { gold: 1380, rice: 510, population: 13e4, production: 10, publicOrder: 62, taxRate: 40, defense: 20, troops: 321, weapons: 20, morale: 68 }, "35": { gold: 5600, rice: 2400, population: 23e4, production: 18, publicOrder: 64, taxRate: 40, defense: 35, troops: 8521, weapons: 473, morale: 71 }, "36": { gold: 5600, rice: 2400, population: 237e3, production: 19, publicOrder: 67, taxRate: 40, defense: 31, troops: 4916, weapons: 273, morale: 76 }, "37": { gold: 6500, rice: 3200, population: 47e4, production: 37, publicOrder: 69, taxRate: 40, defense: 54, troops: 12861, weapons: 714, morale: 67 }, "38": { gold: 4600, rice: 1700, population: 193e3, production: 15, publicOrder: 63, taxRate: 40, defense: 27, troops: 2761, weapons: 153, morale: 65 }, "39": { gold: 1380, rice: 510, population: 163e3, production: 13, publicOrder: 65, taxRate: 40, defense: 17, troops: 556, weapons: 22, morale: 70 }, "40": { gold: 1380, rice: 510, population: 175e3, production: 14, publicOrder: 58, taxRate: 40, defense: 25, troops: 618, weapons: 24, morale: 78 } } }, { id: 2, year: 200, title: "\u7FA4\u661F\u4E82\u821E", subtitle: "\u653B\u7565\u672C\u4F5C\u300C200\u5E74\uFF5E\u300D", lords: ["\u5289\u5099", "\u66F9\u64CD", "\u8881\u7D39", "\u5B6B\u6B0A", "\u5289\u8868", "\u99AC\u9A30", "\u5289\u748B"], owners: { "1": "\u8881\u7D39", "2": "\u8881\u7D39", "3": "\u8881\u7D39", "4": "\u8881\u7D39", "5": "\u66F9\u64CD", "6": "\u66F9\u64CD", "7": "\u8881\u7D39", "8": "\u5B6B\u6B0A", "9": "\u5B6B\u6B0A", "10": "\u5B6B\u6B0A", "11": "\u5B6B\u6B0A", "14": "\u66F9\u64CD", "15": "\u66F9\u64CD", "16": "\u5289\u5099", "17": "\u5289\u8868", "18": "\u5289\u8868", "19": "\u5B6B\u6B0A", "20": "\u58EB\u71EE", "21": "\u8881\u7D39", "24": "\u66F9\u64CD", "25": "\u5289\u8868", "26": "\u5289\u8868", "29": "\u58EB\u71EE", "30": "\u99AC\u9A30", "31": "\u5F35\u9B6F", "32": "\u5289\u748B", "34": "\u99AC\u9A30", "35": "\u99AC\u9A30", "36": "\u99AC\u9A30", "37": "\u5289\u748B", "38": "\u5289\u748B" }, officers: [{ officerId: 1, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 2, faction: null, city: 3, kind: "wild" }, { officerId: 3, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 4, faction: "\u8881\u7D39", city: 2, kind: "subordinate" }, { officerId: 5, faction: "\u8881\u7D39", city: 1, kind: "lord" }, { officerId: 6, faction: "\u8881\u7D39", city: 2, kind: "subordinate" }, { officerId: 7, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 12, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 15, faction: "\u5289\u748B", city: 32, kind: "subordinate" }, { officerId: 17, faction: "\u5289\u8868", city: 17, kind: "subordinate" }, { officerId: 20, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 21, faction: "\u8881\u7D39", city: 3, kind: "subordinate" }, { officerId: 22, faction: "\u66F9\u64CD", city: 14, kind: "subordinate" }, { officerId: 23, faction: "\u5289\u748B", city: 32, kind: "subordinate" }, { officerId: 25, faction: "\u66F9\u64CD", city: 14, kind: "subordinate" }, { officerId: 27, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 28, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 32, faction: "\u5289\u5099", city: 16, kind: "subordinate" }, { officerId: 34, faction: "\u5289\u8868", city: 18, kind: "subordinate" }, { officerId: 35, faction: "\u99AC\u9A30", city: 35, kind: "subordinate" }, { officerId: 36, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 37, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 39, faction: null, city: 16, kind: "wild" }, { officerId: 43, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 44, faction: "\u8881\u7D39", city: 7, kind: "subordinate" }, { officerId: 46, faction: "\u5B6B\u6B0A", city: 10, kind: "subordinate" }, { officerId: 47, faction: "\u5289\u748B", city: 37, kind: "subordinate" }, { officerId: 48, faction: "\u5289\u748B", city: 38, kind: "subordinate" }, { officerId: 49, faction: "\u5B6B\u6B0A", city: 11, kind: "subordinate" }, { officerId: 50, faction: "\u8881\u7D39", city: 1, kind: "subordinate" }, { officerId: 52, faction: "\u99AC\u9A30", city: 34, kind: "subordinate" }, { officerId: 53, faction: "\u5289\u8868", city: 17, kind: "subordinate" }, { officerId: 54, faction: "\u5289\u8868", city: 18, kind: "subordinate" }, { officerId: 55, faction: "\u8881\u7D39", city: 21, kind: "subordinate" }, { officerId: 57, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 58, faction: "\u5289\u748B", city: 32, kind: "subordinate" }, { officerId: 59, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 61, faction: null, city: 10, kind: "wild" }, { officerId: 62, faction: null, city: 16, kind: "wild" }, { officerId: 63, faction: "\u5B6B\u6B0A", city: 11, kind: "subordinate" }, { officerId: 65, faction: "\u5B6B\u6B0A", city: 19, kind: "subordinate" }, { officerId: 68, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 69, faction: "\u66F9\u64CD", city: 6, kind: "subordinate" }, { officerId: 70, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 71, faction: null, city: 2, kind: "wild" }, { officerId: 72, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 77, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 78, faction: null, city: 17, kind: "wild" }, { officerId: 80, faction: "\u8881\u7D39", city: 3, kind: "subordinate" }, { officerId: 82, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 85, faction: "\u66F9\u64CD", city: 14, kind: "subordinate" }, { officerId: 89, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 91, faction: "\u8881\u7D39", city: 7, kind: "subordinate" }, { officerId: 92, faction: null, city: 25, kind: "wild" }, { officerId: 94, faction: "\u5289\u5099", city: 16, kind: "subordinate" }, { officerId: 97, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 99, faction: "\u5289\u8868", city: 25, kind: "subordinate" }, { officerId: 100, faction: null, city: 16, kind: "wild" }, { officerId: 102, faction: "\u8881\u7D39", city: 7, kind: "subordinate" }, { officerId: 103, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 105, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 106, faction: "\u5289\u748B", city: 37, kind: "subordinate" }, { officerId: 107, faction: "\u5289\u748B", city: 37, kind: "subordinate" }, { officerId: 108, faction: "\u5289\u5099", city: 16, kind: "subordinate" }, { officerId: 110, faction: "\u5F35\u9B6F", city: 31, kind: "lord" }, { officerId: 112, faction: "\u8881\u7D39", city: 21, kind: "subordinate" }, { officerId: 113, faction: "\u66F9\u64CD", city: 6, kind: "subordinate" }, { officerId: 114, faction: "\u5B6B\u6B0A", city: 10, kind: "subordinate" }, { officerId: 116, faction: "\u66F9\u64CD", city: 6, kind: "subordinate" }, { officerId: 117, faction: "\u99AC\u9A30", city: 34, kind: "subordinate" }, { officerId: 118, faction: "\u5B6B\u6B0A", city: 11, kind: "subordinate" }, { officerId: 119, faction: "\u5B6B\u6B0A", city: 19, kind: "subordinate" }, { officerId: 120, faction: null, city: 1, kind: "wild" }, { officerId: 121, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 126, faction: "\u99AC\u9A30", city: 34, kind: "subordinate" }, { officerId: 129, faction: "\u99AC\u9A30", city: 35, kind: "subordinate" }, { officerId: 131, faction: "\u99AC\u9A30", city: 30, kind: "subordinate" }, { officerId: 132, faction: "\u99AC\u9A30", city: 30, kind: "lord" }, { officerId: 136, faction: "\u5289\u5099", city: 16, kind: "subordinate" }, { officerId: 139, faction: "\u5289\u8868", city: 17, kind: "subordinate" }, { officerId: 140, faction: "\u8881\u7D39", city: 21, kind: "subordinate" }, { officerId: 142, faction: "\u5289\u748B", city: 38, kind: "subordinate" }, { officerId: 143, faction: "\u99AC\u9A30", city: 36, kind: "subordinate" }, { officerId: 144, faction: "\u5289\u748B", city: 38, kind: "subordinate" }, { officerId: 146, faction: "\u99AC\u9A30", city: 36, kind: "subordinate" }, { officerId: 154, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 155, faction: "\u5289\u748B", city: 32, kind: "lord" }, { officerId: 156, faction: "\u5289\u8868", city: 17, kind: "lord" }, { officerId: 161, faction: "\u99AC\u9A30", city: 35, kind: "subordinate" }, { officerId: 162, faction: "\u8881\u7D39", city: 7, kind: "subordinate" }, { officerId: 164, faction: "\u5B6B\u6B0A", city: 11, kind: "subordinate" }, { officerId: 166, faction: "\u5B6B\u6B0A", city: 19, kind: "subordinate" }, { officerId: 167, faction: "\u5B6B\u6B0A", city: 10, kind: "subordinate" }, { officerId: 168, faction: "\u5289\u5099", city: 16, kind: "lord" }, { officerId: 169, faction: "\u66F9\u64CD", city: 5, kind: "lord" }, { officerId: 170, faction: "\u5B6B\u6B0A", city: 8, kind: "lord" }, { officerId: 300, faction: null, city: 16, kind: "wild" }, { officerId: 301, faction: "\u5289\u748B", city: 32, kind: "subordinate" }, { officerId: 302, faction: "\u5289\u748B", city: 37, kind: "subordinate" }, { officerId: 303, faction: null, city: 33, kind: "wild" }, { officerId: 304, faction: null, city: 40, kind: "wild" }, { officerId: 307, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 308, faction: "\u5289\u5099", city: 16, kind: "subordinate" }, { officerId: 316, faction: "\u5289\u748B", city: 37, kind: "subordinate" }, { officerId: 318, faction: null, city: 18, kind: "wild" }, { officerId: 319, faction: "\u5289\u748B", city: 32, kind: "subordinate" }, { officerId: 320, faction: "\u5289\u748B", city: 37, kind: "subordinate" }, { officerId: 321, faction: "\u5289\u748B", city: 38, kind: "subordinate" }, { officerId: 322, faction: "\u5289\u748B", city: 32, kind: "subordinate" }, { officerId: 323, faction: "\u5289\u748B", city: 37, kind: "subordinate" }, { officerId: 324, faction: "\u5289\u748B", city: 37, kind: "subordinate" }, { officerId: 327, faction: "\u5289\u748B", city: 38, kind: "subordinate" }, { officerId: 329, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 332, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 334, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 335, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 338, faction: null, city: 23, kind: "wild" }, { officerId: 348, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 349, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 350, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 351, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 352, faction: null, city: 4, kind: "wild" }, { officerId: 362, faction: "\u8881\u7D39", city: 7, kind: "subordinate" }, { officerId: 364, faction: "\u8881\u7D39", city: 4, kind: "subordinate" }, { officerId: 365, faction: "\u8881\u7D39", city: 2, kind: "subordinate" }, { officerId: 366, faction: "\u8881\u7D39", city: 21, kind: "subordinate" }, { officerId: 367, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 368, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 369, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 370, faction: "\u66F9\u64CD", city: 6, kind: "subordinate" }, { officerId: 371, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 372, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 375, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 380, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 381, faction: "\u5B6B\u6B0A", city: 11, kind: "subordinate" }, { officerId: 382, faction: "\u5B6B\u6B0A", city: 11, kind: "subordinate" }, { officerId: 383, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 384, faction: "\u5B6B\u6B0A", city: 10, kind: "subordinate" }, { officerId: 385, faction: "\u5B6B\u6B0A", city: 10, kind: "subordinate" }, { officerId: 386, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 387, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 388, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 389, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 392, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 393, faction: "\u5B6B\u6B0A", city: 19, kind: "subordinate" }, { officerId: 394, faction: "\u5B6B\u6B0A", city: 11, kind: "subordinate" }, { officerId: 395, faction: "\u5B6B\u6B0A", city: 10, kind: "subordinate" }, { officerId: 396, faction: "\u5B6B\u6B0A", city: 10, kind: "subordinate" }, { officerId: 400, faction: "\u5B6B\u6B0A", city: 11, kind: "subordinate" }, { officerId: 401, faction: null, city: 29, kind: "wild" }, { officerId: 408, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 409, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 410, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 411, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 412, faction: "\u5289\u8868", city: 17, kind: "subordinate" }, { officerId: 413, faction: "\u5289\u8868", city: 18, kind: "subordinate" }, { officerId: 414, faction: "\u5289\u8868", city: 17, kind: "subordinate" }, { officerId: 415, faction: "\u5289\u8868", city: 18, kind: "subordinate" }, { officerId: 416, faction: "\u5289\u8868", city: 26, kind: "subordinate" }, { officerId: 417, faction: null, city: 17, kind: "wild" }, { officerId: 418, faction: null, city: 17, kind: "wild" }, { officerId: 419, faction: "\u99AC\u9A30", city: 35, kind: "subordinate" }, { officerId: 420, faction: "\u99AC\u9A30", city: 35, kind: "subordinate" }, { officerId: 421, faction: "\u99AC\u9A30", city: 30, kind: "subordinate" }, { officerId: 422, faction: "\u99AC\u9A30", city: 30, kind: "subordinate" }, { officerId: 423, faction: "\u99AC\u9A30", city: 34, kind: "subordinate" }, { officerId: 424, faction: "\u99AC\u9A30", city: 36, kind: "subordinate" }, { officerId: 438, faction: null, city: 9, kind: "wild" }, { officerId: 439, faction: null, city: 9, kind: "wild" }, { officerId: 442, faction: "\u5F35\u9B6F", city: 31, kind: "subordinate" }, { officerId: 443, faction: "\u5F35\u9B6F", city: 31, kind: "subordinate" }, { officerId: 444, faction: "\u5F35\u9B6F", city: 31, kind: "subordinate" }, { officerId: 445, faction: "\u5F35\u9B6F", city: 31, kind: "subordinate" }, { officerId: 446, faction: "\u58EB\u71EE", city: 20, kind: "subordinate" }, { officerId: 447, faction: "\u58EB\u71EE", city: 20, kind: "subordinate" }, { officerId: 448, faction: "\u58EB\u71EE", city: 29, kind: "subordinate" }, { officerId: 453, faction: null, city: 19, kind: "wild" }, { officerId: 454, faction: null, city: 19, kind: "wild" }, { officerId: 456, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 457, faction: "\u5B6B\u6B0A", city: 19, kind: "subordinate" }, { officerId: 9002, faction: "\u58EB\u71EE", city: 20, kind: "lord" }], cityStats: { "1": { gold: 5400, rice: 2e3, population: 184e3, production: 14, publicOrder: 61, taxRate: 40, defense: 26, troops: 3361, weapons: 186, morale: 76 }, "2": { gold: 6600, rice: 2800, population: 264e3, production: 21, publicOrder: 62, taxRate: 40, defense: 32, troops: 6736, weapons: 374, morale: 67 }, "3": { gold: 7600, rice: 3700, population: 551e3, production: 43, publicOrder: 57, taxRate: 40, defense: 61, troops: 14574, weapons: 809, morale: 62 }, "4": { gold: 7600, rice: 3700, population: 593e3, production: 46, publicOrder: 70, taxRate: 40, defense: 55, troops: 13702, weapons: 761, morale: 65 }, "5": { gold: 7600, rice: 3700, population: 521e3, production: 41, publicOrder: 62, taxRate: 40, defense: 59, troops: 12495, weapons: 694, morale: 75 }, "6": { gold: 7600, rice: 3700, population: 55e4, production: 43, publicOrder: 63, taxRate: 40, defense: 60, troops: 14292, weapons: 794, morale: 74 }, "7": { gold: 6600, rice: 2800, population: 309e3, production: 24, publicOrder: 70, taxRate: 40, defense: 43, troops: 4212, weapons: 234, morale: 76 }, "8": { gold: 7600, rice: 3700, population: 543e3, production: 42, publicOrder: 69, taxRate: 40, defense: 61, troops: 12961, weapons: 720, morale: 64 }, "9": { gold: 6600, rice: 2800, population: 301e3, production: 24, publicOrder: 64, taxRate: 40, defense: 39, troops: 8245, weapons: 458, morale: 73 }, "10": { gold: 6600, rice: 2800, population: 284e3, production: 22, publicOrder: 58, taxRate: 40, defense: 48, troops: 5469, weapons: 303, morale: 62 }, "11": { gold: 5400, rice: 2e3, population: 142e3, production: 11, publicOrder: 67, taxRate: 40, defense: 22, troops: 3592, weapons: 199, morale: 68 }, "12": { gold: 1620, rice: 600, population: 182e3, production: 14, publicOrder: 57, taxRate: 40, defense: 26, troops: 434, weapons: 20, morale: 63 }, "13": { gold: 1980, rice: 840, population: 307e3, production: 24, publicOrder: 69, taxRate: 40, defense: 36, troops: 1131, weapons: 45, morale: 68 }, "14": { gold: 7600, rice: 3700, population: 532e3, production: 42, publicOrder: 64, taxRate: 40, defense: 54, troops: 10522, weapons: 584, morale: 74 }, "15": { gold: 6600, rice: 2800, population: 345e3, production: 27, publicOrder: 67, taxRate: 40, defense: 31, troops: 7400, weapons: 411, morale: 69 }, "16": { gold: 6600, rice: 2800, population: 348e3, production: 27, publicOrder: 64, taxRate: 40, defense: 39, troops: 8322, weapons: 462, morale: 72 }, "17": { gold: 6600, rice: 2800, population: 285e3, production: 22, publicOrder: 63, taxRate: 40, defense: 42, troops: 6066, weapons: 337, morale: 70 }, "18": { gold: 6600, rice: 2800, population: 371e3, production: 29, publicOrder: 65, taxRate: 40, defense: 37, troops: 8200, weapons: 455, morale: 73 }, "19": { gold: 6600, rice: 2800, population: 337e3, production: 26, publicOrder: 60, taxRate: 40, defense: 39, troops: 5995, weapons: 333, morale: 74 }, "20": { gold: 5400, rice: 2e3, population: 182e3, production: 14, publicOrder: 61, taxRate: 40, defense: 30, troops: 2406, weapons: 133, morale: 78 }, "21": { gold: 6600, rice: 2800, population: 279e3, production: 22, publicOrder: 63, taxRate: 40, defense: 37, troops: 8671, weapons: 481, morale: 69 }, "22": { gold: 1980, rice: 840, population: 383e3, production: 30, publicOrder: 55, taxRate: 40, defense: 39, troops: 1864, weapons: 74, morale: 78 }, "23": { gold: 2280, rice: 1110, population: 514e3, production: 40, publicOrder: 64, taxRate: 40, defense: 55, troops: 2864, weapons: 114, morale: 62 }, "24": { gold: 7600, rice: 3700, population: 509e3, production: 40, publicOrder: 70, taxRate: 40, defense: 62, troops: 15208, weapons: 844, morale: 77 }, "25": { gold: 6600, rice: 2800, population: 381e3, production: 30, publicOrder: 57, taxRate: 40, defense: 44, troops: 4342, weapons: 241, morale: 65 }, "26": { gold: 7600, rice: 3700, population: 583e3, production: 46, publicOrder: 57, taxRate: 40, defense: 49, troops: 13782, weapons: 765, morale: 68 }, "27": { gold: 1980, rice: 840, population: 276e3, production: 22, publicOrder: 62, taxRate: 40, defense: 47, troops: 924, weapons: 36, morale: 74 }, "28": { gold: 1620, rice: 600, population: 207e3, production: 16, publicOrder: 66, taxRate: 40, defense: 29, troops: 310, weapons: 20, morale: 76 }, "29": { gold: 5400, rice: 2e3, population: 223e3, production: 17, publicOrder: 60, taxRate: 40, defense: 25, troops: 3200, weapons: 177, morale: 63 }, "30": { gold: 5400, rice: 2e3, population: 182e3, production: 14, publicOrder: 64, taxRate: 40, defense: 16, troops: 3456, weapons: 192, morale: 62 }, "31": { gold: 6600, rice: 2800, population: 361e3, production: 28, publicOrder: 71, taxRate: 40, defense: 47, troops: 7428, weapons: 412, morale: 70 }, "32": { gold: 6600, rice: 2800, population: 276e3, production: 22, publicOrder: 59, taxRate: 40, defense: 44, troops: 4812, weapons: 267, morale: 71 }, "33": { gold: 1620, rice: 600, population: 154e3, production: 12, publicOrder: 69, taxRate: 40, defense: 23, troops: 663, weapons: 26, morale: 63 }, "34": { gold: 5400, rice: 2e3, population: 151e3, production: 12, publicOrder: 56, taxRate: 40, defense: 18, troops: 2523, weapons: 140, morale: 62 }, "35": { gold: 6600, rice: 2800, population: 386e3, production: 30, publicOrder: 62, taxRate: 40, defense: 35, troops: 7592, weapons: 421, morale: 66 }, "36": { gold: 6600, rice: 2800, population: 352e3, production: 28, publicOrder: 61, taxRate: 40, defense: 43, troops: 6150, weapons: 341, morale: 63 }, "37": { gold: 7600, rice: 3700, population: 546e3, production: 43, publicOrder: 64, taxRate: 40, defense: 46, troops: 15490, weapons: 860, morale: 72 }, "38": { gold: 5400, rice: 2e3, population: 16e4, production: 12, publicOrder: 72, taxRate: 40, defense: 27, troops: 1672, weapons: 92, morale: 63 }, "39": { gold: 1620, rice: 600, population: 195e3, production: 15, publicOrder: 55, taxRate: 40, defense: 15, troops: 774, weapons: 30, morale: 71 }, "40": { gold: 1620, rice: 600, population: 191e3, production: 15, publicOrder: 59, taxRate: 40, defense: 22, troops: 464, weapons: 20, morale: 76 } } }, { id: 3, year: 215, title: "\u4E09\u570B\u9F0E\u7ACB", subtitle: "\u653B\u7565\u672C\u4F5C\u300C215\u5E74\uFF5E\u300D", lords: ["\u5289\u5099", "\u66F9\u64CD", "\u5B6B\u6B0A"], owners: { "2": "\u66F9\u64CD", "3": "\u66F9\u64CD", "4": "\u66F9\u64CD", "5": "\u66F9\u64CD", "6": "\u66F9\u64CD", "7": "\u66F9\u64CD", "8": "\u5B6B\u6B0A", "9": "\u5B6B\u6B0A", "10": "\u5B6B\u6B0A", "11": "\u5B6B\u6B0A", "12": "\u5B6B\u6B0A", "13": "\u66F9\u64CD", "14": "\u66F9\u64CD", "15": "\u66F9\u64CD", "16": "\u5289\u5099", "17": "\u5B6B\u6B0A", "18": "\u5B6B\u6B0A", "19": "\u5B6B\u6B0A", "20": "\u5B6B\u6B0A", "21": "\u66F9\u64CD", "22": "\u66F9\u64CD", "23": "\u66F9\u64CD", "24": "\u66F9\u64CD", "25": "\u5289\u5099", "26": "\u5B6B\u6B0A", "27": "\u5289\u5099", "28": "\u5289\u5099", "29": "\u5B6B\u6B0A", "30": "\u66F9\u64CD", "31": "\u5289\u5099", "32": "\u5289\u5099", "34": "\u66F9\u64CD", "35": "\u66F9\u64CD", "36": "\u66F9\u64CD", "37": "\u5289\u5099", "38": "\u5289\u5099", "39": "\u5289\u5099" }, officers: [{ officerId: 1, faction: "\u5289\u5099", city: 27, kind: "subordinate" }, { officerId: 3, faction: "\u66F9\u64CD", city: 22, kind: "subordinate" }, { officerId: 8, faction: "\u66F9\u64CD", city: 36, kind: "subordinate" }, { officerId: 9, faction: null, city: 9, kind: "wild" }, { officerId: 10, faction: "\u66F9\u64CD", city: 7, kind: "subordinate" }, { officerId: 11, faction: "\u66F9\u64CD", city: 7, kind: "subordinate" }, { officerId: 13, faction: "\u5289\u5099", city: 28, kind: "subordinate" }, { officerId: 14, faction: null, city: 25, kind: "wild" }, { officerId: 18, faction: "\u5B6B\u6B0A", city: 20, kind: "subordinate" }, { officerId: 19, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 20, faction: "\u66F9\u64CD", city: 14, kind: "subordinate" }, { officerId: 23, faction: null, city: 39, kind: "wild" }, { officerId: 25, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 26, faction: "\u66F9\u64CD", city: 23, kind: "subordinate" }, { officerId: 27, faction: "\u66F9\u64CD", city: 23, kind: "subordinate" }, { officerId: 28, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 29, faction: "\u66F9\u64CD", city: 23, kind: "subordinate" }, { officerId: 30, faction: null, city: 24, kind: "wild" }, { officerId: 32, faction: "\u5289\u5099", city: 16, kind: "subordinate" }, { officerId: 33, faction: "\u5289\u5099", city: 16, kind: "subordinate" }, { officerId: 36, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 38, faction: "\u5B6B\u6B0A", city: 18, kind: "subordinate" }, { officerId: 39, faction: "\u5289\u5099", city: 28, kind: "subordinate" }, { officerId: 41, faction: "\u5289\u5099", city: 31, kind: "subordinate" }, { officerId: 42, faction: "\u66F9\u64CD", city: 6, kind: "subordinate" }, { officerId: 43, faction: "\u66F9\u64CD", city: 14, kind: "subordinate" }, { officerId: 45, faction: null, city: 8, kind: "wild" }, { officerId: 46, faction: "\u5B6B\u6B0A", city: 11, kind: "subordinate" }, { officerId: 47, faction: "\u5289\u5099", city: 32, kind: "subordinate" }, { officerId: 48, faction: "\u5289\u5099", city: 27, kind: "subordinate" }, { officerId: 49, faction: "\u5B6B\u6B0A", city: 18, kind: "subordinate" }, { officerId: 51, faction: "\u66F9\u64CD", city: 13, kind: "subordinate" }, { officerId: 52, faction: "\u66F9\u64CD", city: 34, kind: "subordinate" }, { officerId: 54, faction: "\u5289\u5099", city: 31, kind: "subordinate" }, { officerId: 57, faction: "\u5B6B\u6B0A", city: 12, kind: "subordinate" }, { officerId: 58, faction: null, city: 32, kind: "wild" }, { officerId: 60, faction: "\u66F9\u64CD", city: 23, kind: "subordinate" }, { officerId: 61, faction: null, city: 10, kind: "wild" }, { officerId: 62, faction: "\u5289\u5099", city: 16, kind: "subordinate" }, { officerId: 63, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 64, faction: "\u5B6B\u6B0A", city: 11, kind: "subordinate" }, { officerId: 66, faction: "\u5B6B\u6B0A", city: 19, kind: "subordinate" }, { officerId: 67, faction: "\u5B6B\u6B0A", city: 26, kind: "subordinate" }, { officerId: 68, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 69, faction: "\u66F9\u64CD", city: 21, kind: "subordinate" }, { officerId: 73, faction: "\u5289\u5099", city: 38, kind: "subordinate" }, { officerId: 75, faction: "\u5B6B\u6B0A", city: 17, kind: "subordinate" }, { officerId: 76, faction: "\u5289\u5099", city: 37, kind: "subordinate" }, { officerId: 77, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 78, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 79, faction: "\u5B6B\u6B0A", city: 20, kind: "subordinate" }, { officerId: 81, faction: "\u66F9\u64CD", city: 2, kind: "subordinate" }, { officerId: 83, faction: "\u5B6B\u6B0A", city: 18, kind: "subordinate" }, { officerId: 84, faction: "\u66F9\u64CD", city: 6, kind: "subordinate" }, { officerId: 85, faction: "\u66F9\u64CD", city: 22, kind: "subordinate" }, { officerId: 86, faction: null, city: 14, kind: "wild" }, { officerId: 87, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 88, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 89, faction: "\u66F9\u64CD", city: 21, kind: "subordinate" }, { officerId: 90, faction: "\u66F9\u64CD", city: 30, kind: "subordinate" }, { officerId: 93, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 94, faction: "\u5289\u5099", city: 32, kind: "subordinate" }, { officerId: 96, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 98, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 100, faction: "\u5289\u5099", city: 27, kind: "subordinate" }, { officerId: 101, faction: "\u66F9\u64CD", city: 6, kind: "subordinate" }, { officerId: 102, faction: "\u66F9\u64CD", city: 36, kind: "subordinate" }, { officerId: 105, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 108, faction: "\u5289\u5099", city: 27, kind: "subordinate" }, { officerId: 109, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 110, faction: "\u66F9\u64CD", city: 35, kind: "subordinate" }, { officerId: 111, faction: "\u5289\u5099", city: 31, kind: "subordinate" }, { officerId: 115, faction: null, city: 5, kind: "wild" }, { officerId: 116, faction: "\u66F9\u64CD", city: 14, kind: "subordinate" }, { officerId: 118, faction: "\u5B6B\u6B0A", city: 17, kind: "subordinate" }, { officerId: 119, faction: "\u5B6B\u6B0A", city: 18, kind: "subordinate" }, { officerId: 122, faction: "\u5289\u5099", city: 32, kind: "subordinate" }, { officerId: 123, faction: "\u5289\u5099", city: 37, kind: "subordinate" }, { officerId: 124, faction: "\u5B6B\u6B0A", city: 20, kind: "subordinate" }, { officerId: 127, faction: null, city: 30, kind: "wild" }, { officerId: 128, faction: "\u5289\u5099", city: 31, kind: "subordinate" }, { officerId: 129, faction: "\u5289\u5099", city: 25, kind: "subordinate" }, { officerId: 130, faction: "\u5B6B\u6B0A", city: 26, kind: "subordinate" }, { officerId: 131, faction: "\u5289\u5099", city: 25, kind: "subordinate" }, { officerId: 133, faction: "\u5289\u5099", city: 28, kind: "subordinate" }, { officerId: 134, faction: "\u5B6B\u6B0A", city: 26, kind: "subordinate" }, { officerId: 135, faction: "\u5289\u5099", city: 39, kind: "subordinate" }, { officerId: 136, faction: "\u5289\u5099", city: 25, kind: "subordinate" }, { officerId: 137, faction: "\u5289\u5099", city: 27, kind: "subordinate" }, { officerId: 139, faction: "\u66F9\u64CD", city: 4, kind: "subordinate" }, { officerId: 142, faction: "\u5289\u5099", city: 38, kind: "subordinate" }, { officerId: 143, faction: "\u66F9\u64CD", city: 22, kind: "subordinate" }, { officerId: 144, faction: null, city: 38, kind: "wild" }, { officerId: 145, faction: null, city: 27, kind: "wild" }, { officerId: 146, faction: "\u66F9\u64CD", city: 30, kind: "subordinate" }, { officerId: 147, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 149, faction: "\u5B6B\u6B0A", city: 29, kind: "subordinate" }, { officerId: 150, faction: "\u5B6B\u6B0A", city: 17, kind: "subordinate" }, { officerId: 151, faction: null, city: 37, kind: "wild" }, { officerId: 154, faction: "\u66F9\u64CD", city: 15, kind: "subordinate" }, { officerId: 157, faction: "\u5289\u5099", city: 25, kind: "subordinate" }, { officerId: 158, faction: "\u66F9\u64CD", city: 3, kind: "subordinate" }, { officerId: 159, faction: "\u5289\u5099", city: 16, kind: "subordinate" }, { officerId: 160, faction: "\u5B6B\u6B0A", city: 10, kind: "subordinate" }, { officerId: 164, faction: "\u5B6B\u6B0A", city: 17, kind: "subordinate" }, { officerId: 166, faction: "\u5B6B\u6B0A", city: 26, kind: "subordinate" }, { officerId: 167, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 168, faction: "\u5289\u5099", city: 16, kind: "lord" }, { officerId: 169, faction: "\u66F9\u64CD", city: 2, kind: "lord" }, { officerId: 170, faction: "\u5B6B\u6B0A", city: 8, kind: "lord" }, { officerId: 301, faction: "\u5289\u5099", city: 31, kind: "subordinate" }, { officerId: 302, faction: "\u5289\u5099", city: 37, kind: "subordinate" }, { officerId: 303, faction: "\u5289\u5099", city: 39, kind: "subordinate" }, { officerId: 304, faction: "\u5289\u5099", city: 39, kind: "subordinate" }, { officerId: 305, faction: "\u5289\u5099", city: 32, kind: "subordinate" }, { officerId: 306, faction: "\u5289\u5099", city: 38, kind: "subordinate" }, { officerId: 307, faction: "\u5289\u5099", city: 31, kind: "subordinate" }, { officerId: 308, faction: "\u5289\u5099", city: 27, kind: "subordinate" }, { officerId: 309, faction: "\u5289\u5099", city: 38, kind: "subordinate" }, { officerId: 310, faction: "\u5289\u5099", city: 31, kind: "subordinate" }, { officerId: 311, faction: "\u5289\u5099", city: 16, kind: "subordinate" }, { officerId: 312, faction: "\u5289\u5099", city: 27, kind: "subordinate" }, { officerId: 313, faction: "\u5289\u5099", city: 31, kind: "subordinate" }, { officerId: 314, faction: "\u5289\u5099", city: 37, kind: "subordinate" }, { officerId: 315, faction: "\u5289\u5099", city: 37, kind: "subordinate" }, { officerId: 316, faction: "\u5289\u5099", city: 37, kind: "subordinate" }, { officerId: 317, faction: null, city: 23, kind: "wild" }, { officerId: 318, faction: "\u5289\u5099", city: 37, kind: "subordinate" }, { officerId: 322, faction: "\u5289\u5099", city: 31, kind: "subordinate" }, { officerId: 332, faction: "\u66F9\u64CD", city: 23, kind: "subordinate" }, { officerId: 333, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 348, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 352, faction: "\u66F9\u64CD", city: 4, kind: "subordinate" }, { officerId: 364, faction: "\u66F9\u64CD", city: 4, kind: "subordinate" }, { officerId: 367, faction: "\u66F9\u64CD", city: 14, kind: "subordinate" }, { officerId: 368, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 370, faction: "\u66F9\u64CD", city: 6, kind: "subordinate" }, { officerId: 373, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 374, faction: "\u66F9\u64CD", city: 14, kind: "subordinate" }, { officerId: 375, faction: "\u66F9\u64CD", city: 23, kind: "subordinate" }, { officerId: 376, faction: "\u66F9\u64CD", city: 23, kind: "subordinate" }, { officerId: 377, faction: null, city: 15, kind: "wild" }, { officerId: 378, faction: "\u66F9\u64CD", city: 23, kind: "subordinate" }, { officerId: 383, faction: "\u5B6B\u6B0A", city: 17, kind: "subordinate" }, { officerId: 384, faction: "\u5B6B\u6B0A", city: 19, kind: "subordinate" }, { officerId: 386, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 392, faction: "\u5B6B\u6B0A", city: 18, kind: "subordinate" }, { officerId: 394, faction: "\u5B6B\u6B0A", city: 20, kind: "subordinate" }, { officerId: 395, faction: "\u5B6B\u6B0A", city: 10, kind: "subordinate" }, { officerId: 396, faction: "\u5B6B\u6B0A", city: 19, kind: "subordinate" }, { officerId: 397, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 398, faction: "\u5B6B\u6B0A", city: 10, kind: "subordinate" }, { officerId: 399, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 400, faction: "\u5B6B\u6B0A", city: 12, kind: "subordinate" }, { officerId: 401, faction: "\u5B6B\u6B0A", city: 12, kind: "subordinate" }, { officerId: 402, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 403, faction: "\u5B6B\u6B0A", city: 18, kind: "subordinate" }, { officerId: 404, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 405, faction: "\u5B6B\u6B0A", city: 17, kind: "subordinate" }, { officerId: 406, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 407, faction: "\u5B6B\u6B0A", city: 9, kind: "subordinate" }, { officerId: 409, faction: "\u66F9\u64CD", city: 5, kind: "subordinate" }, { officerId: 414, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 415, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 416, faction: "\u66F9\u64CD", city: 24, kind: "subordinate" }, { officerId: 424, faction: "\u66F9\u64CD", city: 22, kind: "subordinate" }, { officerId: 430, faction: "\u66F9\u64CD", city: 2, kind: "subordinate" }, { officerId: 446, faction: "\u5B6B\u6B0A", city: 20, kind: "subordinate" }, { officerId: 447, faction: "\u5B6B\u6B0A", city: 29, kind: "subordinate" }, { officerId: 448, faction: "\u5B6B\u6B0A", city: 29, kind: "subordinate" }, { officerId: 458, faction: "\u5B6B\u6B0A", city: 8, kind: "subordinate" }, { officerId: 459, faction: null, city: 39, kind: "wild" }], cityStats: { "1": { gold: 1830, rice: 660, population: 232e3, production: 18, publicOrder: 63, taxRate: 40, defense: 18, troops: 305, weapons: 20, morale: 78 }, "2": { gold: 7500, rice: 3200, population: 373e3, production: 29, publicOrder: 71, taxRate: 40, defense: 32, troops: 5782, weapons: 321, morale: 75 }, "3": { gold: 8700, rice: 4200, population: 569e3, production: 44, publicOrder: 59, taxRate: 40, defense: 60, troops: 10532, weapons: 585, morale: 72 }, "4": { gold: 8700, rice: 4200, population: 598e3, production: 47, publicOrder: 58, taxRate: 40, defense: 52, troops: 13359, weapons: 742, morale: 78 }, "5": { gold: 8700, rice: 4200, population: 631e3, production: 49, publicOrder: 64, taxRate: 40, defense: 56, troops: 10227, weapons: 568, morale: 73 }, "6": { gold: 8700, rice: 4200, population: 676e3, production: 53, publicOrder: 71, taxRate: 40, defense: 62, troops: 15480, weapons: 860, morale: 78 }, "7": { gold: 7500, rice: 3200, population: 381e3, production: 30, publicOrder: 56, taxRate: 40, defense: 48, troops: 7981, weapons: 443, morale: 70 }, "8": { gold: 8700, rice: 4200, population: 643e3, production: 50, publicOrder: 68, taxRate: 40, defense: 55, troops: 11721, weapons: 651, morale: 68 }, "9": { gold: 7500, rice: 3200, population: 32e4, production: 25, publicOrder: 67, taxRate: 40, defense: 37, troops: 6657, weapons: 369, morale: 74 }, "10": { gold: 7500, rice: 3200, population: 333e3, production: 26, publicOrder: 61, taxRate: 40, defense: 37, troops: 8103, weapons: 450, morale: 76 }, "11": { gold: 6100, rice: 2200, population: 209e3, production: 16, publicOrder: 70, taxRate: 40, defense: 26, troops: 1992, weapons: 110, morale: 65 }, "12": { gold: 6100, rice: 2200, population: 156e3, production: 12, publicOrder: 63, taxRate: 40, defense: 19, troops: 4028, weapons: 223, morale: 74 }, "13": { gold: 7500, rice: 3200, population: 31e4, production: 24, publicOrder: 68, taxRate: 40, defense: 41, troops: 4245, weapons: 235, morale: 68 }, "14": { gold: 8700, rice: 4200, population: 673e3, production: 53, publicOrder: 64, taxRate: 40, defense: 47, troops: 12200, weapons: 677, morale: 70 }, "15": { gold: 7500, rice: 3200, population: 362e3, production: 28, publicOrder: 69, taxRate: 40, defense: 40, troops: 8055, weapons: 447, morale: 71 }, "16": { gold: 7500, rice: 3200, population: 454e3, production: 35, publicOrder: 69, taxRate: 40, defense: 34, troops: 7105, weapons: 394, morale: 78 }, "17": { gold: 7500, rice: 3200, population: 408e3, production: 32, publicOrder: 64, taxRate: 40, defense: 39, troops: 7534, weapons: 418, morale: 68 }, "18": { gold: 7500, rice: 3200, population: 441e3, production: 34, publicOrder: 65, taxRate: 40, defense: 36, troops: 8149, weapons: 452, morale: 76 }, "19": { gold: 7500, rice: 3200, population: 351e3, production: 27, publicOrder: 65, taxRate: 40, defense: 30, troops: 6640, weapons: 368, morale: 78 }, "20": { gold: 6100, rice: 2200, population: 168e3, production: 13, publicOrder: 72, taxRate: 40, defense: 26, troops: 3010, weapons: 167, morale: 71 }, "21": { gold: 7500, rice: 3200, population: 438e3, production: 34, publicOrder: 58, taxRate: 40, defense: 38, troops: 5593, weapons: 310, morale: 64 }, "22": { gold: 7500, rice: 3200, population: 418e3, production: 33, publicOrder: 67, taxRate: 40, defense: 47, troops: 6614, weapons: 367, morale: 70 }, "23": { gold: 8700, rice: 4200, population: 564e3, production: 44, publicOrder: 69, taxRate: 40, defense: 63, troops: 13885, weapons: 771, morale: 65 }, "24": { gold: 8700, rice: 4200, population: 624e3, production: 49, publicOrder: 60, taxRate: 40, defense: 58, troops: 15168, weapons: 842, morale: 78 }, "25": { gold: 7500, rice: 3200, population: 317e3, production: 25, publicOrder: 71, taxRate: 40, defense: 34, troops: 7796, weapons: 433, morale: 77 }, "26": { gold: 8700, rice: 4200, population: 684e3, production: 53, publicOrder: 66, taxRate: 40, defense: 55, troops: 9626, weapons: 534, morale: 69 }, "27": { gold: 7500, rice: 3200, population: 356e3, production: 28, publicOrder: 66, taxRate: 40, defense: 30, troops: 7664, weapons: 425, morale: 68 }, "28": { gold: 6100, rice: 2200, population: 226e3, production: 18, publicOrder: 59, taxRate: 40, defense: 15, troops: 2707, weapons: 150, morale: 70 }, "29": { gold: 6100, rice: 2200, population: 236e3, production: 18, publicOrder: 71, taxRate: 40, defense: 20, troops: 2899, weapons: 161, morale: 76 }, "30": { gold: 6100, rice: 2200, population: 212e3, production: 17, publicOrder: 60, taxRate: 40, defense: 25, troops: 2278, weapons: 126, morale: 78 }, "31": { gold: 7500, rice: 3200, population: 312e3, production: 24, publicOrder: 65, taxRate: 40, defense: 44, troops: 7431, weapons: 412, morale: 77 }, "32": { gold: 7500, rice: 3200, population: 413e3, production: 32, publicOrder: 68, taxRate: 40, defense: 44, troops: 8025, weapons: 445, morale: 74 }, "33": { gold: 1830, rice: 660, population: 224e3, production: 18, publicOrder: 60, taxRate: 40, defense: 19, troops: 524, weapons: 20, morale: 64 }, "34": { gold: 6100, rice: 2200, population: 202e3, production: 16, publicOrder: 64, taxRate: 40, defense: 17, troops: 1813, weapons: 100, morale: 71 }, "35": { gold: 7500, rice: 3200, population: 322e3, production: 25, publicOrder: 61, taxRate: 40, defense: 45, troops: 5006, weapons: 278, morale: 64 }, "36": { gold: 7500, rice: 3200, population: 412e3, production: 32, publicOrder: 56, taxRate: 40, defense: 47, troops: 7726, weapons: 429, morale: 74 }, "37": { gold: 8700, rice: 4200, population: 573e3, production: 45, publicOrder: 61, taxRate: 40, defense: 59, troops: 15230, weapons: 846, morale: 78 }, "38": { gold: 6100, rice: 2200, population: 257e3, production: 20, publicOrder: 56, taxRate: 40, defense: 21, troops: 2874, weapons: 159, morale: 67 }, "39": { gold: 6100, rice: 2200, population: 237e3, production: 19, publicOrder: 61, taxRate: 40, defense: 30, troops: 3619, weapons: 201, morale: 66 }, "40": { gold: 1830, rice: 660, population: 148e3, production: 12, publicOrder: 59, taxRate: 40, defense: 22, troops: 824, weapons: 32, morale: 68 } } }], map: { villages: [{ x: 0.237, y: 0.169 }, { x: 0.709, y: 0.384 }, { x: 0.209, y: 0.458 }, { x: 0.434, y: 0.666 }, { x: 0.808, y: 0.746 }, { x: 0.127, y: 0.838 }] } };
+  var game_data_default = {
+    cities: [
+      {
+        id: 1,
+        name: "\u8944\u5E73",
+        region: "\u5E7D\u5DDE",
+        x: 0.8491,
+        y: 0.1435,
+        neighbors: [
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        id: 2,
+        name: "\u858A\u7E23",
+        region: "\u5E7D\u5DDE",
+        x: 0.6375,
+        y: 0.1962,
+        neighbors: [
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        id: 3,
+        name: "\u4EE3\u7E23",
+        region: "\u5E7D\u5DDE",
+        x: 0.53,
+        y: 0.2281,
+        neighbors: [
+          13,
+          4,
+          2
+        ]
+      },
+      {
+        id: 4,
+        name: "\u4FE1\u90FD",
+        region: "\u5180\u5DDE",
+        x: 0.6119,
+        y: 0.2865,
+        neighbors: [
+          7,
+          5,
+          3
+        ]
+      },
+      {
+        id: 5,
+        name: "\u81E8\u6DC4",
+        region: "\u9752\u5DDE",
+        x: 0.6972,
+        y: 0.3142,
+        neighbors: [
+          4,
+          6,
+          7
+        ]
+      },
+      {
+        id: 6,
+        name: "\u4E0B\u90B3",
+        region: "\u5F90\u5DDE",
+        x: 0.6862,
+        y: 0.4112,
+        neighbors: [
+          5,
+          9,
+          8
+        ]
+      },
+      {
+        id: 7,
+        name: "\u6FEE\u967D",
+        region: "\u5157\u5DDE",
+        x: 0.5947,
+        y: 0.3554,
+        neighbors: [
+          4,
+          24,
+          5
+        ]
+      },
+      {
+        id: 8,
+        name: "\u5EFA\u696D",
+        region: "\u63DA\u5DDE",
+        x: 0.7125,
+        y: 0.4977,
+        neighbors: [
+          9,
+          10,
+          6
+        ]
+      },
+      {
+        id: 9,
+        name: "\u58FD\u6625",
+        region: "\u63DA\u5DDE",
+        x: 0.6497,
+        y: 0.4777,
+        neighbors: [
+          15,
+          6,
+          8
+        ]
+      },
+      {
+        id: 10,
+        name: "\u5EFA\u5B89",
+        region: "\u63DA\u5DDE",
+        x: 0.6975,
+        y: 0.6912,
+        neighbors: [
+          11,
+          8,
+          9
+        ]
+      },
+      {
+        id: 11,
+        name: "\u5357\u660C",
+        region: "\u63DA\u5DDE",
+        x: 0.6216,
+        y: 0.6277,
+        neighbors: [
+          10,
+          17,
+          9
+        ]
+      },
+      {
+        id: 12,
+        name: "\u756A\u79BA",
+        region: "\u4EA4\u5DDE",
+        x: 0.5394,
+        y: 0.8412,
+        neighbors: [
+          19,
+          11,
+          10
+        ]
+      },
+      {
+        id: 13,
+        name: "\u6649\u967D",
+        region: "\u5E76\u5DDE",
+        x: 0.5172,
+        y: 0.2742,
+        neighbors: [
+          21,
+          3,
+          14
+        ]
+      },
+      {
+        id: 14,
+        name: "\u6D1B\u967D",
+        region: "\u53F8\u96B8",
+        x: 0.5141,
+        y: 0.3992,
+        neighbors: [
+          24,
+          21,
+          22
+        ]
+      },
+      {
+        id: 15,
+        name: "\u5B89\u57CE",
+        region: "\u8C6B\u5DDE(\u63A8\u5B9A)",
+        x: 0.5781,
+        y: 0.4846,
+        neighbors: [
+          17,
+          24,
+          16
+        ]
+      },
+      {
+        id: 16,
+        name: "\u65B0\u91CE",
+        region: "\u834A\u5DDE",
+        x: 0.5112,
+        y: 0.48,
+        neighbors: [
+          26,
+          15,
+          18
+        ]
+      },
+      {
+        id: 17,
+        name: "\u6C5F\u590F",
+        region: "\u834A\u5DDE",
+        x: 0.5719,
+        y: 0.5538,
+        neighbors: [
+          15,
+          18,
+          16
+        ]
+      },
+      {
+        id: 18,
+        name: "\u6C5F\u9675",
+        region: "\u834A\u5DDE",
+        x: 0.5075,
+        y: 0.5642,
+        neighbors: [
+          26,
+          17,
+          16
+        ]
+      },
+      {
+        id: 19,
+        name: "\u81E8\u6E58",
+        region: "\u834A\u5DDE",
+        x: 0.5312,
+        y: 0.6462,
+        neighbors: [
+          18,
+          17,
+          12
+        ]
+      },
+      {
+        id: 20,
+        name: "\u5408\u6D66",
+        region: "\u4EA4\u5DDE",
+        x: 0.4125,
+        y: 0.8973,
+        neighbors: [
+          28,
+          19,
+          18
+        ]
+      },
+      {
+        id: 21,
+        name: "\u5E73\u967D",
+        region: "\u5E76\u5DDE",
+        x: 0.485,
+        y: 0.3431,
+        neighbors: [
+          13,
+          22,
+          14
+        ]
+      },
+      {
+        id: 22,
+        name: "\u81E8\u6649",
+        region: "\u53F8\u96B8",
+        x: 0.4375,
+        y: 0.3923,
+        neighbors: [
+          23,
+          21,
+          14
+        ]
+      },
+      {
+        id: 23,
+        name: "\u9577\u5B89",
+        region: "\u53F8\u96B8",
+        x: 0.4044,
+        y: 0.41,
+        neighbors: [
+          22,
+          25,
+          31
+        ]
+      },
+      {
+        id: 24,
+        name: "\u8A31\u660C",
+        region: "\u8C6B\u5DDE",
+        x: 0.5578,
+        y: 0.4215,
+        neighbors: [
+          14,
+          7,
+          15
+        ]
+      },
+      {
+        id: 25,
+        name: "\u897F\u57CE",
+        region: "\u834A\u5DDE",
+        x: 0.4072,
+        y: 0.4738,
+        neighbors: [
+          23,
+          27,
+          31
+        ]
+      },
+      {
+        id: 26,
+        name: "\u8944\u967D",
+        region: "\u834A\u5DDE",
+        x: 0.5044,
+        y: 0.4985,
+        neighbors: [
+          16,
+          27,
+          18
+        ]
+      },
+      {
+        id: 27,
+        name: "\u6C38\u5B89",
+        region: "\u834A\u5DDE",
+        x: 0.4206,
+        y: 0.5377,
+        neighbors: [
+          26,
+          25,
+          18
+        ]
+      },
+      {
+        id: 28,
+        name: "\u4E14\u862D",
+        region: "\u76CA\u5DDE",
+        x: 0.3719,
+        y: 0.6962,
+        neighbors: [
+          32,
+          33,
+          20
+        ]
+      },
+      {
+        id: 29,
+        name: "\u9F8D\u7DE8",
+        region: "\u4EA4\u5DDE",
+        x: 0.3141,
+        y: 0.9162,
+        neighbors: [
+          33,
+          28,
+          40
+        ]
+      },
+      {
+        id: 30,
+        name: "\u81E8\u6D87",
+        region: "\u6DBC\u5DDE",
+        x: 0.3497,
+        y: 0.3588,
+        neighbors: [
+          23,
+          22,
+          36
+        ]
+      },
+      {
+        id: 31,
+        name: "\u6F22\u4E2D",
+        region: "\u76CA\u5DDE",
+        x: 0.3447,
+        y: 0.4588,
+        neighbors: [
+          23,
+          25,
+          30
+        ]
+      },
+      {
+        id: 32,
+        name: "\u6C5F\u5DDE",
+        region: "\u76CA\u5DDE",
+        x: 0.3297,
+        y: 0.5938,
+        neighbors: [
+          27,
+          28,
+          25
+        ]
+      },
+      {
+        id: 33,
+        name: "\u5B9B\u6EAB",
+        region: "\u76CA\u5DDE",
+        x: 0.2437,
+        y: 0.75,
+        neighbors: [
+          29,
+          39,
+          40
+        ]
+      },
+      {
+        id: 34,
+        name: "\u59D1\u81E7",
+        region: "\u6DBC\u5DDE",
+        x: 0.2075,
+        y: 0.2719,
+        neighbors: [
+          35,
+          36,
+          30
+        ]
+      },
+      {
+        id: 35,
+        name: "\u897F\u90FD",
+        region: "\u6DBC\u5DDE",
+        x: 0.1806,
+        y: 0.3223,
+        neighbors: [
+          36,
+          34,
+          30
+        ]
+      },
+      {
+        id: 36,
+        name: "\u8944\u6B66",
+        region: "\u6DBC\u5DDE",
+        x: 0.2697,
+        y: 0.3846,
+        neighbors: [
+          35,
+          30,
+          34
+        ]
+      },
+      {
+        id: 37,
+        name: "\u6210\u90FD",
+        region: "\u76CA\u5DDE",
+        x: 0.2522,
+        y: 0.5515,
+        neighbors: [
+          38,
+          31,
+          32
+        ]
+      },
+      {
+        id: 38,
+        name: "\u6B66\u967D",
+        region: "\u76CA\u5DDE",
+        x: 0.2459,
+        y: 0.5692,
+        neighbors: [
+          37,
+          39,
+          32
+        ]
+      },
+      {
+        id: 39,
+        name: "\u96F2\u5357",
+        region: "\u76CA\u5DDE",
+        x: 0.1422,
+        y: 0.7508,
+        neighbors: [
+          40,
+          33,
+          38
+        ]
+      },
+      {
+        id: 40,
+        name: "\u4E0D\u97CB",
+        region: "\u76CA\u5DDE",
+        x: 0.0991,
+        y: 0.7646,
+        neighbors: [
+          39,
+          33,
+          29
+        ]
+      }
+    ],
+    villages: [
+      {
+        x: 0.237,
+        y: 0.169
+      },
+      {
+        x: 0.709,
+        y: 0.384
+      },
+      {
+        x: 0.209,
+        y: 0.458
+      },
+      {
+        x: 0.434,
+        y: 0.666
+      },
+      {
+        x: 0.808,
+        y: 0.746
+      },
+      {
+        x: 0.127,
+        y: 0.838
+      }
+    ],
+    factions: [
+      {
+        name: "\u516C\u5B6B\u74DA",
+        color: "#556774",
+        accent: "#b9cad6"
+      },
+      {
+        name: "\u5289\u5099",
+        color: "#3f8f5f",
+        accent: "#9fd6b4"
+      },
+      {
+        name: "\u5289\u7109",
+        color: "#8b2e2e",
+        accent: "#e3adad"
+      },
+      {
+        name: "\u5289\u8868",
+        color: "#2b7a8c",
+        accent: "#9fd6e2"
+      },
+      {
+        name: "\u58EB\u71EE",
+        color: "#17796a",
+        accent: "#a3dbd0"
+      },
+      {
+        name: "\u5B54\u878D",
+        color: "#2e86c1",
+        accent: "#b1d7f2"
+      },
+      {
+        name: "\u5B6B\u5805",
+        color: "#b23a2f",
+        accent: "#eba79c"
+      },
+      {
+        name: "\u5F35\u9B6F",
+        color: "#7d3c98",
+        accent: "#d4b3e6"
+      },
+      {
+        name: "\u66F9\u64CD",
+        color: "#3a5f9e",
+        accent: "#9db9ea"
+      },
+      {
+        name: "\u738B\u6717",
+        color: "#1f8a78",
+        accent: "#a3e2d6"
+      },
+      {
+        name: "\u8463\u5353",
+        color: "#5e3a72",
+        accent: "#bda6cf"
+      },
+      {
+        name: "\u8881\u7D39",
+        color: "#a9892f",
+        accent: "#ead9a0"
+      },
+      {
+        name: "\u8881\u8853",
+        color: "#b7950b",
+        accent: "#f2dd97"
+      },
+      {
+        name: "\u9676\u8B19",
+        color: "#8a5a2b",
+        accent: "#e2c3a0"
+      },
+      {
+        name: "\u99AC\u9A30",
+        color: "#a85a24",
+        accent: "#eec09f"
+      },
+      {
+        name: "\u5289\u748B",
+        color: "#7d6608",
+        accent: "#dfce8d"
+      },
+      {
+        name: "\u5B6B\u6B0A",
+        color: "#c0392b",
+        accent: "#f0a396"
+      }
+    ],
+    officers: [
+      {
+        id: 1,
+        name: "\u4F0A\u7C4D",
+        kana: "\u30A4\u30BB\u30AD",
+        stats: {
+          stamina: 46,
+          might: 25,
+          intellect: 90,
+          virtue: 77,
+          loyalty: 76
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 27
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 2,
+        name: "\u5C39\u6977",
+        kana: "\u30A4\u30F3\u30AB\u30A4",
+        stats: {
+          stamina: 63,
+          might: 60,
+          intellect: 48,
+          virtue: 51,
+          loyalty: 66
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 3
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 3,
+        name: "\u4E8E\u7981",
+        kana: "\u30A6\u30AD\u30F3",
+        stats: {
+          stamina: 92,
+          might: 95,
+          intellect: 48,
+          virtue: 58,
+          loyalty: 91
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 22
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 4,
+        name: "\u8881\u7199",
+        kana: "\u30A8\u30F3\u30AD",
+        stats: {
+          stamina: 67,
+          might: 75,
+          intellect: 51,
+          virtue: 61,
+          loyalty: 82
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 2
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 5,
+        name: "\u8881\u7D39",
+        kana: "\u30A8\u30F3\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 65,
+          might: 50,
+          intellect: 68,
+          virtue: 59,
+          loyalty: null
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 4
+          },
+          "2": {
+            kind: "lord",
+            faction: null,
+            city: 1
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {
+          sta: 65,
+          might: 50,
+          intel: 88,
+          virt: 59,
+          bunkan: 170,
+          bukan: 110
+        }
+      },
+      {
+        id: 6,
+        name: "\u8881\u5C1A",
+        kana: "\u30A8\u30F3\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 78,
+          might: 80,
+          intellect: 71,
+          virtue: 60,
+          loyalty: 95
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 2
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 7,
+        name: "\u8881\u8B5A",
+        kana: "\u30A8\u30F3\u30BF\u30F3",
+        stats: {
+          stamina: 80,
+          might: 71,
+          intellect: 31,
+          virtue: 43,
+          loyalty: 75
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 8,
+        name: "\u95BB\u5703",
+        kana: "\u30A8\u30F3\u30DB",
+        stats: {
+          stamina: 54,
+          might: 34,
+          intellect: 80,
+          virtue: 58,
+          loyalty: 70
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 36
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 9,
+        name: "\u738B\u6977",
+        kana: "\u30AA\u30A6\u30AB\u30A4",
+        stats: {
+          stamina: 62,
+          might: 61,
+          intellect: 88,
+          virtue: 75,
+          loyalty: 76
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 9
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 10,
+        name: "\u738B\u7CB2",
+        kana: "\u30AA\u30A6\u30B5\u30F3",
+        stats: {
+          stamina: 61,
+          might: 39,
+          intellect: 91,
+          virtue: 50,
+          loyalty: 52
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 7
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 11,
+        name: "\u738B\u4FEE",
+        kana: "\u30AA\u30A6\u30B7\u30E5\u30A6",
+        stats: {
+          stamina: 52,
+          might: 42,
+          intellect: 77,
+          virtue: 70,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 7
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 12,
+        name: "\u738B\u5FE0",
+        kana: "\u30AA\u30A6\u30C1\u30E5\u30A6",
+        stats: {
+          stamina: 72,
+          might: 81,
+          intellect: 54,
+          virtue: 60,
+          loyalty: 63
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 13,
+        name: "\u738B\u5E73",
+        kana: "\u30AA\u30A6\u30D8\u30A4",
+        stats: {
+          stamina: 85,
+          might: 89,
+          intellect: 65,
+          virtue: 70,
+          loyalty: 65
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 28
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 14,
+        name: "\u738B\u752B",
+        kana: "\u30AA\u30A6\u30DB",
+        stats: {
+          stamina: 72,
+          might: 58,
+          intellect: 79,
+          virtue: 76,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 25
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 15,
+        name: "\u738B\u7D2F",
+        kana: "\u30AA\u30A6\u30EB\u30A4",
+        stats: {
+          stamina: 62,
+          might: 30,
+          intellect: 74,
+          virtue: 75,
+          loyalty: 88
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 32
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 16,
+        name: "\u84AF\u8D8A",
+        kana: "\u30AB\u30A4\u30A8\u30C4",
+        stats: {
+          stamina: 53,
+          might: 47,
+          intellect: 85,
+          virtue: 61,
+          loyalty: 70
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 17,
+        name: "\u84AF\u826F",
+        kana: "\u30AB\u30A4\u30EA\u30E7\u30A6",
+        stats: {
+          stamina: 60,
+          might: 57,
+          intellect: 89,
+          virtue: 72,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 16
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 17
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 18,
+        name: "\u8CC8\u83EF",
+        kana: "\u30AB\u30AB",
+        stats: {
+          stamina: 72,
+          might: 73,
+          intellect: 53,
+          virtue: 63,
+          loyalty: 75
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 20
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 19,
+        name: "\u83EF\u6B46",
+        kana: "\u30AB\u30AD\u30F3",
+        stats: {
+          stamina: 66,
+          might: 55,
+          intellect: 78,
+          virtue: 88,
+          loyalty: 31
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 20,
+        name: "\u8CC8\u8A61",
+        kana: "\u30AB\u30AF",
+        stats: {
+          stamina: 70,
+          might: 27,
+          intellect: 118,
+          virtue: 65,
+          loyalty: 71
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 14
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 14
+          }
+        },
+        manual: {
+          sta: 70,
+          might: 27,
+          intel: 118,
+          virt: 65,
+          bunkan: 130,
+          bukan: 40
+        }
+      },
+      {
+        id: 21,
+        name: "\u90ED\u5716",
+        kana: "\u30AB\u30AF\u30C8",
+        stats: {
+          stamina: 48,
+          might: 46,
+          intellect: 83,
+          virtue: 42,
+          loyalty: 56
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 3
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 22,
+        name: "\u90ED\u5609",
+        kana: "\u30AB\u30AB",
+        stats: {
+          stamina: 45,
+          might: 39,
+          intellect: 128,
+          virtue: 73,
+          loyalty: 82
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 14
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 23,
+        name: "\u9102\u7165",
+        kana: "\u30AC\u30AF\u30AB\u30F3",
+        stats: {
+          stamina: 87,
+          might: 91,
+          intellect: 37,
+          virtue: 70,
+          loyalty: 64
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 32
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 39
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 24,
+        name: "\u90ED\u6C5C",
+        kana: "\u30AB\u30AF\u30B7",
+        stats: {
+          stamina: 76,
+          might: 78,
+          intellect: 41,
+          virtue: 39,
+          loyalty: 52
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 23
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 25,
+        name: "\u6A02\u9032",
+        kana: "\u30AC\u30AF\u30B7\u30F3",
+        stats: {
+          stamina: 85,
+          might: 92,
+          intellect: 54,
+          virtue: 66,
+          loyalty: 82
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 14
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 26,
+        name: "\u90ED\u6DEE",
+        kana: "\u30AB\u30AF\u30EF\u30A4",
+        stats: {
+          stamina: 71,
+          might: 75,
+          intellect: 90,
+          virtue: 86,
+          loyalty: 92
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 23
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 27,
+        name: "\u590F\u4FAF\u6DF5",
+        kana: "\u30AB\u30B3\u30A6\u30A8\u30F3",
+        stats: {
+          stamina: 88,
+          might: 89,
+          intellect: 46,
+          virtue: 76,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 7
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 23
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 28,
+        name: "\u590F\u4FAF\u60C7",
+        kana: "\u30AB\u30B3\u30A6\u30C8\u30F3",
+        stats: {
+          stamina: 95,
+          might: 109,
+          intellect: 61,
+          virtue: 77,
+          loyalty: 95
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 7
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          }
+        },
+        manual: {
+          sta: 95,
+          might: 109,
+          intel: 61,
+          virt: 77,
+          bunkan: 50,
+          bukan: 130
+        }
+      },
+      {
+        id: 29,
+        name: "\u590F\u4FAF\u9738",
+        kana: "\u30AB\u30B3\u30A6\u30CF",
+        stats: {
+          stamina: 80,
+          might: 82,
+          intellect: 77,
+          virtue: 73,
+          loyalty: 62
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 23
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 30,
+        name: "\u590F\u4FAF\u862D",
+        kana: "\u30AB\u30B3\u30A6\u30E9\u30F3",
+        stats: {
+          stamina: 72,
+          might: 73,
+          intellect: 59,
+          virtue: 56,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 24
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 31,
+        name: "\u83EF\u96C4",
+        kana: "\u30AB\u30E6\u30A6",
+        stats: {
+          stamina: 110,
+          might: 98,
+          intellect: 42,
+          virtue: 65,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 22
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 32,
+        name: "\u95DC\u7FBD",
+        kana: "\u30AB\u30F3\u30A6",
+        stats: {
+          stamina: 126,
+          might: 130,
+          intellect: 89,
+          virtue: 95,
+          loyalty: 99
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 3
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 16
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 16
+          }
+        },
+        manual: {
+          sta: 127,
+          might: 130,
+          intel: 89,
+          virt: 95,
+          bunkan: 40,
+          bukan: 40
+        }
+      },
+      {
+        id: 33,
+        name: "\u95DC\u5E73",
+        kana: "\u30AB\u30F3\u30DA\u30A4",
+        stats: {
+          stamina: 89,
+          might: 96,
+          intellect: 75,
+          virtue: 89,
+          loyalty: 99
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 16
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 34,
+        name: "\u97D3\u7384",
+        kana: "\u30AB\u30F3\u30B2\u30F3",
+        stats: {
+          stamina: 65,
+          might: 31,
+          intellect: 52,
+          virtue: 26,
+          loyalty: 42
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 18
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 35,
+        name: "\u97D3\u9042",
+        kana: "\u30AB\u30F3\u30B9\u30A4",
+        stats: {
+          stamina: 87,
+          might: 80,
+          intellect: 76,
+          virtue: 79,
+          loyalty: 85
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 36
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 35
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 36,
+        name: "\u95DE\u6FA4",
+        kana: "\u30AB\u30F3\u30BF\u30AF",
+        stats: {
+          stamina: 76,
+          might: 44,
+          intellect: 92,
+          virtue: 90,
+          loyalty: 93
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 37,
+        name: "\u97D3\u7576",
+        kana: "\u30AB\u30F3\u30C8\u30A6",
+        stats: {
+          stamina: 98,
+          might: 87,
+          intellect: 77,
+          virtue: 82,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B6B\u5805",
+            city: 19
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 38,
+        name: "\u7518\u5BE7",
+        kana: "\u30AB\u30F3\u30CD\u30A4",
+        stats: {
+          stamina: 108,
+          might: 118,
+          intellect: 94,
+          virtue: 65,
+          loyalty: 94
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 18
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 39,
+        name: "\u7C21\u96CD",
+        kana: "\u30AB\u30F3\u30E8\u30A6",
+        stats: {
+          stamina: 76,
+          might: 65,
+          intellect: 85,
+          virtue: 87,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 16
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 28
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 40,
+        name: "\u984F\u826F",
+        kana: "\u30AC\u30F3\u30EA\u30E7\u30A6",
+        stats: {
+          stamina: 112,
+          might: 118,
+          intellect: 51,
+          virtue: 64,
+          loyalty: 91
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 41,
+        name: "\u9B4F\u5EF6",
+        kana: "\u30AE\u30A8\u30F3",
+        stats: {
+          stamina: 99,
+          might: 108,
+          intellect: 55,
+          virtue: 76,
+          loyalty: 82
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 31
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 42,
+        name: "\u725B\u91D1",
+        kana: "\u30AE\u30E5\u30A6\u30AD\u30F3",
+        stats: {
+          stamina: 83,
+          might: 83,
+          intellect: 62,
+          virtue: 63,
+          loyalty: 70
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 6
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 43,
+        name: "\u8A31\u891A",
+        kana: "\u30AD\u30E7\u30C1\u30E7",
+        stats: {
+          stamina: 120,
+          might: 134,
+          intellect: 45,
+          virtue: 65,
+          loyalty: 88
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 14
+          }
+        },
+        manual: {
+          sta: 120,
+          might: 125,
+          intel: 42,
+          virt: 85,
+          bunkan: 10,
+          bukan: 95
+        }
+      },
+      {
+        id: 44,
+        name: "\u8A31\u6538",
+        kana: "\u30AD\u30E7\u30E6\u30A6",
+        stats: {
+          stamina: 48,
+          might: 53,
+          intellect: 82,
+          virtue: 40,
+          loyalty: 46
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 7
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 45,
+        name: "\u5AAF\u89BD",
+        kana: "\u30AE\u30E9\u30F3",
+        stats: {
+          stamina: 60,
+          might: 65,
+          intellect: 20,
+          virtue: 31,
+          loyalty: 25
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 8
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 46,
+        name: "\u865E\u7FFB",
+        kana: "\u30B0\u30DB\u30F3",
+        stats: {
+          stamina: 62,
+          might: 41,
+          intellect: 80,
+          virtue: 60,
+          loyalty: 69
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 10
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 11
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 47,
+        name: "\u56B4\u984F",
+        kana: "\u30B2\u30F3\u30AC\u30F3",
+        stats: {
+          stamina: 85,
+          might: 95,
+          intellect: 85,
+          virtue: 85,
+          loyalty: 98
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 37
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 32
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 48,
+        name: "\u5433\u61FF",
+        kana: "\u30B4\u30A4",
+        stats: {
+          stamina: 89,
+          might: 91,
+          intellect: 52,
+          virtue: 70,
+          loyalty: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 38
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 27
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 49,
+        name: "\u9EC3\u84CB",
+        kana: "\u30B3\u30A6\u30AC\u30A4",
+        stats: {
+          stamina: 80,
+          might: 85,
+          intellect: 80,
+          virtue: 86,
+          loyalty: 98
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B6B\u5805",
+            city: 19
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 11
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 18
+          }
+        },
+        manual: {
+          sta: 80,
+          might: 85,
+          intel: 80,
+          virt: 86,
+          bunkan: 110,
+          bukan: 160
+        }
+      },
+      {
+        id: 50,
+        name: "\u9AD8\u5E79",
+        kana: "\u30B3\u30A6\u30AB\u30F3",
+        stats: {
+          stamina: 75,
+          might: 73,
+          intellect: 54,
+          virtue: 68,
+          loyalty: 65
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 1
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 51,
+        name: "\u4FAF\u6210",
+        kana: "\u30B3\u30A6\u30BB\u30A4",
+        stats: {
+          stamina: 77,
+          might: 79,
+          intellect: 42,
+          virtue: 50,
+          loyalty: 46
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 13
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 52,
+        name: "\u4FAF\u9078",
+        kana: "\u30B3\u30A6\u30BB\u30F3",
+        stats: {
+          stamina: 82,
+          might: 86,
+          intellect: 58,
+          virtue: 62,
+          loyalty: 50
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 34
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 34
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 53,
+        name: "\u9EC3\u7956",
+        kana: "\u30B3\u30A6\u30BD",
+        stats: {
+          stamina: 80,
+          might: 75,
+          intellect: 57,
+          virtue: 36,
+          loyalty: 62
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 17
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 54,
+        name: "\u9EC3\u5FE0",
+        kana: "\u30B3\u30A6\u30C1\u30E5\u30A6",
+        stats: {
+          stamina: 97,
+          might: 120,
+          intellect: 77,
+          virtue: 95,
+          loyalty: 95
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 16
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 18
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 31
+          }
+        },
+        manual: {
+          sta: 97,
+          might: 120,
+          intel: 77,
+          virt: 95,
+          bunkan: 100,
+          bukan: 230
+        }
+      },
+      {
+        id: 55,
+        name: "\u9AD8\u89BD",
+        kana: "\u30B3\u30A6\u30E9\u30F3",
+        stats: {
+          stamina: 85,
+          might: 83,
+          intellect: 64,
+          virtue: 60,
+          loyalty: 50
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 21
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 56,
+        name: "\u80E1\u8EEB",
+        kana: "\u30B3\u30B7\u30F3",
+        stats: {
+          stamina: 72,
+          might: 75,
+          intellect: 38,
+          virtue: 51,
+          loyalty: 62
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 21
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 57,
+        name: "\u9867\u96CD",
+        kana: "\u30B3\u30E8\u30A6",
+        stats: {
+          stamina: 68,
+          might: 56,
+          intellect: 92,
+          virtue: 88,
+          loyalty: 84
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 12
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 58,
+        name: "\u5433\u862D",
+        kana: "\u30B4\u30E9\u30F3",
+        stats: {
+          stamina: 75,
+          might: 78,
+          intellect: 45,
+          virtue: 65,
+          loyalty: 60
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 32
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 32
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 59,
+        name: "\u8521\u7441",
+        kana: "\u30B5\u30A4\u30DC\u30A6",
+        stats: {
+          stamina: 60,
+          might: 73,
+          intellect: 52,
+          virtue: 30,
+          loyalty: 23
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 16
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 60,
+        name: "\u53F8\u99AC\u61FF",
+        kana: "\u30B7\u30D0\u30A4",
+        stats: {
+          stamina: 62,
+          might: 42,
+          intellect: 137,
+          virtue: 86,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 23
+          }
+        },
+        manual: {
+          sta: 62,
+          might: 38,
+          intel: 133,
+          virt: 86,
+          bunkan: 170,
+          bukan: 35
+        }
+      },
+      {
+        id: 61,
+        name: "\u5468\u5584",
+        kana: "\u30B7\u30E5\u30A6\u30BC\u30F3",
+        stats: {
+          stamina: 89,
+          might: 80,
+          intellect: 72,
+          virtue: 77,
+          loyalty: 96
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 10
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 10
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 62,
+        name: "\u5468\u5009",
+        kana: "\u30B7\u30E5\u30A6\u30BD\u30A6",
+        stats: {
+          stamina: 95,
+          might: 88,
+          intellect: 51,
+          virtue: 70,
+          loyalty: 95
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 16
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 16
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 63,
+        name: "\u5468\u6CF0",
+        kana: "\u30B7\u30E5\u30A6\u30BF\u30A4",
+        stats: {
+          stamina: 92,
+          might: 89,
+          intellect: 63,
+          virtue: 63,
+          loyalty: 73
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 11
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 64,
+        name: "\u5468\u9B74",
+        kana: "\u30B7\u30E5\u30A6\u30DB\u30A6",
+        stats: {
+          stamina: 70,
+          might: 54,
+          intellect: 85,
+          virtue: 70,
+          loyalty: 85
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 11
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 65,
+        name: "\u5468\u745C",
+        kana: "\u30B7\u30E5\u30A6\u30E6",
+        stats: {
+          stamina: 85,
+          might: 94,
+          intellect: 132,
+          virtue: 93,
+          loyalty: 99
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 19
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {
+          sta: 86,
+          might: 92,
+          intel: 128,
+          virt: 93,
+          bunkan: 105,
+          bukan: 100
+        }
+      },
+      {
+        id: 66,
+        name: "\u6731\u6853",
+        kana: "\u30B7\u30E5\u30AB\u30F3",
+        stats: {
+          stamina: 83,
+          might: 91,
+          intellect: 83,
+          virtue: 70,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 19
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 67,
+        name: "\u6731\u7136",
+        kana: "\u30B7\u30E5\u30BC\u30F3",
+        stats: {
+          stamina: 72,
+          might: 82,
+          intellect: 76,
+          virtue: 72,
+          loyalty: 83
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 26
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 68,
+        name: "\u6731\u6CBB",
+        kana: "\u30B7\u30E5\u30C1",
+        stats: {
+          stamina: 78,
+          might: 75,
+          intellect: 69,
+          virtue: 80,
+          loyalty: 85
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B6B\u5805",
+            city: 19
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 69,
+        name: "\u6731\u9748",
+        kana: "\u30B7\u30E5\u30EC\u30A4",
+        stats: {
+          stamina: 79,
+          might: 83,
+          intellect: 65,
+          virtue: 72,
+          loyalty: 76
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 6
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 21
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 70,
+        name: "\u8340\u5F67",
+        kana: "\u30B8\u30E5\u30F3\u30A4\u30AF",
+        stats: {
+          stamina: 68,
+          might: 39,
+          intellect: 124,
+          virtue: 82,
+          loyalty: 95
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {
+          sta: 68,
+          might: 37,
+          intel: 121,
+          virt: 82,
+          bunkan: 150,
+          bukan: 35
+        }
+      },
+      {
+        id: 71,
+        name: "\u8340\u8AF6",
+        kana: "\u30B8\u30E5\u30F3\u30B7\u30F3",
+        stats: {
+          stamina: 65,
+          might: 30,
+          intellect: 82,
+          virtue: 70,
+          loyalty: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 2
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 72,
+        name: "\u8340\u6538",
+        kana: "\u30B8\u30E5\u30F3\u30E6\u30A6",
+        stats: {
+          stamina: 70,
+          might: 42,
+          intellect: 103,
+          virtue: 80,
+          loyalty: 93
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 73,
+        name: "\u8523\u742C",
+        kana: "\u30B7\u30E7\u30A6\u30A8\u30F3",
+        stats: {
+          stamina: 75,
+          might: 57,
+          intellect: 89,
+          virtue: 90,
+          loyalty: 98
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 38
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 74,
+        name: "\u5F90\u6804",
+        kana: "\u30B8\u30E7\u30A8\u30A4",
+        stats: {
+          stamina: 85,
+          might: 87,
+          intellect: 62,
+          virtue: 60,
+          loyalty: 75
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 14
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 75,
+        name: "\u8AF8\u845B\u747E",
+        kana: "\u30B7\u30E7\u30AB\u30C4\u30AD\u30F3",
+        stats: {
+          stamina: 61,
+          might: 35,
+          intellect: 105,
+          virtue: 96,
+          loyalty: 89
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 17
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 76,
+        name: "\u8AF8\u845B\u4EAE",
+        kana: "\u30B7\u30E7\u30AB\u30C4\u30EA\u30E7\u30A6",
+        stats: {
+          stamina: 68,
+          might: 50,
+          intellect: 149,
+          virtue: 95,
+          loyalty: 99
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 37
+          }
+        },
+        manual: {
+          sta: 68,
+          might: 48,
+          intel: 141,
+          virt: 95,
+          bunkan: 120,
+          bukan: 20
+        }
+      },
+      {
+        id: 77,
+        name: "\u5F90\u6643",
+        kana: "\u30B8\u30E7\u30B3\u30A6",
+        stats: {
+          stamina: 95,
+          might: 113,
+          intellect: 63,
+          virtue: 78,
+          loyalty: 96
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 78,
+        name: "\u5F90\u5EB6",
+        kana: "\u30B8\u30E7\u30B7\u30E7",
+        stats: {
+          stamina: 80,
+          might: 80,
+          intellect: 117,
+          virtue: 88,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 17
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 79,
+        name: "\u5F90\u76DB",
+        kana: "\u30B8\u30E7\u30BB\u30A4",
+        stats: {
+          stamina: 81,
+          might: 85,
+          intellect: 53,
+          virtue: 71,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 20
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 80,
+        name: "\u5BE9\u914D",
+        kana: "\u30B7\u30F3\u30D1\u30A4",
+        stats: {
+          stamina: 51,
+          might: 40,
+          intellect: 88,
+          virtue: 52,
+          loyalty: 87
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 3
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 81,
+        name: "\u8F9B\u6BD8",
+        kana: "\u30B7\u30F3\u30D4",
+        stats: {
+          stamina: 52,
+          might: 43,
+          intellect: 85,
+          virtue: 60,
+          loyalty: 56
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 2
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 82,
+        name: "\u8F9B\u8A55",
+        kana: "\u30B7\u30F3\u30D4\u30E7\u30A6",
+        stats: {
+          stamina: 54,
+          might: 50,
+          intellect: 87,
+          virtue: 65,
+          loyalty: 78
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 83,
+        name: "\u5168\u742E",
+        kana: "\u30BC\u30F3\u30BD\u30A6",
+        stats: {
+          stamina: 80,
+          might: 85,
+          intellect: 77,
+          virtue: 75,
+          loyalty: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 18
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 84,
+        name: "\u66F9\u4F11",
+        kana: "\u30BD\u30A6\u30AD\u30E5\u30A6",
+        stats: {
+          stamina: 87,
+          might: 89,
+          intellect: 77,
+          virtue: 80,
+          loyalty: 98
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 6
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 85,
+        name: "\u66F9\u6D2A",
+        kana: "\u30BD\u30A6\u30B3\u30A6",
+        stats: {
+          stamina: 94,
+          might: 92,
+          intellect: 46,
+          virtue: 74,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 7
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 14
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 22
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 86,
+        name: "\u66F9\u5F70",
+        kana: "\u30BD\u30A6\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 96,
+          might: 97,
+          intellect: 54,
+          virtue: 71,
+          loyalty: 92
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 14
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 87,
+        name: "\u66F9\u690D",
+        kana: "\u30BD\u30A6\u30B7\u30E7\u30AF",
+        stats: {
+          stamina: 65,
+          might: 62,
+          intellect: 92,
+          virtue: 88,
+          loyalty: 89
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 88,
+        name: "\u66F9\u771F",
+        kana: "\u30BD\u30A6\u30B7\u30F3",
+        stats: {
+          stamina: 84,
+          might: 88,
+          intellect: 80,
+          virtue: 88,
+          loyalty: 99
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 89,
+        name: "\u66F9\u4EC1",
+        kana: "\u30BD\u30A6\u30B8\u30F3",
+        stats: {
+          stamina: 92,
+          might: 90,
+          intellect: 50,
+          virtue: 77,
+          loyalty: 93
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 7
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 21
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 90,
+        name: "\u66F9\u4E15",
+        kana: "\u30BD\u30A6\u30D2",
+        stats: {
+          stamina: 86,
+          might: 87,
+          intellect: 80,
+          virtue: 80,
+          loyalty: 98
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 30
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 91,
+        name: "\u6CAE\u6388",
+        kana: "\u30BD\u30B8\u30E5",
+        stats: {
+          stamina: 62,
+          might: 52,
+          intellect: 91,
+          virtue: 80,
+          loyalty: 95
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 7
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 92,
+        name: "\u8607\u98DB",
+        kana: "\u30BD\u30D2",
+        stats: {
+          stamina: 70,
+          might: 72,
+          intellect: 63,
+          virtue: 86,
+          loyalty: 75
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 25
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 93,
+        name: "\u5B6B\u6853",
+        kana: "\u30BD\u30F3\u30AB\u30F3",
+        stats: {
+          stamina: 88,
+          might: 92,
+          intellect: 73,
+          virtue: 73,
+          loyalty: 94
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 94,
+        name: "\u5B6B\u4E7E",
+        kana: "\u30BD\u30F3\u30B1\u30F3",
+        stats: {
+          stamina: 76,
+          might: 76,
+          intellect: 91,
+          virtue: 88,
+          loyalty: 96
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 16
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 32
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 95,
+        name: "\u5B6B\u5805",
+        kana: "\u30BD\u30F3\u30B1\u30F3",
+        stats: {
+          stamina: 83,
+          might: 90,
+          intellect: 76,
+          virtue: 87,
+          loyalty: null
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 19
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {
+          sta: 83,
+          might: 90,
+          intel: 76,
+          virt: 87,
+          bunkan: 90,
+          bukan: 150
+        }
+      },
+      {
+        id: 96,
+        name: "\u5B6B\u793C",
+        kana: "\u30BD\u30F3\u30EC\u30A4",
+        stats: {
+          stamina: 72,
+          might: 78,
+          intellect: 80,
+          virtue: 70,
+          loyalty: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 97,
+        name: "\u592A\u53F2\u6148",
+        kana: "\u30BF\u30A4\u30B7\u30B8",
+        stats: {
+          stamina: 96,
+          might: 122,
+          intellect: 83,
+          virtue: 94,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {
+          sta: 96,
+          might: 117,
+          intel: 80,
+          virt: 94,
+          bunkan: 40,
+          bukan: 90
+        }
+      },
+      {
+        id: 98,
+        name: "\u8B5A\u96C4",
+        kana: "\u30BF\u30F3\u30E6\u30A6",
+        stats: {
+          stamina: 76,
+          might: 82,
+          intellect: 63,
+          virtue: 70,
+          loyalty: 78
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 99,
+        name: "\u5F35\u5141",
+        kana: "\u30C1\u30E7\u30A6\u30A4\u30F3",
+        stats: {
+          stamina: 71,
+          might: 75,
+          intellect: 63,
+          virtue: 39,
+          loyalty: 52
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 16
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 25
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 100,
+        name: "\u8D99\u96F2",
+        kana: "\u30C1\u30E7\u30A6\u30A6\u30F3",
+        stats: {
+          stamina: 120,
+          might: 131,
+          intellect: 83,
+          virtue: 92,
+          loyalty: 98
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 16
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 27
+          }
+        },
+        manual: {
+          sta: 120,
+          might: 128,
+          intel: 81,
+          virt: 92,
+          bunkan: 30,
+          bukan: 65
+        }
+      },
+      {
+        id: 101,
+        name: "\u5F35\u864E",
+        kana: "\u30C1\u30E7\u30A6\u30B3",
+        stats: {
+          stamina: 87,
+          might: 86,
+          intellect: 78,
+          virtue: 75,
+          loyalty: 89
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 6
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 102,
+        name: "\u5F35\u90C3",
+        kana: "\u30C1\u30E7\u30A6\u30B3\u30A6",
+        stats: {
+          stamina: 93,
+          might: 99,
+          intellect: 52,
+          virtue: 62,
+          loyalty: 77
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 7
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 36
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 103,
+        name: "\u5F35\u7D18",
+        kana: "\u30C1\u30E7\u30A6\u30B3\u30A6",
+        stats: {
+          stamina: 68,
+          might: 69,
+          intellect: 112,
+          virtue: 85,
+          loyalty: 89
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 104,
+        name: "\u5F35\u6E08",
+        kana: "\u30C1\u30E7\u30A6\u30B5\u30A4",
+        stats: {
+          stamina: 85,
+          might: 83,
+          intellect: 62,
+          virtue: 53,
+          loyalty: 68
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 23
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 105,
+        name: "\u5F35\u662D",
+        kana: "\u30C1\u30E7\u30A6\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 70,
+          might: 73,
+          intellect: 121,
+          virtue: 86,
+          loyalty: 88
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 106,
+        name: "\u5F35\u677E",
+        kana: "\u30C1\u30E7\u30A6\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 62,
+          might: 55,
+          intellect: 104,
+          virtue: 83,
+          loyalty: 91
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 37
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 107,
+        name: "\u5F35\u4EFB",
+        kana: "\u30C1\u30E7\u30A6\u30B8\u30F3",
+        stats: {
+          stamina: 64,
+          might: 75,
+          intellect: 72,
+          virtue: 70,
+          loyalty: 82
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 37
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 108,
+        name: "\u5F35\u98DB",
+        kana: "\u30C1\u30E7\u30A6\u30D2",
+        stats: {
+          stamina: 132,
+          might: 135,
+          intellect: 40,
+          virtue: 44,
+          loyalty: 99
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 3
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 16
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 27
+          }
+        },
+        manual: {
+          sta: 132,
+          might: 135,
+          intel: 40,
+          virt: 44,
+          bunkan: 20,
+          bukan: 70
+        }
+      },
+      {
+        id: 109,
+        name: "\u5F35\u907C",
+        kana: "\u30C1\u30E7\u30A6\u30EA\u30E7\u30A6",
+        stats: {
+          stamina: 97,
+          might: 104,
+          intellect: 91,
+          virtue: 92,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          }
+        },
+        manual: {
+          sta: 97,
+          might: 101,
+          intel: 88,
+          virt: 82,
+          bunkan: 80,
+          bukan: 150
+        }
+      },
+      {
+        id: 110,
+        name: "\u5F35\u9B6F",
+        kana: "\u30C1\u30E7\u30A6\u30ED",
+        stats: {
+          stamina: 63,
+          might: 54,
+          intellect: 66,
+          virtue: 75,
+          loyalty: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 31
+          },
+          "2": {
+            kind: "lord",
+            faction: null,
+            city: 31
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 35
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 111,
+        name: "\u9673\u5F0F",
+        kana: "\u30C1\u30F3\u30B7\u30AD",
+        stats: {
+          stamina: 79,
+          might: 82,
+          intellect: 69,
+          virtue: 76,
+          loyalty: 82
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 31
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 112,
+        name: "\u9673\u9707",
+        kana: "\u30C1\u30F3\u30B7\u30F3",
+        stats: {
+          stamina: 71,
+          might: 64,
+          intellect: 84,
+          virtue: 84,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 21
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 113,
+        name: "\u9673\u767B",
+        kana: "\u30C1\u30F3\u30C8\u30A6",
+        stats: {
+          stamina: 75,
+          might: 75,
+          intellect: 88,
+          virtue: 80,
+          loyalty: 79
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 6
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 114,
+        name: "\u9673\u6B66",
+        kana: "\u30C1\u30F3\u30D6",
+        stats: {
+          stamina: 83,
+          might: 83,
+          intellect: 65,
+          virtue: 65,
+          loyalty: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 10
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 115,
+        name: "\u9673\u7433",
+        kana: "\u30C1\u30F3\u30EA\u30F3",
+        stats: {
+          stamina: 52,
+          might: 48,
+          intellect: 95,
+          virtue: 73,
+          loyalty: 56
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 5
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 116,
+        name: "\u7A0B\u6631",
+        kana: "\u30C6\u30A4\u30A4\u30AF",
+        stats: {
+          stamina: 67,
+          might: 52,
+          intellect: 115,
+          virtue: 80,
+          loyalty: 89
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 7
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 6
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 14
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 117,
+        name: "\u7A0B\u9280",
+        kana: "\u30C6\u30A4\u30AE\u30F3",
+        stats: {
+          stamina: 80,
+          might: 85,
+          intellect: 51,
+          virtue: 72,
+          loyalty: 83
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 35
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 34
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 118,
+        name: "\u7A0B\u666E",
+        kana: "\u30C6\u30A4\u30D5",
+        stats: {
+          stamina: 88,
+          might: 90,
+          intellect: 79,
+          virtue: 85,
+          loyalty: 91
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B6B\u5805",
+            city: 19
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 11
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 17
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 119,
+        name: "\u4E01\u5949",
+        kana: "\u30C6\u30A4\u30DB\u30A6",
+        stats: {
+          stamina: 94,
+          might: 94,
+          intellect: 80,
+          virtue: 87,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 19
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 18
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 120,
+        name: "\u7530\u7587",
+        kana: "\u30C7\u30F3\u30C1\u30E5\u30A6",
+        stats: {
+          stamina: 72,
+          might: 68,
+          intellect: 70,
+          virtue: 80,
+          loyalty: 73
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 1
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 121,
+        name: "\u7530\u8C50",
+        kana: "\u30C7\u30F3\u30DB\u30A6",
+        stats: {
+          stamina: 63,
+          might: 51,
+          intellect: 87,
+          virtue: 63,
+          loyalty: 76
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 122,
+        name: "\u8463\u5141",
+        kana: "\u30C8\u30A6\u30A4\u30F3",
+        stats: {
+          stamina: 48,
+          might: 44,
+          intellect: 91,
+          virtue: 87,
+          loyalty: 85
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 32
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 123,
+        name: "\u9127\u829D",
+        kana: "\u30C8\u30A6\u30B7",
+        stats: {
+          stamina: 80,
+          might: 76,
+          intellect: 91,
+          virtue: 87,
+          loyalty: 96
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 37
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 124,
+        name: "\u8463\u8972",
+        kana: "\u30C8\u30A6\u30B7\u30E5\u30A6",
+        stats: {
+          stamina: 87,
+          might: 88,
+          intellect: 62,
+          virtue: 78,
+          loyalty: 85
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 20
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 125,
+        name: "\u8463\u5353",
+        kana: "\u30C8\u30A6\u30BF\u30AF",
+        stats: {
+          stamina: 81,
+          might: 78,
+          intellect: 65,
+          virtue: 37,
+          loyalty: null
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 14
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {
+          sta: 81,
+          might: 78,
+          intel: 65,
+          virt: 37,
+          bunkan: 175,
+          bukan: 180
+        }
+      },
+      {
+        id: 126,
+        name: "\u99AC\u73A9",
+        kana: "\u30D0\u30AC\u30F3",
+        stats: {
+          stamina: 84,
+          might: 82,
+          intellect: 70,
+          virtue: 77,
+          loyalty: 87
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 36
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 34
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 127,
+        name: "\u99AC\u9075",
+        kana: "\u30D0\u30B8\u30E5\u30F3",
+        stats: {
+          stamina: 80,
+          might: 79,
+          intellect: 66,
+          virtue: 70,
+          loyalty: 85
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 30
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 128,
+        name: "\u99AC\u8B16",
+        kana: "\u30D0\u30B7\u30E7\u30AF",
+        stats: {
+          stamina: 76,
+          might: 71,
+          intellect: 90,
+          virtue: 72,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 31
+          }
+        },
+        manual: {
+          sta: 76,
+          might: 70,
+          intel: 89,
+          virt: 72,
+          bunkan: 70,
+          bukan: 20
+        }
+      },
+      {
+        id: 129,
+        name: "\u99AC\u5CB1",
+        kana: "\u30D0\u30BF\u30A4",
+        stats: {
+          stamina: 89,
+          might: 90,
+          intellect: 71,
+          virtue: 85,
+          loyalty: 91
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 35
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 35
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 25
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 130,
+        name: "\u99AC\u5FE0",
+        kana: "\u30D0\u30C1\u30E5\u30A6",
+        stats: {
+          stamina: 85,
+          might: 88,
+          intellect: 79,
+          virtue: 81,
+          loyalty: 92
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 26
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 131,
+        name: "\u99AC\u8D85",
+        kana: "\u30D0\u30C1\u30E7\u30A6",
+        stats: {
+          stamina: 114,
+          might: 132,
+          intellect: 81,
+          virtue: 88,
+          loyalty: 95
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 30
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 25
+          }
+        },
+        manual: {
+          sta: 114,
+          might: 127,
+          intel: 78,
+          virt: 88,
+          bunkan: 20,
+          bukan: 70
+        }
+      },
+      {
+        id: 132,
+        name: "\u99AC\u9A30",
+        kana: "\u30D0\u30C8\u30A6",
+        stats: {
+          stamina: 83,
+          might: 81,
+          intellect: 75,
+          virtue: 93,
+          loyalty: null
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 35
+          },
+          "2": {
+            kind: "lord",
+            faction: null,
+            city: 30
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {
+          sta: 83,
+          might: 81,
+          intel: 75,
+          virt: 93,
+          bunkan: 90,
+          bukan: 130
+        }
+      },
+      {
+        id: 133,
+        name: "\u99AC\u826F",
+        kana: "\u30D0\u30EA\u30E7\u30A6",
+        stats: {
+          stamina: 70,
+          might: 52,
+          intellect: 100,
+          virtue: 91,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 28
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 134,
+        name: "\u6F58\u748B",
+        kana: "\u30CF\u30F3\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 85,
+          might: 88,
+          intellect: 54,
+          virtue: 60,
+          loyalty: 84
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 26
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 135,
+        name: "\u8CBB\u7995",
+        kana: "\u30D2\u30A4",
+        stats: {
+          stamina: 72,
+          might: 73,
+          intellect: 94,
+          virtue: 89,
+          loyalty: 93
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 39
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 136,
+        name: "\u7CDC\u7AFA",
+        kana: "\u30D3\u30B8\u30AF",
+        stats: {
+          stamina: 65,
+          might: 55,
+          intellect: 90,
+          virtue: 84,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 16
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 25
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 137,
+        name: "\u7CDC\u82B3",
+        kana: "\u30D3\u30DB\u30A6",
+        stats: {
+          stamina: 72,
+          might: 66,
+          intellect: 83,
+          virtue: 75,
+          loyalty: 66
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 27
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 138,
+        name: "\u6587\u919C",
+        kana: "\u30D6\u30F3\u30B7\u30E5\u30A6",
+        stats: {
+          stamina: 108,
+          might: 119,
+          intellect: 64,
+          virtue: 68,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 139,
+        name: "\u6587\u8058",
+        kana: "\u30D6\u30F3\u30DA\u30A4",
+        stats: {
+          stamina: 82,
+          might: 85,
+          intellect: 72,
+          virtue: 72,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 17
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 4
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 140,
+        name: "\u9022\u7D00",
+        kana: "\u30DB\u30A6\u30AD",
+        stats: {
+          stamina: 70,
+          might: 61,
+          intellect: 82,
+          virtue: 43,
+          loyalty: 65
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 21
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 141,
+        name: "\u9B91\u4FE1",
+        kana: "\u30DB\u30A6\u30B7\u30F3",
+        stats: {
+          stamina: 75,
+          might: 76,
+          intellect: 78,
+          virtue: 83,
+          loyalty: 75
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 23
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 142,
+        name: "\u6CD5\u6B63",
+        kana: "\u30DB\u30A6\u30BB\u30A4",
+        stats: {
+          stamina: 63,
+          might: 60,
+          intellect: 93,
+          virtue: 80,
+          loyalty: 82
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 38
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 38
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 143,
+        name: "\u9F90\u5FB7",
+        kana: "\u30DB\u30A6\u30C8\u30AF",
+        stats: {
+          stamina: 88,
+          might: 112,
+          intellect: 65,
+          virtue: 73,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 35
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 36
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 22
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 144,
+        name: "\u5B5F\u9054",
+        kana: "\u30E2\u30A6\u30BF\u30C4",
+        stats: {
+          stamina: 65,
+          might: 79,
+          intellect: 87,
+          virtue: 53,
+          loyalty: 71
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 38
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 38
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 145,
+        name: "\u694A\u5100",
+        kana: "\u30E8\u30A6\u30AE",
+        stats: {
+          stamina: 78,
+          might: 80,
+          intellect: 90,
+          virtue: 55,
+          loyalty: 88
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 27
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 146,
+        name: "\u694A\u79CB",
+        kana: "\u30E8\u30A6\u30B7\u30E5\u30A6",
+        stats: {
+          stamina: 84,
+          might: 87,
+          intellect: 60,
+          virtue: 68,
+          loyalty: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 36
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 30
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 147,
+        name: "\u674E\u7570",
+        kana: "\u30EA\u30A4",
+        stats: {
+          stamina: 89,
+          might: 94,
+          intellect: 63,
+          virtue: 72,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 148,
+        name: "\u674E\u5095",
+        kana: "\u30EA\u30AB\u30AF",
+        stats: {
+          stamina: 80,
+          might: 82,
+          intellect: 73,
+          virtue: 38,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 22
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 149,
+        name: "\u9678\u7E3E",
+        kana: "\u30EA\u30AF\u30BB\u30AD",
+        stats: {
+          stamina: 61,
+          might: 60,
+          intellect: 87,
+          virtue: 78,
+          loyalty: 75
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 29
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 150,
+        name: "\u9678\u905C",
+        kana: "\u30EA\u30AF\u30BD\u30F3",
+        stats: {
+          stamina: 78,
+          might: 85,
+          intellect: 114,
+          virtue: 82,
+          loyalty: 88
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 17
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 151,
+        name: "\u674E\u56B4",
+        kana: "\u30EA\u30B2\u30F3",
+        stats: {
+          stamina: 95,
+          might: 97,
+          intellect: 88,
+          virtue: 76,
+          loyalty: 85
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 37
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 152,
+        name: "\u674E\u5112",
+        kana: "\u30EA\u30B8\u30E5",
+        stats: {
+          stamina: 62,
+          might: 65,
+          intellect: 92,
+          virtue: 67,
+          loyalty: 83
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 14
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 153,
+        name: "\u674E\u8085",
+        kana: "\u30EA\u30B7\u30E5\u30AF",
+        stats: {
+          stamina: 73,
+          might: 63,
+          intellect: 81,
+          virtue: 65,
+          loyalty: 62
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 21
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 154,
+        name: "\u674E\u5178",
+        kana: "\u30EA\u30C6\u30F3",
+        stats: {
+          stamina: 87,
+          might: 94,
+          intellect: 86,
+          virtue: 85,
+          loyalty: 88
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 155,
+        name: "\u5289\u748B",
+        kana: "\u30EA\u30E5\u30A6\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 53,
+          might: 59,
+          intellect: 67,
+          virtue: 70,
+          loyalty: null
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "lord",
+            faction: null,
+            city: 32
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {
+          sta: 53,
+          might: 57,
+          intel: 64,
+          virt: 70,
+          bunkan: 80,
+          bukan: 30
+        }
+      },
+      {
+        id: 156,
+        name: "\u5289\u8868",
+        kana: "\u30EA\u30E5\u30A6\u30D2\u30E7\u30A6",
+        stats: {
+          stamina: 62,
+          might: 65,
+          intellect: 82,
+          virtue: 75,
+          loyalty: null
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 16
+          },
+          "2": {
+            kind: "lord",
+            faction: null,
+            city: 17
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {
+          sta: 62,
+          might: 85,
+          intel: 82,
+          virt: 75,
+          bunkan: 110,
+          bukan: 50
+        }
+      },
+      {
+        id: 157,
+        name: "\u5289\u5C01",
+        kana: "\u30EA\u30E5\u30A6\u30DB\u30A6",
+        stats: {
+          stamina: 82,
+          might: 87,
+          intellect: 80,
+          virtue: 82,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 25
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 158,
+        name: "\u5289\u66C4",
+        kana: "\u30EA\u30E5\u30A6\u30E8\u30A6",
+        stats: {
+          stamina: 65,
+          might: 63,
+          intellect: 84,
+          virtue: 80,
+          loyalty: 87
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 3
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 159,
+        name: "\u5ED6\u5316",
+        kana: "\u30EA\u30E7\u30A6\u30AB",
+        stats: {
+          stamina: 87,
+          might: 86,
+          intellect: 79,
+          virtue: 86,
+          loyalty: 90
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 16
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 160,
+        name: "\u51CC\u7D71",
+        kana: "\u30EA\u30E7\u30A6\u30C8\u30A6",
+        stats: {
+          stamina: 93,
+          might: 98,
+          intellect: 71,
+          virtue: 78,
+          loyalty: 75
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 10
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 161,
+        name: "\u6881\u8208",
+        kana: "\u30EA\u30E7\u30A6\u30B3\u30A6",
+        stats: {
+          stamina: 78,
+          might: 82,
+          intellect: 76,
+          virtue: 68,
+          loyalty: 81
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 35
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 162,
+        name: "\u5442\u5EE3",
+        kana: "\u30EA\u30E7\u30B3\u30A6",
+        stats: {
+          stamina: 81,
+          might: 84,
+          intellect: 71,
+          virtue: 52,
+          loyalty: 45
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 7
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 163,
+        name: "\u5442\u516C",
+        kana: "\u30EA\u30E7\u30B3\u30A6",
+        stats: {
+          stamina: 73,
+          might: 75,
+          intellect: 67,
+          virtue: 73,
+          loyalty: 80
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 164,
+        name: "\u5442\u7BC4",
+        kana: "\u30EA\u30E7\u30CF\u30F3",
+        stats: {
+          stamina: 76,
+          might: 75,
+          intellect: 90,
+          virtue: 53,
+          loyalty: 76
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 11
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 17
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 165,
+        name: "\u5442\u5E03",
+        kana: "\u30EA\u30E7\u30D5",
+        stats: {
+          stamina: 138,
+          might: 140,
+          intellect: 47,
+          virtue: 36,
+          loyalty: 25
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 14
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {
+          sta: 138,
+          might: 140,
+          intel: 47,
+          virt: 36,
+          bunkan: 45,
+          bukan: 150
+        }
+      },
+      {
+        id: 166,
+        name: "\u5442\u8499",
+        kana: "\u30EA\u30E7\u30E2\u30A6",
+        stats: {
+          stamina: 82,
+          might: 83,
+          intellect: 77,
+          virtue: 86,
+          loyalty: 92
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 19
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 26
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 167,
+        name: "\u9B6F\u8085",
+        kana: "\u30ED\u30B7\u30E5\u30AF",
+        stats: {
+          stamina: 79,
+          might: 81,
+          intellect: 104,
+          virtue: 97,
+          loyalty: 98
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 10
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          }
+        },
+        manual: {
+          sta: 79,
+          might: 80,
+          intel: 100,
+          virt: 97,
+          bunkan: 80,
+          bukan: 60
+        }
+      },
+      {
+        id: 168,
+        name: "\u5289\u5099",
+        kana: "\u30EA\u30E5\u30A6\u30D3",
+        stats: {
+          stamina: 81,
+          might: 89,
+          intellect: 82,
+          virtue: 99,
+          loyalty: null
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 3
+          },
+          "2": {
+            kind: "lord",
+            faction: null,
+            city: 16
+          },
+          "3": {
+            kind: "lord",
+            faction: null,
+            city: 16
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 169,
+        name: "\u66F9\u64CD",
+        kana: "\u30BD\u30A6\u30BD\u30A6",
+        stats: {
+          stamina: 85,
+          might: 88,
+          intellect: 89,
+          virtue: 87,
+          loyalty: null
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 7
+          },
+          "2": {
+            kind: "lord",
+            faction: null,
+            city: 5
+          },
+          "3": {
+            kind: "lord",
+            faction: null,
+            city: 2
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 170,
+        name: "\u5B6B\u6B0A",
+        kana: "\u30BD\u30F3\u30B1\u30F3",
+        stats: {
+          stamina: 80,
+          might: 80,
+          intellect: 96,
+          virtue: 91,
+          loyalty: null
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "lord",
+            faction: null,
+            city: 8
+          },
+          "3": {
+            kind: "lord",
+            faction: null,
+            city: 8
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 300,
+        name: "\u9F90\u7D71",
+        kana: "\u30DB\u30A6\u30C8\u30A6",
+        stats: {
+          stamina: 62,
+          might: 42,
+          intellect: 132,
+          virtue: 88
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 16
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u919C\u9762\u77ED\u9B1A\uFF0C\u6FC3\u7709\u6380\u9F3B\uFF0C\u8910\u888D\u845B\u5DFE\uFF0C\u795E\u60C5\u5B64\u50B2"
+      },
+      {
+        id: 301,
+        name: "\u9EC3\u6B0A",
+        kana: "\u30B3\u30A6\u30B1\u30F3",
+        stats: {
+          stamina: 82,
+          might: 88,
+          intellect: 92,
+          virtue: 85
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 32
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 31
+          }
+        },
+        manual: {},
+        appearance: "\u4E2D\u5E74\u5112\u5C07\uFF0C\u4E09\u7E37\u9577\u9B1A\uFF0C\u9752\u888D\u8EDF\u7532\uFF0C\u76EE\u5149\u6C89\u975C"
+      },
+      {
+        id: 302,
+        name: "\u5289\u5DF4",
+        kana: "\u30EA\u30E5\u30A6\u30CF",
+        stats: {
+          stamina: 55,
+          might: 38,
+          intellect: 108,
+          virtue: 80
+        },
+        loyalty: 82,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 37
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 37
+          }
+        },
+        manual: {},
+        appearance: "\u6E05\u7626\u6587\u58EB\uFF0C\u77ED\u9B1A\u5E03\u51A0\uFF0C\u7D20\u767D\u9577\u888D\uFF0C\u795E\u8272\u77DC\u6301"
+      },
+      {
+        id: 303,
+        name: "\u674E\u6062",
+        kana: "\u30EA\u30AB\u30A4",
+        stats: {
+          stamina: 78,
+          might: 80,
+          intellect: 90,
+          virtue: 86
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 33
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 39
+          }
+        },
+        manual: {},
+        appearance: "\u5357\u4E2D\u8C6A\u5091\uFF0C\u9ED1\u9B1A\u9435\u7532\uFF0C\u76AE\u9774\u4F69\u5200\uFF0C\u76EE\u5149\u7CBE\u608D"
+      },
+      {
+        id: 304,
+        name: "\u5442\u51F1",
+        kana: "\u30EA\u30E7\u30AC\u30A4",
+        stats: {
+          stamina: 72,
+          might: 70,
+          intellect: 88,
+          virtue: 92
+        },
+        loyalty: 95,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 40
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 39
+          }
+        },
+        manual: {},
+        appearance: "\u897F\u5357\u6587\u540F\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u624B\u6301\u7AF9\u7C21\uFF0C\u6C23\u5EA6\u525B\u6B63"
+      },
+      {
+        id: 305,
+        name: "\u5F35\u7FFC",
+        kana: "\u30C1\u30E7\u30A6\u30E8\u30AF",
+        stats: {
+          stamina: 88,
+          might: 90,
+          intellect: 80,
+          virtue: 80
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 32
+          }
+        },
+        manual: {},
+        appearance: "\u4E2D\u5E74\u6B66\u5C07\uFF0C\u77ED\u9B1A\u9ED1\u7532\uFF0C\u80A9\u62AB\u7D05\u5DFE\uFF0C\u795E\u60C5\u525B\u6BC5"
+      },
+      {
+        id: 306,
+        name: "\u5F35\u5DB7",
+        kana: "\u30C1\u30E7\u30A6\u30AE\u30E7\u30AF",
+        stats: {
+          stamina: 85,
+          might: 88,
+          intellect: 78,
+          virtue: 83
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 38
+          }
+        },
+        manual: {},
+        appearance: "\u5DDD\u4E2D\u608D\u5C07\uFF0C\u866F\u9AEF\u8D64\u7532\uFF0C\u8170\u61F8\u96D9\u5200\uFF0C\u76EE\u5149\u5982\u70AC"
+      },
+      {
+        id: 307,
+        name: "\u970D\u5CFB",
+        kana: "\u30AB\u30AF\u30B7\u30E5\u30F3",
+        stats: {
+          stamina: 88,
+          might: 90,
+          intellect: 76,
+          virtue: 85
+        },
+        loyalty: 92,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 31
+          }
+        },
+        manual: {},
+        appearance: "\u5B88\u57CE\u540D\u5C07\uFF0C\u6FC3\u9B1A\u91CD\u7532\uFF0C\u624B\u6301\u9577\u69CD\uFF0C\u6C89\u7A69\u5982\u5C71"
+      },
+      {
+        id: 308,
+        name: "\u9673\u5230",
+        kana: "\u30C1\u30F3\u30C8\u30A6",
+        stats: {
+          stamina: 90,
+          might: 92,
+          intellect: 76,
+          virtue: 88
+        },
+        loyalty: 95,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 16
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 27
+          }
+        },
+        manual: {},
+        appearance: "\u767D\u6BE6\u7D71\u9818\uFF0C\u9280\u7532\u767D\u7E93\uFF0C\u9762\u7121\u8868\u60C5\uFF0C\u6C23\u52E2\u51DC\u7136"
+      },
+      {
+        id: 309,
+        name: "\u5085\u5F64",
+        kana: "\u30D5\u30C8\u30A6",
+        stats: {
+          stamina: 82,
+          might: 85,
+          intellect: 60,
+          virtue: 82
+        },
+        loyalty: 96,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 38
+          }
+        },
+        manual: {},
+        appearance: "\u5FE0\u52C7\u8001\u5C07\uFF0C\u82B1\u767D\u77ED\u9B1A\uFF0C\u7384\u7532\u7D05\u888D\uFF0C\u76EE\u9732\u6C7A\u7136"
+      },
+      {
+        id: 310,
+        name: "\u5085\u50C9",
+        kana: "\u30D5\u30BB\u30F3",
+        stats: {
+          stamina: 80,
+          might: 86,
+          intellect: 68,
+          virtue: 85
+        },
+        loyalty: 95,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 31
+          }
+        },
+        manual: {},
+        appearance: "\u9752\u5E74\u5C0F\u5C07\uFF0C\u767D\u9762\u7121\u9B1A\uFF0C\u9280\u7070\u93A7\u7532\uFF0C\u773C\u795E\u5805\u5B9A"
+      },
+      {
+        id: 311,
+        name: "\u95DC\u8208",
+        kana: "\u30AB\u30F3\u30B3\u30A6",
+        stats: {
+          stamina: 95,
+          might: 100,
+          intellect: 72,
+          virtue: 85
+        },
+        loyalty: 97,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 16
+          }
+        },
+        manual: {},
+        appearance: "\u5C11\u5E74\u82F1\u6B66\uFF0C\u9762\u5982\u51A0\u7389\uFF0C\u7DA0\u888D\u9280\u7532\uFF0C\u7709\u76EE\u542B\u5A01"
+      },
+      {
+        id: 312,
+        name: "\u5F35\u82DE",
+        kana: "\u30C1\u30E7\u30A6\u30DB\u30A6",
+        stats: {
+          stamina: 96,
+          might: 102,
+          intellect: 55,
+          virtue: 80
+        },
+        loyalty: 96,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 27
+          }
+        },
+        manual: {},
+        appearance: "\u9ED1\u81C9\u58EF\u6F22\uFF0C\u8C79\u982D\u74B0\u773C\uFF0C\u9ED1\u9435\u91CD\u7532\uFF0C\u6027\u60C5\u66B4\u70C8"
+      },
+      {
+        id: 313,
+        name: "\u5B97\u9810",
+        kana: "\u30BD\u30A6\u30E8",
+        stats: {
+          stamina: 70,
+          might: 68,
+          intellect: 85,
+          virtue: 88
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 31
+          }
+        },
+        manual: {},
+        appearance: "\u8001\u6210\u6587\u81E3\uFF0C\u7070\u767D\u9577\u9B1A\uFF0C\u6DF1\u9752\u5B98\u888D\uFF0C\u8209\u6B62\u5F9E\u5BB9"
+      },
+      {
+        id: 314,
+        name: "\u970D\u5F0B",
+        kana: "\u30AB\u30AF\u30E8\u30AF",
+        stats: {
+          stamina: 78,
+          might: 76,
+          intellect: 85,
+          virtue: 90
+        },
+        loyalty: 92,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 37
+          }
+        },
+        manual: {},
+        appearance: "\u5357\u7586\u9752\u5E74\uFF0C\u675F\u9AEE\u9280\u51A0\uFF0C\u9752\u7532\u767D\u888D\uFF0C\u76EE\u5149\u6E05\u6717"
+      },
+      {
+        id: 315,
+        name: "\u5433\u73ED",
+        kana: "\u30B4\u30CF\u30F3",
+        stats: {
+          stamina: 88,
+          might: 90,
+          intellect: 70,
+          virtue: 80
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 37
+          }
+        },
+        manual: {},
+        appearance: "\u5916\u621A\u6B66\u5C07\uFF0C\u77ED\u9B1A\u95CA\u9762\uFF0C\u8D6D\u7D05\u6230\u7532\uFF0C\u8072\u5982\u6D2A\u9418"
+      },
+      {
+        id: 316,
+        name: "\u8463\u548C",
+        kana: "\u30C8\u30A6\u30EF",
+        stats: {
+          stamina: 65,
+          might: 55,
+          intellect: 88,
+          virtue: 92
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 37
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 37
+          }
+        },
+        manual: {},
+        appearance: "\u6E05\u5EC9\u6587\u5B98\uFF0C\u82B1\u767D\u9B1A\u9AEF\uFF0C\u7070\u888D\u5E03\u5C65\uFF0C\u795E\u60C5\u6EAB\u539A"
+      },
+      {
+        id: 317,
+        name: "\u59DC\u7DAD",
+        kana: "\u30AD\u30E7\u30A6\u30A4",
+        stats: {
+          stamina: 88,
+          might: 105,
+          intellect: 118,
+          virtue: 86
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 23
+          }
+        },
+        manual: {},
+        appearance: "\u5929\u6C34\u4FCA\u5091\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9280\u7532\u85CD\u888D\uFF0C\u76EE\u5149\u92B3\u5229"
+      },
+      {
+        id: 318,
+        name: "\u9EC3\u6708\u82F1",
+        kana: "\u30B3\u30A6\u30B2\u30C4\u30A8\u30A4",
+        stats: {
+          stamina: 50,
+          might: 25,
+          intellect: 120,
+          virtue: 88
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 18
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 37
+          }
+        },
+        manual: {},
+        appearance: "\u834A\u5DDE\u624D\u5973\uFF0C\u9EC3\u9AEE\u7D20\u7C2A\uFF0C\u6DE1\u9752\u5E03\u8863\uFF0C\u624B\u57F7\u6A5F\u5DE7\u6728\u9CF6"
+      },
+      {
+        id: 319,
+        name: "\u51B7\u82DE",
+        kana: "\u30EC\u30A4\u30DB\u30A6",
+        stats: {
+          stamina: 80,
+          might: 84,
+          intellect: 55,
+          virtue: 55
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 32
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5DDD\u4E2D\u6B66\u592B\uFF0C\u6EFF\u81C9\u6A6B\u8089\uFF0C\u9ED1\u7532\u76AE\u76D4\uFF0C\u795E\u8272\u6840\u9A41"
+      },
+      {
+        id: 320,
+        name: "\u5289\u749D",
+        kana: "\u30EA\u30E5\u30A6\u30AB\u30A4",
+        stats: {
+          stamina: 78,
+          might: 82,
+          intellect: 65,
+          virtue: 70
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 37
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u8700\u5730\u5C07\u9818\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u7070\u7532\u7D05\u7E93\uFF0C\u76EE\u5149\u5014\u5F37"
+      },
+      {
+        id: 321,
+        name: "\u9127\u8CE2",
+        kana: "\u30C8\u30A6\u30B1\u30F3",
+        stats: {
+          stamina: 76,
+          might: 78,
+          intellect: 60,
+          virtue: 60
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 38
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u9752\u5E74\u504F\u5C07\uFF0C\u7626\u524A\u77ED\u9B1A\uFF0C\u8910\u7532\u6301\u77DB\uFF0C\u9762\u9732\u7336\u7591"
+      },
+      {
+        id: 322,
+        name: "\u96F7\u9285",
+        kana: "\u30E9\u30A4\u30C9\u30A6",
+        stats: {
+          stamina: 82,
+          might: 86,
+          intellect: 58,
+          virtue: 65
+        },
+        loyalty: 72,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 32
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5289\u5099",
+            city: 31
+          }
+        },
+        manual: {},
+        appearance: "\u897F\u5DDD\u731B\u58EB\uFF0C\u7D61\u816E\u9ED1\u9B1A\uFF0C\u9435\u7532\u8D64\u5DFE\uFF0C\u6027\u60C5\u7C97\u8C6A"
+      },
+      {
+        id: 323,
+        name: "\u694A\u61F7",
+        kana: "\u30E8\u30A6\u30AB\u30A4",
+        stats: {
+          stamina: 75,
+          might: 78,
+          intellect: 55,
+          virtue: 55
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 37
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u767D\u6C34\u5B88\u5C07\uFF0C\u516B\u5B57\u77ED\u9B1A\uFF0C\u9752\u7070\u8F15\u7532\uFF0C\u773C\u795E\u7CBE\u660E"
+      },
+      {
+        id: 324,
+        name: "\u9AD8\u6C9B",
+        kana: "\u30B3\u30A6\u30CF\u30A4",
+        stats: {
+          stamina: 76,
+          might: 80,
+          intellect: 52,
+          virtue: 50
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 37
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u767D\u6C34\u526F\u5C07\uFF0C\u5713\u81C9\u6FC3\u7709\uFF0C\u6697\u7D05\u76AE\u7532\uFF0C\u8209\u6B62\u7C97\u9B6F"
+      },
+      {
+        id: 325,
+        name: "\u8D99\u97D9",
+        kana: "\u30C1\u30E7\u30A6\u30A4",
+        stats: {
+          stamina: 70,
+          might: 65,
+          intellect: 78,
+          virtue: 45
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u7109",
+            city: 37
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6771\u5DDE\u5175\u9996\uFF0C\u77ED\u9B1A\u51B7\u9762\uFF0C\u6DF1\u7070\u5B98\u888D\uFF0C\u76EE\u5149\u9670\u6C89"
+      },
+      {
+        id: 326,
+        name: "\u8CC8\u9F8D",
+        kana: "\u30AB\u30EA\u30E5\u30A6",
+        stats: {
+          stamina: 68,
+          might: 72,
+          intellect: 62,
+          virtue: 65
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u7109",
+            city: 38
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u76CA\u5DDE\u820A\u5C07\uFF0C\u82B1\u767D\u77ED\u9B1A\uFF0C\u8D6D\u8272\u6230\u888D\uFF0C\u795E\u8272\u4E0D\u7518"
+      },
+      {
+        id: 327,
+        name: "\u5289\u7441",
+        kana: "\u30EA\u30E5\u30A6\u30DC\u30A6",
+        stats: {
+          stamina: 60,
+          might: 58,
+          intellect: 60,
+          virtue: 70
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u748B",
+            city: 38
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u76CA\u5DDE\u5B97\u5BA4\uFF0C\u767D\u9762\u7121\u9B1A\uFF0C\u7D2B\u888D\u7389\u51A0\uFF0C\u8209\u6B62\u6587\u5F31"
+      },
+      {
+        id: 328,
+        name: "\u5178\u97CB",
+        kana: "\u30C6\u30F3\u30A4",
+        stats: {
+          stamina: 112,
+          might: 128,
+          intellect: 40,
+          virtue: 62
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 7
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u53E4\u4E4B\u60E1\u4F86\uFF0C\u864E\u80CC\u718A\u8170\uFF0C\u9ED1\u9435\u91CD\u7532\uFF0C\u624B\u6301\u96D9\u621F"
+      },
+      {
+        id: 329,
+        name: "\u66F9\u7D14",
+        kana: "\u30BD\u30A6\u30B8\u30E5\u30F3",
+        stats: {
+          stamina: 85,
+          might: 92,
+          intellect: 75,
+          virtue: 80
+        },
+        loyalty: 92,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 7
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u66F9\u6C0F\u864E\u9A0E\uFF0C\u9ED1\u7532\u7D05\u888D\uFF0C\u77ED\u9B1A\u51B7\u9762\uFF0C\u9A0E\u59FF\u77EF\u5065"
+      },
+      {
+        id: 330,
+        name: "\u66F9\u6602",
+        kana: "\u30BD\u30A6\u30B3\u30A6",
+        stats: {
+          stamina: 80,
+          might: 78,
+          intellect: 70,
+          virtue: 88
+        },
+        loyalty: 95,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 7
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u66F9\u5BB6\u9577\u5B50\uFF0C\u767D\u9762\u6EAB\u96C5\uFF0C\u7D20\u9280\u7532\u888D\uFF0C\u76EE\u5149\u4EC1\u539A"
+      },
+      {
+        id: 331,
+        name: "\u66F9\u5B89\u6C11",
+        kana: "\u30BD\u30A6\u30A2\u30F3\u30DF\u30F3",
+        stats: {
+          stamina: 65,
+          might: 62,
+          intellect: 50,
+          virtue: 60
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 7
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u66F9\u6C0F\u5B50\u59EA\uFF0C\u5713\u81C9\u5C11\u5E74\uFF0C\u9752\u5E03\u8F15\u7532\uFF0C\u795E\u60C5\u62D8\u8B39"
+      },
+      {
+        id: 332,
+        name: "\u590F\u4FAF\u5C1A",
+        kana: "\u30AB\u30B3\u30A6\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 82,
+          might: 88,
+          intellect: 78,
+          virtue: 75
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 23
+          }
+        },
+        manual: {},
+        appearance: "\u590F\u4FAF\u5B97\u89AA\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u7384\u7532\u767D\u888D\uFF0C\u76EE\u5149\u6C89\u8457"
+      },
+      {
+        id: 333,
+        name: "\u590F\u4FAF\u7384",
+        kana: "\u30AB\u30B3\u30A6\u30B2\u30F3",
+        stats: {
+          stamina: 62,
+          might: 58,
+          intellect: 100,
+          virtue: 78
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          }
+        },
+        manual: {},
+        appearance: "\u6E05\u4FCA\u540D\u58EB\uFF0C\u767D\u9762\u7121\u9B1A\uFF0C\u5EE3\u8896\u7384\u888D\uFF0C\u795E\u60C5\u50B2\u7136"
+      },
+      {
+        id: 334,
+        name: "\u5F35\u7E61",
+        kana: "\u30C1\u30E7\u30A6\u30B7\u30E5\u30A6",
+        stats: {
+          stamina: 95,
+          might: 102,
+          intellect: 72,
+          virtue: 55
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 23
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5317\u5730\u9A4D\u5C07\uFF0C\u864E\u76EE\u77ED\u9B1A\uFF0C\u9280\u7532\u767D\u888D\uFF0C\u6C23\u5EA6\u527D\u608D"
+      },
+      {
+        id: 335,
+        name: "\u80E1\u8ECA\u5152",
+        kana: "\u30B3\u30B7\u30E3\u30B8",
+        stats: {
+          stamina: 88,
+          might: 92,
+          intellect: 50,
+          virtue: 45
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 23
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u897F\u6DBC\u529B\u58EB\uFF0C\u8180\u5927\u8170\u5713\uFF0C\u76AE\u7532\u77ED\u5200\uFF0C\u9762\u5E36\u6A6B\u6C23"
+      },
+      {
+        id: 336,
+        name: "\u725B\u8F14",
+        kana: "\u30AE\u30E5\u30A6\u30DB",
+        stats: {
+          stamina: 75,
+          might: 78,
+          intellect: 50,
+          virtue: 40
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 23
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u8463\u5353\u5973\u5A7F\uFF0C\u6FC3\u9B1A\u95CA\u9762\uFF0C\u9ED1\u7532\u9435\u76D4\uFF0C\u795E\u60C5\u8CAA\u72E0"
+      },
+      {
+        id: 337,
+        name: "\u6A0A\u7A20",
+        kana: "\u30CF\u30F3\u30C1\u30E5\u30A6",
+        stats: {
+          stamina: 82,
+          might: 85,
+          intellect: 55,
+          virtue: 50
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 23
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u897F\u6DBC\u608D\u5C07\uFF0C\u866F\u9AEF\u8C79\u773C\uFF0C\u7384\u9435\u93A7\u7532\uFF0C\u6BBA\u6C23\u9A30\u9A30"
+      },
+      {
+        id: 338,
+        name: "\u6BB5\u7168",
+        kana: "\u30C0\u30F3\u30AB\u30A4",
+        stats: {
+          stamina: 70,
+          might: 65,
+          intellect: 78,
+          virtue: 72
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 23
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 23
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u897F\u6DBC\u8001\u5C07\uFF0C\u7070\u767D\u9577\u9B1A\uFF0C\u8910\u8272\u820A\u7532\uFF0C\u76EE\u5149\u5BE9\u614E"
+      },
+      {
+        id: 339,
+        name: "\u5F35\u694A",
+        kana: "\u30C1\u30E7\u30A6\u30E8\u30A6",
+        stats: {
+          stamina: 78,
+          might: 82,
+          intellect: 65,
+          virtue: 60
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 21
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6CB3\u5167\u592A\u5B88\uFF0C\u77ED\u9B1A\u9577\u9762\uFF0C\u9752\u7532\u7D05\u888D\uFF0C\u8209\u6B62\u8C6A\u723D"
+      },
+      {
+        id: 340,
+        name: "\u694A\u5949",
+        kana: "\u30E8\u30A6\u30DB\u30A6",
+        stats: {
+          stamina: 78,
+          might: 85,
+          intellect: 55,
+          virtue: 40
+        },
+        loyalty: 55,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 21
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u767D\u6CE2\u820A\u5E25\uFF0C\u9ED1\u9762\u77ED\u9B1A\uFF0C\u7834\u820A\u9435\u7532\uFF0C\u773C\u795E\u6840\u9A41"
+      },
+      {
+        id: 341,
+        name: "\u97D3\u66B9",
+        kana: "\u30AB\u30F3\u30BB\u30F3",
+        stats: {
+          stamina: 72,
+          might: 78,
+          intellect: 45,
+          virtue: 30
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 21
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u767D\u6CE2\u8CCA\u9996\uFF0C\u7626\u524A\u5C16\u81C9\uFF0C\u7070\u8910\u76AE\u7532\uFF0C\u795E\u60C5\u72E1\u9EE0"
+      },
+      {
+        id: 342,
+        name: "\u9AD8\u9806",
+        kana: "\u30B3\u30A6\u30B8\u30E5\u30F3",
+        stats: {
+          stamina: 92,
+          might: 108,
+          intellect: 70,
+          virtue: 80
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 14
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u9677\u9663\u7D71\u9818\uFF0C\u6C89\u9ED8\u51B7\u9762\uFF0C\u9ED1\u9435\u91CD\u7532\uFF0C\u624B\u6301\u9577\u77DB"
+      },
+      {
+        id: 343,
+        name: "\u9673\u5BAE",
+        kana: "\u30C1\u30F3\u30AD\u30E5\u30A6",
+        stats: {
+          stamina: 65,
+          might: 55,
+          intellect: 112,
+          virtue: 70
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 7
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u525B\u76F4\u8B00\u58EB\uFF0C\u4E09\u7E37\u77ED\u9B1A\uFF0C\u9752\u888D\u65B9\u5DFE\uFF0C\u76EE\u5149\u70AF\u7136"
+      },
+      {
+        id: 344,
+        name: "\u9B4F\u7E8C",
+        kana: "\u30AE\u30BE\u30AF",
+        stats: {
+          stamina: 75,
+          might: 78,
+          intellect: 55,
+          virtue: 45
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 14
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5442\u5E03\u90E8\u5C07\uFF0C\u77ED\u9B1A\u95CA\u9762\uFF0C\u7070\u7532\u76AE\u76D4\uFF0C\u795E\u8272\u6E38\u79FB"
+      },
+      {
+        id: 345,
+        name: "\u5B8B\u61B2",
+        kana: "\u30BD\u30A6\u30B1\u30F3",
+        stats: {
+          stamina: 78,
+          might: 82,
+          intellect: 50,
+          virtue: 40
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 14
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5442\u5E03\u820A\u90E8\uFF0C\u6FC3\u7709\u65B9\u81C9\uFF0C\u9ED1\u7532\u9577\u5200\uFF0C\u8209\u6B62\u7C97\u8C6A"
+      },
+      {
+        id: 346,
+        name: "\u90DD\u840C",
+        kana: "\u30AB\u30AF\u30DC\u30A6",
+        stats: {
+          stamina: 75,
+          might: 80,
+          intellect: 45,
+          virtue: 40
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 22
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6CB3\u5167\u608D\u5352\uFF0C\u6EFF\u81C9\u9B0D\u6E23\uFF0C\u8910\u7532\u77ED\u65A7\uFF0C\u76EE\u5149\u6D6E\u8E81"
+      },
+      {
+        id: 347,
+        name: "\u66F9\u6027",
+        kana: "\u30BD\u30A6\u30BB\u30A4",
+        stats: {
+          stamina: 72,
+          might: 78,
+          intellect: 55,
+          virtue: 45
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8463\u5353",
+            city: 22
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5442\u5E03\u8ECD\u6821\uFF0C\u7626\u9577\u51B7\u9762\uFF0C\u9752\u7070\u8F15\u7532\uFF0C\u64C5\u5C04\u5584\u6230"
+      },
+      {
+        id: 348,
+        name: "\u81E7\u9738",
+        kana: "\u30BE\u30A6\u30CF",
+        stats: {
+          stamina: 85,
+          might: 100,
+          intellect: 70,
+          virtue: 60
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 5
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          }
+        },
+        manual: {},
+        appearance: "\u6CF0\u5C71\u8C6A\u5E25\uFF0C\u864E\u76EE\u866F\u9AEF\uFF0C\u9ED1\u7532\u7D05\u888D\uFF0C\u6C23\u52E2\u96C4\u70C8"
+      },
+      {
+        id: 349,
+        name: "\u5B6B\u89C0",
+        kana: "\u30BD\u30F3\u30AB\u30F3",
+        stats: {
+          stamina: 78,
+          might: 85,
+          intellect: 60,
+          virtue: 50
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6CF0\u5C71\u9A4D\u5C07\uFF0C\u77ED\u9B1A\u9ED1\u9762\uFF0C\u8910\u7532\u9577\u69CD\uFF0C\u6027\u60C5\u525B\u70C8"
+      },
+      {
+        id: 350,
+        name: "\u5433\u6566",
+        kana: "\u30B4\u30C8\u30F3",
+        stats: {
+          stamina: 75,
+          might: 80,
+          intellect: 50,
+          virtue: 45
+        },
+        loyalty: 55,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6CF0\u5C71\u6B66\u4EBA\uFF0C\u5713\u81C9\u6FC3\u7709\uFF0C\u7070\u7532\u8170\u5200\uFF0C\u6C89\u9ED8\u5BE1\u8A00"
+      },
+      {
+        id: 351,
+        name: "\u5C39\u79AE",
+        kana: "\u30A4\u30F3\u30E9\u30A4",
+        stats: {
+          stamina: 74,
+          might: 82,
+          intellect: 50,
+          virtue: 45
+        },
+        loyalty: 55,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6CF0\u5C71\u504F\u5C07\uFF0C\u7626\u524A\u77ED\u9B1A\uFF0C\u9752\u7532\u6301\u77DB\uFF0C\u76EE\u5149\u92B3\u5229"
+      },
+      {
+        id: 352,
+        name: "\u5F35\u71D5",
+        kana: "\u30C1\u30E7\u30A6\u30A8\u30F3",
+        stats: {
+          stamina: 88,
+          might: 95,
+          intellect: 70,
+          virtue: 65
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 4
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 4
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 4
+          }
+        },
+        manual: {},
+        appearance: "\u9ED1\u5C71\u7D71\u5E25\uFF0C\u77EF\u5065\u7CBE\u608D\uFF0C\u7070\u9ED1\u8F15\u7532\uFF0C\u76EE\u5149\u9748\u52D5"
+      },
+      {
+        id: 353,
+        name: "\u4E8E\u6BD2",
+        kana: "\u30A6\u30C9\u30AF",
+        stats: {
+          stamina: 78,
+          might: 82,
+          intellect: 45,
+          virtue: 30
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 4
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u9ED1\u5C71\u8CCA\u5C07\uFF0C\u84EC\u9AEE\u57A2\u9762\uFF0C\u7834\u721B\u76AE\u7532\uFF0C\u795E\u8272\u51F6\u608D"
+      },
+      {
+        id: 354,
+        name: "\u772D\u56FA",
+        kana: "\u30B1\u30A4\u30B3",
+        stats: {
+          stamina: 76,
+          might: 80,
+          intellect: 50,
+          virtue: 35
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 4
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u9ED1\u5C71\u5C0F\u5E25\uFF0C\u77ED\u9B1A\u51B7\u9762\uFF0C\u96DC\u8272\u76AE\u7532\uFF0C\u8209\u6B62\u7C97\u91CE"
+      },
+      {
+        id: 355,
+        name: "\u5289\u5CB1",
+        kana: "\u30EA\u30E5\u30A6\u30BF\u30A4",
+        stats: {
+          stamina: 65,
+          might: 60,
+          intellect: 72,
+          virtue: 70
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 24
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6F22\u5BA4\u5B97\u89AA\uFF0C\u9577\u9B1A\u65B9\u81C9\uFF0C\u6731\u7D05\u5B98\u888D\uFF0C\u795E\u60C5\u77DC\u8CB4"
+      },
+      {
+        id: 356,
+        name: "\u6A4B\u7441",
+        kana: "\u30AD\u30E7\u30A6\u30DC\u30A6",
+        stats: {
+          stamina: 70,
+          might: 68,
+          intellect: 60,
+          virtue: 75
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 24
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6771\u90E1\u592A\u5B88\uFF0C\u4E09\u7E37\u9577\u9B1A\uFF0C\u9752\u888D\u7389\u5E36\uFF0C\u8209\u6B62\u5112\u96C5"
+      },
+      {
+        id: 357,
+        name: "\u738B\u5321",
+        kana: "\u30AA\u30A6\u30AD\u30E7\u30A6",
+        stats: {
+          stamina: 72,
+          might: 75,
+          intellect: 55,
+          virtue: 60
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 13
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6CB3\u5167\u540D\u58EB\uFF0C\u77ED\u9B1A\u9577\u8EAB\uFF0C\u7384\u8272\u5B98\u888D\uFF0C\u610F\u6C23\u98A8\u767C"
+      },
+      {
+        id: 358,
+        name: "\u5F35\u9088",
+        kana: "\u30C1\u30E7\u30A6\u30D0\u30AF",
+        stats: {
+          stamina: 68,
+          might: 65,
+          intellect: 72,
+          virtue: 65
+        },
+        loyalty: 55,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 15
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u9673\u7559\u540D\u58EB\uFF0C\u6E05\u7626\u9577\u9B1A\uFF0C\u7D20\u888D\u5E45\u5DFE\uFF0C\u795E\u8272\u8907\u96DC"
+      },
+      {
+        id: 359,
+        name: "\u5F35\u8D85",
+        kana: "\u30C1\u30E7\u30A6\u30C1\u30E7\u30A6",
+        stats: {
+          stamina: 70,
+          might: 72,
+          intellect: 60,
+          virtue: 60
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 15
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u9673\u7559\u8C6A\u5091\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9752\u7532\u4F69\u528D\uFF0C\u8209\u6B62\u723D\u6717"
+      },
+      {
+        id: 360,
+        name: "\u885B\u8332",
+        kana: "\u30A8\u30A4\u30B8",
+        stats: {
+          stamina: 78,
+          might: 80,
+          intellect: 72,
+          virtue: 85
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 7
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u9673\u7559\u7FA9\u58EB\uFF0C\u6FC3\u9B1A\u91CD\u7532\uFF0C\u624B\u6301\u5927\u5200\uFF0C\u5FE0\u6BC5\u6C89\u96C4"
+      },
+      {
+        id: 361,
+        name: "\u97D3\u99A5",
+        kana: "\u30AB\u30F3\u30D5\u30AF",
+        stats: {
+          stamina: 60,
+          might: 50,
+          intellect: 65,
+          virtue: 45
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 4
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5180\u5DDE\u820A\u7267\uFF0C\u80A5\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u7389\u51A0\uFF0C\u795E\u8272\u602F\u61E6"
+      },
+      {
+        id: 362,
+        name: "\u6DF3\u4E8E\u74CA",
+        kana: "\u30B8\u30E5\u30F3\u30A6\u30B1\u30A4",
+        stats: {
+          stamina: 82,
+          might: 85,
+          intellect: 55,
+          virtue: 45
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 7
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u8881\u8ECD\u5BBF\u5C07\uFF0C\u55DC\u9152\u7D05\u9762\uFF0C\u9ED1\u7532\u9577\u77DB\uFF0C\u8209\u6B62\u72C2\u50B2"
+      },
+      {
+        id: 363,
+        name: "\u9EB4\u7FA9",
+        kana: "\u30AD\u30AF\u30AE",
+        stats: {
+          stamina: 80,
+          might: 98,
+          intellect: 88,
+          virtue: 55
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6DBC\u5DDE\u608D\u5C07\uFF0C\u51B7\u9762\u77ED\u9B1A\uFF0C\u7384\u7532\u767D\u888D\uFF0C\u5584\u7528\u5F37\u5F29"
+      },
+      {
+        id: 364,
+        name: "\u727D\u62DB",
+        kana: "\u30B1\u30F3\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 78,
+          might: 85,
+          intellect: 90,
+          virtue: 80
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 4
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 4
+          }
+        },
+        manual: {},
+        appearance: "\u5E7D\u5DDE\u5112\u5C07\uFF0C\u77ED\u9B1A\u9577\u9762\uFF0C\u9752\u7532\u6587\u888D\uFF0C\u76EE\u5149\u6C89\u6BC5"
+      },
+      {
+        id: 365,
+        name: "\u7126\u89F8",
+        kana: "\u30B7\u30E7\u30A6\u30B7\u30E7\u30AF",
+        stats: {
+          stamina: 74,
+          might: 80,
+          intellect: 55,
+          virtue: 50
+        },
+        loyalty: 55,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 2
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5E7D\u5DDE\u6821\u5C09\uFF0C\u5713\u81C9\u9B0D\u6E23\uFF0C\u8910\u7532\u77ED\u5200\uFF0C\u6027\u60C5\u7C97\u76F4"
+      },
+      {
+        id: 366,
+        name: "\u90ED\u63F4",
+        kana: "\u30AB\u30AF\u30A8\u30F3",
+        stats: {
+          stamina: 76,
+          might: 82,
+          intellect: 65,
+          virtue: 55
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u8881\u7D39",
+            city: 21
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u8881\u6C0F\u5916\u5C07\uFF0C\u6FC3\u7709\u77ED\u9B1A\uFF0C\u9ED1\u7532\u7D05\u7E93\uFF0C\u6C23\u52E2\u51CC\u4EBA"
+      },
+      {
+        id: 367,
+        name: "\u8463\u662D",
+        kana: "\u30C8\u30A6\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 58,
+          might: 45,
+          intellect: 105,
+          virtue: 75
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 14
+          }
+        },
+        manual: {},
+        appearance: "\u66F9\u9B4F\u8B00\u81E3\uFF0C\u6E05\u7626\u9577\u9B1A\uFF0C\u6DF1\u9752\u5B98\u888D\uFF0C\u76EE\u5149\u6DF1\u6C89"
+      },
+      {
+        id: 368,
+        name: "\u6EFF\u5BF5",
+        kana: "\u30DE\u30F3\u30C1\u30E7\u30A6",
+        stats: {
+          stamina: 68,
+          might: 60,
+          intellect: 102,
+          virtue: 85
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          }
+        },
+        manual: {},
+        appearance: "\u57F7\u6CD5\u540D\u81E3\uFF0C\u65B9\u81C9\u77ED\u9B1A\uFF0C\u7384\u8272\u5B98\u888D\uFF0C\u795E\u60C5\u56B4\u5CFB"
+      },
+      {
+        id: 369,
+        name: "\u674E\u901A",
+        kana: "\u30EA\u30C4\u30A6",
+        stats: {
+          stamina: 82,
+          might: 90,
+          intellect: 65,
+          virtue: 70
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 15
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6C5F\u590F\u8C6A\u5091\uFF0C\u864E\u80CC\u77ED\u9B1A\uFF0C\u9ED1\u7532\u9577\u5200\uFF0C\u52C7\u70C8\u679C\u6C7A"
+      },
+      {
+        id: 370,
+        name: "\u5442\u8654",
+        kana: "\u30EA\u30E7\u30B1\u30F3",
+        stats: {
+          stamina: 78,
+          might: 84,
+          intellect: 70,
+          virtue: 72
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 6
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 6
+          }
+        },
+        manual: {},
+        appearance: "\u5157\u5DDE\u6B66\u5C07\uFF0C\u6FC3\u9B1A\u95CA\u9762\uFF0C\u8910\u8272\u93A7\u7532\uFF0C\u6C89\u7A69\u5E79\u7DF4"
+      },
+      {
+        id: 371,
+        name: "\u6BDB\u73A0",
+        kana: "\u30E2\u30A6\u30AB\u30A4",
+        stats: {
+          stamina: 55,
+          might: 45,
+          intellect: 92,
+          virtue: 85
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6E05\u5EC9\u6587\u81E3\uFF0C\u7626\u9762\u77ED\u9B1A\uFF0C\u7D20\u767D\u5B98\u888D\uFF0C\u76EE\u5149\u6E05\u6B63"
+      },
+      {
+        id: 372,
+        name: "\u5D14\u7430",
+        kana: "\u30B5\u30A4\u30A8\u30F3",
+        stats: {
+          stamina: 60,
+          might: 50,
+          intellect: 98,
+          virtue: 88
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6E05\u6B63\u540D\u58EB\uFF0C\u9577\u9B1A\u7F8E\u9AEF\uFF0C\u9752\u888D\u9AD8\u51A0\uFF0C\u5100\u614B\u5A01\u91CD"
+      },
+      {
+        id: 373,
+        name: "\u694A\u4FEE",
+        kana: "\u30E8\u30A6\u30B7\u30E5\u30A6",
+        stats: {
+          stamina: 45,
+          might: 40,
+          intellect: 105,
+          virtue: 55
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          }
+        },
+        manual: {},
+        appearance: "\u624D\u5B50\u5E55\u50DA\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u7389\u5E36\uFF0C\u7709\u5B87\u98DB\u63DA"
+      },
+      {
+        id: 374,
+        name: "\u8CC8\u9035",
+        kana: "\u30AB\u30AD",
+        stats: {
+          stamina: 62,
+          might: 60,
+          intellect: 98,
+          virtue: 80
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 14
+          }
+        },
+        manual: {},
+        appearance: "\u6CB3\u6771\u80FD\u81E3\uFF0C\u7626\u9577\u77ED\u9B1A\uFF0C\u8D6D\u8272\u5B98\u888D\uFF0C\u76EE\u5149\u679C\u6C7A"
+      },
+      {
+        id: 375,
+        name: "\u937E\u7E47",
+        kana: "\u30B7\u30E7\u30A6\u30E8\u30A6",
+        stats: {
+          stamina: 55,
+          might: 30,
+          intellect: 112,
+          virtue: 85
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 23
+          }
+        },
+        manual: {},
+        appearance: "\u66F8\u6CD5\u540D\u5BB6\uFF0C\u4E09\u7E37\u9577\u9B1A\uFF0C\u7D2B\u888D\u7389\u51A0\uFF0C\u6C23\u5EA6\u96CD\u5BB9"
+      },
+      {
+        id: 376,
+        name: "\u937E\u6703",
+        kana: "\u30B7\u30E7\u30A6\u30AB\u30A4",
+        stats: {
+          stamina: 65,
+          might: 70,
+          intellect: 110,
+          virtue: 55
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 23
+          }
+        },
+        manual: {},
+        appearance: "\u5C11\u5E74\u624D\u4FCA\uFF0C\u767D\u9762\u7121\u9B1A\uFF0C\u9326\u888D\u7389\u51A0\uFF0C\u795E\u8272\u81EA\u8CA0"
+      },
+      {
+        id: 377,
+        name: "\u9127\u827E",
+        kana: "\u30C8\u30A6\u30AC\u30A4",
+        stats: {
+          stamina: 78,
+          might: 92,
+          intellect: 118,
+          virtue: 80
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 15
+          }
+        },
+        manual: {},
+        appearance: "\u5BD2\u9580\u540D\u5C07\uFF0C\u53E3\u5403\u8C8C\u6A38\uFF0C\u7070\u7532\u820A\u888D\uFF0C\u76EE\u5149\u5805\u5FCD"
+      },
+      {
+        id: 378,
+        name: "\u90DD\u662D",
+        kana: "\u30AB\u30AF\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 85,
+          might: 92,
+          intellect: 92,
+          virtue: 85
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 23
+          }
+        },
+        manual: {},
+        appearance: "\u9673\u5009\u5B88\u5C07\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9ED1\u7532\u9435\u76D4\uFF0C\u795E\u8272\u525B\u6BC5"
+      },
+      {
+        id: 379,
+        name: "\u5B6B\u7B56",
+        kana: "\u30BD\u30F3\u30B5\u30AF",
+        stats: {
+          stamina: 100,
+          might: 115,
+          intellect: 85,
+          virtue: 80
+        },
+        loyalty: 95,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B6B\u5805",
+            city: 19
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6C5F\u6771\u5C0F\u9738\u738B\uFF0C\u82F1\u59FF\u52C3\u767C\uFF0C\u9280\u7532\u7D05\u888D\uFF0C\u76EE\u82E5\u6717\u661F"
+      },
+      {
+        id: 380,
+        name: "\u5B6B\u975C",
+        kana: "\u30BD\u30F3\u30BB\u30A4",
+        stats: {
+          stamina: 72,
+          might: 70,
+          intellect: 82,
+          virtue: 85
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B6B\u5805",
+            city: 19
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5B6B\u6C0F\u9577\u8F29\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u8209\u6B62\u6C89\u7A69\uFF0C\u5584\u64AB\u90E8\u773E"
+      },
+      {
+        id: 381,
+        name: "\u5B6B\u8CC1",
+        kana: "\u30BD\u30F3\u30D5\u30F3",
+        stats: {
+          stamina: 78,
+          might: 80,
+          intellect: 70,
+          virtue: 80
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B6B\u5805",
+            city: 19
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 11
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5B6B\u6C0F\u5B97\u5C07\uFF0C\u6FC3\u9B1A\u9ED1\u7532\uFF0C\u6301\u77DB\u7ACB\u99AC\uFF0C\u5FE0\u539A\u525B\u76F4"
+      },
+      {
+        id: 382,
+        name: "\u5B6B\u8F14",
+        kana: "\u30BD\u30F3\u30DB",
+        stats: {
+          stamina: 75,
+          might: 78,
+          intellect: 68,
+          virtue: 75
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 11
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5B97\u5BA4\u6B66\u5C07\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9752\u7532\u7D05\u7E93\uFF0C\u795E\u8272\u51DD\u91CD"
+      },
+      {
+        id: 383,
+        name: "\u5B6B\u768E",
+        kana: "\u30BD\u30F3\u30B3\u30A6",
+        stats: {
+          stamina: 82,
+          might: 85,
+          intellect: 75,
+          virtue: 80
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 17
+          }
+        },
+        manual: {},
+        appearance: "\u5B6B\u6C0F\u864E\u5C07\uFF0C\u82F1\u6B66\u77ED\u9B1A\uFF0C\u9280\u7532\u767D\u888D\uFF0C\u76EE\u5149\u679C\u6C7A"
+      },
+      {
+        id: 384,
+        name: "\u5B6B\u5950",
+        kana: "\u30BD\u30F3\u30AB\u30F3",
+        stats: {
+          stamina: 78,
+          might: 80,
+          intellect: 70,
+          virtue: 78
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 10
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 19
+          }
+        },
+        manual: {},
+        appearance: "\u5B97\u5BA4\u5112\u5C07\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9752\u7532\u9577\u888D\uFF0C\u8209\u6B62\u6EAB\u96C5"
+      },
+      {
+        id: 385,
+        name: "\u5B6B\u745C",
+        kana: "\u30BD\u30F3\u30E6",
+        stats: {
+          stamina: 80,
+          might: 82,
+          intellect: 72,
+          virtue: 80
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 10
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u4E39\u967D\u5B97\u5E25\uFF0C\u6FC3\u7709\u77ED\u9B1A\uFF0C\u9ED1\u7532\u7D05\u888D\uFF0C\u6027\u60C5\u8C6A\u723D"
+      },
+      {
+        id: 386,
+        name: "\u5B6B\u97F6",
+        kana: "\u30BD\u30F3\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 85,
+          might: 88,
+          intellect: 76,
+          virtue: 82
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          }
+        },
+        manual: {},
+        appearance: "\u4EAC\u53E3\u5BBF\u5C07\uFF0C\u864E\u76EE\u866F\u9AEF\uFF0C\u9435\u7532\u9577\u69CD\uFF0C\u5A01\u98A8\u51DC\u51DC"
+      },
+      {
+        id: 387,
+        name: "\u5B6B\u7FCA",
+        kana: "\u30BD\u30F3\u30E8\u30AF",
+        stats: {
+          stamina: 85,
+          might: 90,
+          intellect: 55,
+          virtue: 60
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5B6B\u6C0F\u9A4D\u5C07\uFF0C\u8C79\u982D\u74B0\u773C\uFF0C\u9ED1\u7532\u77ED\u65A7\uFF0C\u6027\u60C5\u66B4\u8E81"
+      },
+      {
+        id: 388,
+        name: "\u5B6B\u5321",
+        kana: "\u30BD\u30F3\u30AD\u30E7\u30A6",
+        stats: {
+          stamina: 70,
+          might: 72,
+          intellect: 60,
+          virtue: 70
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5B6B\u6C0F\u5C11\u5B50\uFF0C\u5713\u81C9\u5C11\u5E74\uFF0C\u9752\u888D\u8F15\u7532\uFF0C\u8209\u6B62\u9766\u8146"
+      },
+      {
+        id: 389,
+        name: "\u5433\u666F",
+        kana: "\u30B4\u30B1\u30A4",
+        stats: {
+          stamina: 78,
+          might: 78,
+          intellect: 70,
+          virtue: 80
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B6B\u5805",
+            city: 19
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5B6B\u6C0F\u59FB\u89AA\uFF0C\u6FC3\u9B1A\u91CD\u7532\uFF0C\u624B\u6301\u5927\u5200\uFF0C\u5FE0\u52C7\u6C89\u7A69"
+      },
+      {
+        id: 390,
+        name: "\u5F90\u7428",
+        kana: "\u30B8\u30E7\u30B3\u30F3",
+        stats: {
+          stamina: 76,
+          might: 80,
+          intellect: 65,
+          virtue: 75
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B6B\u5805",
+            city: 19
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6C5F\u6771\u5B97\u59FB\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9280\u7070\u93A7\u7532\uFF0C\u52C7\u5065\u5584\u6230"
+      },
+      {
+        id: 391,
+        name: "\u7956\u8302",
+        kana: "\u30BD\u30E2",
+        stats: {
+          stamina: 78,
+          might: 82,
+          intellect: 60,
+          virtue: 80
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B6B\u5805",
+            city: 19
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5B6B\u5805\u89AA\u885B\uFF0C\u6EFF\u81C9\u866F\u9AEF\uFF0C\u8D64\u8272\u982D\u5DFE\uFF0C\u5FE0\u70C8\u525B\u731B"
+      },
+      {
+        id: 392,
+        name: "\u8523\u6B3D",
+        kana: "\u30B7\u30E7\u30A6\u30AD\u30F3",
+        stats: {
+          stamina: 88,
+          might: 92,
+          intellect: 72,
+          virtue: 80
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 18
+          }
+        },
+        manual: {},
+        appearance: "\u6C5F\u6771\u5BBF\u5C07\uFF0C\u864E\u80CC\u77ED\u9B1A\uFF0C\u9ED1\u7532\u9577\u77DB\uFF0C\u6C89\u6BC5\u5BE1\u8A00"
+      },
+      {
+        id: 393,
+        name: "\u51CC\u64CD",
+        kana: "\u30EA\u30E7\u30A6\u30BD\u30A6",
+        stats: {
+          stamina: 85,
+          might: 90,
+          intellect: 60,
+          virtue: 70
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 19
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u51CC\u7D71\u4E4B\u7236\uFF0C\u96C4\u58EF\u866F\u9AEF\uFF0C\u8D64\u7532\u767D\u888D\uFF0C\u52C7\u731B\u8F15\u6575"
+      },
+      {
+        id: 394,
+        name: "\u5442\u5CB1",
+        kana: "\u30EA\u30E7\u30BF\u30A4",
+        stats: {
+          stamina: 85,
+          might: 88,
+          intellect: 82,
+          virtue: 85
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 11
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 20
+          }
+        },
+        manual: {},
+        appearance: "\u6C5F\u6771\u8001\u5C07\uFF0C\u7070\u767D\u9577\u9B1A\uFF0C\u9752\u7532\u6230\u888D\uFF0C\u76EE\u5149\u6DF1\u9060"
+      },
+      {
+        id: 395,
+        name: "\u8CC0\u9F4A",
+        kana: "\u30AC\u30BB\u30A4",
+        stats: {
+          stamina: 88,
+          might: 92,
+          intellect: 84,
+          virtue: 80
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 10
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 10
+          }
+        },
+        manual: {},
+        appearance: "\u5C71\u8D8A\u540D\u5C07\uFF0C\u77ED\u9B1A\u95CA\u9762\uFF0C\u9ED1\u7532\u9326\u888D\uFF0C\u6C23\u5EA6\u5A01\u56B4"
+      },
+      {
+        id: 396,
+        name: "\u5168\u67D4",
+        kana: "\u30BC\u30F3\u30B8\u30E5\u30A6",
+        stats: {
+          stamina: 72,
+          might: 75,
+          intellect: 70,
+          virtue: 78
+        },
+        loyalty: 82,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 10
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 19
+          }
+        },
+        manual: {},
+        appearance: "\u6842\u967D\u592A\u5B88\uFF0C\u9577\u9B1A\u6E05\u7626\uFF0C\u9752\u888D\u8EDF\u7532\uFF0C\u8209\u6B62\u6EAB\u548C"
+      },
+      {
+        id: 397,
+        name: "\u6731\u64DA",
+        kana: "\u30B7\u30E5\u30AD\u30E7",
+        stats: {
+          stamina: 70,
+          might: 65,
+          intellect: 82,
+          virtue: 85
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          }
+        },
+        manual: {},
+        appearance: "\u5433\u90E1\u540D\u58EB\uFF0C\u767D\u9762\u9577\u9B1A\uFF0C\u7D2B\u888D\u7389\u5E36\uFF0C\u98A8\u5EA6\u5112\u96C5"
+      },
+      {
+        id: 398,
+        name: "\u99F1\u7D71",
+        kana: "\u30E9\u30AF\u30C8\u30A6",
+        stats: {
+          stamina: 72,
+          might: 70,
+          intellect: 88,
+          virtue: 88
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 10
+          }
+        },
+        manual: {},
+        appearance: "\u6703\u7A3D\u6587\u540F\uFF0C\u6E05\u7626\u77ED\u9B1A\uFF0C\u7D20\u9752\u5B98\u888D\uFF0C\u5FC3\u7E6B\u767E\u59D3"
+      },
+      {
+        id: 399,
+        name: "\u5F35\u6EAB",
+        kana: "\u30C1\u30E7\u30A6\u30AA\u30F3",
+        stats: {
+          stamina: 65,
+          might: 60,
+          intellect: 92,
+          virtue: 80
+        },
+        loyalty: 82,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          }
+        },
+        manual: {},
+        appearance: "\u5433\u4E2D\u624D\u4FCA\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u9AD8\u51A0\uFF0C\u795E\u8272\u6E05\u6717"
+      },
+      {
+        id: 400,
+        name: "\u6B65\u9A2D",
+        kana: "\u30DB\u30B7\u30C4",
+        stats: {
+          stamina: 75,
+          might: 78,
+          intellect: 90,
+          virtue: 82
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 11
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 12
+          }
+        },
+        manual: {},
+        appearance: "\u6DEE\u9670\u540D\u58EB\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u624B\u63E1\u5175\u66F8\uFF0C\u6C89\u975C\u591A\u8B00"
+      },
+      {
+        id: 401,
+        name: "\u859B\u7D9C",
+        kana: "\u30BB\u30C4\u30BD\u30A6",
+        stats: {
+          stamina: 60,
+          might: 50,
+          intellect: 88,
+          virtue: 80
+        },
+        loyalty: 82,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 29
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 12
+          }
+        },
+        manual: {},
+        appearance: "\u4EA4\u5DDE\u6587\u81E3\uFF0C\u7626\u524A\u77ED\u9B1A\uFF0C\u7D20\u888D\u5E03\u51A0\uFF0C\u535A\u5B78\u591A\u8B58"
+      },
+      {
+        id: 402,
+        name: "\u8AF8\u845B\u606A",
+        kana: "\u30B7\u30E7\u30AB\u30C4\u30AB\u30AF",
+        stats: {
+          stamina: 70,
+          might: 75,
+          intellect: 115,
+          virtue: 60
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          }
+        },
+        manual: {},
+        appearance: "\u8AF8\u845B\u4E4B\u59EA\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u7389\u51A0\uFF0C\u6043\u624D\u50B2\u7269"
+      },
+      {
+        id: 403,
+        name: "\u6731\u7570",
+        kana: "\u30B7\u30E5\u30A4",
+        stats: {
+          stamina: 82,
+          might: 88,
+          intellect: 72,
+          virtue: 70
+        },
+        loyalty: 82,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 18
+          }
+        },
+        manual: {},
+        appearance: "\u6731\u6C0F\u5C11\u5C07\uFF0C\u82F1\u6B66\u77ED\u9B1A\uFF0C\u9280\u7532\u767D\u888D\uFF0C\u679C\u92B3\u597D\u52DD"
+      },
+      {
+        id: 404,
+        name: "\u7559\u8D0A",
+        kana: "\u30EA\u30E5\u30A6\u30B5\u30F3",
+        stats: {
+          stamina: 85,
+          might: 90,
+          intellect: 70,
+          virtue: 78
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          }
+        },
+        manual: {},
+        appearance: "\u6771\u5433\u9A4D\u5C07\uFF0C\u9ED1\u9762\u866F\u9AEF\uFF0C\u8D64\u7532\u9577\u5200\uFF0C\u5FE0\u52C7\u525B\u70C8"
+      },
+      {
+        id: 405,
+        name: "\u9678\u6297",
+        kana: "\u30EA\u30AF\u30B3\u30A6",
+        stats: {
+          stamina: 82,
+          might: 85,
+          intellect: 112,
+          virtue: 88
+        },
+        loyalty: 92,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 17
+          }
+        },
+        manual: {},
+        appearance: "\u9678\u905C\u4E4B\u5B50\uFF0C\u6E05\u4FCA\u77ED\u9B1A\uFF0C\u767D\u888D\u9280\u7532\uFF0C\u6C89\u6BC5\u591A\u8B00"
+      },
+      {
+        id: 406,
+        name: "\u80E1\u7D9C",
+        kana: "\u30B3\u30BD\u30A6",
+        stats: {
+          stamina: 68,
+          might: 65,
+          intellect: 90,
+          virtue: 82
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          }
+        },
+        manual: {},
+        appearance: "\u5B6B\u6B0A\u5E55\u50DA\uFF0C\u77ED\u9B1A\u6E05\u7626\uFF0C\u9752\u888D\u57F7\u7C21\uFF0C\u6A5F\u654F\u5E79\u7DF4"
+      },
+      {
+        id: 407,
+        name: "\u662F\u5100",
+        kana: "\u30B7\u30AE",
+        stats: {
+          stamina: 62,
+          might: 55,
+          intellect: 88,
+          virtue: 85
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 9
+          }
+        },
+        manual: {},
+        appearance: "\u6771\u5433\u8001\u81E3\uFF0C\u82B1\u767D\u9577\u9B1A\uFF0C\u7D20\u8272\u5B98\u888D\uFF0C\u8B39\u614E\u5BE1\u8A00"
+      },
+      {
+        id: 408,
+        name: "\u5289\u7426",
+        kana: "\u30EA\u30E5\u30A6\u30AD",
+        stats: {
+          stamina: 65,
+          might: 60,
+          intellect: 75,
+          virtue: 80
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u834A\u5DDE\u9577\u5B50\uFF0C\u6E05\u7626\u6182\u9B31\uFF0C\u9752\u888D\u7389\u51A0\uFF0C\u795E\u8272\u4E0D\u5B89"
+      },
+      {
+        id: 409,
+        name: "\u5289\u742E",
+        kana: "\u30EA\u30E5\u30A6\u30BD\u30A6",
+        stats: {
+          stamina: 58,
+          might: 50,
+          intellect: 60,
+          virtue: 55
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 5
+          }
+        },
+        manual: {},
+        appearance: "\u834A\u5DDE\u5E7C\u5B50\uFF0C\u767D\u80D6\u602F\u61E6\uFF0C\u9326\u888D\u7389\u5E36\uFF0C\u76EE\u5149\u9583\u720D"
+      },
+      {
+        id: 410,
+        name: "\u8521\u548C",
+        kana: "\u30B5\u30A4\u30AB",
+        stats: {
+          stamina: 70,
+          might: 72,
+          intellect: 55,
+          virtue: 40
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u8521\u6C0F\u5B97\u89AA\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u7070\u7532\u6301\u77DB\uFF0C\u795E\u8272\u6D6E\u8E81"
+      },
+      {
+        id: 411,
+        name: "\u8521\u4E2D",
+        kana: "\u30B5\u30A4\u30C1\u30E5\u30A6",
+        stats: {
+          stamina: 68,
+          might: 70,
+          intellect: 50,
+          virtue: 40
+        },
+        loyalty: 55,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u8521\u6C0F\u504F\u5C07\uFF0C\u7626\u9577\u77ED\u9B1A\uFF0C\u8910\u7532\u8170\u5200\uFF0C\u8209\u6B62\u8F15\u6D6E"
+      },
+      {
+        id: 412,
+        name: "\u738B\u5A01",
+        kana: "\u30AA\u30A6\u30A4",
+        stats: {
+          stamina: 78,
+          might: 80,
+          intellect: 65,
+          virtue: 70
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 17
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u834A\u5DDE\u6B66\u5C07\uFF0C\u6FC3\u9B1A\u91CD\u7532\uFF0C\u624B\u6301\u9577\u5200\uFF0C\u5FE0\u52C7\u6C89\u8457"
+      },
+      {
+        id: 413,
+        name: "\u9127\u7FA9",
+        kana: "\u30C8\u30A6\u30AE",
+        stats: {
+          stamina: 70,
+          might: 68,
+          intellect: 70,
+          virtue: 70
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 18
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u834A\u5DDE\u6587\u540F\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u624B\u6367\u6587\u66F8\uFF0C\u795E\u8272\u8B39\u614E"
+      },
+      {
+        id: 414,
+        name: "\u5289\u5148",
+        kana: "\u30EA\u30E5\u30A6\u30BB\u30F3",
+        stats: {
+          stamina: 72,
+          might: 65,
+          intellect: 85,
+          virtue: 80
+        },
+        loyalty: 82,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 17
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          }
+        },
+        manual: {},
+        appearance: "\u834A\u5DDE\u5225\u99D5\uFF0C\u4E09\u7E37\u9577\u9B1A\uFF0C\u6DF1\u9752\u5B98\u888D\uFF0C\u5584\u65BC\u8FAD\u4EE4"
+      },
+      {
+        id: 415,
+        name: "\u97D3\u5D69",
+        kana: "\u30AB\u30F3\u30B9\u30A6",
+        stats: {
+          stamina: 70,
+          might: 60,
+          intellect: 85,
+          virtue: 75
+        },
+        loyalty: 78,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 18
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          }
+        },
+        manual: {},
+        appearance: "\u834A\u5DDE\u5F9E\u4E8B\uFF0C\u82B1\u767D\u77ED\u9B1A\uFF0C\u7D20\u888D\u5E03\u51A0\uFF0C\u8001\u6210\u6301\u91CD"
+      },
+      {
+        id: 416,
+        name: "\u5085\u5DFD",
+        kana: "\u30D5\u30BD\u30F3",
+        stats: {
+          stamina: 60,
+          might: 50,
+          intellect: 90,
+          virtue: 55
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5289\u8868",
+            city: 26
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 24
+          }
+        },
+        manual: {},
+        appearance: "\u834A\u5DDE\u8AAA\u5BA2\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u7389\u5E36\uFF0C\u5DE7\u8A00\u5584\u8FAF"
+      },
+      {
+        id: 417,
+        name: "\u5F35\u6B66",
+        kana: "\u30C1\u30E7\u30A6\u30D6",
+        stats: {
+          stamina: 76,
+          might: 80,
+          intellect: 50,
+          virtue: 40
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 17
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6C5F\u590F\u76DC\u9B41\uFF0C\u6EFF\u81C9\u9B0D\u6E23\uFF0C\u7834\u820A\u76AE\u7532\uFF0C\u795E\u8272\u5147\u608D"
+      },
+      {
+        id: 418,
+        name: "\u9673\u5B6B",
+        kana: "\u30C1\u30F3\u30BD\u30F3",
+        stats: {
+          stamina: 74,
+          might: 78,
+          intellect: 45,
+          virtue: 35
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 17
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6C5F\u590F\u8CCA\u9996\uFF0C\u7626\u524A\u9ED1\u9762\uFF0C\u96DC\u7532\u77ED\u5200\uFF0C\u76EE\u5149\u9583\u720D"
+      },
+      {
+        id: 419,
+        name: "\u99AC\u4F11",
+        kana: "\u30D0\u30AD\u30E5\u30A6",
+        stats: {
+          stamina: 82,
+          might: 88,
+          intellect: 62,
+          virtue: 80
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 35
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 35
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u99AC\u9A30\u6B21\u5B50\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9280\u7532\u767D\u888D\uFF0C\u82F1\u6C23\u52C3\u52C3"
+      },
+      {
+        id: 420,
+        name: "\u99AC\u9435",
+        kana: "\u30D0\u30C6\u30C4",
+        stats: {
+          stamina: 80,
+          might: 86,
+          intellect: 58,
+          virtue: 78
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 35
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 35
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u99AC\u9A30\u5E7C\u5B50\uFF0C\u6FC3\u7709\u65B9\u81C9\uFF0C\u8D64\u7532\u7D05\u7E93\uFF0C\u52C7\u5065\u5C11\u8A00"
+      },
+      {
+        id: 421,
+        name: "\u674E\u582A",
+        kana: "\u30EA\u30AB\u30F3",
+        stats: {
+          stamina: 80,
+          might: 85,
+          intellect: 55,
+          virtue: 60
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 36
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 30
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u95DC\u4E2D\u8ECD\u95A5\uFF0C\u77ED\u9B1A\u9ED1\u9762\uFF0C\u8910\u7532\u9577\u5200\uFF0C\u6027\u60C5\u5F6A\u608D"
+      },
+      {
+        id: 422,
+        name: "\u5F35\u6A6B",
+        kana: "\u30C1\u30E7\u30A6\u30AA\u30A6",
+        stats: {
+          stamina: 78,
+          might: 84,
+          intellect: 58,
+          virtue: 62
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 36
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 30
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u95DC\u4E2D\u608D\u5C07\uFF0C\u866F\u9AEF\u95CA\u9762\uFF0C\u7384\u7532\u6301\u77DB\uFF0C\u6840\u9A41\u4E0D\u99B4"
+      },
+      {
+        id: 423,
+        name: "\u6210\u5B9C",
+        kana: "\u30BB\u30A4\u30AE",
+        stats: {
+          stamina: 76,
+          might: 82,
+          intellect: 55,
+          virtue: 60
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 36
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 34
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u897F\u6DBC\u5C07\u9818\uFF0C\u7626\u9577\u77ED\u9B1A\uFF0C\u7070\u7532\u8D64\u5DFE\uFF0C\u76EE\u5149\u92B3\u5229"
+      },
+      {
+        id: 424,
+        name: "\u95BB\u884C",
+        kana: "\u30A8\u30F3\u30B3\u30A6",
+        stats: {
+          stamina: 80,
+          might: 85,
+          intellect: 70,
+          virtue: 65
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 36
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u99AC\u9A30",
+            city: 36
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 22
+          }
+        },
+        manual: {},
+        appearance: "\u97D3\u9042\u5916\u7525\uFF0C\u51B7\u9762\u77ED\u9B1A\uFF0C\u9ED1\u7532\u9577\u69CD\uFF0C\u52C7\u6BC5\u679C\u6C7A"
+      },
+      {
+        id: 425,
+        name: "\u56B4\u7DB2",
+        kana: "\u30B2\u30F3\u30E2\u30A6",
+        stats: {
+          stamina: 85,
+          might: 90,
+          intellect: 65,
+          virtue: 75
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u767D\u99AC\u7FA9\u5F9E\uFF0C\u767D\u888D\u767D\u7532\uFF0C\u77ED\u9B1A\u51B7\u9762\uFF0C\u9A0E\u5C04\u7CBE\u7D55"
+      },
+      {
+        id: 426,
+        name: "\u7530\u6977",
+        kana: "\u30C7\u30F3\u30AB\u30A4",
+        stats: {
+          stamina: 75,
+          might: 78,
+          intellect: 65,
+          virtue: 70
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5E7D\u5DDE\u5C07\u9818\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9752\u7532\u7D05\u7E93\uFF0C\u6C89\u7A69\u6301\u91CD"
+      },
+      {
+        id: 427,
+        name: "\u55AE\u7D93",
+        kana: "\u30BF\u30F3\u30B1\u30A4",
+        stats: {
+          stamina: 72,
+          might: 75,
+          intellect: 60,
+          virtue: 65
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5E7D\u5DDE\u6821\u5C09\uFF0C\u6FC3\u7709\u77ED\u9B1A\uFF0C\u8910\u7532\u9577\u77DB\uFF0C\u6027\u683C\u525B\u76F4"
+      },
+      {
+        id: 428,
+        name: "\u516C\u5B6B\u8D8A",
+        kana: "\u30B3\u30A6\u30BD\u30F3\u30A8\u30C4",
+        stats: {
+          stamina: 70,
+          might: 75,
+          intellect: 58,
+          virtue: 70
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u516C\u5B6B\u65CF\u5F1F\uFF0C\u767D\u9762\u77ED\u9B1A\uFF0C\u9280\u7532\u767D\u888D\uFF0C\u5F85\u4EBA\u548C\u5584"
+      },
+      {
+        id: 429,
+        name: "\u95DC\u9756",
+        kana: "\u30AB\u30F3\u30BB\u30A4",
+        stats: {
+          stamina: 60,
+          might: 55,
+          intellect: 80,
+          virtue: 65
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u516C\u5B6B\u5E55\u50DA\uFF0C\u6E05\u7626\u9577\u9B1A\uFF0C\u9752\u888D\u65B9\u5DFE\uFF0C\u9577\u65BC\u8B00\u5283"
+      },
+      {
+        id: 430,
+        name: "\u7530\u8C6B",
+        kana: "\u30C7\u30F3\u30E8",
+        stats: {
+          stamina: 78,
+          might: 85,
+          intellect: 90,
+          virtue: 80
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u66F9\u64CD",
+            city: 2
+          }
+        },
+        manual: {},
+        appearance: "\u5E7D\u5DDE\u5112\u5C07\uFF0C\u77ED\u9B1A\u9577\u9762\uFF0C\u9752\u7532\u6587\u888D\uFF0C\u76EE\u5149\u6C89\u9060"
+      },
+      {
+        id: 431,
+        name: "\u6B66\u5B89\u570B",
+        kana: "\u30D6\u30A2\u30F3\u30B3\u30AF",
+        stats: {
+          stamina: 82,
+          might: 88,
+          intellect: 55,
+          virtue: 80
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5B54\u878D",
+            city: 5
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5317\u6D77\u52C7\u58EB\uFF0C\u864E\u80CC\u718A\u8170\uFF0C\u9ED1\u9435\u91CD\u7532\uFF0C\u624B\u6301\u9435\u939A"
+      },
+      {
+        id: 432,
+        name: "\u66F9\u8C79",
+        kana: "\u30BD\u30A6\u30D2\u30E7\u30A6",
+        stats: {
+          stamina: 65,
+          might: 68,
+          intellect: 55,
+          virtue: 50
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u9676\u8B19",
+            city: 6
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5F90\u5DDE\u820A\u5C07\uFF0C\u5713\u81C9\u77ED\u9B1A\uFF0C\u8910\u7532\u8170\u5200\uFF0C\u6027\u60C5\u602F\u61E6"
+      },
+      {
+        id: 433,
+        name: "\u8A31\u803D",
+        kana: "\u30AD\u30E7\u30BF\u30F3",
+        stats: {
+          stamina: 62,
+          might: 60,
+          intellect: 58,
+          virtue: 60
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u9676\u8B19",
+            city: 6
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5F90\u5DDE\u90FD\u5C09\uFF0C\u7626\u9577\u77ED\u9B1A\uFF0C\u9752\u7532\u6301\u77DB\uFF0C\u5584\u89C0\u98A8\u8272"
+      },
+      {
+        id: 434,
+        name: "\u7B2E\u878D",
+        kana: "\u30B5\u30AF\u30E6\u30A6",
+        stats: {
+          stamina: 70,
+          might: 72,
+          intellect: 65,
+          virtue: 20
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u9676\u8B19",
+            city: 6
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u4E39\u967D\u8C6A\u5F37\uFF0C\u80A5\u9762\u77ED\u9B1A\uFF0C\u9326\u888D\u50E7\u73E0\uFF0C\u795E\u8272\u8CAA\u623E"
+      },
+      {
+        id: 435,
+        name: "\u5468\u6615",
+        kana: "\u30B7\u30E5\u30A6\u30AD\u30F3",
+        stats: {
+          stamina: 70,
+          might: 75,
+          intellect: 65,
+          virtue: 70
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u738B\u6717",
+            city: 10
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6703\u7A3D\u540D\u58EB\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u624B\u6301\u66F8\u5377\uFF0C\u6587\u6B66\u517C\u8CC7"
+      },
+      {
+        id: 436,
+        name: "\u5F35\u52F3",
+        kana: "\u30C1\u30E7\u30A6\u30AF\u30F3",
+        stats: {
+          stamina: 78,
+          might: 88,
+          intellect: 55,
+          virtue: 50
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u8853",
+            city: 9
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u8881\u8853\u5927\u5C07\uFF0C\u6FC3\u9B1A\u95CA\u9762\uFF0C\u9ED1\u7532\u9577\u77DB\uFF0C\u52C7\u800C\u5BE1\u8B00"
+      },
+      {
+        id: 437,
+        name: "\u7D00\u9748",
+        kana: "\u30AD\u30EC\u30A4",
+        stats: {
+          stamina: 88,
+          might: 94,
+          intellect: 60,
+          virtue: 55
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u8853",
+            city: 9
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6DEE\u5357\u731B\u5C07\uFF0C\u864E\u76EE\u866F\u9AEF\uFF0C\u7384\u7532\u4E09\u5C16\u5200\uFF0C\u5A01\u731B\u51FA\u540D"
+      },
+      {
+        id: 438,
+        name: "\u9673\u862D",
+        kana: "\u30C1\u30F3\u30E9\u30F3",
+        stats: {
+          stamina: 75,
+          might: 78,
+          intellect: 50,
+          virtue: 45
+        },
+        loyalty: 55,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u8853",
+            city: 9
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 9
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5EEC\u6C5F\u504F\u5C07\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u7070\u7532\u6301\u5200\uFF0C\u53CD\u8986\u7121\u5E38"
+      },
+      {
+        id: 439,
+        name: "\u96F7\u8584",
+        kana: "\u30E9\u30A4\u30CF\u30AF",
+        stats: {
+          stamina: 72,
+          might: 76,
+          intellect: 48,
+          virtue: 45
+        },
+        loyalty: 55,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u8853",
+            city: 9
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 9
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6DEE\u5357\u6B66\u592B\uFF0C\u6EFF\u81C9\u9B0D\u6E23\uFF0C\u8910\u7532\u77ED\u77DB\uFF0C\u6027\u60C5\u7C97\u9119"
+      },
+      {
+        id: 440,
+        name: "\u694A\u5F18",
+        kana: "\u30E8\u30A6\u30B3\u30A6",
+        stats: {
+          stamina: 60,
+          might: 55,
+          intellect: 80,
+          virtue: 60
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u8853",
+            city: 9
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u8881\u8853\u5E55\u50DA\uFF0C\u6E05\u7626\u77ED\u9B1A\uFF0C\u9752\u888D\u57F7\u7C21\uFF0C\u5584\u65BC\u9022\u8FCE"
+      },
+      {
+        id: 441,
+        name: "\u95BB\u8C61",
+        kana: "\u30A8\u30F3\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 58,
+          might: 50,
+          intellect: 82,
+          virtue: 65
+        },
+        loyalty: 72,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u8881\u8853",
+            city: 9
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6DEE\u5357\u6587\u81E3\uFF0C\u4E09\u7E37\u9577\u9B1A\uFF0C\u7D20\u888D\u5E03\u51A0\uFF0C\u6562\u65BC\u76F4\u8AEB"
+      },
+      {
+        id: 442,
+        name: "\u694A\u6602",
+        kana: "\u30E8\u30A6\u30B3\u30A6",
+        stats: {
+          stamina: 78,
+          might: 85,
+          intellect: 60,
+          virtue: 55
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5F35\u9B6F",
+            city: 31
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5F35\u9B6F",
+            city: 31
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6F22\u4E2D\u608D\u5C07\uFF0C\u6FC3\u9B1A\u9ED1\u7532\uFF0C\u624B\u6301\u5927\u5200\uFF0C\u51F6\u608D\u597D\u6230"
+      },
+      {
+        id: 443,
+        name: "\u694A\u4EFB",
+        kana: "\u30E8\u30A6\u30B8\u30F3",
+        stats: {
+          stamina: 76,
+          might: 82,
+          intellect: 62,
+          virtue: 60
+        },
+        loyalty: 72,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5F35\u9B6F",
+            city: 31
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5F35\u9B6F",
+            city: 31
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6F22\u4E2D\u6B66\u5C07\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9435\u7532\u9577\u77DB\uFF0C\u52C7\u6BC5\u6C89\u7A69"
+      },
+      {
+        id: 444,
+        name: "\u694A\u677E",
+        kana: "\u30E8\u30A6\u30B7\u30E7\u30A6",
+        stats: {
+          stamina: 55,
+          might: 40,
+          intellect: 65,
+          virtue: 20
+        },
+        loyalty: 50,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5F35\u9B6F",
+            city: 31
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5F35\u9B6F",
+            city: 31
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6F22\u4E2D\u4F5E\u81E3\uFF0C\u7626\u524A\u77ED\u9B1A\uFF0C\u9326\u888D\u7389\u5E36\uFF0C\u8CAA\u8CC4\u5584\u8B92"
+      },
+      {
+        id: 445,
+        name: "\u5F35\u885B",
+        kana: "\u30C1\u30E7\u30A6\u30A8\u30A4",
+        stats: {
+          stamina: 80,
+          might: 86,
+          intellect: 65,
+          virtue: 60
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u5F35\u9B6F",
+            city: 31
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5F35\u9B6F",
+            city: 31
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5F35\u9B6F\u4E4B\u5F1F\uFF0C\u864E\u80CC\u77ED\u9B1A\uFF0C\u9ED1\u7532\u7D05\u888D\uFF0C\u52C7\u731B\u8E81\u9032"
+      },
+      {
+        id: 446,
+        name: "\u58EB\u58F9",
+        kana: "\u30B7\u30A4\u30C4",
+        stats: {
+          stamina: 62,
+          might: 58,
+          intellect: 70,
+          virtue: 70
+        },
+        loyalty: 85,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u58EB\u71EE",
+            city: 20
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u58EB\u71EE",
+            city: 20
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 20
+          }
+        },
+        manual: {},
+        appearance: "\u4EA4\u5DDE\u5B97\u5BA4\uFF0C\u9577\u9B1A\u9752\u888D\uFF0C\u8209\u6B62\u5112\u96C5\uFF0C\u5584\u7406\u653F\u52D9"
+      },
+      {
+        id: 447,
+        name: "\u58EB\u6B66",
+        kana: "\u30B7\u30E0",
+        stats: {
+          stamina: 60,
+          might: 55,
+          intellect: 65,
+          virtue: 68
+        },
+        loyalty: 82,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u58EB\u71EE",
+            city: 20
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u58EB\u71EE",
+            city: 20
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 29
+          }
+        },
+        manual: {},
+        appearance: "\u4EA4\u5DDE\u6B66\u5C07\uFF0C\u77ED\u9B1A\u65B9\u81C9\uFF0C\u9752\u7070\u8F15\u7532\uFF0C\u6C89\u9ED8\u5BE1\u8A00"
+      },
+      {
+        id: 448,
+        name: "\u58EB\u5FBD",
+        kana: "\u30B7\u30AD",
+        stats: {
+          stamina: 55,
+          might: 50,
+          intellect: 62,
+          virtue: 55
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "subordinate",
+            faction: "\u58EB\u71EE",
+            city: 20
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u58EB\u71EE",
+            city: 29
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 29
+          }
+        },
+        manual: {},
+        appearance: "\u4EA4\u5DDE\u5C11\u723A\uFF0C\u767D\u9762\u7121\u9B1A\uFF0C\u9326\u888D\u7389\u51A0\uFF0C\u6027\u60C5\u9A55\u7E31"
+      },
+      {
+        id: 449,
+        name: "\u7BA1\u4EA5",
+        kana: "\u30AB\u30F3\u30AC\u30A4",
+        stats: {
+          stamina: 80,
+          might: 90,
+          intellect: 50,
+          virtue: 40
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 5
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u9EC3\u5DFE\u6E20\u5E25\uFF0C\u866F\u9AEF\u9ED1\u9762\uFF0C\u7834\u820A\u76AE\u7532\uFF0C\u624B\u6301\u9577\u5200"
+      },
+      {
+        id: 450,
+        name: "\u56B4\u767D\u864E",
+        kana: "\u30B2\u30F3\u30CF\u30AF\u30B3",
+        stats: {
+          stamina: 72,
+          might: 80,
+          intellect: 55,
+          virtue: 50
+        },
+        loyalty: 60,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 8
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6C5F\u6771\u5C71\u8CCA\uFF0C\u864E\u76EE\u77ED\u9B1A\uFF0C\u96DC\u8272\u76AE\u7532\uFF0C\u527D\u608D\u597D\u9B25"
+      },
+      {
+        id: 451,
+        name: "\u5289\u7E47",
+        kana: "\u30EA\u30E5\u30A6\u30E8\u30A6",
+        stats: {
+          stamina: 70,
+          might: 68,
+          intellect: 80,
+          virtue: 75
+        },
+        loyalty: 78,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 8
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6F22\u5BA4\u5B97\u89AA\uFF0C\u9577\u9B1A\u6E05\u7626\uFF0C\u6731\u7D05\u5B98\u888D\uFF0C\u529B\u4E0D\u5F9E\u5FC3"
+      },
+      {
+        id: 452,
+        name: "\u8A31\u8CA2",
+        kana: "\u30AD\u30E7\u30B3\u30A6",
+        stats: {
+          stamina: 62,
+          might: 58,
+          intellect: 72,
+          virtue: 55
+        },
+        loyalty: 65,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 8
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u5433\u90E1\u592A\u5B88\uFF0C\u7626\u9577\u77ED\u9B1A\uFF0C\u9752\u888D\u9AD8\u51A0\uFF0C\u795E\u8272\u9670\u6C89"
+      },
+      {
+        id: 453,
+        name: "\u91D1\u65CB",
+        kana: "\u30AD\u30F3\u30BB\u30F3",
+        stats: {
+          stamina: 72,
+          might: 75,
+          intellect: 65,
+          virtue: 65
+        },
+        loyalty: 70,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 19
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6B66\u9675\u592A\u5B88\uFF0C\u6FC3\u9B1A\u65B9\u81C9\uFF0C\u9752\u7532\u9577\u77DB\uFF0C\u525B\u610E\u81EA\u7528"
+      },
+      {
+        id: 454,
+        name: "\u5289\u5EA6",
+        kana: "\u30EA\u30E5\u30A6\u30C9",
+        stats: {
+          stamina: 65,
+          might: 60,
+          intellect: 70,
+          virtue: 72
+        },
+        loyalty: 75,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "wild",
+            faction: null,
+            city: 19
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u96F6\u9675\u592A\u5B88\uFF0C\u9577\u9B1A\u6E05\u7626\uFF0C\u7D20\u888D\u8EDF\u7532\uFF0C\u602F\u61E6\u591A\u616E"
+      },
+      {
+        id: 455,
+        name: "\u8C82\u87EC",
+        kana: "\u30C1\u30E7\u30A6\u30BB\u30F3",
+        stats: {
+          stamina: 55,
+          might: 25,
+          intellect: 70,
+          virtue: 65
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "wild",
+            faction: null,
+            city: 14
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u7D55\u8272\u6B4C\u59EC\uFF0C\u9ED1\u9AEE\u73E0\u91F5\uFF0C\u7D05\u7D17\u821E\u8863\uFF0C\u773C\u6CE2\u542B\u6101"
+      },
+      {
+        id: 456,
+        name: "\u5927\u55AC",
+        kana: "\u30C0\u30A4\u30AD\u30E7\u30A6",
+        stats: {
+          stamina: 45,
+          might: 20,
+          intellect: 70,
+          virtue: 90
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6C5F\u6771\u4F73\u4EBA\uFF0C\u96F2\u9B22\u73E0\u91F5\uFF0C\u6DE1\u9752\u7F85\u88D9\uFF0C\u6EAB\u5A49\u7AEF\u838A"
+      },
+      {
+        id: 457,
+        name: "\u5C0F\u55AC",
+        kana: "\u30B7\u30E7\u30A6\u30AD\u30E7\u30A6",
+        stats: {
+          stamina: 45,
+          might: 20,
+          intellect: 75,
+          virtue: 90
+        },
+        loyalty: 88,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 19
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {},
+        appearance: "\u6C5F\u6771\u4F73\u4EBA\uFF0C\u7D05\u599D\u7389\u7C2A\uFF0C\u6DFA\u7D05\u7D17\u88D9\uFF0C\u9748\u79C0\u5B0C\u4FCF"
+      },
+      {
+        id: 458,
+        name: "\u5B6B\u5C1A\u9999",
+        kana: "\u30BD\u30F3\u30B7\u30E7\u30A6\u30B3\u30A6",
+        stats: {
+          stamina: 75,
+          might: 80,
+          intellect: 70,
+          virtue: 82
+        },
+        loyalty: 90,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "subordinate",
+            faction: "\u5B6B\u6B0A",
+            city: 8
+          }
+        },
+        manual: {},
+        appearance: "\u5B6B\u6C0F\u90E1\u4E3B\uFF0C\u77ED\u9AEE\u675F\u5DFE\uFF0C\u8D64\u7D05\u8F15\u7532\uFF0C\u5F13\u99AC\u98AF\u723D"
+      },
+      {
+        id: 459,
+        name: "\u795D\u878D",
+        kana: "\u30B7\u30E5\u30AF\u30E6\u30A6",
+        stats: {
+          stamina: 85,
+          might: 92,
+          intellect: 60,
+          virtue: 70
+        },
+        loyalty: 80,
+        scenarios: {
+          "1": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "wild",
+            faction: null,
+            city: 39
+          }
+        },
+        manual: {},
+        appearance: "\u5357\u883B\u592B\u4EBA\uFF0C\u53E4\u9285\u819A\u8272\uFF0C\u7D05\u9ED1\u76AE\u7532\uFF0C\u8170\u61F8\u98DB\u5200"
+      },
+      {
+        id: 9e3,
+        name: "\u516C\u5B6B\u74DA",
+        kana: "",
+        stats: {
+          stamina: 78,
+          might: 76,
+          intellect: 70,
+          virtue: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 2
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 9001,
+        name: "\u5289\u7109",
+        kana: "",
+        stats: {
+          stamina: 78,
+          might: 76,
+          intellect: 70,
+          virtue: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 37
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 9002,
+        name: "\u58EB\u71EE",
+        kana: "",
+        stats: {
+          stamina: 78,
+          might: 76,
+          intellect: 70,
+          virtue: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 20
+          },
+          "2": {
+            kind: "lord",
+            faction: null,
+            city: 20
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 9003,
+        name: "\u5B54\u878D",
+        kana: "",
+        stats: {
+          stamina: 78,
+          might: 76,
+          intellect: 70,
+          virtue: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 5
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 9004,
+        name: "\u738B\u6717",
+        kana: "",
+        stats: {
+          stamina: 78,
+          might: 76,
+          intellect: 70,
+          virtue: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 10
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 9005,
+        name: "\u8881\u8853",
+        kana: "",
+        stats: {
+          stamina: 78,
+          might: 76,
+          intellect: 70,
+          virtue: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 9
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      },
+      {
+        id: 9006,
+        name: "\u9676\u8B19",
+        kana: "",
+        stats: {
+          stamina: 78,
+          might: 76,
+          intellect: 70,
+          virtue: 72
+        },
+        loyalty: null,
+        scenarios: {
+          "1": {
+            kind: "lord",
+            faction: null,
+            city: 6
+          },
+          "2": {
+            kind: "absent",
+            faction: null,
+            city: null
+          },
+          "3": {
+            kind: "absent",
+            faction: null,
+            city: null
+          }
+        },
+        manual: {}
+      }
+    ],
+    scenarios: [
+      {
+        id: 1,
+        year: 189,
+        title: "\u6843\u5712\u7D50\u7FA9",
+        subtitle: "\u653B\u7565\u672C\u6807\u9898\u65C1\u6807\u6CE8\u300C184\u5E74\uFF5E\u300D\uFF08\u9EC4\u5DFE\u4E4B\u4E71\u5E74\u4EE3\uFF09\uFF0C\u5B9E\u9645\u5F00\u5C40\u5E74\u4EFD\u4E3A 189 \u5E74\uFF08\u8BF4\u660E\u4E66 P.7 \u521D\u59CB\u8BBE\u5B9A\u753B\u9762\uFF1A189\u5E74/200\u5E74/215\u5E74\uFF09",
+        lords: [
+          "\u5289\u5099",
+          "\u66F9\u64CD",
+          "\u8463\u5353",
+          "\u8881\u7D39",
+          "\u5B6B\u5805",
+          "\u5289\u8868",
+          "\u99AC\u9A30"
+        ],
+        owners: {
+          "2": "\u516C\u5B6B\u74DA",
+          "3": "\u5289\u5099",
+          "4": "\u8881\u7D39",
+          "5": "\u5B54\u878D",
+          "6": "\u9676\u8B19",
+          "7": "\u66F9\u64CD",
+          "9": "\u8881\u8853",
+          "10": "\u738B\u6717",
+          "14": "\u8463\u5353",
+          "16": "\u5289\u8868",
+          "19": "\u5B6B\u5805",
+          "20": "\u58EB\u71EE",
+          "21": "\u8463\u5353",
+          "22": "\u8463\u5353",
+          "23": "\u8463\u5353",
+          "26": "\u5289\u8868",
+          "31": "\u5F35\u9B6F",
+          "35": "\u99AC\u9A30",
+          "36": "\u99AC\u9A30",
+          "37": "\u5289\u7109",
+          "38": "\u5289\u7109"
+        },
+        officers: [
+          {
+            officerId: 4,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 5,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "lord"
+          },
+          {
+            officerId: 7,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 16,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 17,
+            faction: null,
+            city: 16,
+            kind: "wild"
+          },
+          {
+            officerId: 20,
+            faction: "\u8463\u5353",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 24,
+            faction: "\u8463\u5353",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 27,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 28,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 31,
+            faction: "\u8463\u5353",
+            city: 22,
+            kind: "subordinate"
+          },
+          {
+            officerId: 32,
+            faction: "\u5289\u5099",
+            city: 3,
+            kind: "subordinate"
+          },
+          {
+            officerId: 35,
+            faction: "\u99AC\u9A30",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 37,
+            faction: "\u5B6B\u5805",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 40,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 49,
+            faction: "\u5B6B\u5805",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 53,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 54,
+            faction: "\u5289\u8868",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 56,
+            faction: "\u8463\u5353",
+            city: 21,
+            kind: "subordinate"
+          },
+          {
+            officerId: 59,
+            faction: "\u5289\u8868",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 68,
+            faction: "\u5B6B\u5805",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 74,
+            faction: "\u8463\u5353",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 85,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 89,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 95,
+            faction: "\u5B6B\u5805",
+            city: 19,
+            kind: "lord"
+          },
+          {
+            officerId: 99,
+            faction: "\u5289\u8868",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 104,
+            faction: "\u8463\u5353",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 108,
+            faction: "\u5289\u5099",
+            city: 3,
+            kind: "subordinate"
+          },
+          {
+            officerId: 110,
+            faction: "\u5F35\u9B6F",
+            city: 31,
+            kind: "lord"
+          },
+          {
+            officerId: 116,
+            faction: null,
+            city: 7,
+            kind: "wild"
+          },
+          {
+            officerId: 117,
+            faction: "\u99AC\u9A30",
+            city: 35,
+            kind: "subordinate"
+          },
+          {
+            officerId: 118,
+            faction: "\u5B6B\u5805",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 121,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 125,
+            faction: "\u8463\u5353",
+            city: 14,
+            kind: "lord"
+          },
+          {
+            officerId: 126,
+            faction: "\u99AC\u9A30",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 129,
+            faction: "\u99AC\u9A30",
+            city: 35,
+            kind: "subordinate"
+          },
+          {
+            officerId: 132,
+            faction: "\u99AC\u9A30",
+            city: 35,
+            kind: "lord"
+          },
+          {
+            officerId: 138,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 141,
+            faction: null,
+            city: 23,
+            kind: "wild"
+          },
+          {
+            officerId: 143,
+            faction: null,
+            city: 35,
+            kind: "wild"
+          },
+          {
+            officerId: 148,
+            faction: "\u8463\u5353",
+            city: 22,
+            kind: "subordinate"
+          },
+          {
+            officerId: 152,
+            faction: "\u8463\u5353",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 153,
+            faction: "\u8463\u5353",
+            city: 21,
+            kind: "subordinate"
+          },
+          {
+            officerId: 156,
+            faction: "\u5289\u8868",
+            city: 16,
+            kind: "lord"
+          },
+          {
+            officerId: 163,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 165,
+            faction: "\u8463\u5353",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 168,
+            faction: "\u5289\u5099",
+            city: 3,
+            kind: "lord"
+          },
+          {
+            officerId: 169,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "lord"
+          },
+          {
+            officerId: 325,
+            faction: "\u5289\u7109",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 326,
+            faction: "\u5289\u7109",
+            city: 38,
+            kind: "subordinate"
+          },
+          {
+            officerId: 328,
+            faction: null,
+            city: 7,
+            kind: "wild"
+          },
+          {
+            officerId: 329,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 330,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 331,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 334,
+            faction: "\u8463\u5353",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 335,
+            faction: "\u8463\u5353",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 336,
+            faction: "\u8463\u5353",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 337,
+            faction: "\u8463\u5353",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 338,
+            faction: "\u8463\u5353",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 339,
+            faction: null,
+            city: 21,
+            kind: "wild"
+          },
+          {
+            officerId: 340,
+            faction: null,
+            city: 21,
+            kind: "wild"
+          },
+          {
+            officerId: 341,
+            faction: null,
+            city: 21,
+            kind: "wild"
+          },
+          {
+            officerId: 342,
+            faction: "\u8463\u5353",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 343,
+            faction: null,
+            city: 7,
+            kind: "wild"
+          },
+          {
+            officerId: 344,
+            faction: "\u8463\u5353",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 345,
+            faction: "\u8463\u5353",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 346,
+            faction: "\u8463\u5353",
+            city: 22,
+            kind: "subordinate"
+          },
+          {
+            officerId: 347,
+            faction: "\u8463\u5353",
+            city: 22,
+            kind: "subordinate"
+          },
+          {
+            officerId: 348,
+            faction: null,
+            city: 5,
+            kind: "wild"
+          },
+          {
+            officerId: 352,
+            faction: null,
+            city: 4,
+            kind: "wild"
+          },
+          {
+            officerId: 353,
+            faction: null,
+            city: 4,
+            kind: "wild"
+          },
+          {
+            officerId: 354,
+            faction: null,
+            city: 4,
+            kind: "wild"
+          },
+          {
+            officerId: 355,
+            faction: null,
+            city: 24,
+            kind: "wild"
+          },
+          {
+            officerId: 356,
+            faction: null,
+            city: 24,
+            kind: "wild"
+          },
+          {
+            officerId: 357,
+            faction: null,
+            city: 13,
+            kind: "wild"
+          },
+          {
+            officerId: 358,
+            faction: null,
+            city: 15,
+            kind: "wild"
+          },
+          {
+            officerId: 359,
+            faction: null,
+            city: 15,
+            kind: "wild"
+          },
+          {
+            officerId: 360,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 361,
+            faction: null,
+            city: 4,
+            kind: "wild"
+          },
+          {
+            officerId: 362,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 363,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 379,
+            faction: "\u5B6B\u5805",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 380,
+            faction: "\u5B6B\u5805",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 381,
+            faction: "\u5B6B\u5805",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 389,
+            faction: "\u5B6B\u5805",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 390,
+            faction: "\u5B6B\u5805",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 391,
+            faction: null,
+            city: 19,
+            kind: "wild"
+          },
+          {
+            officerId: 410,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 411,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 419,
+            faction: "\u99AC\u9A30",
+            city: 35,
+            kind: "subordinate"
+          },
+          {
+            officerId: 420,
+            faction: "\u99AC\u9A30",
+            city: 35,
+            kind: "subordinate"
+          },
+          {
+            officerId: 421,
+            faction: "\u99AC\u9A30",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 422,
+            faction: "\u99AC\u9A30",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 423,
+            faction: "\u99AC\u9A30",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 424,
+            faction: "\u99AC\u9A30",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 425,
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 426,
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 427,
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 428,
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 429,
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 430,
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 431,
+            faction: "\u5B54\u878D",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 432,
+            faction: "\u9676\u8B19",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 433,
+            faction: "\u9676\u8B19",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 434,
+            faction: "\u9676\u8B19",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 435,
+            faction: "\u738B\u6717",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 436,
+            faction: "\u8881\u8853",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 437,
+            faction: "\u8881\u8853",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 438,
+            faction: "\u8881\u8853",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 439,
+            faction: "\u8881\u8853",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 440,
+            faction: "\u8881\u8853",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 441,
+            faction: "\u8881\u8853",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 442,
+            faction: "\u5F35\u9B6F",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 443,
+            faction: "\u5F35\u9B6F",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 444,
+            faction: "\u5F35\u9B6F",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 445,
+            faction: "\u5F35\u9B6F",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 446,
+            faction: "\u58EB\u71EE",
+            city: 20,
+            kind: "subordinate"
+          },
+          {
+            officerId: 447,
+            faction: "\u58EB\u71EE",
+            city: 20,
+            kind: "subordinate"
+          },
+          {
+            officerId: 448,
+            faction: "\u58EB\u71EE",
+            city: 20,
+            kind: "subordinate"
+          },
+          {
+            officerId: 449,
+            faction: null,
+            city: 5,
+            kind: "wild"
+          },
+          {
+            officerId: 450,
+            faction: null,
+            city: 8,
+            kind: "wild"
+          },
+          {
+            officerId: 451,
+            faction: null,
+            city: 8,
+            kind: "wild"
+          },
+          {
+            officerId: 452,
+            faction: null,
+            city: 8,
+            kind: "wild"
+          },
+          {
+            officerId: 455,
+            faction: null,
+            city: 14,
+            kind: "wild"
+          },
+          {
+            officerId: 9e3,
+            faction: "\u516C\u5B6B\u74DA",
+            city: 2,
+            kind: "lord"
+          },
+          {
+            officerId: 9001,
+            faction: "\u5289\u7109",
+            city: 37,
+            kind: "lord"
+          },
+          {
+            officerId: 9002,
+            faction: "\u58EB\u71EE",
+            city: 20,
+            kind: "lord"
+          },
+          {
+            officerId: 9003,
+            faction: "\u5B54\u878D",
+            city: 5,
+            kind: "lord"
+          },
+          {
+            officerId: 9004,
+            faction: "\u738B\u6717",
+            city: 10,
+            kind: "lord"
+          },
+          {
+            officerId: 9005,
+            faction: "\u8881\u8853",
+            city: 9,
+            kind: "lord"
+          },
+          {
+            officerId: 9006,
+            faction: "\u9676\u8B19",
+            city: 6,
+            kind: "lord"
+          }
+        ],
+        cityStats: {
+          "1": {
+            gold: 1380,
+            rice: 510,
+            population: 186e3,
+            production: 15,
+            publicOrder: 71,
+            taxRate: 40,
+            defense: 28,
+            troops: 724,
+            weapons: 28,
+            morale: 70
+          },
+          "2": {
+            gold: 5600,
+            rice: 2400,
+            population: 284e3,
+            production: 22,
+            publicOrder: 57,
+            taxRate: 40,
+            defense: 32,
+            troops: 6204,
+            weapons: 344,
+            morale: 66
+          },
+          "3": {
+            gold: 8e3,
+            rice: 3e3,
+            population: 38e4,
+            production: 30,
+            publicOrder: 57,
+            taxRate: 40,
+            defense: 46,
+            troops: 10050,
+            weapons: 558,
+            morale: 76
+          },
+          "4": {
+            gold: 6500,
+            rice: 3200,
+            population: 424e3,
+            production: 33,
+            publicOrder: 56,
+            taxRate: 40,
+            defense: 61,
+            troops: 13461,
+            weapons: 747,
+            morale: 77
+          },
+          "5": {
+            gold: 6500,
+            rice: 3200,
+            population: 505e3,
+            production: 39,
+            publicOrder: 72,
+            taxRate: 40,
+            defense: 57,
+            troops: 14797,
+            weapons: 822,
+            morale: 73
+          },
+          "6": {
+            gold: 6500,
+            rice: 3200,
+            population: 513e3,
+            production: 40,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 46,
+            troops: 11616,
+            weapons: 645,
+            morale: 64
+          },
+          "7": {
+            gold: 5600,
+            rice: 2400,
+            population: 266e3,
+            production: 21,
+            publicOrder: 71,
+            taxRate: 40,
+            defense: 42,
+            troops: 8122,
+            weapons: 451,
+            morale: 72
+          },
+          "8": {
+            gold: 1950,
+            rice: 960,
+            population: 484e3,
+            production: 38,
+            publicOrder: 67,
+            taxRate: 40,
+            defense: 45,
+            troops: 2424,
+            weapons: 96,
+            morale: 76
+          },
+          "9": {
+            gold: 5600,
+            rice: 2400,
+            population: 326e3,
+            production: 25,
+            publicOrder: 61,
+            taxRate: 40,
+            defense: 35,
+            troops: 6579,
+            weapons: 365,
+            morale: 75
+          },
+          "10": {
+            gold: 5600,
+            rice: 2400,
+            population: 307e3,
+            production: 24,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 30,
+            troops: 8131,
+            weapons: 451,
+            morale: 72
+          },
+          "11": {
+            gold: 1380,
+            rice: 510,
+            population: 141e3,
+            production: 11,
+            publicOrder: 59,
+            taxRate: 40,
+            defense: 29,
+            troops: 493,
+            weapons: 20,
+            morale: 78
+          },
+          "12": {
+            gold: 1380,
+            rice: 510,
+            population: 124e3,
+            production: 10,
+            publicOrder: 63,
+            taxRate: 40,
+            defense: 22,
+            troops: 316,
+            weapons: 20,
+            morale: 77
+          },
+          "13": {
+            gold: 1680,
+            rice: 720,
+            population: 309e3,
+            production: 24,
+            publicOrder: 57,
+            taxRate: 40,
+            defense: 34,
+            troops: 1623,
+            weapons: 64,
+            morale: 75
+          },
+          "14": {
+            gold: 6500,
+            rice: 3200,
+            population: 494e3,
+            production: 39,
+            publicOrder: 72,
+            taxRate: 40,
+            defense: 59,
+            troops: 15074,
+            weapons: 837,
+            morale: 66
+          },
+          "15": {
+            gold: 1680,
+            rice: 720,
+            population: 294e3,
+            production: 23,
+            publicOrder: 60,
+            taxRate: 40,
+            defense: 33,
+            troops: 1597,
+            weapons: 63,
+            morale: 78
+          },
+          "16": {
+            gold: 5600,
+            rice: 2400,
+            population: 294e3,
+            production: 23,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 33,
+            troops: 6152,
+            weapons: 341,
+            morale: 70
+          },
+          "17": {
+            gold: 1680,
+            rice: 720,
+            population: 226e3,
+            production: 18,
+            publicOrder: 57,
+            taxRate: 40,
+            defense: 44,
+            troops: 1676,
+            weapons: 67,
+            morale: 69
+          },
+          "18": {
+            gold: 1680,
+            rice: 720,
+            population: 284e3,
+            production: 22,
+            publicOrder: 71,
+            taxRate: 40,
+            defense: 36,
+            troops: 1181,
+            weapons: 47,
+            morale: 64
+          },
+          "19": {
+            gold: 5600,
+            rice: 2400,
+            population: 268e3,
+            production: 21,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 38,
+            troops: 6895,
+            weapons: 383,
+            morale: 64
+          },
+          "20": {
+            gold: 4600,
+            rice: 1700,
+            population: 112e3,
+            production: 9,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 23,
+            troops: 2684,
+            weapons: 149,
+            morale: 63
+          },
+          "21": {
+            gold: 5600,
+            rice: 2400,
+            population: 305e3,
+            production: 24,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 46,
+            troops: 7002,
+            weapons: 389,
+            morale: 66
+          },
+          "22": {
+            gold: 5600,
+            rice: 2400,
+            population: 235e3,
+            production: 18,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 41,
+            troops: 4348,
+            weapons: 241,
+            morale: 71
+          },
+          "23": {
+            gold: 6500,
+            rice: 3200,
+            population: 502e3,
+            production: 39,
+            publicOrder: 67,
+            taxRate: 40,
+            defense: 47,
+            troops: 12376,
+            weapons: 687,
+            morale: 63
+          },
+          "24": {
+            gold: 1950,
+            rice: 960,
+            population: 475e3,
+            production: 37,
+            publicOrder: 72,
+            taxRate: 40,
+            defense: 57,
+            troops: 2743,
+            weapons: 109,
+            morale: 74
+          },
+          "25": {
+            gold: 1680,
+            rice: 720,
+            population: 297e3,
+            production: 23,
+            publicOrder: 56,
+            taxRate: 40,
+            defense: 38,
+            troops: 1611,
+            weapons: 64,
+            morale: 69
+          },
+          "26": {
+            gold: 6500,
+            rice: 3200,
+            population: 432e3,
+            production: 34,
+            publicOrder: 72,
+            taxRate: 40,
+            defense: 49,
+            troops: 10045,
+            weapons: 558,
+            morale: 70
+          },
+          "27": {
+            gold: 1680,
+            rice: 720,
+            population: 236e3,
+            production: 18,
+            publicOrder: 65,
+            taxRate: 40,
+            defense: 45,
+            troops: 1669,
+            weapons: 66,
+            morale: 67
+          },
+          "28": {
+            gold: 1380,
+            rice: 510,
+            population: 184e3,
+            production: 14,
+            publicOrder: 55,
+            taxRate: 40,
+            defense: 23,
+            troops: 640,
+            weapons: 25,
+            morale: 72
+          },
+          "29": {
+            gold: 1380,
+            rice: 510,
+            population: 11e4,
+            production: 9,
+            publicOrder: 57,
+            taxRate: 40,
+            defense: 28,
+            troops: 378,
+            weapons: 20,
+            morale: 66
+          },
+          "30": {
+            gold: 1380,
+            rice: 510,
+            population: 135e3,
+            production: 11,
+            publicOrder: 60,
+            taxRate: 40,
+            defense: 19,
+            troops: 546,
+            weapons: 21,
+            morale: 63
+          },
+          "31": {
+            gold: 5600,
+            rice: 2400,
+            population: 276e3,
+            production: 22,
+            publicOrder: 59,
+            taxRate: 40,
+            defense: 44,
+            troops: 4364,
+            weapons: 242,
+            morale: 63
+          },
+          "32": {
+            gold: 1680,
+            rice: 720,
+            population: 293e3,
+            production: 23,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 41,
+            troops: 1003,
+            weapons: 40,
+            morale: 70
+          },
+          "33": {
+            gold: 1380,
+            rice: 510,
+            population: 18e4,
+            production: 14,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 20,
+            troops: 447,
+            weapons: 20,
+            morale: 67
+          },
+          "34": {
+            gold: 1380,
+            rice: 510,
+            population: 13e4,
+            production: 10,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 20,
+            troops: 321,
+            weapons: 20,
+            morale: 68
+          },
+          "35": {
+            gold: 5600,
+            rice: 2400,
+            population: 23e4,
+            production: 18,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 35,
+            troops: 8521,
+            weapons: 473,
+            morale: 71
+          },
+          "36": {
+            gold: 5600,
+            rice: 2400,
+            population: 237e3,
+            production: 19,
+            publicOrder: 67,
+            taxRate: 40,
+            defense: 31,
+            troops: 4916,
+            weapons: 273,
+            morale: 76
+          },
+          "37": {
+            gold: 6500,
+            rice: 3200,
+            population: 47e4,
+            production: 37,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 54,
+            troops: 12861,
+            weapons: 714,
+            morale: 67
+          },
+          "38": {
+            gold: 4600,
+            rice: 1700,
+            population: 193e3,
+            production: 15,
+            publicOrder: 63,
+            taxRate: 40,
+            defense: 27,
+            troops: 2761,
+            weapons: 153,
+            morale: 65
+          },
+          "39": {
+            gold: 1380,
+            rice: 510,
+            population: 163e3,
+            production: 13,
+            publicOrder: 65,
+            taxRate: 40,
+            defense: 17,
+            troops: 556,
+            weapons: 22,
+            morale: 70
+          },
+          "40": {
+            gold: 1380,
+            rice: 510,
+            population: 175e3,
+            production: 14,
+            publicOrder: 58,
+            taxRate: 40,
+            defense: 25,
+            troops: 618,
+            weapons: 24,
+            morale: 78
+          }
+        }
+      },
+      {
+        id: 2,
+        year: 200,
+        title: "\u7FA4\u661F\u4E82\u821E",
+        subtitle: "\u653B\u7565\u672C\u4F5C\u300C200\u5E74\uFF5E\u300D",
+        lords: [
+          "\u5289\u5099",
+          "\u66F9\u64CD",
+          "\u8881\u7D39",
+          "\u5B6B\u6B0A",
+          "\u5289\u8868",
+          "\u99AC\u9A30",
+          "\u5289\u748B"
+        ],
+        owners: {
+          "1": "\u8881\u7D39",
+          "2": "\u8881\u7D39",
+          "3": "\u8881\u7D39",
+          "4": "\u8881\u7D39",
+          "5": "\u66F9\u64CD",
+          "6": "\u66F9\u64CD",
+          "7": "\u8881\u7D39",
+          "8": "\u5B6B\u6B0A",
+          "9": "\u5B6B\u6B0A",
+          "10": "\u5B6B\u6B0A",
+          "11": "\u5B6B\u6B0A",
+          "14": "\u66F9\u64CD",
+          "15": "\u66F9\u64CD",
+          "16": "\u5289\u5099",
+          "17": "\u5289\u8868",
+          "18": "\u5289\u8868",
+          "19": "\u5B6B\u6B0A",
+          "20": "\u58EB\u71EE",
+          "21": "\u8881\u7D39",
+          "24": "\u66F9\u64CD",
+          "25": "\u5289\u8868",
+          "26": "\u5289\u8868",
+          "29": "\u58EB\u71EE",
+          "30": "\u99AC\u9A30",
+          "31": "\u5F35\u9B6F",
+          "32": "\u5289\u748B",
+          "34": "\u99AC\u9A30",
+          "35": "\u99AC\u9A30",
+          "36": "\u99AC\u9A30",
+          "37": "\u5289\u748B",
+          "38": "\u5289\u748B"
+        },
+        officers: [
+          {
+            officerId: 1,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 2,
+            faction: null,
+            city: 3,
+            kind: "wild"
+          },
+          {
+            officerId: 3,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 4,
+            faction: "\u8881\u7D39",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 5,
+            faction: "\u8881\u7D39",
+            city: 1,
+            kind: "lord"
+          },
+          {
+            officerId: 6,
+            faction: "\u8881\u7D39",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 7,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 12,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 15,
+            faction: "\u5289\u748B",
+            city: 32,
+            kind: "subordinate"
+          },
+          {
+            officerId: 17,
+            faction: "\u5289\u8868",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 20,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 21,
+            faction: "\u8881\u7D39",
+            city: 3,
+            kind: "subordinate"
+          },
+          {
+            officerId: 22,
+            faction: "\u66F9\u64CD",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 23,
+            faction: "\u5289\u748B",
+            city: 32,
+            kind: "subordinate"
+          },
+          {
+            officerId: 25,
+            faction: "\u66F9\u64CD",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 27,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 28,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 32,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 34,
+            faction: "\u5289\u8868",
+            city: 18,
+            kind: "subordinate"
+          },
+          {
+            officerId: 35,
+            faction: "\u99AC\u9A30",
+            city: 35,
+            kind: "subordinate"
+          },
+          {
+            officerId: 36,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 37,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 39,
+            faction: null,
+            city: 16,
+            kind: "wild"
+          },
+          {
+            officerId: 43,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 44,
+            faction: "\u8881\u7D39",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 46,
+            faction: "\u5B6B\u6B0A",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 47,
+            faction: "\u5289\u748B",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 48,
+            faction: "\u5289\u748B",
+            city: 38,
+            kind: "subordinate"
+          },
+          {
+            officerId: 49,
+            faction: "\u5B6B\u6B0A",
+            city: 11,
+            kind: "subordinate"
+          },
+          {
+            officerId: 50,
+            faction: "\u8881\u7D39",
+            city: 1,
+            kind: "subordinate"
+          },
+          {
+            officerId: 52,
+            faction: "\u99AC\u9A30",
+            city: 34,
+            kind: "subordinate"
+          },
+          {
+            officerId: 53,
+            faction: "\u5289\u8868",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 54,
+            faction: "\u5289\u8868",
+            city: 18,
+            kind: "subordinate"
+          },
+          {
+            officerId: 55,
+            faction: "\u8881\u7D39",
+            city: 21,
+            kind: "subordinate"
+          },
+          {
+            officerId: 57,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 58,
+            faction: "\u5289\u748B",
+            city: 32,
+            kind: "subordinate"
+          },
+          {
+            officerId: 59,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 61,
+            faction: null,
+            city: 10,
+            kind: "wild"
+          },
+          {
+            officerId: 62,
+            faction: null,
+            city: 16,
+            kind: "wild"
+          },
+          {
+            officerId: 63,
+            faction: "\u5B6B\u6B0A",
+            city: 11,
+            kind: "subordinate"
+          },
+          {
+            officerId: 65,
+            faction: "\u5B6B\u6B0A",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 68,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 69,
+            faction: "\u66F9\u64CD",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 70,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 71,
+            faction: null,
+            city: 2,
+            kind: "wild"
+          },
+          {
+            officerId: 72,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 77,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 78,
+            faction: null,
+            city: 17,
+            kind: "wild"
+          },
+          {
+            officerId: 80,
+            faction: "\u8881\u7D39",
+            city: 3,
+            kind: "subordinate"
+          },
+          {
+            officerId: 82,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 85,
+            faction: "\u66F9\u64CD",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 89,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 91,
+            faction: "\u8881\u7D39",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 92,
+            faction: null,
+            city: 25,
+            kind: "wild"
+          },
+          {
+            officerId: 94,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 97,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 99,
+            faction: "\u5289\u8868",
+            city: 25,
+            kind: "subordinate"
+          },
+          {
+            officerId: 100,
+            faction: null,
+            city: 16,
+            kind: "wild"
+          },
+          {
+            officerId: 102,
+            faction: "\u8881\u7D39",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 103,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 105,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 106,
+            faction: "\u5289\u748B",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 107,
+            faction: "\u5289\u748B",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 108,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 110,
+            faction: "\u5F35\u9B6F",
+            city: 31,
+            kind: "lord"
+          },
+          {
+            officerId: 112,
+            faction: "\u8881\u7D39",
+            city: 21,
+            kind: "subordinate"
+          },
+          {
+            officerId: 113,
+            faction: "\u66F9\u64CD",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 114,
+            faction: "\u5B6B\u6B0A",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 116,
+            faction: "\u66F9\u64CD",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 117,
+            faction: "\u99AC\u9A30",
+            city: 34,
+            kind: "subordinate"
+          },
+          {
+            officerId: 118,
+            faction: "\u5B6B\u6B0A",
+            city: 11,
+            kind: "subordinate"
+          },
+          {
+            officerId: 119,
+            faction: "\u5B6B\u6B0A",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 120,
+            faction: null,
+            city: 1,
+            kind: "wild"
+          },
+          {
+            officerId: 121,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 126,
+            faction: "\u99AC\u9A30",
+            city: 34,
+            kind: "subordinate"
+          },
+          {
+            officerId: 129,
+            faction: "\u99AC\u9A30",
+            city: 35,
+            kind: "subordinate"
+          },
+          {
+            officerId: 131,
+            faction: "\u99AC\u9A30",
+            city: 30,
+            kind: "subordinate"
+          },
+          {
+            officerId: 132,
+            faction: "\u99AC\u9A30",
+            city: 30,
+            kind: "lord"
+          },
+          {
+            officerId: 136,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 139,
+            faction: "\u5289\u8868",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 140,
+            faction: "\u8881\u7D39",
+            city: 21,
+            kind: "subordinate"
+          },
+          {
+            officerId: 142,
+            faction: "\u5289\u748B",
+            city: 38,
+            kind: "subordinate"
+          },
+          {
+            officerId: 143,
+            faction: "\u99AC\u9A30",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 144,
+            faction: "\u5289\u748B",
+            city: 38,
+            kind: "subordinate"
+          },
+          {
+            officerId: 146,
+            faction: "\u99AC\u9A30",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 154,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 155,
+            faction: "\u5289\u748B",
+            city: 32,
+            kind: "lord"
+          },
+          {
+            officerId: 156,
+            faction: "\u5289\u8868",
+            city: 17,
+            kind: "lord"
+          },
+          {
+            officerId: 161,
+            faction: "\u99AC\u9A30",
+            city: 35,
+            kind: "subordinate"
+          },
+          {
+            officerId: 162,
+            faction: "\u8881\u7D39",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 164,
+            faction: "\u5B6B\u6B0A",
+            city: 11,
+            kind: "subordinate"
+          },
+          {
+            officerId: 166,
+            faction: "\u5B6B\u6B0A",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 167,
+            faction: "\u5B6B\u6B0A",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 168,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "lord"
+          },
+          {
+            officerId: 169,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "lord"
+          },
+          {
+            officerId: 170,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "lord"
+          },
+          {
+            officerId: 300,
+            faction: null,
+            city: 16,
+            kind: "wild"
+          },
+          {
+            officerId: 301,
+            faction: "\u5289\u748B",
+            city: 32,
+            kind: "subordinate"
+          },
+          {
+            officerId: 302,
+            faction: "\u5289\u748B",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 303,
+            faction: null,
+            city: 33,
+            kind: "wild"
+          },
+          {
+            officerId: 304,
+            faction: null,
+            city: 40,
+            kind: "wild"
+          },
+          {
+            officerId: 307,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 308,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 316,
+            faction: "\u5289\u748B",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 318,
+            faction: null,
+            city: 18,
+            kind: "wild"
+          },
+          {
+            officerId: 319,
+            faction: "\u5289\u748B",
+            city: 32,
+            kind: "subordinate"
+          },
+          {
+            officerId: 320,
+            faction: "\u5289\u748B",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 321,
+            faction: "\u5289\u748B",
+            city: 38,
+            kind: "subordinate"
+          },
+          {
+            officerId: 322,
+            faction: "\u5289\u748B",
+            city: 32,
+            kind: "subordinate"
+          },
+          {
+            officerId: 323,
+            faction: "\u5289\u748B",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 324,
+            faction: "\u5289\u748B",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 327,
+            faction: "\u5289\u748B",
+            city: 38,
+            kind: "subordinate"
+          },
+          {
+            officerId: 329,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 332,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 334,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 335,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 338,
+            faction: null,
+            city: 23,
+            kind: "wild"
+          },
+          {
+            officerId: 348,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 349,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 350,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 351,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 352,
+            faction: null,
+            city: 4,
+            kind: "wild"
+          },
+          {
+            officerId: 362,
+            faction: "\u8881\u7D39",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 364,
+            faction: "\u8881\u7D39",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 365,
+            faction: "\u8881\u7D39",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 366,
+            faction: "\u8881\u7D39",
+            city: 21,
+            kind: "subordinate"
+          },
+          {
+            officerId: 367,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 368,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 369,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 370,
+            faction: "\u66F9\u64CD",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 371,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 372,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 375,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 380,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 381,
+            faction: "\u5B6B\u6B0A",
+            city: 11,
+            kind: "subordinate"
+          },
+          {
+            officerId: 382,
+            faction: "\u5B6B\u6B0A",
+            city: 11,
+            kind: "subordinate"
+          },
+          {
+            officerId: 383,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 384,
+            faction: "\u5B6B\u6B0A",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 385,
+            faction: "\u5B6B\u6B0A",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 386,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 387,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 388,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 389,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 392,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 393,
+            faction: "\u5B6B\u6B0A",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 394,
+            faction: "\u5B6B\u6B0A",
+            city: 11,
+            kind: "subordinate"
+          },
+          {
+            officerId: 395,
+            faction: "\u5B6B\u6B0A",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 396,
+            faction: "\u5B6B\u6B0A",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 400,
+            faction: "\u5B6B\u6B0A",
+            city: 11,
+            kind: "subordinate"
+          },
+          {
+            officerId: 401,
+            faction: null,
+            city: 29,
+            kind: "wild"
+          },
+          {
+            officerId: 408,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 409,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 410,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 411,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 412,
+            faction: "\u5289\u8868",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 413,
+            faction: "\u5289\u8868",
+            city: 18,
+            kind: "subordinate"
+          },
+          {
+            officerId: 414,
+            faction: "\u5289\u8868",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 415,
+            faction: "\u5289\u8868",
+            city: 18,
+            kind: "subordinate"
+          },
+          {
+            officerId: 416,
+            faction: "\u5289\u8868",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 417,
+            faction: null,
+            city: 17,
+            kind: "wild"
+          },
+          {
+            officerId: 418,
+            faction: null,
+            city: 17,
+            kind: "wild"
+          },
+          {
+            officerId: 419,
+            faction: "\u99AC\u9A30",
+            city: 35,
+            kind: "subordinate"
+          },
+          {
+            officerId: 420,
+            faction: "\u99AC\u9A30",
+            city: 35,
+            kind: "subordinate"
+          },
+          {
+            officerId: 421,
+            faction: "\u99AC\u9A30",
+            city: 30,
+            kind: "subordinate"
+          },
+          {
+            officerId: 422,
+            faction: "\u99AC\u9A30",
+            city: 30,
+            kind: "subordinate"
+          },
+          {
+            officerId: 423,
+            faction: "\u99AC\u9A30",
+            city: 34,
+            kind: "subordinate"
+          },
+          {
+            officerId: 424,
+            faction: "\u99AC\u9A30",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 438,
+            faction: null,
+            city: 9,
+            kind: "wild"
+          },
+          {
+            officerId: 439,
+            faction: null,
+            city: 9,
+            kind: "wild"
+          },
+          {
+            officerId: 442,
+            faction: "\u5F35\u9B6F",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 443,
+            faction: "\u5F35\u9B6F",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 444,
+            faction: "\u5F35\u9B6F",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 445,
+            faction: "\u5F35\u9B6F",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 446,
+            faction: "\u58EB\u71EE",
+            city: 20,
+            kind: "subordinate"
+          },
+          {
+            officerId: 447,
+            faction: "\u58EB\u71EE",
+            city: 20,
+            kind: "subordinate"
+          },
+          {
+            officerId: 448,
+            faction: "\u58EB\u71EE",
+            city: 29,
+            kind: "subordinate"
+          },
+          {
+            officerId: 453,
+            faction: null,
+            city: 19,
+            kind: "wild"
+          },
+          {
+            officerId: 454,
+            faction: null,
+            city: 19,
+            kind: "wild"
+          },
+          {
+            officerId: 456,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 457,
+            faction: "\u5B6B\u6B0A",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 9002,
+            faction: "\u58EB\u71EE",
+            city: 20,
+            kind: "lord"
+          }
+        ],
+        cityStats: {
+          "1": {
+            gold: 5400,
+            rice: 2e3,
+            population: 184e3,
+            production: 14,
+            publicOrder: 61,
+            taxRate: 40,
+            defense: 26,
+            troops: 3361,
+            weapons: 186,
+            morale: 76
+          },
+          "2": {
+            gold: 6600,
+            rice: 2800,
+            population: 264e3,
+            production: 21,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 32,
+            troops: 6736,
+            weapons: 374,
+            morale: 67
+          },
+          "3": {
+            gold: 7600,
+            rice: 3700,
+            population: 551e3,
+            production: 43,
+            publicOrder: 57,
+            taxRate: 40,
+            defense: 61,
+            troops: 14574,
+            weapons: 809,
+            morale: 62
+          },
+          "4": {
+            gold: 7600,
+            rice: 3700,
+            population: 593e3,
+            production: 46,
+            publicOrder: 70,
+            taxRate: 40,
+            defense: 55,
+            troops: 13702,
+            weapons: 761,
+            morale: 65
+          },
+          "5": {
+            gold: 7600,
+            rice: 3700,
+            population: 521e3,
+            production: 41,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 59,
+            troops: 12495,
+            weapons: 694,
+            morale: 75
+          },
+          "6": {
+            gold: 7600,
+            rice: 3700,
+            population: 55e4,
+            production: 43,
+            publicOrder: 63,
+            taxRate: 40,
+            defense: 60,
+            troops: 14292,
+            weapons: 794,
+            morale: 74
+          },
+          "7": {
+            gold: 6600,
+            rice: 2800,
+            population: 309e3,
+            production: 24,
+            publicOrder: 70,
+            taxRate: 40,
+            defense: 43,
+            troops: 4212,
+            weapons: 234,
+            morale: 76
+          },
+          "8": {
+            gold: 7600,
+            rice: 3700,
+            population: 543e3,
+            production: 42,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 61,
+            troops: 12961,
+            weapons: 720,
+            morale: 64
+          },
+          "9": {
+            gold: 6600,
+            rice: 2800,
+            population: 301e3,
+            production: 24,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 39,
+            troops: 8245,
+            weapons: 458,
+            morale: 73
+          },
+          "10": {
+            gold: 6600,
+            rice: 2800,
+            population: 284e3,
+            production: 22,
+            publicOrder: 58,
+            taxRate: 40,
+            defense: 48,
+            troops: 5469,
+            weapons: 303,
+            morale: 62
+          },
+          "11": {
+            gold: 5400,
+            rice: 2e3,
+            population: 142e3,
+            production: 11,
+            publicOrder: 67,
+            taxRate: 40,
+            defense: 22,
+            troops: 3592,
+            weapons: 199,
+            morale: 68
+          },
+          "12": {
+            gold: 1620,
+            rice: 600,
+            population: 182e3,
+            production: 14,
+            publicOrder: 57,
+            taxRate: 40,
+            defense: 26,
+            troops: 434,
+            weapons: 20,
+            morale: 63
+          },
+          "13": {
+            gold: 1980,
+            rice: 840,
+            population: 307e3,
+            production: 24,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 36,
+            troops: 1131,
+            weapons: 45,
+            morale: 68
+          },
+          "14": {
+            gold: 7600,
+            rice: 3700,
+            population: 532e3,
+            production: 42,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 54,
+            troops: 10522,
+            weapons: 584,
+            morale: 74
+          },
+          "15": {
+            gold: 6600,
+            rice: 2800,
+            population: 345e3,
+            production: 27,
+            publicOrder: 67,
+            taxRate: 40,
+            defense: 31,
+            troops: 7400,
+            weapons: 411,
+            morale: 69
+          },
+          "16": {
+            gold: 6600,
+            rice: 2800,
+            population: 348e3,
+            production: 27,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 39,
+            troops: 8322,
+            weapons: 462,
+            morale: 72
+          },
+          "17": {
+            gold: 6600,
+            rice: 2800,
+            population: 285e3,
+            production: 22,
+            publicOrder: 63,
+            taxRate: 40,
+            defense: 42,
+            troops: 6066,
+            weapons: 337,
+            morale: 70
+          },
+          "18": {
+            gold: 6600,
+            rice: 2800,
+            population: 371e3,
+            production: 29,
+            publicOrder: 65,
+            taxRate: 40,
+            defense: 37,
+            troops: 8200,
+            weapons: 455,
+            morale: 73
+          },
+          "19": {
+            gold: 6600,
+            rice: 2800,
+            population: 337e3,
+            production: 26,
+            publicOrder: 60,
+            taxRate: 40,
+            defense: 39,
+            troops: 5995,
+            weapons: 333,
+            morale: 74
+          },
+          "20": {
+            gold: 5400,
+            rice: 2e3,
+            population: 182e3,
+            production: 14,
+            publicOrder: 61,
+            taxRate: 40,
+            defense: 30,
+            troops: 2406,
+            weapons: 133,
+            morale: 78
+          },
+          "21": {
+            gold: 6600,
+            rice: 2800,
+            population: 279e3,
+            production: 22,
+            publicOrder: 63,
+            taxRate: 40,
+            defense: 37,
+            troops: 8671,
+            weapons: 481,
+            morale: 69
+          },
+          "22": {
+            gold: 1980,
+            rice: 840,
+            population: 383e3,
+            production: 30,
+            publicOrder: 55,
+            taxRate: 40,
+            defense: 39,
+            troops: 1864,
+            weapons: 74,
+            morale: 78
+          },
+          "23": {
+            gold: 2280,
+            rice: 1110,
+            population: 514e3,
+            production: 40,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 55,
+            troops: 2864,
+            weapons: 114,
+            morale: 62
+          },
+          "24": {
+            gold: 7600,
+            rice: 3700,
+            population: 509e3,
+            production: 40,
+            publicOrder: 70,
+            taxRate: 40,
+            defense: 62,
+            troops: 15208,
+            weapons: 844,
+            morale: 77
+          },
+          "25": {
+            gold: 6600,
+            rice: 2800,
+            population: 381e3,
+            production: 30,
+            publicOrder: 57,
+            taxRate: 40,
+            defense: 44,
+            troops: 4342,
+            weapons: 241,
+            morale: 65
+          },
+          "26": {
+            gold: 7600,
+            rice: 3700,
+            population: 583e3,
+            production: 46,
+            publicOrder: 57,
+            taxRate: 40,
+            defense: 49,
+            troops: 13782,
+            weapons: 765,
+            morale: 68
+          },
+          "27": {
+            gold: 1980,
+            rice: 840,
+            population: 276e3,
+            production: 22,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 47,
+            troops: 924,
+            weapons: 36,
+            morale: 74
+          },
+          "28": {
+            gold: 1620,
+            rice: 600,
+            population: 207e3,
+            production: 16,
+            publicOrder: 66,
+            taxRate: 40,
+            defense: 29,
+            troops: 310,
+            weapons: 20,
+            morale: 76
+          },
+          "29": {
+            gold: 5400,
+            rice: 2e3,
+            population: 223e3,
+            production: 17,
+            publicOrder: 60,
+            taxRate: 40,
+            defense: 25,
+            troops: 3200,
+            weapons: 177,
+            morale: 63
+          },
+          "30": {
+            gold: 5400,
+            rice: 2e3,
+            population: 182e3,
+            production: 14,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 16,
+            troops: 3456,
+            weapons: 192,
+            morale: 62
+          },
+          "31": {
+            gold: 6600,
+            rice: 2800,
+            population: 361e3,
+            production: 28,
+            publicOrder: 71,
+            taxRate: 40,
+            defense: 47,
+            troops: 7428,
+            weapons: 412,
+            morale: 70
+          },
+          "32": {
+            gold: 6600,
+            rice: 2800,
+            population: 276e3,
+            production: 22,
+            publicOrder: 59,
+            taxRate: 40,
+            defense: 44,
+            troops: 4812,
+            weapons: 267,
+            morale: 71
+          },
+          "33": {
+            gold: 1620,
+            rice: 600,
+            population: 154e3,
+            production: 12,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 23,
+            troops: 663,
+            weapons: 26,
+            morale: 63
+          },
+          "34": {
+            gold: 5400,
+            rice: 2e3,
+            population: 151e3,
+            production: 12,
+            publicOrder: 56,
+            taxRate: 40,
+            defense: 18,
+            troops: 2523,
+            weapons: 140,
+            morale: 62
+          },
+          "35": {
+            gold: 6600,
+            rice: 2800,
+            population: 386e3,
+            production: 30,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 35,
+            troops: 7592,
+            weapons: 421,
+            morale: 66
+          },
+          "36": {
+            gold: 6600,
+            rice: 2800,
+            population: 352e3,
+            production: 28,
+            publicOrder: 61,
+            taxRate: 40,
+            defense: 43,
+            troops: 6150,
+            weapons: 341,
+            morale: 63
+          },
+          "37": {
+            gold: 7600,
+            rice: 3700,
+            population: 546e3,
+            production: 43,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 46,
+            troops: 15490,
+            weapons: 860,
+            morale: 72
+          },
+          "38": {
+            gold: 5400,
+            rice: 2e3,
+            population: 16e4,
+            production: 12,
+            publicOrder: 72,
+            taxRate: 40,
+            defense: 27,
+            troops: 1672,
+            weapons: 92,
+            morale: 63
+          },
+          "39": {
+            gold: 1620,
+            rice: 600,
+            population: 195e3,
+            production: 15,
+            publicOrder: 55,
+            taxRate: 40,
+            defense: 15,
+            troops: 774,
+            weapons: 30,
+            morale: 71
+          },
+          "40": {
+            gold: 1620,
+            rice: 600,
+            population: 191e3,
+            production: 15,
+            publicOrder: 59,
+            taxRate: 40,
+            defense: 22,
+            troops: 464,
+            weapons: 20,
+            morale: 76
+          }
+        }
+      },
+      {
+        id: 3,
+        year: 215,
+        title: "\u4E09\u570B\u9F0E\u7ACB",
+        subtitle: "\u653B\u7565\u672C\u4F5C\u300C215\u5E74\uFF5E\u300D",
+        lords: [
+          "\u5289\u5099",
+          "\u66F9\u64CD",
+          "\u5B6B\u6B0A"
+        ],
+        owners: {
+          "2": "\u66F9\u64CD",
+          "3": "\u66F9\u64CD",
+          "4": "\u66F9\u64CD",
+          "5": "\u66F9\u64CD",
+          "6": "\u66F9\u64CD",
+          "7": "\u66F9\u64CD",
+          "8": "\u5B6B\u6B0A",
+          "9": "\u5B6B\u6B0A",
+          "10": "\u5B6B\u6B0A",
+          "11": "\u5B6B\u6B0A",
+          "12": "\u5B6B\u6B0A",
+          "13": "\u66F9\u64CD",
+          "14": "\u66F9\u64CD",
+          "15": "\u66F9\u64CD",
+          "16": "\u5289\u5099",
+          "17": "\u5B6B\u6B0A",
+          "18": "\u5B6B\u6B0A",
+          "19": "\u5B6B\u6B0A",
+          "20": "\u5B6B\u6B0A",
+          "21": "\u66F9\u64CD",
+          "22": "\u66F9\u64CD",
+          "23": "\u66F9\u64CD",
+          "24": "\u66F9\u64CD",
+          "25": "\u5289\u5099",
+          "26": "\u5B6B\u6B0A",
+          "27": "\u5289\u5099",
+          "28": "\u5289\u5099",
+          "29": "\u5B6B\u6B0A",
+          "30": "\u66F9\u64CD",
+          "31": "\u5289\u5099",
+          "32": "\u5289\u5099",
+          "34": "\u66F9\u64CD",
+          "35": "\u66F9\u64CD",
+          "36": "\u66F9\u64CD",
+          "37": "\u5289\u5099",
+          "38": "\u5289\u5099",
+          "39": "\u5289\u5099"
+        },
+        officers: [
+          {
+            officerId: 1,
+            faction: "\u5289\u5099",
+            city: 27,
+            kind: "subordinate"
+          },
+          {
+            officerId: 3,
+            faction: "\u66F9\u64CD",
+            city: 22,
+            kind: "subordinate"
+          },
+          {
+            officerId: 8,
+            faction: "\u66F9\u64CD",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 9,
+            faction: null,
+            city: 9,
+            kind: "wild"
+          },
+          {
+            officerId: 10,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 11,
+            faction: "\u66F9\u64CD",
+            city: 7,
+            kind: "subordinate"
+          },
+          {
+            officerId: 13,
+            faction: "\u5289\u5099",
+            city: 28,
+            kind: "subordinate"
+          },
+          {
+            officerId: 14,
+            faction: null,
+            city: 25,
+            kind: "wild"
+          },
+          {
+            officerId: 18,
+            faction: "\u5B6B\u6B0A",
+            city: 20,
+            kind: "subordinate"
+          },
+          {
+            officerId: 19,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 20,
+            faction: "\u66F9\u64CD",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 23,
+            faction: null,
+            city: 39,
+            kind: "wild"
+          },
+          {
+            officerId: 25,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 26,
+            faction: "\u66F9\u64CD",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 27,
+            faction: "\u66F9\u64CD",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 28,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 29,
+            faction: "\u66F9\u64CD",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 30,
+            faction: null,
+            city: 24,
+            kind: "wild"
+          },
+          {
+            officerId: 32,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 33,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 36,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 38,
+            faction: "\u5B6B\u6B0A",
+            city: 18,
+            kind: "subordinate"
+          },
+          {
+            officerId: 39,
+            faction: "\u5289\u5099",
+            city: 28,
+            kind: "subordinate"
+          },
+          {
+            officerId: 41,
+            faction: "\u5289\u5099",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 42,
+            faction: "\u66F9\u64CD",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 43,
+            faction: "\u66F9\u64CD",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 45,
+            faction: null,
+            city: 8,
+            kind: "wild"
+          },
+          {
+            officerId: 46,
+            faction: "\u5B6B\u6B0A",
+            city: 11,
+            kind: "subordinate"
+          },
+          {
+            officerId: 47,
+            faction: "\u5289\u5099",
+            city: 32,
+            kind: "subordinate"
+          },
+          {
+            officerId: 48,
+            faction: "\u5289\u5099",
+            city: 27,
+            kind: "subordinate"
+          },
+          {
+            officerId: 49,
+            faction: "\u5B6B\u6B0A",
+            city: 18,
+            kind: "subordinate"
+          },
+          {
+            officerId: 51,
+            faction: "\u66F9\u64CD",
+            city: 13,
+            kind: "subordinate"
+          },
+          {
+            officerId: 52,
+            faction: "\u66F9\u64CD",
+            city: 34,
+            kind: "subordinate"
+          },
+          {
+            officerId: 54,
+            faction: "\u5289\u5099",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 57,
+            faction: "\u5B6B\u6B0A",
+            city: 12,
+            kind: "subordinate"
+          },
+          {
+            officerId: 58,
+            faction: null,
+            city: 32,
+            kind: "wild"
+          },
+          {
+            officerId: 60,
+            faction: "\u66F9\u64CD",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 61,
+            faction: null,
+            city: 10,
+            kind: "wild"
+          },
+          {
+            officerId: 62,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 63,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 64,
+            faction: "\u5B6B\u6B0A",
+            city: 11,
+            kind: "subordinate"
+          },
+          {
+            officerId: 66,
+            faction: "\u5B6B\u6B0A",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 67,
+            faction: "\u5B6B\u6B0A",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 68,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 69,
+            faction: "\u66F9\u64CD",
+            city: 21,
+            kind: "subordinate"
+          },
+          {
+            officerId: 73,
+            faction: "\u5289\u5099",
+            city: 38,
+            kind: "subordinate"
+          },
+          {
+            officerId: 75,
+            faction: "\u5B6B\u6B0A",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 76,
+            faction: "\u5289\u5099",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 77,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 78,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 79,
+            faction: "\u5B6B\u6B0A",
+            city: 20,
+            kind: "subordinate"
+          },
+          {
+            officerId: 81,
+            faction: "\u66F9\u64CD",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 83,
+            faction: "\u5B6B\u6B0A",
+            city: 18,
+            kind: "subordinate"
+          },
+          {
+            officerId: 84,
+            faction: "\u66F9\u64CD",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 85,
+            faction: "\u66F9\u64CD",
+            city: 22,
+            kind: "subordinate"
+          },
+          {
+            officerId: 86,
+            faction: null,
+            city: 14,
+            kind: "wild"
+          },
+          {
+            officerId: 87,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 88,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 89,
+            faction: "\u66F9\u64CD",
+            city: 21,
+            kind: "subordinate"
+          },
+          {
+            officerId: 90,
+            faction: "\u66F9\u64CD",
+            city: 30,
+            kind: "subordinate"
+          },
+          {
+            officerId: 93,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 94,
+            faction: "\u5289\u5099",
+            city: 32,
+            kind: "subordinate"
+          },
+          {
+            officerId: 96,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 98,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 100,
+            faction: "\u5289\u5099",
+            city: 27,
+            kind: "subordinate"
+          },
+          {
+            officerId: 101,
+            faction: "\u66F9\u64CD",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 102,
+            faction: "\u66F9\u64CD",
+            city: 36,
+            kind: "subordinate"
+          },
+          {
+            officerId: 105,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 108,
+            faction: "\u5289\u5099",
+            city: 27,
+            kind: "subordinate"
+          },
+          {
+            officerId: 109,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 110,
+            faction: "\u66F9\u64CD",
+            city: 35,
+            kind: "subordinate"
+          },
+          {
+            officerId: 111,
+            faction: "\u5289\u5099",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 115,
+            faction: null,
+            city: 5,
+            kind: "wild"
+          },
+          {
+            officerId: 116,
+            faction: "\u66F9\u64CD",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 118,
+            faction: "\u5B6B\u6B0A",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 119,
+            faction: "\u5B6B\u6B0A",
+            city: 18,
+            kind: "subordinate"
+          },
+          {
+            officerId: 122,
+            faction: "\u5289\u5099",
+            city: 32,
+            kind: "subordinate"
+          },
+          {
+            officerId: 123,
+            faction: "\u5289\u5099",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 124,
+            faction: "\u5B6B\u6B0A",
+            city: 20,
+            kind: "subordinate"
+          },
+          {
+            officerId: 127,
+            faction: null,
+            city: 30,
+            kind: "wild"
+          },
+          {
+            officerId: 128,
+            faction: "\u5289\u5099",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 129,
+            faction: "\u5289\u5099",
+            city: 25,
+            kind: "subordinate"
+          },
+          {
+            officerId: 130,
+            faction: "\u5B6B\u6B0A",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 131,
+            faction: "\u5289\u5099",
+            city: 25,
+            kind: "subordinate"
+          },
+          {
+            officerId: 133,
+            faction: "\u5289\u5099",
+            city: 28,
+            kind: "subordinate"
+          },
+          {
+            officerId: 134,
+            faction: "\u5B6B\u6B0A",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 135,
+            faction: "\u5289\u5099",
+            city: 39,
+            kind: "subordinate"
+          },
+          {
+            officerId: 136,
+            faction: "\u5289\u5099",
+            city: 25,
+            kind: "subordinate"
+          },
+          {
+            officerId: 137,
+            faction: "\u5289\u5099",
+            city: 27,
+            kind: "subordinate"
+          },
+          {
+            officerId: 139,
+            faction: "\u66F9\u64CD",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 142,
+            faction: "\u5289\u5099",
+            city: 38,
+            kind: "subordinate"
+          },
+          {
+            officerId: 143,
+            faction: "\u66F9\u64CD",
+            city: 22,
+            kind: "subordinate"
+          },
+          {
+            officerId: 144,
+            faction: null,
+            city: 38,
+            kind: "wild"
+          },
+          {
+            officerId: 145,
+            faction: null,
+            city: 27,
+            kind: "wild"
+          },
+          {
+            officerId: 146,
+            faction: "\u66F9\u64CD",
+            city: 30,
+            kind: "subordinate"
+          },
+          {
+            officerId: 147,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 149,
+            faction: "\u5B6B\u6B0A",
+            city: 29,
+            kind: "subordinate"
+          },
+          {
+            officerId: 150,
+            faction: "\u5B6B\u6B0A",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 151,
+            faction: null,
+            city: 37,
+            kind: "wild"
+          },
+          {
+            officerId: 154,
+            faction: "\u66F9\u64CD",
+            city: 15,
+            kind: "subordinate"
+          },
+          {
+            officerId: 157,
+            faction: "\u5289\u5099",
+            city: 25,
+            kind: "subordinate"
+          },
+          {
+            officerId: 158,
+            faction: "\u66F9\u64CD",
+            city: 3,
+            kind: "subordinate"
+          },
+          {
+            officerId: 159,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 160,
+            faction: "\u5B6B\u6B0A",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 164,
+            faction: "\u5B6B\u6B0A",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 166,
+            faction: "\u5B6B\u6B0A",
+            city: 26,
+            kind: "subordinate"
+          },
+          {
+            officerId: 167,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 168,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "lord"
+          },
+          {
+            officerId: 169,
+            faction: "\u66F9\u64CD",
+            city: 2,
+            kind: "lord"
+          },
+          {
+            officerId: 170,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "lord"
+          },
+          {
+            officerId: 301,
+            faction: "\u5289\u5099",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 302,
+            faction: "\u5289\u5099",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 303,
+            faction: "\u5289\u5099",
+            city: 39,
+            kind: "subordinate"
+          },
+          {
+            officerId: 304,
+            faction: "\u5289\u5099",
+            city: 39,
+            kind: "subordinate"
+          },
+          {
+            officerId: 305,
+            faction: "\u5289\u5099",
+            city: 32,
+            kind: "subordinate"
+          },
+          {
+            officerId: 306,
+            faction: "\u5289\u5099",
+            city: 38,
+            kind: "subordinate"
+          },
+          {
+            officerId: 307,
+            faction: "\u5289\u5099",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 308,
+            faction: "\u5289\u5099",
+            city: 27,
+            kind: "subordinate"
+          },
+          {
+            officerId: 309,
+            faction: "\u5289\u5099",
+            city: 38,
+            kind: "subordinate"
+          },
+          {
+            officerId: 310,
+            faction: "\u5289\u5099",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 311,
+            faction: "\u5289\u5099",
+            city: 16,
+            kind: "subordinate"
+          },
+          {
+            officerId: 312,
+            faction: "\u5289\u5099",
+            city: 27,
+            kind: "subordinate"
+          },
+          {
+            officerId: 313,
+            faction: "\u5289\u5099",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 314,
+            faction: "\u5289\u5099",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 315,
+            faction: "\u5289\u5099",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 316,
+            faction: "\u5289\u5099",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 317,
+            faction: null,
+            city: 23,
+            kind: "wild"
+          },
+          {
+            officerId: 318,
+            faction: "\u5289\u5099",
+            city: 37,
+            kind: "subordinate"
+          },
+          {
+            officerId: 322,
+            faction: "\u5289\u5099",
+            city: 31,
+            kind: "subordinate"
+          },
+          {
+            officerId: 332,
+            faction: "\u66F9\u64CD",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 333,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 348,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 352,
+            faction: "\u66F9\u64CD",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 364,
+            faction: "\u66F9\u64CD",
+            city: 4,
+            kind: "subordinate"
+          },
+          {
+            officerId: 367,
+            faction: "\u66F9\u64CD",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 368,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 370,
+            faction: "\u66F9\u64CD",
+            city: 6,
+            kind: "subordinate"
+          },
+          {
+            officerId: 373,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 374,
+            faction: "\u66F9\u64CD",
+            city: 14,
+            kind: "subordinate"
+          },
+          {
+            officerId: 375,
+            faction: "\u66F9\u64CD",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 376,
+            faction: "\u66F9\u64CD",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 377,
+            faction: null,
+            city: 15,
+            kind: "wild"
+          },
+          {
+            officerId: 378,
+            faction: "\u66F9\u64CD",
+            city: 23,
+            kind: "subordinate"
+          },
+          {
+            officerId: 383,
+            faction: "\u5B6B\u6B0A",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 384,
+            faction: "\u5B6B\u6B0A",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 386,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 392,
+            faction: "\u5B6B\u6B0A",
+            city: 18,
+            kind: "subordinate"
+          },
+          {
+            officerId: 394,
+            faction: "\u5B6B\u6B0A",
+            city: 20,
+            kind: "subordinate"
+          },
+          {
+            officerId: 395,
+            faction: "\u5B6B\u6B0A",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 396,
+            faction: "\u5B6B\u6B0A",
+            city: 19,
+            kind: "subordinate"
+          },
+          {
+            officerId: 397,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 398,
+            faction: "\u5B6B\u6B0A",
+            city: 10,
+            kind: "subordinate"
+          },
+          {
+            officerId: 399,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 400,
+            faction: "\u5B6B\u6B0A",
+            city: 12,
+            kind: "subordinate"
+          },
+          {
+            officerId: 401,
+            faction: "\u5B6B\u6B0A",
+            city: 12,
+            kind: "subordinate"
+          },
+          {
+            officerId: 402,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 403,
+            faction: "\u5B6B\u6B0A",
+            city: 18,
+            kind: "subordinate"
+          },
+          {
+            officerId: 404,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 405,
+            faction: "\u5B6B\u6B0A",
+            city: 17,
+            kind: "subordinate"
+          },
+          {
+            officerId: 406,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 407,
+            faction: "\u5B6B\u6B0A",
+            city: 9,
+            kind: "subordinate"
+          },
+          {
+            officerId: 409,
+            faction: "\u66F9\u64CD",
+            city: 5,
+            kind: "subordinate"
+          },
+          {
+            officerId: 414,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 415,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 416,
+            faction: "\u66F9\u64CD",
+            city: 24,
+            kind: "subordinate"
+          },
+          {
+            officerId: 424,
+            faction: "\u66F9\u64CD",
+            city: 22,
+            kind: "subordinate"
+          },
+          {
+            officerId: 430,
+            faction: "\u66F9\u64CD",
+            city: 2,
+            kind: "subordinate"
+          },
+          {
+            officerId: 446,
+            faction: "\u5B6B\u6B0A",
+            city: 20,
+            kind: "subordinate"
+          },
+          {
+            officerId: 447,
+            faction: "\u5B6B\u6B0A",
+            city: 29,
+            kind: "subordinate"
+          },
+          {
+            officerId: 448,
+            faction: "\u5B6B\u6B0A",
+            city: 29,
+            kind: "subordinate"
+          },
+          {
+            officerId: 458,
+            faction: "\u5B6B\u6B0A",
+            city: 8,
+            kind: "subordinate"
+          },
+          {
+            officerId: 459,
+            faction: null,
+            city: 39,
+            kind: "wild"
+          }
+        ],
+        cityStats: {
+          "1": {
+            gold: 1830,
+            rice: 660,
+            population: 232e3,
+            production: 18,
+            publicOrder: 63,
+            taxRate: 40,
+            defense: 18,
+            troops: 305,
+            weapons: 20,
+            morale: 78
+          },
+          "2": {
+            gold: 7500,
+            rice: 3200,
+            population: 373e3,
+            production: 29,
+            publicOrder: 71,
+            taxRate: 40,
+            defense: 32,
+            troops: 5782,
+            weapons: 321,
+            morale: 75
+          },
+          "3": {
+            gold: 8700,
+            rice: 4200,
+            population: 569e3,
+            production: 44,
+            publicOrder: 59,
+            taxRate: 40,
+            defense: 60,
+            troops: 10532,
+            weapons: 585,
+            morale: 72
+          },
+          "4": {
+            gold: 8700,
+            rice: 4200,
+            population: 598e3,
+            production: 47,
+            publicOrder: 58,
+            taxRate: 40,
+            defense: 52,
+            troops: 13359,
+            weapons: 742,
+            morale: 78
+          },
+          "5": {
+            gold: 8700,
+            rice: 4200,
+            population: 631e3,
+            production: 49,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 56,
+            troops: 10227,
+            weapons: 568,
+            morale: 73
+          },
+          "6": {
+            gold: 8700,
+            rice: 4200,
+            population: 676e3,
+            production: 53,
+            publicOrder: 71,
+            taxRate: 40,
+            defense: 62,
+            troops: 15480,
+            weapons: 860,
+            morale: 78
+          },
+          "7": {
+            gold: 7500,
+            rice: 3200,
+            population: 381e3,
+            production: 30,
+            publicOrder: 56,
+            taxRate: 40,
+            defense: 48,
+            troops: 7981,
+            weapons: 443,
+            morale: 70
+          },
+          "8": {
+            gold: 8700,
+            rice: 4200,
+            population: 643e3,
+            production: 50,
+            publicOrder: 68,
+            taxRate: 40,
+            defense: 55,
+            troops: 11721,
+            weapons: 651,
+            morale: 68
+          },
+          "9": {
+            gold: 7500,
+            rice: 3200,
+            population: 32e4,
+            production: 25,
+            publicOrder: 67,
+            taxRate: 40,
+            defense: 37,
+            troops: 6657,
+            weapons: 369,
+            morale: 74
+          },
+          "10": {
+            gold: 7500,
+            rice: 3200,
+            population: 333e3,
+            production: 26,
+            publicOrder: 61,
+            taxRate: 40,
+            defense: 37,
+            troops: 8103,
+            weapons: 450,
+            morale: 76
+          },
+          "11": {
+            gold: 6100,
+            rice: 2200,
+            population: 209e3,
+            production: 16,
+            publicOrder: 70,
+            taxRate: 40,
+            defense: 26,
+            troops: 1992,
+            weapons: 110,
+            morale: 65
+          },
+          "12": {
+            gold: 6100,
+            rice: 2200,
+            population: 156e3,
+            production: 12,
+            publicOrder: 63,
+            taxRate: 40,
+            defense: 19,
+            troops: 4028,
+            weapons: 223,
+            morale: 74
+          },
+          "13": {
+            gold: 7500,
+            rice: 3200,
+            population: 31e4,
+            production: 24,
+            publicOrder: 68,
+            taxRate: 40,
+            defense: 41,
+            troops: 4245,
+            weapons: 235,
+            morale: 68
+          },
+          "14": {
+            gold: 8700,
+            rice: 4200,
+            population: 673e3,
+            production: 53,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 47,
+            troops: 12200,
+            weapons: 677,
+            morale: 70
+          },
+          "15": {
+            gold: 7500,
+            rice: 3200,
+            population: 362e3,
+            production: 28,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 40,
+            troops: 8055,
+            weapons: 447,
+            morale: 71
+          },
+          "16": {
+            gold: 7500,
+            rice: 3200,
+            population: 454e3,
+            production: 35,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 34,
+            troops: 7105,
+            weapons: 394,
+            morale: 78
+          },
+          "17": {
+            gold: 7500,
+            rice: 3200,
+            population: 408e3,
+            production: 32,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 39,
+            troops: 7534,
+            weapons: 418,
+            morale: 68
+          },
+          "18": {
+            gold: 7500,
+            rice: 3200,
+            population: 441e3,
+            production: 34,
+            publicOrder: 65,
+            taxRate: 40,
+            defense: 36,
+            troops: 8149,
+            weapons: 452,
+            morale: 76
+          },
+          "19": {
+            gold: 7500,
+            rice: 3200,
+            population: 351e3,
+            production: 27,
+            publicOrder: 65,
+            taxRate: 40,
+            defense: 30,
+            troops: 6640,
+            weapons: 368,
+            morale: 78
+          },
+          "20": {
+            gold: 6100,
+            rice: 2200,
+            population: 168e3,
+            production: 13,
+            publicOrder: 72,
+            taxRate: 40,
+            defense: 26,
+            troops: 3010,
+            weapons: 167,
+            morale: 71
+          },
+          "21": {
+            gold: 7500,
+            rice: 3200,
+            population: 438e3,
+            production: 34,
+            publicOrder: 58,
+            taxRate: 40,
+            defense: 38,
+            troops: 5593,
+            weapons: 310,
+            morale: 64
+          },
+          "22": {
+            gold: 7500,
+            rice: 3200,
+            population: 418e3,
+            production: 33,
+            publicOrder: 67,
+            taxRate: 40,
+            defense: 47,
+            troops: 6614,
+            weapons: 367,
+            morale: 70
+          },
+          "23": {
+            gold: 8700,
+            rice: 4200,
+            population: 564e3,
+            production: 44,
+            publicOrder: 69,
+            taxRate: 40,
+            defense: 63,
+            troops: 13885,
+            weapons: 771,
+            morale: 65
+          },
+          "24": {
+            gold: 8700,
+            rice: 4200,
+            population: 624e3,
+            production: 49,
+            publicOrder: 60,
+            taxRate: 40,
+            defense: 58,
+            troops: 15168,
+            weapons: 842,
+            morale: 78
+          },
+          "25": {
+            gold: 7500,
+            rice: 3200,
+            population: 317e3,
+            production: 25,
+            publicOrder: 71,
+            taxRate: 40,
+            defense: 34,
+            troops: 7796,
+            weapons: 433,
+            morale: 77
+          },
+          "26": {
+            gold: 8700,
+            rice: 4200,
+            population: 684e3,
+            production: 53,
+            publicOrder: 66,
+            taxRate: 40,
+            defense: 55,
+            troops: 9626,
+            weapons: 534,
+            morale: 69
+          },
+          "27": {
+            gold: 7500,
+            rice: 3200,
+            population: 356e3,
+            production: 28,
+            publicOrder: 66,
+            taxRate: 40,
+            defense: 30,
+            troops: 7664,
+            weapons: 425,
+            morale: 68
+          },
+          "28": {
+            gold: 6100,
+            rice: 2200,
+            population: 226e3,
+            production: 18,
+            publicOrder: 59,
+            taxRate: 40,
+            defense: 15,
+            troops: 2707,
+            weapons: 150,
+            morale: 70
+          },
+          "29": {
+            gold: 6100,
+            rice: 2200,
+            population: 236e3,
+            production: 18,
+            publicOrder: 71,
+            taxRate: 40,
+            defense: 20,
+            troops: 2899,
+            weapons: 161,
+            morale: 76
+          },
+          "30": {
+            gold: 6100,
+            rice: 2200,
+            population: 212e3,
+            production: 17,
+            publicOrder: 60,
+            taxRate: 40,
+            defense: 25,
+            troops: 2278,
+            weapons: 126,
+            morale: 78
+          },
+          "31": {
+            gold: 7500,
+            rice: 3200,
+            population: 312e3,
+            production: 24,
+            publicOrder: 65,
+            taxRate: 40,
+            defense: 44,
+            troops: 7431,
+            weapons: 412,
+            morale: 77
+          },
+          "32": {
+            gold: 7500,
+            rice: 3200,
+            population: 413e3,
+            production: 32,
+            publicOrder: 68,
+            taxRate: 40,
+            defense: 44,
+            troops: 8025,
+            weapons: 445,
+            morale: 74
+          },
+          "33": {
+            gold: 1830,
+            rice: 660,
+            population: 224e3,
+            production: 18,
+            publicOrder: 60,
+            taxRate: 40,
+            defense: 19,
+            troops: 524,
+            weapons: 20,
+            morale: 64
+          },
+          "34": {
+            gold: 6100,
+            rice: 2200,
+            population: 202e3,
+            production: 16,
+            publicOrder: 64,
+            taxRate: 40,
+            defense: 17,
+            troops: 1813,
+            weapons: 100,
+            morale: 71
+          },
+          "35": {
+            gold: 7500,
+            rice: 3200,
+            population: 322e3,
+            production: 25,
+            publicOrder: 61,
+            taxRate: 40,
+            defense: 45,
+            troops: 5006,
+            weapons: 278,
+            morale: 64
+          },
+          "36": {
+            gold: 7500,
+            rice: 3200,
+            population: 412e3,
+            production: 32,
+            publicOrder: 56,
+            taxRate: 40,
+            defense: 47,
+            troops: 7726,
+            weapons: 429,
+            morale: 74
+          },
+          "37": {
+            gold: 8700,
+            rice: 4200,
+            population: 573e3,
+            production: 45,
+            publicOrder: 61,
+            taxRate: 40,
+            defense: 59,
+            troops: 15230,
+            weapons: 846,
+            morale: 78
+          },
+          "38": {
+            gold: 6100,
+            rice: 2200,
+            population: 257e3,
+            production: 20,
+            publicOrder: 56,
+            taxRate: 40,
+            defense: 21,
+            troops: 2874,
+            weapons: 159,
+            morale: 67
+          },
+          "39": {
+            gold: 6100,
+            rice: 2200,
+            population: 237e3,
+            production: 19,
+            publicOrder: 61,
+            taxRate: 40,
+            defense: 30,
+            troops: 3619,
+            weapons: 201,
+            morale: 66
+          },
+          "40": {
+            gold: 1830,
+            rice: 660,
+            population: 148e3,
+            production: 12,
+            publicOrder: 59,
+            taxRate: 40,
+            defense: 22,
+            troops: 824,
+            weapons: 32,
+            morale: 68
+          }
+        }
+      }
+    ],
+    map: {
+      villages: [
+        {
+          x: 0.237,
+          y: 0.169
+        },
+        {
+          x: 0.709,
+          y: 0.384
+        },
+        {
+          x: 0.209,
+          y: 0.458
+        },
+        {
+          x: 0.434,
+          y: 0.666
+        },
+        {
+          x: 0.808,
+          y: 0.746
+        },
+        {
+          x: 0.127,
+          y: 0.838
+        }
+      ]
+    }
+  };
 
   // app/src/data.ts
   var GAME_DATA = game_data_default;
@@ -10326,216 +26048,36 @@ void main() {
     }
   };
 
+  // app/src/render/china-geo.json
+  var china_geo_default = { projection: { lon0: 96, lon1: 128, lat0: 19, lat1: 45 }, land: [[[0.4481, 1.01237], [0.4211, 1.03086], [0.39548, 1.01894], [0.39457, 0.98585], [0.40997, 0.96842], [0.44411, 0.95764], [0.46208, 0.95856], [0.46906, 0.97323], [0.45533, 0.99016], [0.4481, 1.01237]], [[1.09335, -0.10731], [1.0825, 0.10019], [1.06232, 0.07749], [1.0499, 0.09904], [1.00163, 0.1156], [1.00651, 0.13589], [0.97949, 0.13449], [0.96466, 0.12244], [0.94319, 0.14972], [0.90875, 0.17039], [0.8833, 0.19506], [0.83961, 0.20624], [0.81661, 0.22421], [0.78295, 0.23471], [0.79956, 0.21689], [0.79302, 0.20191], [0.81777, 0.17606], [0.80126, 0.15591], [0.77402, 0.16949], [0.73874, 0.19623], [0.71948, 0.22106], [0.68884, 0.22291], [0.6729, 0.24086], [0.68937, 0.26687], [0.71494, 0.27318], [0.71599, 0.29044], [0.74071, 0.30168], [0.77573, 0.27421], [0.80348, 0.28919], [0.82369, 0.29021], [0.82875, 0.31036], [0.78451, 0.3211], [0.76991, 0.34187], [0.73952, 0.36116], [0.72348, 0.38808], [0.75711, 0.40922], [0.76939, 0.44705], [0.80963, 0.51184], [0.80912, 0.54041], [0.78951, 0.55091], [0.79698, 0.57143], [0.81538, 0.58336], [0.80264, 0.64517], [0.78518, 0.64863], [0.73705, 0.74074], [0.70803, 0.78664], [0.62159, 0.8545], [0.58637, 0.85892], [0.56727, 0.87601], [0.55646, 0.86353], [0.53878, 0.88264], [0.49511, 0.9019], [0.46205, 0.9078], [0.45138, 0.94842], [0.43406, 0.95067], [0.42586, 0.92276], [0.43327, 0.90788], [0.39134, 0.89557], [0.37657, 0.90183], [0.34511, 0.89185], [0.33023, 0.87622], [0.33517, 0.85407], [0.3066, 0.84704], [0.29154, 0.83261], [0.2649, 0.85311], [0.20959, 0.85735], [0.17663, 0.87238], [0.18135, 0.91637], [0.16469, 0.91532], [0.16094, 0.89039], [0.13802, 0.90158], [0.10128, 0.88006], [0.11037, 0.84811], [0.09059, 0.84066], [0.08313, 0.80526], [0.05015, 0.81164], [0.05389, 0.76601], [0.08349, 0.7339], [0.08383, 0.67274], [0.07019, 0.66357], [0.05975, 0.64093], [0.04147, 0.64379], [778e-5, 0.63804], [0.01833, 0.62189], [368e-5, 0.59797], [-0.0186, 0.61416], [-0.04481, 0.60471], [-0.08083, 0.62921], [-0.07873, 94e-5], [-0.04097, 0.02491], [-0.02166, 0.02918], [-742e-5, 0.06464], [0.01092, 0.08748], [0.04537, 0.08658], [0.10987, 0.0952], [0.15143, 0.08985], [0.18228, 0.09558], [0.22851, 0.11894], [0.26632, 0.11891], [0.28016, 0.13087], [0.31654, 0.11022], [0.36702, 0.09686], [0.41386, 0.09541], [0.45038, 0.08188], [0.4728, 0.06128], [0.49467, 0.04834], [0.47964, 0.02087], [0.49604, -393e-5], [0.54575, 735e-5], [0.57689, -0.01307], [0.62453, -0.02797], [0.64743, -0.05339], [0.66943, -0.06434], [0.71482, -0.06944], [0.73948, -0.0651], [0.7429, -0.07877], [0.71458, -0.10566], [0.66548, -0.10376], [0.63465, -0.10975], [0.61696, -0.10487]], [[-0.08083, 0.62921], [-0.04481, 0.60471], [-0.0186, 0.61416], [368e-5, 0.59797], [0.01833, 0.62189], [778e-5, 0.63804], [0.04147, 0.64379], [0.04383, 0.65836], [0.03287, 0.66542], [0.03544, 0.68909], [0.01311, 0.68213], [-0.02735, 0.70871], [-0.0264, 0.73072], [-0.04365, 0.76298], [-0.04523, 0.78172], [-0.05916, 0.81343], [-0.08359, 0.80467], [-0.0848, 0.84447], [-0.09187, 0.85757], [-0.08856, 0.87391]], [[1.09332, 0.42747], [1.08395, 0.53732], [1.06883, 0.52238], [1.07649, 0.48771], [1.05671, 0.47653], [1.04401, 0.45015], [1.07356, 0.4383], [1.08995, 0.41413]], [[1.01093, 0.24568], [1.0379, 0.29106], [1.04564, 0.31599], [1.04588, 0.3603], [1.03411, 0.38144], [1.00581, 0.38883], [0.98083, 0.40478], [0.95268, 0.40808], [0.94918, 0.38713], [0.95498, 0.35829], [0.94117, 0.31825], [0.96438, 0.31177], [0.94296, 0.27886], [0.94492, 0.27537], [0.95887, 0.27674], [0.97104, 0.25938], [1.00643, 0.25498], [1.01093, 0.24568]], [[0.27435, 1.09839], [0.2724, 1.06043], [0.24864, 1.02919], [0.22501, 1.02655], [0.21871, 1.03993], [0.20041, 1.04105], [0.19105, 1.03427], [0.15811, 1.05721], [0.15737, 1.02273], [0.16506, 0.98221], [0.14395, 0.98045], [0.14215, 0.95734], [0.12862, 0.94547], [0.13528, 0.9313], [0.16188, 0.90629], [0.16469, 0.91532], [0.18135, 0.91637], [0.17663, 0.87238], [0.19283, 0.86674], [0.21109, 0.89711], [0.22512, 0.93206], [0.26359, 0.93236], [0.27571, 0.9659], [0.25573, 0.97597], [0.24677, 0.9898], [0.28421, 1.01281], [0.32988, 1.09214]], [[0.11073, 0.95436], [0.09249, 0.97104], [0.07043, 0.97276], [0.05618, 1.01434], [0.043, 1.02133], [0.0581, 1.05508], [0.09073, 1.10855], [0.04991, 1.11152], [0.03639, 1.07966], [0.01581, 1.09895], [-0.0566, 1.11393], [-0.04583, 1.06626], [-0.05235, 1.03025], [-0.07684, 0.9859], [-0.07302, 0.97204], [-0.0913, 0.96711], [-0.08856, 0.87391], [-0.09187, 0.85757], [-0.0848, 0.84447], [-0.08359, 0.80467], [-0.05916, 0.81343], [-0.04523, 0.78172], [-0.04365, 0.76298], [-0.0264, 0.73072], [-0.02735, 0.70871], [0.01311, 0.68213], [0.03544, 0.68909], [0.03287, 0.66542], [0.04383, 0.65836], [0.04147, 0.64379], [0.05975, 0.64093], [0.07019, 0.66357], [0.08383, 0.67274], [0.08349, 0.7339], [0.05389, 0.76601], [0.05015, 0.81164], [0.08313, 0.80526], [0.09059, 0.84066], [0.11037, 0.84811], [0.10128, 0.88006], [0.13802, 0.90158], [0.16094, 0.89039], [0.16188, 0.90629], [0.13528, 0.9313], [0.12862, 0.94547], [0.11073, 0.95436]], [[0.61696, -0.10487], [0.63465, -0.10975], [0.66548, -0.10376], [0.71458, -0.10566], [0.7429, -0.07877], [0.73948, -0.0651], [0.71482, -0.06944], [0.66943, -0.06434], [0.64743, -0.05339], [0.62453, -0.02797], [0.57689, -0.01307], [0.54575, 735e-5], [0.49604, -393e-5], [0.47964, 0.02087], [0.49467, 0.04834], [0.4728, 0.06128], [0.45038, 0.08188], [0.41386, 0.09541], [0.36702, 0.09686], [0.31654, 0.11022], [0.28016, 0.13087], [0.26632, 0.11891], [0.22851, 0.11894], [0.18228, 0.09558], [0.15143, 0.08985], [0.10987, 0.0952], [0.04537, 0.08658], [0.01092, 0.08748], [-742e-5, 0.06464], [-0.02166, 0.02918], [-0.04097, 0.02491], [-0.07873, 94e-5]], [[0.79129, 1.01907], [0.81055, 1.03006], [0.82019, 1.02004], [0.82303, 1.02981], [0.81795, 1.04576], [0.82861, 1.07333], [0.82038, 1.10529], [0.74637, 1.1014], [0.75895, 1.11405], [0.76219, 1.05388], [0.77237, 1.01903], [0.79129, 1.01907]], [[1.0825, 0.10019], [1.08688, 0.10692], [1.075, 0.10462], [1.05211, 0.13073], [1.05329, 0.15835], [1.03713, 0.16685], [1.01979, 0.18501], [0.99898, 0.19133], [0.98542, 0.20166], [0.98444, 0.21831], [0.98079, 0.22256], [1.01093, 0.24568], [1.00643, 0.25498], [0.97104, 0.25938], [0.95887, 0.27674], [0.94492, 0.27537], [0.94296, 0.27886], [0.92778, 0.27154], [0.92401, 0.27877], [0.91485, 0.28196], [0.91375, 0.27472], [0.89726, 0.26506], [0.90581, 0.24814], [0.91319, 0.24362], [0.9104, 0.23659], [0.91833, 0.21585], [0.91628, 0.20956], [0.89805, 0.20537], [0.8833, 0.19506], [0.90875, 0.17039], [0.94319, 0.14972], [0.96466, 0.12244], [0.97949, 0.13449], [1.00651, 0.13589], [1.00163, 0.1156], [1.0499, 0.09904], [1.06232, 0.07749], [1.0825, 0.10019]], [[1.09175, 0.09413], [1.08688, 0.10692], [1.0825, 0.10019], [1.08231, 0.08065], [1.09335, -0.10731]], [[0.09073, 1.10855], [0.0581, 1.05508], [0.043, 1.02133], [0.05618, 1.01434], [0.07043, 0.97276], [0.09249, 0.97104], [0.11073, 0.95436], [0.12862, 0.94547], [0.14215, 0.95734], [0.14395, 0.98045], [0.16506, 0.98221], [0.15737, 1.02273], [0.15811, 1.05721], [0.19105, 1.03427], [0.20041, 1.04105], [0.21871, 1.03993], [0.22501, 1.02655], [0.24864, 1.02919], [0.2724, 1.06043], [0.27435, 1.09839]], [[0.80556, 0.79253], [0.77335, 0.88575], [0.75688, 0.85327], [0.75332, 0.82476], [0.77171, 0.78698], [0.79672, 0.75787], [0.81098, 0.76932], [0.80556, 0.79253]], [[0.37657, 0.90183], [0.33485, 0.93474], [0.3088, 0.97108], [0.30194, 0.99776], [0.35506, 1.08856], [0.38342, 1.11232], [0.32988, 1.09214], [0.28421, 1.01281], [0.24677, 0.9898], [0.25573, 0.97597], [0.27571, 0.9659], [0.26359, 0.93236], [0.22512, 0.93206], [0.21109, 0.89711], [0.19283, 0.86674], [0.20959, 0.85735], [0.2649, 0.85311], [0.29154, 0.83261], [0.3066, 0.84704], [0.33517, 0.85407], [0.33023, 0.87622], [0.34511, 0.89185], [0.37657, 0.90183]]], rivers: [{ name: "\u9EC3\u6CB3", pts: [[0, 0.38462], [0.07812, 0.37692], [0.14062, 0.38462], [0.20312, 0.35385], [0.24375, 0.34231], [0.29688, 0.32308], [0.32812, 0.28846], [0.3375, 0.25], [0.35938, 0.21154], [0.40625, 0.18077], [0.45312, 0.16923], [0.48438, 0.18462], [0.46875, 0.23077], [0.45625, 0.28846], [0.45, 0.34615], [0.45312, 0.38462], [0.44687, 0.4], [0.5, 0.39231], [0.54688, 0.38846], [0.59375, 0.37308], [0.64062, 0.36154], [0.6875, 0.33077], [0.71563, 0.29615], [0.725, 0.27885]], w: 8e-3 }, { name: "\u9577\u6C5F", pts: [[0.03125, 0.46154], [0.09375, 0.51923], [0.13125, 0.59615], [0.17188, 0.67308], [0.21875, 0.71154], [0.26562, 0.67308], [0.28125, 0.62308], [0.30625, 0.6], [0.33125, 0.59231], [0.35938, 0.57692], [0.39062, 0.55385], [0.42188, 0.54231], [0.45312, 0.55385], [0.48438, 0.56154], [0.51562, 0.56346], [0.54688, 0.55385], [0.57187, 0.55385], [0.59375, 0.56923], [0.625, 0.58846], [0.65625, 0.57692], [0.6875, 0.55385], [0.7125, 0.52692], [0.73438, 0.50385], [0.76562, 0.50385], [0.79062, 0.51923], [0.80781, 0.52308]], w: 0.01 }, { name: "\u6DEE\u6CB3", pts: [[0.54688, 0.43846], [0.57812, 0.46538], [0.60938, 0.47692], [0.64062, 0.47308], [0.67188, 0.46538], [0.70312, 0.45385], [0.72812, 0.43846], [0.75, 0.42308], [0.77813, 0.41154]], w: 5e-3 }, { name: "\u73E0\u6C5F", pts: [[0.23438, 0.78846], [0.28125, 0.80769], [0.32812, 0.81154], [0.35938, 0.82308], [0.39062, 0.82692], [0.42188, 0.83077], [0.45312, 0.83462], [0.48438, 0.83846], [0.51562, 0.84231], [0.54062, 0.84231]], w: 5e-3 }, { name: "\u6F22\u6C34", pts: [[0.32812, 0.45385], [0.35938, 0.46154], [0.39375, 0.46923], [0.42188, 0.47692], [0.45312, 0.48077], [0.48438, 0.48462], [0.50312, 0.49808], [0.51562, 0.51923], [0.53125, 0.54038]], w: 5e-3 }, { name: "\u6E2D\u6C34", pts: [[0.26562, 0.37692], [0.29688, 0.38846], [0.32812, 0.39615], [0.35938, 0.40385], [0.39062, 0.40769], [0.42188, 0.40577], [0.44687, 0.40385]], w: 5e-3 }, { name: "\u907C\u6CB3", pts: [[0.76562, 0.09615], [0.79688, 0.11538], [0.82812, 0.13462], [0.84375, 0.15385], [0.82812, 0.16538]], w: 5e-3 }], ranges: [{ name: "\u79E6\u5DBA", pts: [[0.26562, 0.41154], [0.3125, 0.41538], [0.35938, 0.41923], [0.40625, 0.42308], [0.45312, 0.42692], [0.5, 0.43462]], width: 0.05, height: 0.7, density: 0.9, big: 1 }, { name: "\u592A\u884C", pts: [[0.55, 0.36923], [0.54062, 0.33462], [0.54688, 0.3], [0.5625, 0.26923], [0.57812, 0.23077], [0.60938, 0.2]], width: 0.05, height: 0.7, density: 0.9, big: 1 }, { name: "\u71D5\u5C71", pts: [[0.60938, 0.16923], [0.65625, 0.17308], [0.70312, 0.17692], [0.74375, 0.18077]], width: 0.05, height: 0.7, density: 0.9, big: 1 }, { name: "\u9670\u5C71", pts: [[0.3125, 0.14615], [0.375, 0.14231], [0.4375, 0.13846], [0.5, 0.14231]], width: 0.05, height: 0.7, density: 0.9, big: 1 }, { name: "\u5927\u5DF4", pts: [[0.29688, 0.47692], [0.3375, 0.49231], [0.375, 0.50385], [0.41562, 0.51538], [0.45625, 0.52308]], width: 0.05, height: 0.7, density: 0.9, big: 1 }, { name: "\u6A6B\u65B7", pts: [[0.09375, 0.51923], [0.10938, 0.57692], [0.125, 0.63462], [0.14062, 0.69231], [0.15625, 0.75], [0.17188, 0.80769]], width: 0.05, height: 0.7, density: 0.9, big: 1 }, { name: "\u96F2\u8CB4", pts: [[0.21875, 0.71154], [0.25, 0.75], [0.28125, 0.78846], [0.3125, 0.82692], [0.34375, 0.84615]], width: 0.05, height: 0.7, density: 0.9, big: 1 }, { name: "\u4E94\u5DBA", pts: [[0.42188, 0.78846], [0.46875, 0.78462], [0.51562, 0.78077], [0.5625, 0.78462], [0.60938, 0.78846]], width: 0.05, height: 0.7, density: 0.9, big: 1 }, { name: "\u6B66\u5937", pts: [[0.65625, 0.67308], [0.675, 0.71154], [0.69375, 0.75], [0.70625, 0.78462]], width: 0.05, height: 0.7, density: 0.9, big: 1 }, { name: "\u96B4\u5C71", pts: [[0.28125, 0.36538], [0.30625, 0.39231], [0.32812, 0.41538], [0.35, 0.43462]], width: 0.05, height: 0.7, density: 0.9, big: 1 }, { name: "\u7941\u9023", pts: [[0.09375, 0.25], [0.14062, 0.26923], [0.1875, 0.28846], [0.23438, 0.30769]], width: 0.05, height: 0.7, density: 0.9, big: 1 }], cities: { \u8944\u5E73: { x: 0.8491, y: 0.1435, lon: 123.17, lat: 41.27 }, \u858A\u7E23: { x: 0.6375, y: 0.1962, lon: 116.4, lat: 39.9 }, \u4EE3\u7E23: { x: 0.53, y: 0.2281, lon: 112.96, lat: 39.07 }, \u4FE1\u90FD: { x: 0.6119, y: 0.2865, lon: 115.58, lat: 37.55 }, \u81E8\u6DC4: { x: 0.6972, y: 0.3142, lon: 118.31, lat: 36.83 }, \u4E0B\u90B3: { x: 0.6862, y: 0.4112, lon: 117.96, lat: 34.31 }, \u6FEE\u967D: { x: 0.5947, y: 0.3554, lon: 115.03, lat: 35.76 }, \u5EFA\u696D: { x: 0.7125, y: 0.4977, lon: 118.8, lat: 32.06 }, \u58FD\u6625: { x: 0.6497, y: 0.4777, lon: 116.79, lat: 32.58 }, \u5EFA\u5B89: { x: 0.6975, y: 0.6912, lon: 118.32, lat: 27.03 }, \u5357\u660C: { x: 0.6216, y: 0.6277, lon: 115.89, lat: 28.68 }, \u756A\u79BA: { x: 0.5394, y: 0.8412, lon: 113.26, lat: 23.13 }, \u6649\u967D: { x: 0.5172, y: 0.2742, lon: 112.55, lat: 37.87 }, \u6D1B\u967D: { x: 0.5141, y: 0.3992, lon: 112.45, lat: 34.62 }, \u5B89\u57CE: { x: 0.5781, y: 0.4846, lon: 114.5, lat: 32.4 }, \u65B0\u91CE: { x: 0.5112, y: 0.48, lon: 112.36, lat: 32.52 }, \u6C5F\u590F: { x: 0.5719, y: 0.5538, lon: 114.3, lat: 30.6 }, \u6C5F\u9675: { x: 0.5075, y: 0.5642, lon: 112.24, lat: 30.33 }, \u81E8\u6E58: { x: 0.5312, y: 0.6462, lon: 113, lat: 28.2 }, \u5408\u6D66: { x: 0.4125, y: 0.8973, lon: 109.2, lat: 21.67 }, \u5E73\u967D: { x: 0.485, y: 0.3431, lon: 111.52, lat: 36.08 }, \u81E8\u6649: { x: 0.4375, y: 0.3923, lon: 110, lat: 34.8 }, \u9577\u5B89: { x: 0.4044, y: 0.41, lon: 108.94, lat: 34.34 }, \u8A31\u660C: { x: 0.5578, y: 0.4215, lon: 113.85, lat: 34.04 }, \u897F\u57CE: { x: 0.4072, y: 0.4738, lon: 109.03, lat: 32.68 }, \u8944\u967D: { x: 0.5044, y: 0.4985, lon: 112.14, lat: 32.04 }, \u6C38\u5B89: { x: 0.4206, y: 0.5377, lon: 109.46, lat: 31.02 }, \u4E14\u862D: { x: 0.3719, y: 0.6962, lon: 107.9, lat: 26.9 }, \u9F8D\u7DE8: { x: 0.3141, y: 0.9162, lon: 106.05, lat: 21.18 }, \u81E8\u6D87: { x: 0.3497, y: 0.3588, lon: 107.19, lat: 35.67 }, \u6F22\u4E2D: { x: 0.3447, y: 0.4588, lon: 107.03, lat: 33.07 }, \u6C5F\u5DDE: { x: 0.3297, y: 0.5938, lon: 106.55, lat: 29.56 }, \u5B9B\u6EAB: { x: 0.2437, y: 0.75, lon: 103.8, lat: 25.5 }, \u59D1\u81E7: { x: 0.2075, y: 0.2719, lon: 102.64, lat: 37.93 }, \u897F\u90FD: { x: 0.1806, y: 0.3223, lon: 101.78, lat: 36.62 }, \u8944\u6B66: { x: 0.2697, y: 0.3846, lon: 104.63, lat: 35 }, \u6210\u90FD: { x: 0.2522, y: 0.5515, lon: 104.07, lat: 30.66 }, \u6B66\u967D: { x: 0.2459, y: 0.5692, lon: 103.87, lat: 30.2 }, \u96F2\u5357: { x: 0.1422, y: 0.7508, lon: 100.55, lat: 25.48 }, \u4E0D\u97CB: { x: 0.0991, y: 0.7646, lon: 99.17, lat: 25.12 } } };
+
   // app/src/render/procgen-world.ts
-  var COAST = [
-    [1, 0],
-    [0.955, 0],
-    [0.918, 0.012],
-    [0.888, 0.026],
-    [0.862, 0.045],
-    [0.836, 0.058],
-    [0.806, 0.064],
-    [0.782, 0.078],
-    [0.758, 0.086],
-    [0.736, 0.098],
-    [0.728, 0.114],
-    [0.742, 0.128],
-    [0.768, 0.138],
-    [0.796, 0.15],
-    [0.818, 0.166],
-    [0.832, 0.184],
-    [0.816, 0.2],
-    [0.786, 0.21],
-    [0.754, 0.22],
-    [0.724, 0.232],
-    [0.702, 0.246],
-    [0.696, 0.262],
-    [0.712, 0.274],
-    [0.742, 0.282],
-    [0.776, 0.292],
-    [0.806, 0.306],
-    [0.822, 0.322],
-    [0.816, 0.338],
-    [0.792, 0.35],
-    [0.762, 0.36],
-    [0.734, 0.372],
-    [0.716, 0.388],
-    [0.716, 0.404],
-    [0.734, 0.418],
-    [0.762, 0.43],
-    [0.792, 0.442],
-    [0.818, 0.458],
-    [0.834, 0.476],
-    [0.842, 0.494],
-    [0.83, 0.512],
-    [0.806, 0.528],
-    [0.776, 0.544],
-    [0.746, 0.56],
-    [0.718, 0.578],
-    [0.694, 0.598],
-    [0.672, 0.62],
-    [0.652, 0.644],
-    [0.634, 0.668],
-    [0.616, 0.692],
-    [0.598, 0.716],
-    [0.58, 0.74],
-    [0.56, 0.764],
-    [0.538, 0.788],
-    [0.514, 0.812],
-    [0.488, 0.836],
-    [0.462, 0.86],
-    [0.436, 0.884],
-    [0.412, 0.908],
-    [0.39, 0.932],
-    [0.372, 0.956],
-    [0.36, 0.978],
-    [0.352, 1],
-    [1, 1]
-  ];
+  var GEO = china_geo_default;
+  var LAND_RINGS = GEO.land;
+  var CHINA_CITY_XY = GEO.cities;
   var LAKES = [
-    { x: 0.545, y: 0.705, rx: 0.03, ry: 0.018 },
+    { x: 0.528, y: 0.604, rx: 0.016, ry: 0.01 },
     // 洞庭
-    { x: 0.64, y: 0.69, rx: 0.026, ry: 0.022 },
+    { x: 0.634, y: 0.612, rx: 0.013, ry: 0.012 },
     // 鄱陽
-    { x: 0.56, y: 0.64, rx: 0.014, ry: 0.022 }
-    // 雲夢
+    { x: 0.756, y: 0.531, rx: 0.011, ry: 8e-3 }
+    // 太湖
   ];
-  var RIVERS = [
-    {
-      // 黃河
-      w: 72e-4,
-      pts: [
-        [0.128, 0.356],
-        [0.158, 0.34],
-        [0.192, 0.344],
-        [0.222, 0.33],
-        [0.252, 0.344],
-        [0.282, 0.328],
-        [0.316, 0.338],
-        [0.348, 0.32],
-        [0.38, 0.33],
-        [0.412, 0.31],
-        [0.444, 0.322],
-        [0.476, 0.304],
-        [0.508, 0.314],
-        [0.538, 0.294],
-        [0.57, 0.3],
-        [0.6, 0.284],
-        [0.63, 0.276],
-        [0.656, 0.262],
-        [0.682, 0.252],
-        [0.704, 0.24],
-        [0.718, 0.226]
-      ]
-    },
-    {
-      // 長江
-      w: 92e-4,
-      pts: [
-        [0.112, 0.706],
-        [0.142, 0.684],
-        [0.174, 0.694],
-        [0.204, 0.676],
-        [0.236, 0.686],
-        [0.268, 0.67],
-        [0.3, 0.68],
-        [0.332, 0.664],
-        [0.364, 0.672],
-        [0.396, 0.658],
-        [0.428, 0.666],
-        [0.46, 0.65],
-        [0.492, 0.658],
-        [0.524, 0.644],
-        [0.556, 0.65],
-        [0.588, 0.636],
-        [0.62, 0.624],
-        [0.652, 0.61],
-        [0.684, 0.598],
-        [0.716, 0.586],
-        [0.748, 0.574],
-        [0.776, 0.56]
-      ]
-    },
-    {
-      // 漢水
-      w: 48e-4,
-      pts: [
-        [0.286, 0.572],
-        [0.322, 0.56],
-        [0.356, 0.566],
-        [0.39, 0.554],
-        [0.424, 0.56],
-        [0.456, 0.55],
-        [0.49, 0.558],
-        [0.522, 0.568],
-        [0.556, 0.58],
-        [0.59, 0.592],
-        [0.62, 0.604],
-        [0.648, 0.614]
-      ]
-    },
-    {
-      // 淮水
-      w: 44e-4,
-      pts: [
-        [0.462, 0.466],
-        [0.494, 0.47],
-        [0.526, 0.468],
-        [0.558, 0.474],
-        [0.59, 0.466],
-        [0.622, 0.462],
-        [0.654, 0.452],
-        [0.684, 0.442],
-        [0.708, 0.43]
-      ]
-    },
-    {
-      // 珠江
-      w: 42e-4,
-      pts: [[0.408, 0.9], [0.44, 0.912], [0.472, 0.92], [0.504, 0.934], [0.534, 0.948], [0.556, 0.962]]
-    },
-    {
-      // 渭水
-      w: 35e-4,
-      pts: [[0.246, 0.446], [0.278, 0.438], [0.31, 0.446], [0.342, 0.438], [0.372, 0.446], [0.4, 0.45]]
-    },
-    {
-      // 遼水
-      w: 32e-4,
-      pts: [[0.69, 0.098], [0.704, 0.148], [0.712, 0.196], [0.706, 0.236]]
-    }
-  ];
-  var RANGES = [
-    { pts: [[0.47, 0.04], [0.53, 0.052], [0.59, 0.06], [0.648, 0.07], [0.7, 0.08]], width: 0.075, height: 0.62, density: 0.75, big: 1.05 },
-    // 燕山
-    { pts: [[0.462, 0.108], [0.472, 0.164], [0.466, 0.216], [0.458, 0.266], [0.45, 0.312], [0.44, 0.35]], width: 0.062, height: 0.78, density: 1, big: 1.2 },
-    // 太行
-    { pts: [[0.272, 0.446], [0.32, 0.434], [0.368, 0.43], [0.416, 0.432], [0.464, 0.44], [0.512, 0.452], [0.556, 0.466]], width: 0.058, height: 0.72, density: 1, big: 1.1 },
-    // 秦嶺
-    { pts: [[0.132, 0.212], [0.17, 0.196], [0.206, 0.204], [0.236, 0.23], [0.256, 0.268], [0.252, 0.31]], width: 0.07, height: 0.8, density: 0.85, big: 1.1 },
-    // 隴西
-    { pts: [[0.196, 0.516], [0.24, 0.508], [0.282, 0.514], [0.322, 0.53], [0.356, 0.552]], width: 0.06, height: 0.68, density: 0.9, big: 1.05 },
-    // 大巴
-    { pts: [[0.588, 0.65], [0.62, 0.68], [0.65, 0.714], [0.678, 0.748], [0.7, 0.782]], width: 0.045, height: 0.4, density: 0.65, big: 0.8 },
-    // 江南丘陵
-    { pts: [[0.452, 0.812], [0.5, 0.838], [0.548, 0.856], [0.596, 0.862], [0.64, 0.85]], width: 0.045, height: 0.42, density: 0.7, big: 0.85 },
-    // 五嶺
-    { pts: [[0.176, 0.752], [0.218, 0.788], [0.256, 0.828], [0.286, 0.874], [0.302, 0.92]], width: 0.07, height: 0.66, density: 0.8, big: 1 },
-    // 雲貴
-    { pts: [[0.108, 0.42], [0.128, 0.47], [0.14, 0.524], [0.136, 0.58]], width: 0.05, height: 0.62, density: 0.6, big: 0.95 },
-    // 岷山
-    { pts: [[0.734, 0.47], [0.76, 0.5], [0.784, 0.536], [0.8, 0.576]], width: 0.036, height: 0.34, density: 0.5, big: 0.7 }
-    // 武夷
-  ];
+  var RIVERS = GEO.rivers.map((r) => ({ pts: r.pts, w: r.w }));
+  var RANGES = GEO.ranges;
   var FORESTS = [
-    { x: 0.56, y: 0.79, rx: 0.135, ry: 0.105, density: 0.95, conifer: 0.45 },
-    { x: 0.66, y: 0.9, rx: 0.1, ry: 0.06, density: 0.85, conifer: 0.3 },
-    { x: 0.244, y: 0.66, rx: 0.062, ry: 0.08, density: 0.8, conifer: 0.55 },
-    { x: 0.286, y: 0.818, rx: 0.07, ry: 0.07, density: 0.7, conifer: 0.6 },
-    { x: 0.6, y: 0.118, rx: 0.09, ry: 0.048, density: 0.6, conifer: 0.9 },
-    { x: 0.36, y: 0.598, rx: 0.055, ry: 0.045, density: 0.5, conifer: 0.4 },
-    { x: 0.782, y: 0.52, rx: 0.042, ry: 0.055, density: 0.45, conifer: 0.5 },
-    { x: 0.4, y: 0.36, rx: 0.05, ry: 0.035, density: 0.35, conifer: 0.35 }
+    { x: 0.965, y: 0.1, rx: 0.03, ry: 0.06, density: 0.9, conifer: 0.85 },
+    // 長白山
+    { x: 0.391, y: 0.431, rx: 0.062, ry: 0.024, density: 0.7, conifer: 0.5 },
+    // 秦嶺
+    { x: 0.625, y: 0.673, rx: 0.06, ry: 0.05, density: 0.8, conifer: 0.35 },
+    // 江南丘陵
+    { x: 0.5, y: 0.827, rx: 0.065, ry: 0.042, density: 0.85, conifer: 0.3 },
+    // 嶺南
+    { x: 0.141, y: 0.673, rx: 0.055, ry: 0.065, density: 0.75, conifer: 0.55 },
+    // 橫斷山南
+    { x: 0.428, y: 0.972, rx: 0.024, ry: 0.014, density: 0.7, conifer: 0.2 }
+    // 海南
   ];
   function readMask(c, low) {
     const ctx3 = ctx2d(c);
@@ -10544,27 +26086,35 @@ void main() {
     for (let i = 0, j = 0; i < low * low; i++, j += 4) out[i] = data[j] / 255;
     return out;
   }
+  function fillLandPath(ctx3, size) {
+    for (const ring of LAND_RINGS) {
+      const p = new Path2D();
+      const sm = smoothPolyline(ring, 4);
+      sm.forEach(([x, y], i) => {
+        if (i === 0) p.moveTo(x * size, y * size);
+        else p.lineTo(x * size, y * size);
+      });
+      p.closePath();
+      ctx3.fill(p);
+    }
+  }
   function drawSeaShape(ctx3, size, blur, anchors) {
     ctx3.filter = blur > 0 ? "blur(" + blur + "px)" : "none";
-    const p = new Path2D();
-    const sm = smoothPolyline(COAST, 6);
-    sm.forEach(([x, y], i) => {
-      if (i === 0) p.moveTo(x * size, y * size);
-      else p.lineTo(x * size, y * size);
-    });
-    p.closePath();
     ctx3.fillStyle = "#fff";
-    ctx3.fill(p);
+    ctx3.fillRect(0, 0, size, size);
+    ctx3.fillStyle = "#000";
+    fillLandPath(ctx3, size);
     for (const l of LAKES) {
       ctx3.beginPath();
       ctx3.ellipse(l.x * size, l.y * size, l.rx * size, l.ry * size, 0, 0, Math.PI * 2);
+      ctx3.fillStyle = "#fff";
       ctx3.fill();
     }
     if (anchors && anchors.length) {
       ctx3.filter = blur > 0 ? "blur(" + Math.max(1, blur * 2) + "px)" : "none";
       for (const a of anchors) {
         const cx = a.x * size, cy = a.y * size;
-        const r = size * 0.055;
+        const r = size * 0.042;
         const g = ctx3.createRadialGradient(cx, cy, 0, cx, cy, r);
         g.addColorStop(0, "rgba(0,0,0,1)");
         g.addColorStop(0.55, "rgba(0,0,0,0.95)");
@@ -10737,6 +26287,10 @@ void main() {
           lr += north * 16;
           lg += north * 6;
           lb -= north * 10;
+          const south = clamp5((v - 0.45) / 0.35, 0, 1);
+          lr = lerp(lr, 92, south * 0.3);
+          lg = lerp(lg, 118, south * 0.34);
+          lb = lerp(lb, 70, south * 0.24);
           lr = lerp(lr, 122, mtn[i] * 0.28);
           lg = lerp(lg, 108, mtn[i] * 0.28);
           lb = lerp(lb, 92, mtn[i] * 0.28);
@@ -10804,9 +26358,9 @@ void main() {
       { dx: -w * 0.46, dy: h * 0.2, s: 0.6 + rnd() * 0.12 },
       { dx: w * 0.44, dy: h * 0.24, s: 0.64 + rnd() * 0.12 }
     ];
-    const dark = Math.round(lerp(52, 84, far));
-    const mid = Math.round(lerp(96, 122, far));
-    const lit = Math.round(lerp(158, 178, far));
+    const dark = Math.round(lerp(46, 62, far));
+    const mid = Math.round(lerp(78, 96, far));
+    const lit = Math.round(lerp(116, 136, far));
     for (const p of peaks) {
       const px = x + p.dx, py = y + p.dy;
       const pw = w * p.s, ph = h * p.s;
@@ -10849,7 +26403,7 @@ void main() {
     const rnd = mulberry322(seed + 321);
     for (const range of RANGES) {
       const sm = smoothPolyline(range.pts, 10);
-      const steps = Math.max(10, Math.round(sm.length * range.density * 4));
+      const steps = Math.max(8, Math.round(sm.length * range.density * 1.6));
       for (let i = 0; i < steps; i++) {
         const t = i / (steps - 1);
         const idx2 = Math.min(sm.length - 1, Math.round(t * (sm.length - 1)));
@@ -10858,7 +26412,7 @@ void main() {
         const u = clamp5(p[0] + jitter * range.width * 0.9, 0.01, 0.99);
         const v = clamp5(p[1] + (rnd() - 0.5) * range.width * 0.9, 0.01, 0.99);
         const far = clamp5(0.15 + rnd() * 0.75, 0, 1);
-        const scale = (0.5 + rnd() * 0.95) * range.big * (0.65 + range.height * 0.5);
+        const scale = (0.45 + rnd() * 0.8) * range.big * (0.6 + range.height * 0.4) * 0.82;
         const w = size * 0.02 * scale;
         const h = size * 0.022 * scale * (1.2 + rnd() * 0.55);
         mountainGlyph(ctx3, u * size, v * size, w, h, 0.62 + rnd() * 0.33, far, rnd);
@@ -10951,24 +26505,28 @@ void main() {
     ctx3.restore();
   }
   function drawCoastFull(ctx3, size, anchors) {
-    const sm = smoothPolyline(COAST, 8);
-    const p = new Path2D();
-    sm.forEach(([x, y], i) => {
-      if (i === 0) p.moveTo(x * size, y * size);
-      else p.lineTo(x * size, y * size);
-    });
     ctx3.save();
     ctx3.lineCap = "round";
     ctx3.lineJoin = "round";
-    ctx3.strokeStyle = "rgba(222,206,158,0.35)";
-    ctx3.lineWidth = size * 8e-3;
-    ctx3.stroke(p);
-    ctx3.strokeStyle = "rgba(232,242,230,0.42)";
-    ctx3.lineWidth = size * 28e-4;
-    ctx3.stroke(p);
-    ctx3.strokeStyle = "rgba(255,255,255,0.28)";
-    ctx3.lineWidth = size * 12e-4;
-    ctx3.stroke(p);
+    const layers = [
+      { color: "rgba(222,206,158,0.40)", width: size * 7e-3 },
+      { color: "rgba(232,242,230,0.42)", width: size * 26e-4 },
+      { color: "rgba(255,255,255,0.30)", width: size * 11e-4 }
+    ];
+    for (const ring of LAND_RINGS) {
+      const sm = smoothPolyline(ring, 5);
+      const p = new Path2D();
+      sm.forEach(([x, y], i) => {
+        if (i === 0) p.moveTo(x * size, y * size);
+        else p.lineTo(x * size, y * size);
+      });
+      p.closePath();
+      for (const l of layers) {
+        ctx3.strokeStyle = l.color;
+        ctx3.lineWidth = l.width;
+        ctx3.stroke(p);
+      }
+    }
     ctx3.restore();
   }
   function drawParchment(ctx3, size, seed) {
@@ -11017,7 +26575,7 @@ void main() {
   }
   function buildProceduralWorld(seed = 1337, size = 1536, landAnchors) {
     const t0 = Date.now();
-    const low = 384;
+    const low = 512;
     const maskCanvas = createCanvas(low, low);
     const mctx = ctx2d(maskCanvas);
     mctx.fillStyle = "#000";

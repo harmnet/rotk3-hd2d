@@ -160,14 +160,6 @@
     "promptNote": "text-to-image horizontal feathery white mist on pure black; generated 1024x768 then upscaled/cropped to 2048x1024 (soft layer tolerates upscaling), saved lossless PNG for exact-black screen blending."
   },
   {
-    "file": "map_world.jpg",
-    "width": 2048,
-    "height": 1536,
-    "purpose": "World/campaign map background, panned and zoomed under UI; city, army and fog layers are composited on top by the renderer.",
-    "sourceRef": "assets/refs/guide_map.png (terrain layout, Yellow River loop, Bohai/Shandong shape, palette), assets/refs/map_raw.png (tile palette)",
-    "promptNote": "text-to-image recreation (edit_image unavailable). Top-down painted relief sand table: loess NW + Gobi, diagonal western ranges, Yellow River northern loop, golden North China Plain, southern river/lake belt, indigo east sea with peninsulas and offshore islands, cloud shadows and valley mist. No labels, markers, icons or text; verified empty."
-  },
-  {
     "file": "paper_texture.jpg",
     "width": 1024,
     "height": 1024,

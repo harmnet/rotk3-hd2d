@@ -4,6 +4,7 @@
 // 山脈圖示、森林、農田、河流、海岸線、紙張做舊。
 
 import { clamp, hash2i, lerp, mulberry32, Noise2D, smoothstep } from './rand';
+import CHINA_GEO from './china-geo.json';
 import { createCanvas, ctx2d, smoothPolyline } from './procgen';
 
 type Pt = [number, number];
@@ -14,95 +15,35 @@ export interface ProceduralWorld {
   size: number;
 }
 
-// 東側海岸線（歸一化 0..1，0,0 = 西北）
-const COAST: Pt[] = [
-  [1.0, 0.0], [0.955, 0.0], [0.918, 0.012], [0.888, 0.026], [0.862, 0.045], [0.836, 0.058],
-  [0.806, 0.064], [0.782, 0.078], [0.758, 0.086], [0.736, 0.098], [0.728, 0.114],
-  [0.742, 0.128], [0.768, 0.138], [0.796, 0.150], [0.818, 0.166], [0.832, 0.184],
-  [0.816, 0.200], [0.786, 0.210], [0.754, 0.220], [0.724, 0.232], [0.702, 0.246],
-  [0.696, 0.262], [0.712, 0.274], [0.742, 0.282], [0.776, 0.292], [0.806, 0.306],
-  [0.822, 0.322], [0.816, 0.338], [0.792, 0.350], [0.762, 0.360], [0.734, 0.372],
-  [0.716, 0.388], [0.716, 0.404], [0.734, 0.418], [0.762, 0.430], [0.792, 0.442],
-  [0.818, 0.458], [0.834, 0.476], [0.842, 0.494], [0.830, 0.512], [0.806, 0.528],
-  [0.776, 0.544], [0.746, 0.560], [0.718, 0.578], [0.694, 0.598], [0.672, 0.620],
-  [0.652, 0.644], [0.634, 0.668], [0.616, 0.692], [0.598, 0.716], [0.580, 0.740],
-  [0.560, 0.764], [0.538, 0.788], [0.514, 0.812], [0.488, 0.836], [0.462, 0.860],
-  [0.436, 0.884], [0.412, 0.908], [0.390, 0.932], [0.372, 0.956], [0.360, 0.978],
-  [0.352, 1.0], [1.0, 1.0],
-];
-
+// ===== 中國大地圖（經緯度投影，與城池座標同一組參數）=====
+// china-geo.json：由國家邊界 GeoJSON 簡化後投影（lon 73..135E, lat 17..54N）
+const GEO = CHINA_GEO as unknown as {
+  land: number[][][];
+  rivers: { name: string; pts: number[][]; w: number }[];
+  ranges: { name: string; pts: number[][]; width: number; height: number; density: number; big: number }[];
+  cities: Record<string, { x: number; y: number; lon: number; lat: number }>;
+};
+const LAND_RINGS = GEO.land;
+export const CHINA_CITY_XY = GEO.cities;
 const LAKES: { x: number; y: number; rx: number; ry: number }[] = [
-  { x: 0.545, y: 0.705, rx: 0.030, ry: 0.018 }, // 洞庭
-  { x: 0.640, y: 0.690, rx: 0.026, ry: 0.022 }, // 鄱陽
-  { x: 0.560, y: 0.640, rx: 0.014, ry: 0.022 }, // 雲夢
+  { x: 0.528, y: 0.604, rx: 0.016, ry: 0.010 }, // 洞庭
+  { x: 0.634, y: 0.612, rx: 0.013, ry: 0.012 }, // 鄱陽
+  { x: 0.756, y: 0.531, rx: 0.011, ry: 0.008 }, // 太湖
 ];
 
-const RIVERS: { pts: Pt[]; w: number }[] = [
-  { // 黃河
-    w: 0.0072,
-    pts: [[0.128, 0.356], [0.158, 0.340], [0.192, 0.344], [0.222, 0.330], [0.252, 0.344],
-      [0.282, 0.328], [0.316, 0.338], [0.348, 0.320], [0.380, 0.330], [0.412, 0.310],
-      [0.444, 0.322], [0.476, 0.304], [0.508, 0.314], [0.538, 0.294], [0.570, 0.300],
-      [0.600, 0.284], [0.630, 0.276], [0.656, 0.262], [0.682, 0.252], [0.704, 0.240],
-      [0.718, 0.226]],
-  },
-  { // 長江
-    w: 0.0092,
-    pts: [[0.112, 0.706], [0.142, 0.684], [0.174, 0.694], [0.204, 0.676], [0.236, 0.686],
-      [0.268, 0.670], [0.300, 0.680], [0.332, 0.664], [0.364, 0.672], [0.396, 0.658],
-      [0.428, 0.666], [0.460, 0.650], [0.492, 0.658], [0.524, 0.644], [0.556, 0.650],
-      [0.588, 0.636], [0.620, 0.624], [0.652, 0.610], [0.684, 0.598], [0.716, 0.586],
-      [0.748, 0.574], [0.776, 0.560]],
-  },
-  { // 漢水
-    w: 0.0048,
-    pts: [[0.286, 0.572], [0.322, 0.560], [0.356, 0.566], [0.390, 0.554], [0.424, 0.560],
-      [0.456, 0.550], [0.490, 0.558], [0.522, 0.568], [0.556, 0.580], [0.590, 0.592],
-      [0.620, 0.604], [0.648, 0.614]],
-  },
-  { // 淮水
-    w: 0.0044,
-    pts: [[0.462, 0.466], [0.494, 0.470], [0.526, 0.468], [0.558, 0.474], [0.590, 0.466],
-      [0.622, 0.462], [0.654, 0.452], [0.684, 0.442], [0.708, 0.430]],
-  },
-  { // 珠江
-    w: 0.0042,
-    pts: [[0.408, 0.900], [0.440, 0.912], [0.472, 0.920], [0.504, 0.934], [0.534, 0.948], [0.556, 0.962]],
-  },
-  { // 渭水
-    w: 0.0035,
-    pts: [[0.246, 0.446], [0.278, 0.438], [0.310, 0.446], [0.342, 0.438], [0.372, 0.446], [0.400, 0.450]],
-  },
-  { // 遼水
-    w: 0.0032,
-    pts: [[0.690, 0.098], [0.704, 0.148], [0.712, 0.196], [0.706, 0.236]],
-  },
-];
+const RIVERS: { pts: Pt[]; w: number }[] = GEO.rivers.map(r => ({ pts: r.pts as unknown as Pt[], w: r.w }));
 
 interface Range { pts: Pt[]; width: number; height: number; density: number; big: number; }
-const RANGES: Range[] = [
-  { pts: [[0.470, 0.040], [0.530, 0.052], [0.590, 0.060], [0.648, 0.070], [0.700, 0.080]], width: 0.075, height: 0.62, density: 0.75, big: 1.05 }, // 燕山
-  { pts: [[0.462, 0.108], [0.472, 0.164], [0.466, 0.216], [0.458, 0.266], [0.450, 0.312], [0.440, 0.350]], width: 0.062, height: 0.78, density: 1.0, big: 1.2 }, // 太行
-  { pts: [[0.272, 0.446], [0.320, 0.434], [0.368, 0.430], [0.416, 0.432], [0.464, 0.440], [0.512, 0.452], [0.556, 0.466]], width: 0.058, height: 0.72, density: 1.0, big: 1.1 }, // 秦嶺
-  { pts: [[0.132, 0.212], [0.170, 0.196], [0.206, 0.204], [0.236, 0.230], [0.256, 0.268], [0.252, 0.310]], width: 0.07, height: 0.8, density: 0.85, big: 1.1 }, // 隴西
-  { pts: [[0.196, 0.516], [0.240, 0.508], [0.282, 0.514], [0.322, 0.530], [0.356, 0.552]], width: 0.06, height: 0.68, density: 0.9, big: 1.05 }, // 大巴
-  { pts: [[0.588, 0.650], [0.620, 0.680], [0.650, 0.714], [0.678, 0.748], [0.700, 0.782]], width: 0.045, height: 0.4, density: 0.65, big: 0.8 }, // 江南丘陵
-  { pts: [[0.452, 0.812], [0.500, 0.838], [0.548, 0.856], [0.596, 0.862], [0.640, 0.850]], width: 0.045, height: 0.42, density: 0.7, big: 0.85 }, // 五嶺
-  { pts: [[0.176, 0.752], [0.218, 0.788], [0.256, 0.828], [0.286, 0.874], [0.302, 0.920]], width: 0.07, height: 0.66, density: 0.8, big: 1.0 }, // 雲貴
-  { pts: [[0.108, 0.420], [0.128, 0.470], [0.140, 0.524], [0.136, 0.580]], width: 0.05, height: 0.62, density: 0.6, big: 0.95 }, // 岷山
-  { pts: [[0.734, 0.470], [0.760, 0.500], [0.784, 0.536], [0.800, 0.576]], width: 0.036, height: 0.34, density: 0.5, big: 0.7 }, // 武夷
-];
+const RANGES: Range[] = GEO.ranges as unknown as Range[];
 
 interface Forest { x: number; y: number; rx: number; ry: number; density: number; conifer: number; }
 const FORESTS: Forest[] = [
-  { x: 0.560, y: 0.790, rx: 0.135, ry: 0.105, density: 0.95, conifer: 0.45 },
-  { x: 0.660, y: 0.900, rx: 0.100, ry: 0.060, density: 0.85, conifer: 0.3 },
-  { x: 0.244, y: 0.660, rx: 0.062, ry: 0.080, density: 0.8, conifer: 0.55 },
-  { x: 0.286, y: 0.818, rx: 0.070, ry: 0.070, density: 0.7, conifer: 0.6 },
-  { x: 0.600, y: 0.118, rx: 0.090, ry: 0.048, density: 0.6, conifer: 0.9 },
-  { x: 0.360, y: 0.598, rx: 0.055, ry: 0.045, density: 0.5, conifer: 0.4 },
-  { x: 0.782, y: 0.520, rx: 0.042, ry: 0.055, density: 0.45, conifer: 0.5 },
-  { x: 0.400, y: 0.360, rx: 0.050, ry: 0.035, density: 0.35, conifer: 0.35 },
+  { x: 0.965, y: 0.100, rx: 0.030, ry: 0.060, density: 0.9, conifer: 0.85 }, // 長白山
+  { x: 0.391, y: 0.431, rx: 0.062, ry: 0.024, density: 0.7, conifer: 0.5 },  // 秦嶺
+  { x: 0.625, y: 0.673, rx: 0.060, ry: 0.050, density: 0.8, conifer: 0.35 }, // 江南丘陵
+  { x: 0.500, y: 0.827, rx: 0.065, ry: 0.042, density: 0.85, conifer: 0.3 }, // 嶺南
+  { x: 0.141, y: 0.673, rx: 0.055, ry: 0.065, density: 0.75, conifer: 0.55 },// 橫斷山南
+  { x: 0.428, y: 0.972, rx: 0.024, ry: 0.014, density: 0.7, conifer: 0.2 },  // 海南
 ];
 
 // ---------------------------------------------------------------- 場計算
@@ -115,25 +56,35 @@ function readMask(c: HTMLCanvasElement, low: number): Float32Array {
   return out;
 }
 
+function fillLandPath(ctx: CanvasRenderingContext2D, size: number): void {
+  for (const ring of LAND_RINGS) {
+    const p = new Path2D();
+    const sm = smoothPolyline(ring, 4);
+    sm.forEach(([x, y], i) => { if (i === 0) p.moveTo(x * size, y * size); else p.lineTo(x * size, y * size); });
+    p.closePath();
+    ctx.fill(p);
+  }
+}
+
 function drawSeaShape(ctx: CanvasRenderingContext2D, size: number, blur: number, anchors?: { x: number; y: number }[]): void {
   ctx.filter = blur > 0 ? 'blur(' + blur + 'px)' : 'none';
-  const p = new Path2D();
-  const sm = smoothPolyline(COAST, 6);
-  sm.forEach(([x, y], i) => { if (i === 0) p.moveTo(x * size, y * size); else p.lineTo(x * size, y * size); });
-  p.closePath();
+  // 先鋪滿海，再把中國陸地（含海南、台灣）填成陸地
   ctx.fillStyle = '#fff';
-  ctx.fill(p);
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#000';
+  fillLandPath(ctx, size);
   for (const l of LAKES) {
     ctx.beginPath();
     ctx.ellipse(l.x * size, l.y * size, l.rx * size, l.ry * size, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
     ctx.fill();
   }
-  // 城池保證在陸地上：在海岸附近挖出小半島/岬角
+  // 城池保證在陸地上：必要時在海岸補出小岬角
   if (anchors && anchors.length) {
     ctx.filter = blur > 0 ? 'blur(' + Math.max(1, blur * 2) + 'px)' : 'none';
     for (const a of anchors) {
       const cx = a.x * size, cy = a.y * size;
-      const r = size * 0.055;
+      const r = size * 0.042;
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
       g.addColorStop(0, 'rgba(0,0,0,1)');
       g.addColorStop(0.55, 'rgba(0,0,0,0.95)');
@@ -310,9 +261,13 @@ function paintLow(low: number, sea: Float32Array, height: Float32Array, moist: F
         lr = lerp(lr, 108, m * 0.42);
         lg = lerp(lg, 126, m * 0.40);
         lb = lerp(lb, 82, m * 0.30);
-        // 北乾南濕
+        // 北乾南濕（秦嶺以南更濕綠）
         const north = 1 - v;
         lr += north * 16; lg += north * 6; lb -= north * 10;
+        const south = clamp((v - 0.45) / 0.35, 0, 1);
+        lr = lerp(lr, 92, south * 0.30);
+        lg = lerp(lg, 118, south * 0.34);
+        lb = lerp(lb, 70, south * 0.24);
         // 山脈帶偏灰褐
         lr = lerp(lr, 122, mtn[i] * 0.28);
         lg = lerp(lg, 108, mtn[i] * 0.28);
@@ -389,9 +344,9 @@ function mountainGlyph(ctx: CanvasRenderingContext2D, x: number, y: number, w: n
     { dx: -w * 0.46, dy: h * 0.20, s: 0.6 + rnd() * 0.12 },
     { dx: w * 0.44, dy: h * 0.24, s: 0.64 + rnd() * 0.12 },
   ];
-  const dark = Math.round(lerp(52, 84, far));
-  const mid = Math.round(lerp(96, 122, far));
-  const lit = Math.round(lerp(158, 178, far));
+  const dark = Math.round(lerp(46, 62, far));
+  const mid = Math.round(lerp(78, 96, far));
+  const lit = Math.round(lerp(116, 136, far));
   for (const p of peaks) {
     const px = x + p.dx, py = y + p.dy;
     const pw = w * p.s, ph = h * p.s;
@@ -439,7 +394,7 @@ function drawMountainRanges(ctx: CanvasRenderingContext2D, size: number, seed: n
   const rnd = mulberry32(seed + 321);
   for (const range of RANGES) {
     const sm = smoothPolyline(range.pts, 10);
-    const steps = Math.max(10, Math.round(sm.length * range.density * 4));
+    const steps = Math.max(8, Math.round(sm.length * range.density * 1.6));
     for (let i = 0; i < steps; i++) {
       const t = i / (steps - 1);
       const idx = Math.min(sm.length - 1, Math.round(t * (sm.length - 1)));
@@ -448,7 +403,7 @@ function drawMountainRanges(ctx: CanvasRenderingContext2D, size: number, seed: n
       const u = clamp(p[0] + jitter * range.width * 0.9, 0.01, 0.99);
       const v = clamp(p[1] + (rnd() - 0.5) * range.width * 0.9, 0.01, 0.99);
       const far = clamp(0.15 + rnd() * 0.75, 0, 1);
-      const scale = (0.5 + rnd() * 0.95) * range.big * (0.65 + range.height * 0.5);
+      const scale = (0.45 + rnd() * 0.8) * range.big * (0.6 + range.height * 0.4) * 0.82;
       const w = size * 0.020 * scale;
       const h = size * 0.022 * scale * (1.2 + rnd() * 0.55);
       mountainGlyph(ctx, u * size, v * size, w, h, 0.62 + rnd() * 0.33, far, rnd);
@@ -545,23 +500,21 @@ function drawRiversFull(ctx: CanvasRenderingContext2D, size: number, seed: numbe
 }
 
 function drawCoastFull(ctx: CanvasRenderingContext2D, size: number, anchors?: { x: number; y: number }[]): void {
-  const sm = smoothPolyline(COAST, 8);
-  const p = new Path2D();
-  sm.forEach(([x, y], i) => { if (i === 0) p.moveTo(x * size, y * size); else p.lineTo(x * size, y * size); });
   ctx.save();
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  // 沙岸
-  ctx.strokeStyle = 'rgba(222,206,158,0.35)';
-  ctx.lineWidth = size * 0.008;
-  ctx.stroke(p);
-  // 浪花
-  ctx.strokeStyle = 'rgba(232,242,230,0.42)';
-  ctx.lineWidth = size * 0.0028;
-  ctx.stroke(p);
-  ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-  ctx.lineWidth = size * 0.0012;
-  ctx.stroke(p);
+  const layers = [
+    { color: 'rgba(222,206,158,0.40)', width: size * 0.007 },
+    { color: 'rgba(232,242,230,0.42)', width: size * 0.0026 },
+    { color: 'rgba(255,255,255,0.30)', width: size * 0.0011 },
+  ];
+  for (const ring of LAND_RINGS) {
+    const sm = smoothPolyline(ring, 5);
+    const p = new Path2D();
+    sm.forEach(([x, y], i) => { if (i === 0) p.moveTo(x * size, y * size); else p.lineTo(x * size, y * size); });
+    p.closePath();
+    for (const l of layers) { ctx.strokeStyle = l.color; ctx.lineWidth = l.width; ctx.stroke(p); }
+  }
   ctx.restore();
 }
 
@@ -611,7 +564,7 @@ function drawParchment(ctx: CanvasRenderingContext2D, size: number, seed: number
 
 export function buildProceduralWorld(seed = 1337, size = 1536, landAnchors?: { x: number; y: number }[]): ProceduralWorld {
   const t0 = Date.now();
-  const low = 384;
+  const low = 512;
   // 海陸遮罩
   const maskCanvas = createCanvas(low, low);
   const mctx = ctx2d(maskCanvas);
