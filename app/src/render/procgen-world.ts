@@ -227,9 +227,9 @@ function paintLow(low: number, sea: Float32Array, height: Float32Array, moist: F
   const ctx = ctx2d(c);
   const img = ctx.createImageData(low, low);
   const d = img.data;
-  const deep = [8, 26, 54];
-  const mid = [20, 56, 92];
-  const shallow = [46, 104, 132];
+  const deep = [126, 152, 162];
+  const mid = [150, 178, 186];
+  const shallow = [178, 202, 206];
   const sand = [206, 188, 140];
   for (let y = 0; y < low; y++) {
     for (let x = 0; x < low; x++) {
@@ -243,62 +243,57 @@ function paintLow(low: number, sea: Float32Array, height: Float32Array, moist: F
       const grain = (hash2i(x, y, 71) - 0.5) * 11 + (n.fbm(u * 24, v * 24, 2) - 0.5) * 10;
       let r: number, g: number, b: number;
       if (s > 0.55) {
-        const depth = clamp(distLand[i] / 62 + (n.fbm(u * 7, v * 7, 3) - 0.5) * 0.28, 0, 1);
+        const depth = clamp(distLand[i] / 96 + (n.fbm(u * 7, v * 7, 3) - 0.5) * 0.30, 0, 1);
         const t = Math.pow(depth, 0.8);
         r = lerp(shallow[0], deep[0], t);
         g = lerp(shallow[1], deep[1], t);
         b = lerp(shallow[2], deep[2], t);
         // 近岸淺灘
         const shelf = 1 - smoothstep(0, 26, distLand[i]);
-        r = lerp(r, 104, shelf * 0.45); g = lerp(g, 176, shelf * 0.45); b = lerp(b, 178, shelf * 0.4);
+        r = lerp(r, 214, shelf * 0.55); g = lerp(g, 226, shelf * 0.5); b = lerp(b, 224, shelf * 0.45);
         // 細微波紋
         const wave = Math.sin(u * 150 + v * 70 + n.fbm(u * 5, v * 5, 2) * 9) * 0.5 + 0.5;
-        r += wave * 3; g += wave * 4; b += wave * 4;
+        r += wave * 2; g += wave * 2.4; b += wave * 2.2;
       } else {
-        // ===== 地貌分層：積雪／裸岩／森林／丘陵／平原／荒漠 =====
+        // ===== 水墨設色：以紙色為底，濃淡由高程與陰影決定 =====
         const latN = 1 - v;
         const elev = h;
-        const snowLine = 0.90 - latN * 0.05;
-        const snow = smoothstep(snowLine, snowLine + 0.08, elev) * 0.92;
-        const rock = smoothstep(0.34, 0.70, elev) * (1 - snow);
-        const forest = smoothstep(0.10, 0.34, elev) * (1 - rock) * (1 - snow);
-        const inBox = (u0: number, u1: number, v0: number, v1: number) =>
+        const snowLine = 0.88 - latN * 0.05;
+        const snow = smoothstep(snowLine, snowLine + 0.09, elev);
+        const rock = smoothstep(0.32, 0.68, elev) * (1 - snow);
+        const forest = smoothstep(0.10, 0.36, elev) * (1 - rock) * (1 - snow);
+        const inBox = (u0, u1, v0, v1) =>
           smoothstep(u0 - 0.02, u0 + 0.03, u) * (1 - smoothstep(u1 - 0.03, u1 + 0.02, u)) *
           smoothstep(v0 - 0.02, v0 + 0.03, v) * (1 - smoothstep(v1 - 0.03, v1 + 0.02, v));
-        const desertMask = Math.max(
-          inBox(0.04, 0.30, 0.22, 0.40),   // 塔克拉瑪干
-          inBox(0.34, 0.62, 0.04, 0.16),   // 戈壁
-          inBox(0.28, 0.42, 0.14, 0.27),   // 鄂爾多斯
-          inBox(0.16, 0.30, 0.10, 0.20),   // 河西
-        );
-        const desert = Math.max(desertMask, clamp((1 - m) * 1.15 - 0.35, 0, 1) * 0.55) * (1 - smoothstep(0.40, 0.55, elev));
-        // 平原（黃綠）
-        let lr = 158, lg = 170, lb = 106;
-        // 濕潤 → 翠綠
-        lr = lerp(lr, 104, m * 0.55); lg = lerp(lg, 146, m * 0.55); lb = lerp(lb, 84, m * 0.45);
-        // 南方更綠
+        const desertMask = Math.max(inBox(0.04, 0.30, 0.22, 0.40), inBox(0.34, 0.62, 0.04, 0.16), inBox(0.28, 0.42, 0.14, 0.27), inBox(0.16, 0.30, 0.10, 0.20));
+        const desert = Math.max(desertMask, clamp((1 - m) * 1.1 - 0.4, 0, 1) * 0.5) * (1 - smoothstep(0.40, 0.55, elev));
+        // 紙色底
+        let lr = 232, lg = 224, lb = 202;
+        // 平原淡赭綠
+        const plain = 0.75 + 0.25 * clamp(m, 0, 1);
+        lr = lerp(lr, 206, 0.55 * plain); lg = lerp(lg, 210, 0.55 * plain); lb = lerp(lb, 176, 0.5 * plain);
+        // 南方更青
         const southness = clamp((v - 0.42) / 0.30, 0, 1);
-        lr = lerp(lr, 96, southness * 0.35); lg = lerp(lg, 142, southness * 0.40); lb = lerp(lb, 78, southness * 0.30);
-        // 西北荒漠
-        lr = lerp(lr, 200, desert * 0.85); lg = lerp(lg, 174, desert * 0.85); lb = lerp(lb, 124, desert * 0.85);
-        // 森林
-        lr = lerp(lr, 70, forest * 0.78); lg = lerp(lg, 104, forest * 0.80); lb = lerp(lb, 60, forest * 0.72);
-        // 裸岩
-        lr = lerp(lr, 134, rock * 0.88); lg = lerp(lg, 124, rock * 0.88); lb = lerp(lb, 110, rock * 0.88);
-        // 積雪
-        lr = lerp(lr, 238, snow); lg = lerp(lg, 242, snow); lb = lerp(lb, 246, snow);
-        // 山脈帶偏灰
-        lr = lerp(lr, 120, mtn[i] * 0.16); lg = lerp(lg, 114, mtn[i] * 0.16); lb = lerp(lb, 98, mtn[i] * 0.16);
-        // 海岸沙地
-        const beach = 1 - smoothstep(0, 12, distSea[i]);
-        lr = lerp(lr, sand[0], beach * 0.35); lg = lerp(lg, sand[1], beach * 0.35); lb = lerp(lb, sand[2], beach * 0.30);
-        // 日照（山體陰影）
-        const ls = clamp(sh, 0.45, 1.55);
-        r = lr * ls + grain;
-        g = lg * ls + grain;
-        b = lb * ls + grain;
-        // 暖色調（HD-2D 手繪感）
-        r = r * 1.03 + 4; g = g * 0.995 + 2; b = b * 0.94;
+        lr = lerp(lr, 176, southness * 0.35); lg = lerp(lg, 196, southness * 0.4); lb = lerp(lb, 168, southness * 0.3);
+        // 荒漠赭黃
+        lr = lerp(lr, 216, desert * 0.75); lg = lerp(lg, 200, desert * 0.75); lb = lerp(lb, 160, desert * 0.75);
+        // 森林墨綠
+        lr = lerp(lr, 128, forest * 0.55); lg = lerp(lg, 148, forest * 0.55); lb = lerp(lb, 118, forest * 0.55);
+        // 裸岩灰墨
+        lr = lerp(lr, 108, rock * 0.82); lg = lerp(lg, 102, rock * 0.82); lb = lerp(lb, 92, rock * 0.82);
+        // 雪峰留白
+        lr = lerp(lr, 238, snow); lg = lerp(lg, 235, snow); lb = lerp(lb, 226, snow);
+        // 山脈帶加重墨
+        lr = lerp(lr, 96, mtn[i] * 0.22); lg = lerp(lg, 92, mtn[i] * 0.22); lb = lerp(lb, 84, mtn[i] * 0.22);
+        // 海岸淡赭
+        const beach = 1 - smoothstep(0, 10, distSea[i]);
+        lr = lerp(lr, 214, beach * 0.4); lg = lerp(lg, 204, beach * 0.4); lb = lerp(lb, 176, beach * 0.35);
+        // 墨色濃淡：陰影加深，受光提亮
+        const ink = clamp(sh, 0.4, 1.6);
+        const dark = clamp((1.15 - ink) * 95, -18, 60);
+        r = lr - dark + grain * 0.7;
+        g = lg - dark + grain * 0.7;
+        b = lb - dark * 0.85 + grain * 0.7;
       }
       d[i4] = clamp(r, 0, 255);
       d[i4 + 1] = clamp(g, 0, 255);
@@ -408,10 +403,65 @@ function mountainGlyph(ctx: CanvasRenderingContext2D, x: number, y: number, w: n
 }
 
 function drawMountainRanges(ctx: CanvasRenderingContext2D, size: number, seed: number): void {
-  // 由高程陰影（hillshade）表現山脈，不再疊加圖示，避免尖銳白點
-  void ctx; void size; void seed;
-}
-function drawForestsFull(ctx: CanvasRenderingContext2D, size: number, seed: number): void {
+  // 水墨皴法：沿山脈走向加墨線與短皴，增加筆觸感
+  const rnd = mulberry32(seed + 4321);
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const range of RANGES) {
+    const sm = smoothPolyline(range.pts, 14);
+    const passes = 3;
+    for (let k = 0; k < passes; k++) {
+      const alpha = 0.10 + k * 0.05;
+      ctx.strokeStyle = 'rgba(48,44,38,' + alpha + ')';
+      ctx.lineWidth = Math.max(1, size * (0.0016 + k * 0.0006));
+      ctx.beginPath();
+      for (let i2 = 0; i2 < sm.length; i2++) {
+        const p = sm[i2];
+        const jx = (rnd() - 0.5) * range.width * 0.9;
+        const jy = (rnd() - 0.5) * range.width * 0.9;
+        const x = clamp(p[0] + jx, 0.005, 0.995) * size;
+        const y = clamp(p[1] + jy, 0.005, 0.995) * size;
+        if (i2 === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    // 短皴（斜向筆觸）
+    const strokes = Math.round(range.width * size * 2.2);
+    for (let i3 = 0; i3 < strokes; i3++) {
+      const t = rnd();
+      const idx = Math.min(sm.length - 1, Math.floor(t * sm.length));
+      const p = sm[idx];
+      const len = size * (0.004 + rnd() * 0.009);
+      const ang = -0.9 + rnd() * 0.5;
+      ctx.strokeStyle = 'rgba(52,48,42,' + (0.06 + rnd() * 0.08) + ')';
+      ctx.lineWidth = Math.max(0.8, size * 0.0012);
+      const x = clamp(p[0] + (rnd() - 0.5) * range.width, 0, 1) * size;
+      const y = clamp(p[1] + (rnd() - 0.5) * range.width, 0, 1) * size;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+      ctx.stroke();
+    }
+  }
+  // 山嵐：在水墨山脈間掃幾道淡霧，營造留白層次
+  for (const range of RANGES) {
+    const sm = smoothPolyline(range.pts, 8);
+    for (let i4 = 0; i4 < sm.length; i4 += 2) {
+      const p = sm[i4];
+      const cx = p[0] * size, cy = p[1] * size;
+      const rad = size * range.width * (1.1 + rnd() * 0.9);
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      g.addColorStop(0, 'rgba(244,246,242,0.20)');
+      g.addColorStop(1, 'rgba(244,246,242,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rad, rad * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}function drawForestsFull(ctx: CanvasRenderingContext2D, size: number, seed: number): void {
   const rnd = mulberry32(seed + 8181);
   for (const f of FORESTS) {
     const count = Math.round(f.rx * f.ry * 9200 * f.density);
@@ -476,18 +526,18 @@ function drawRiversFull(ctx: CanvasRenderingContext2D, size: number, seed: numbe
     const w = size * rv.w * 1.25;
     const p = new Path2D();
     sm.forEach(([x, y], i) => { if (i === 0) p.moveTo(x * size, y * size); else p.lineTo(x * size, y * size); });
-    // 河面：外緣深藍、河身藍綠、中心反光
-    ctx.strokeStyle = 'rgba(18,44,58,0.30)';
-    ctx.lineWidth = w * 2.6;
+    // 河面：淡墨藍，外緣暈開、河身沉穩、中心留白反光
+    ctx.strokeStyle = 'rgba(96,116,120,0.22)';
+    ctx.lineWidth = w * 2.4;
     ctx.stroke(p);
-    ctx.strokeStyle = 'rgba(26,72,96,0.96)';
-    ctx.lineWidth = w * 1.35;
+    ctx.strokeStyle = 'rgba(88,116,126,0.88)';
+    ctx.lineWidth = w * 1.05;
     ctx.stroke(p);
-    ctx.strokeStyle = 'rgba(58,124,158,0.95)';
-    ctx.lineWidth = w * 0.85;
+    ctx.strokeStyle = 'rgba(150,178,186,0.75)';
+    ctx.lineWidth = w * 0.7;
     ctx.stroke(p);
-    ctx.strokeStyle = 'rgba(176,224,232,0.42)';
-    ctx.lineWidth = Math.max(0.9, w * 0.22);
+    ctx.strokeStyle = 'rgba(226,236,238,0.5)';
+    ctx.lineWidth = Math.max(0.8, w * 0.2);
     ctx.stroke(p);
   }
   // 湖

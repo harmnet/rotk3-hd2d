@@ -26925,9 +26925,9 @@ void main() {
     const ctx3 = ctx2d(c);
     const img = ctx3.createImageData(low, low);
     const d = img.data;
-    const deep = [8, 26, 54];
-    const mid = [20, 56, 92];
-    const shallow = [46, 104, 132];
+    const deep = [126, 152, 162];
+    const mid = [150, 178, 186];
+    const shallow = [178, 202, 206];
     const sand = [206, 188, 140];
     for (let y = 0; y < low; y++) {
       for (let x = 0; x < low; x++) {
@@ -26941,72 +26941,62 @@ void main() {
         const grain = (hash2i(x, y, 71) - 0.5) * 11 + (n.fbm(u * 24, v * 24, 2) - 0.5) * 10;
         let r, g, b;
         if (s > 0.55) {
-          const depth = clamp5(distLand[i] / 62 + (n.fbm(u * 7, v * 7, 3) - 0.5) * 0.28, 0, 1);
+          const depth = clamp5(distLand[i] / 96 + (n.fbm(u * 7, v * 7, 3) - 0.5) * 0.3, 0, 1);
           const t = Math.pow(depth, 0.8);
           r = lerp(shallow[0], deep[0], t);
           g = lerp(shallow[1], deep[1], t);
           b = lerp(shallow[2], deep[2], t);
           const shelf = 1 - smoothstep(0, 26, distLand[i]);
-          r = lerp(r, 104, shelf * 0.45);
-          g = lerp(g, 176, shelf * 0.45);
-          b = lerp(b, 178, shelf * 0.4);
+          r = lerp(r, 214, shelf * 0.55);
+          g = lerp(g, 226, shelf * 0.5);
+          b = lerp(b, 224, shelf * 0.45);
           const wave = Math.sin(u * 150 + v * 70 + n.fbm(u * 5, v * 5, 2) * 9) * 0.5 + 0.5;
-          r += wave * 3;
-          g += wave * 4;
-          b += wave * 4;
+          r += wave * 2;
+          g += wave * 2.4;
+          b += wave * 2.2;
         } else {
           const latN = 1 - v;
           const elev = h;
-          const snowLine = 0.9 - latN * 0.05;
-          const snow = smoothstep(snowLine, snowLine + 0.08, elev) * 0.92;
-          const rock = smoothstep(0.34, 0.7, elev) * (1 - snow);
-          const forest = smoothstep(0.1, 0.34, elev) * (1 - rock) * (1 - snow);
+          const snowLine = 0.88 - latN * 0.05;
+          const snow = smoothstep(snowLine, snowLine + 0.09, elev);
+          const rock = smoothstep(0.32, 0.68, elev) * (1 - snow);
+          const forest = smoothstep(0.1, 0.36, elev) * (1 - rock) * (1 - snow);
           const inBox = (u0, u1, v0, v1) => smoothstep(u0 - 0.02, u0 + 0.03, u) * (1 - smoothstep(u1 - 0.03, u1 + 0.02, u)) * smoothstep(v0 - 0.02, v0 + 0.03, v) * (1 - smoothstep(v1 - 0.03, v1 + 0.02, v));
-          const desertMask = Math.max(
-            inBox(0.04, 0.3, 0.22, 0.4),
-            // 塔克拉瑪干
-            inBox(0.34, 0.62, 0.04, 0.16),
-            // 戈壁
-            inBox(0.28, 0.42, 0.14, 0.27),
-            // 鄂爾多斯
-            inBox(0.16, 0.3, 0.1, 0.2)
-            // 河西
-          );
-          const desert = Math.max(desertMask, clamp5((1 - m) * 1.15 - 0.35, 0, 1) * 0.55) * (1 - smoothstep(0.4, 0.55, elev));
-          let lr = 158, lg = 170, lb = 106;
-          lr = lerp(lr, 104, m * 0.55);
-          lg = lerp(lg, 146, m * 0.55);
-          lb = lerp(lb, 84, m * 0.45);
+          const desertMask = Math.max(inBox(0.04, 0.3, 0.22, 0.4), inBox(0.34, 0.62, 0.04, 0.16), inBox(0.28, 0.42, 0.14, 0.27), inBox(0.16, 0.3, 0.1, 0.2));
+          const desert = Math.max(desertMask, clamp5((1 - m) * 1.1 - 0.4, 0, 1) * 0.5) * (1 - smoothstep(0.4, 0.55, elev));
+          let lr = 232, lg = 224, lb = 202;
+          const plain = 0.75 + 0.25 * clamp5(m, 0, 1);
+          lr = lerp(lr, 206, 0.55 * plain);
+          lg = lerp(lg, 210, 0.55 * plain);
+          lb = lerp(lb, 176, 0.5 * plain);
           const southness = clamp5((v - 0.42) / 0.3, 0, 1);
-          lr = lerp(lr, 96, southness * 0.35);
-          lg = lerp(lg, 142, southness * 0.4);
-          lb = lerp(lb, 78, southness * 0.3);
-          lr = lerp(lr, 200, desert * 0.85);
-          lg = lerp(lg, 174, desert * 0.85);
-          lb = lerp(lb, 124, desert * 0.85);
-          lr = lerp(lr, 70, forest * 0.78);
-          lg = lerp(lg, 104, forest * 0.8);
-          lb = lerp(lb, 60, forest * 0.72);
-          lr = lerp(lr, 134, rock * 0.88);
-          lg = lerp(lg, 124, rock * 0.88);
-          lb = lerp(lb, 110, rock * 0.88);
+          lr = lerp(lr, 176, southness * 0.35);
+          lg = lerp(lg, 196, southness * 0.4);
+          lb = lerp(lb, 168, southness * 0.3);
+          lr = lerp(lr, 216, desert * 0.75);
+          lg = lerp(lg, 200, desert * 0.75);
+          lb = lerp(lb, 160, desert * 0.75);
+          lr = lerp(lr, 128, forest * 0.55);
+          lg = lerp(lg, 148, forest * 0.55);
+          lb = lerp(lb, 118, forest * 0.55);
+          lr = lerp(lr, 108, rock * 0.82);
+          lg = lerp(lg, 102, rock * 0.82);
+          lb = lerp(lb, 92, rock * 0.82);
           lr = lerp(lr, 238, snow);
-          lg = lerp(lg, 242, snow);
-          lb = lerp(lb, 246, snow);
-          lr = lerp(lr, 120, mtn[i] * 0.16);
-          lg = lerp(lg, 114, mtn[i] * 0.16);
-          lb = lerp(lb, 98, mtn[i] * 0.16);
-          const beach = 1 - smoothstep(0, 12, distSea[i]);
-          lr = lerp(lr, sand[0], beach * 0.35);
-          lg = lerp(lg, sand[1], beach * 0.35);
-          lb = lerp(lb, sand[2], beach * 0.3);
-          const ls = clamp5(sh, 0.45, 1.55);
-          r = lr * ls + grain;
-          g = lg * ls + grain;
-          b = lb * ls + grain;
-          r = r * 1.03 + 4;
-          g = g * 0.995 + 2;
-          b = b * 0.94;
+          lg = lerp(lg, 235, snow);
+          lb = lerp(lb, 226, snow);
+          lr = lerp(lr, 96, mtn[i] * 0.22);
+          lg = lerp(lg, 92, mtn[i] * 0.22);
+          lb = lerp(lb, 84, mtn[i] * 0.22);
+          const beach = 1 - smoothstep(0, 10, distSea[i]);
+          lr = lerp(lr, 214, beach * 0.4);
+          lg = lerp(lg, 204, beach * 0.4);
+          lb = lerp(lb, 176, beach * 0.35);
+          const ink = clamp5(sh, 0.4, 1.6);
+          const dark = clamp5((1.15 - ink) * 95, -18, 60);
+          r = lr - dark + grain * 0.7;
+          g = lg - dark + grain * 0.7;
+          b = lb - dark * 0.85 + grain * 0.7;
         }
         d[i4] = clamp5(r, 0, 255);
         d[i4 + 1] = clamp5(g, 0, 255);
@@ -27058,9 +27048,62 @@ void main() {
     ctx3.fillRect(x - s * 0.14, y - s * 0.2, s * 0.28, s * 0.42);
   }
   function drawMountainRanges(ctx3, size, seed) {
-    void ctx3;
-    void size;
-    void seed;
+    const rnd = mulberry322(seed + 4321);
+    ctx3.save();
+    ctx3.lineCap = "round";
+    ctx3.lineJoin = "round";
+    for (const range of RANGES) {
+      const sm = smoothPolyline(range.pts, 14);
+      const passes = 3;
+      for (let k = 0; k < passes; k++) {
+        const alpha = 0.1 + k * 0.05;
+        ctx3.strokeStyle = "rgba(48,44,38," + alpha + ")";
+        ctx3.lineWidth = Math.max(1, size * (16e-4 + k * 6e-4));
+        ctx3.beginPath();
+        for (let i2 = 0; i2 < sm.length; i2++) {
+          const p = sm[i2];
+          const jx = (rnd() - 0.5) * range.width * 0.9;
+          const jy = (rnd() - 0.5) * range.width * 0.9;
+          const x = clamp5(p[0] + jx, 5e-3, 0.995) * size;
+          const y = clamp5(p[1] + jy, 5e-3, 0.995) * size;
+          if (i2 === 0) ctx3.moveTo(x, y);
+          else ctx3.lineTo(x, y);
+        }
+        ctx3.stroke();
+      }
+      const strokes = Math.round(range.width * size * 2.2);
+      for (let i3 = 0; i3 < strokes; i3++) {
+        const t = rnd();
+        const idx2 = Math.min(sm.length - 1, Math.floor(t * sm.length));
+        const p = sm[idx2];
+        const len = size * (4e-3 + rnd() * 9e-3);
+        const ang = -0.9 + rnd() * 0.5;
+        ctx3.strokeStyle = "rgba(52,48,42," + (0.06 + rnd() * 0.08) + ")";
+        ctx3.lineWidth = Math.max(0.8, size * 12e-4);
+        const x = clamp5(p[0] + (rnd() - 0.5) * range.width, 0, 1) * size;
+        const y = clamp5(p[1] + (rnd() - 0.5) * range.width, 0, 1) * size;
+        ctx3.beginPath();
+        ctx3.moveTo(x, y);
+        ctx3.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+        ctx3.stroke();
+      }
+    }
+    for (const range of RANGES) {
+      const sm = smoothPolyline(range.pts, 8);
+      for (let i4 = 0; i4 < sm.length; i4 += 2) {
+        const p = sm[i4];
+        const cx = p[0] * size, cy = p[1] * size;
+        const rad = size * range.width * (1.1 + rnd() * 0.9);
+        const g = ctx3.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        g.addColorStop(0, "rgba(244,246,242,0.20)");
+        g.addColorStop(1, "rgba(244,246,242,0)");
+        ctx3.fillStyle = g;
+        ctx3.beginPath();
+        ctx3.ellipse(cx, cy, rad, rad * 0.55, 0, 0, Math.PI * 2);
+        ctx3.fill();
+      }
+    }
+    ctx3.restore();
   }
   function drawForestsFull(ctx3, size, seed) {
     const rnd = mulberry322(seed + 8181);
@@ -27126,17 +27169,17 @@ void main() {
         if (i === 0) p.moveTo(x * size, y * size);
         else p.lineTo(x * size, y * size);
       });
-      ctx3.strokeStyle = "rgba(18,44,58,0.30)";
-      ctx3.lineWidth = w * 2.6;
+      ctx3.strokeStyle = "rgba(96,116,120,0.22)";
+      ctx3.lineWidth = w * 2.4;
       ctx3.stroke(p);
-      ctx3.strokeStyle = "rgba(26,72,96,0.96)";
-      ctx3.lineWidth = w * 1.35;
+      ctx3.strokeStyle = "rgba(88,116,126,0.88)";
+      ctx3.lineWidth = w * 1.05;
       ctx3.stroke(p);
-      ctx3.strokeStyle = "rgba(58,124,158,0.95)";
-      ctx3.lineWidth = w * 0.85;
+      ctx3.strokeStyle = "rgba(150,178,186,0.75)";
+      ctx3.lineWidth = w * 0.7;
       ctx3.stroke(p);
-      ctx3.strokeStyle = "rgba(176,224,232,0.42)";
-      ctx3.lineWidth = Math.max(0.9, w * 0.22);
+      ctx3.strokeStyle = "rgba(226,236,238,0.5)";
+      ctx3.lineWidth = Math.max(0.8, w * 0.2);
       ctx3.stroke(p);
     }
     for (const l of LAKES) {
