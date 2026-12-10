@@ -17316,6 +17316,30 @@
         } catch (e) {
           console.warn("sanitize failed", e);
         }
+        try {
+          const byName = new Map(this.data.cities.map((c) => [c.name, c]));
+          for (const city of Object.values(state.cities || {})) {
+            const d = byName.get(city.name);
+            if (d && typeof d.x === "number" && typeof d.y === "number") {
+              city.x = d.x;
+              city.y = d.y;
+            }
+          }
+          const toWorld = (v) => Math.abs(v) <= 1.5 ? v * 1e3 : v;
+          for (const a of state.armies || []) {
+            const from = state.cities[a.fromCity];
+            if (!from) continue;
+            const fx = toWorld(from.x), fy = toWorld(from.y);
+            if (Math.hypot(a.x - fx, a.y - fy) > 120) {
+              a.x = fx;
+              a.y = fy;
+              const tgt = a.targetCity != null ? state.cities[a.targetCity] : null;
+              a.path = tgt ? [{ x: fx, y: fy }, { x: toWorld(tgt.x), y: toWorld(tgt.y) }] : [{ x: fx, y: fy }];
+            }
+          }
+        } catch (e) {
+          console.warn("map sync failed", e);
+        }
         return state;
       } catch {
         return null;
