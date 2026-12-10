@@ -28456,6 +28456,8 @@ void main() {
       __publicField(this, "cityGray", { a: [], b: [], c: [] });
       __publicField(this, "citySpriteIsAsset", { a: false, b: false, c: false });
       __publicField(this, "cityTexCache", /* @__PURE__ */ new Map());
+      __publicField(this, "cityImages", /* @__PURE__ */ new Map());
+      __publicField(this, "cityImageLoading", /* @__PURE__ */ new Set());
       /** HD-2D 立繪錨點（asset 為等角菱形，錨點在中心；程序化 sprite 底部為地基） */
       __publicField(this, "cityAnchor", { a: 0.94, b: 0.94, c: 0.94 });
       __publicField(this, "armySprites", []);
@@ -28813,7 +28815,8 @@ void main() {
           styleId: this.cityStyleOf(c.region || ""),
           ...(() => {
             const t = this.cityTexFor(c, variant);
-            return { tex: t.tex, gray: t.gray };
+            const big = t.custom ? 1.18 : 1;
+            return { tex: t.tex, gray: t.gray, spriteH: spriteH * big, anchor: t.custom ? 0.74 : this.cityAnchor[variant] };
           })()
         });
       }
@@ -28881,6 +28884,28 @@ void main() {
       const p = clamp5((pop - 6e4) / 24e4, 0, 1);
       return 0.84 + p * 0.34;
     }
+    /** 讀取每城專屬手繪圖（assets/hd2d/cities/city_<id>.webp|png），載入中先回傳 null 用舊圖 */
+    cityImage(id) {
+      if (this.cityImages.has(id)) return this.cityImages.get(id) ?? null;
+      if (!this.cityImageLoading.has(id)) {
+        this.cityImageLoading.add(id);
+        const img = new Image();
+        img.onload = () => {
+          this.cityImages.set(id, img);
+          this.cityImageLoading.delete(id);
+        };
+        img.onerror = () => {
+          if (String(img.src).endsWith(".webp")) {
+            img.src = "assets/hd2d/cities/city_" + id + ".png";
+          } else {
+            this.cityImages.set(id, null);
+            this.cityImageLoading.delete(id);
+          }
+        };
+        img.src = "assets/hd2d/cities/city_" + id + ".webp";
+      }
+      return null;
+    }
     /** 取得（並快取）單一城池的外觀：素材底圖 + 地域色調 + 發展度裝飾 */
     cityTexFor(city, variant) {
       const style = this.cityStyleOf(city.region || "");
@@ -28891,7 +28916,8 @@ void main() {
       const S = 512;
       const canvas = createCanvas(S, S);
       const ctx3 = ctx2d(canvas);
-      const img = this.asset("city_sprite_" + variant);
+      const custom = this.cityImage(city.id);
+      const img = custom ?? this.asset("city_sprite_" + variant);
       if (img) {
         ctx3.drawImage(img, 0, 0, S, S);
       } else {
@@ -28906,11 +28932,13 @@ void main() {
         west: "rgba(186,206,160,0.24)",
         northwest: "rgba(214,186,140,0.30)"
       }[style];
+      ctx3.globalAlpha = custom ? 0.35 : 1;
       ctx3.fillStyle = tint;
       ctx3.fillRect(0, 0, S, S);
+      ctx3.globalAlpha = 1;
       ctx3.globalCompositeOperation = "source-over";
       const rnd = mulberry322(city.id * 977 + tier * 31 + 7);
-      const houses = [1, 3, 5][tier];
+      const houses = custom ? 0 : [1, 3, 5][tier];
       for (let i = 0; i < houses; i++) {
         const hw = 44 + rnd() * 26;
         const hh = 24 + rnd() * 14;
@@ -28930,7 +28958,7 @@ void main() {
         ctx3.fill();
       }
       const gr = desaturate(canvas);
-      const tex = { tex: canvas, gray: gr };
+      const tex = { tex: canvas, gray: gr, custom: !!custom };
       this.cityTexCache.set(key, tex);
       if (this.cityTexCache.size > 220) {
         const first = this.cityTexCache.keys().next().value;

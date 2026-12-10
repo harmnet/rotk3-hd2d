@@ -113,7 +113,9 @@ export class WorldRenderer implements WorldRenderer {
   private citySprites: Record<'a' | 'b' | 'c', Tex[]> = { a: [], b: [], c: [] };
   private cityGray: Record<'a' | 'b' | 'c', Tex[]> = { a: [], b: [], c: [] };
   private citySpriteIsAsset: Record<'a' | 'b' | 'c', boolean> = { a: false, b: false, c: false };
-  private cityTexCache = new Map<string, { tex: Tex; gray: Tex }>();
+  private cityTexCache = new Map<string, { tex: Tex; gray: Tex; custom: boolean }>();
+  private cityImages = new Map<number, Tex | null>();
+  private cityImageLoading = new Set<number>();
   /** HD-2D 立繪錨點（asset 為等角菱形，錨點在中心；程序化 sprite 底部為地基） */
   private cityAnchor: Record<'a' | 'b' | 'c', number> = { a: 0.94, b: 0.94, c: 0.94 };
   private armySprites: Tex[] = [];
@@ -463,7 +465,11 @@ export class WorldRenderer implements WorldRenderer {
         troops: c.troops, population: c.pop, scaleMul: 1,
         popScale: this.cityPopScale(c.pop || 0),
         styleId: this.cityStyleOf(c.region || ''),
-        ...(() => { const t = this.cityTexFor(c, variant); return { tex: t.tex, gray: t.gray }; })(),
+        ...(() => {
+          const t = this.cityTexFor(c, variant);
+          const big = t.custom ? 1.18 : 1;
+          return { tex: t.tex, gray: t.gray, spriteH: spriteH * big, anchor: t.custom ? 0.74 : this.cityAnchor[variant] };
+        })(),
       });
     }
     next.sort((a, b) => a.id - b.id);
@@ -522,8 +528,24 @@ export class WorldRenderer implements WorldRenderer {
     return 0.84 + p * 0.34;
   }
 
+  /** 讀取每城專屬手繪圖（assets/hd2d/cities/city_<id>.webp|png），載入中先回傳 null 用舊圖 */
+  private cityImage(id: number): Tex | null {
+    if (this.cityImages.has(id)) return this.cityImages.get(id) ?? null;
+    if (!this.cityImageLoading.has(id)) {
+      this.cityImageLoading.add(id);
+      const img = new Image();
+      img.onload = () => { this.cityImages.set(id, img); this.cityImageLoading.delete(id); };
+      img.onerror = () => {
+        if (String(img.src).endsWith(".webp")) {
+          img.src = 'assets/hd2d/cities/city_' + id + '.png';
+        } else { this.cityImages.set(id, null); this.cityImageLoading.delete(id); }
+      };
+      img.src = 'assets/hd2d/cities/city_' + id + '.webp';
+    }
+    return null;
+  }
   /** 取得（並快取）單一城池的外觀：素材底圖 + 地域色調 + 發展度裝飾 */
-  private cityTexFor(city: { id: number; region: string; production: number }, variant: 'a' | 'b' | 'c'): { tex: Tex; gray: Tex } {
+  private cityTexFor(city: { id: number; region: string; production: number }, variant: 'a' | 'b' | 'c'): { tex: Tex; gray: Tex; custom: boolean } {
     const style = this.cityStyleOf(city.region || '');
     const tier = city.production >= 20 ? 2 : city.production >= 15 ? 1 : 0;
     const key = city.id + "|" + style + "|" + tier + "|" + variant;
@@ -532,14 +554,15 @@ export class WorldRenderer implements WorldRenderer {
     const S = 512;
     const canvas = createCanvas(S, S);
     const ctx = ctx2d(canvas);
-    const img = this.asset(('city_sprite_' + variant) as AssetKey);
+    const custom = this.cityImage(city.id);
+    const img = custom ?? this.asset(('city_sprite_' + variant) as AssetKey);
     if (img) {
       ctx.drawImage(img as CanvasImageSource, 0, 0, S, S);
     } else {
       const proc = buildCitySprite(variant, city.id * 7 + 1, style, tier);
       ctx.drawImage(proc, 0, 0, S, S);
     }
-    // 地域色調（只作用在城池像素上）
+    // 地域色調（只作用在城池像素上；專屬手繪圖只做輕微統色）
     ctx.globalCompositeOperation = 'source-atop';
     const tint = {
       north: 'rgba(150,175,205,0.26)',
@@ -548,12 +571,14 @@ export class WorldRenderer implements WorldRenderer {
       west: 'rgba(186,206,160,0.24)',
       northwest: 'rgba(214,186,140,0.30)',
     }[style];
+    ctx.globalAlpha = custom ? 0.35 : 1;
     ctx.fillStyle = tint;
     ctx.fillRect(0, 0, S, S);
+    ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     // 發展程度：城下街市與旗幟
     const rnd = mulberry32(city.id * 977 + tier * 31 + 7);
-    const houses = [1, 3, 5][tier];
+    const houses = custom ? 0 : [1, 3, 5][tier];
     for (let i = 0; i < houses; i++) {
       const hw = 44 + rnd() * 26;
       const hh = 24 + rnd() * 14;
@@ -572,7 +597,7 @@ export class WorldRenderer implements WorldRenderer {
       ctx.closePath();
       ctx.fill();
     }    const gr = desaturate(canvas);
-    const tex = { tex: canvas as Tex, gray: gr };
+    const tex = { tex: canvas as Tex, gray: gr, custom: !!custom };
     this.cityTexCache.set(key, tex);
     if (this.cityTexCache.size > 220) {
       const first = this.cityTexCache.keys().next().value;
