@@ -60,7 +60,7 @@ export function createEndingScreen(app: UiApp): ScreenView {
             ${info.lines.map(l => `<p>${esc(l)}</p>`).join('')}
           </div>
           <div class="ending-stats">
-            <div><span>統一天下</span><b class="serif">40 / 40 城</b></div>
+            <div><span>統一天下</span><b class="serif">${Object.keys(s.cities).length} 城</b></div>
             <div><span>統一度</span><b class="serif">${fmt(unifyScore)}</b></div>
             <div><span>麾下武將</span><b class="serif">${officers.length} 名</b></div>
             <div><span>全國人口</span><b class="serif">${fmtWan(totalPop)}</b></div>

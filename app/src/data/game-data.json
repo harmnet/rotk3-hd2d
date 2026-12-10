@@ -7,9 +7,10 @@
    "x": 0.8491,
    "y": 0.1435,
    "neighbors": [
+    44,
     2,
     5,
-    4
+    42
    ]
   },
   {
@@ -19,9 +20,10 @@
    "x": 0.6375,
    "y": 0.1962,
    "neighbors": [
-    3,
-    1,
-    4
+    42,
+    4,
+    43,
+    3
    ]
   },
   {
@@ -33,66 +35,72 @@
    "neighbors": [
     13,
     4,
-    2
+    2,
+    41
    ]
   },
   {
    "id": 4,
    "name": "信都",
    "region": "冀州",
-   "x": 0.6119,
-   "y": 0.2865,
+   "x": 0.6021,
+   "y": 0.285,
    "neighbors": [
-    7,
-    5,
-    3
+    43,
+    42,
+    41,
+    7
    ]
   },
   {
    "id": 5,
    "name": "臨淄",
    "region": "青州",
-   "x": 0.6972,
-   "y": 0.3142,
+   "x": 0.6878,
+   "y": 0.3121,
    "neighbors": [
-    4,
-    6,
-    7
+    44,
+    43,
+    42,
+    4
    ]
   },
   {
    "id": 6,
    "name": "下邳",
    "region": "徐州",
-   "x": 0.6862,
-   "y": 0.4112,
+   "x": 0.6906,
+   "y": 0.4132,
    "neighbors": [
-    5,
+    47,
     9,
-    8
+    8,
+    48
    ]
   },
   {
    "id": 7,
    "name": "濮陽",
    "region": "兗州",
-   "x": 0.5947,
-   "y": 0.3554,
+   "x": 0.6073,
+   "y": 0.3587,
    "neighbors": [
-    4,
-    24,
-    5
+    41,
+    45,
+    43,
+    4
    ]
   },
   {
    "id": 8,
    "name": "建業",
    "region": "揚州",
-   "x": 0.7125,
-   "y": 0.4977,
+   "x": 0.7131,
+   "y": 0.4975,
    "neighbors": [
+    48,
+    49,
     9,
-    10,
     6
    ]
   },
@@ -100,12 +108,13 @@
    "id": 9,
    "name": "壽春",
    "region": "揚州",
-   "x": 0.6497,
-   "y": 0.4777,
+   "x": 0.6456,
+   "y": 0.471,
    "neighbors": [
+    48,
+    8,
     15,
-    6,
-    8
+    6
    ]
   },
   {
@@ -116,8 +125,9 @@
    "y": 0.6912,
    "neighbors": [
     11,
-    8,
-    9
+    50,
+    19,
+    49
    ]
   },
   {
@@ -127,9 +137,10 @@
    "x": 0.6216,
    "y": 0.6277,
    "neighbors": [
-    10,
     17,
-    9
+    19,
+    10,
+    18
    ]
   },
   {
@@ -139,8 +150,9 @@
    "x": 0.5394,
    "y": 0.8412,
    "neighbors": [
+    51,
+    20,
     19,
-    11,
     10
    ]
   },
@@ -151,19 +163,21 @@
    "x": 0.5172,
    "y": 0.2742,
    "neighbors": [
-    21,
     3,
-    14
+    21,
+    41,
+    4
    ]
   },
   {
    "id": 14,
    "name": "洛陽",
    "region": "司隸",
-   "x": 0.5141,
-   "y": 0.3992,
+   "x": 0.5109,
+   "y": 0.3969,
    "neighbors": [
     24,
+    45,
     21,
     22
    ]
@@ -172,24 +186,26 @@
    "id": 15,
    "name": "安城",
    "region": "豫州(推定)",
-   "x": 0.5781,
-   "y": 0.4846,
+   "x": 0.5795,
+   "y": 0.5007,
    "neighbors": [
-    17,
+    46,
     24,
-    16
+    16,
+    17
    ]
   },
   {
    "id": 16,
    "name": "新野",
    "region": "荊州",
-   "x": 0.5112,
-   "y": 0.48,
+   "x": 0.5157,
+   "y": 0.4677,
    "neighbors": [
     26,
+    46,
     15,
-    18
+    24
    ]
   },
   {
@@ -199,9 +215,10 @@
    "x": 0.5719,
    "y": 0.5538,
    "neighbors": [
-    15,
     18,
-    16
+    15,
+    26,
+    11
    ]
   },
   {
@@ -211,8 +228,9 @@
    "x": 0.5075,
    "y": 0.5642,
    "neighbors": [
-    26,
+    52,
     17,
+    26,
     16
    ]
   },
@@ -223,9 +241,10 @@
    "x": 0.5312,
    "y": 0.6462,
    "neighbors": [
+    52,
     18,
-    17,
-    12
+    51,
+    11
    ]
   },
   {
@@ -235,9 +254,10 @@
    "x": 0.4125,
    "y": 0.8973,
    "neighbors": [
-    28,
-    19,
-    18
+    29,
+    12,
+    51,
+    28
    ]
   },
   {
@@ -247,32 +267,35 @@
    "x": 0.485,
    "y": 0.3431,
    "neighbors": [
-    13,
+    14,
     22,
-    14
+    13,
+    41
    ]
   },
   {
    "id": 22,
    "name": "臨晉",
    "region": "司隸",
-   "x": 0.4375,
-   "y": 0.3923,
+   "x": 0.4412,
+   "y": 0.3903,
    "neighbors": [
     23,
     21,
-    14
+    14,
+    25
    ]
   },
   {
    "id": 23,
    "name": "長安",
    "region": "司隸",
-   "x": 0.4044,
-   "y": 0.41,
+   "x": 0.4007,
+   "y": 0.412,
    "neighbors": [
     22,
     25,
+    30,
     31
    ]
   },
@@ -280,11 +303,12 @@
    "id": 24,
    "name": "許昌",
    "region": "豫州",
-   "x": 0.5578,
-   "y": 0.4215,
+   "x": 0.5466,
+   "y": 0.4258,
    "neighbors": [
+    45,
+    46,
     14,
-    7,
     15
    ]
   },
@@ -296,20 +320,22 @@
    "y": 0.4738,
    "neighbors": [
     23,
+    31,
     27,
-    31
+    22
    ]
   },
   {
    "id": 26,
    "name": "襄陽",
    "region": "荊州",
-   "x": 0.5044,
-   "y": 0.4985,
+   "x": 0.4999,
+   "y": 0.5108,
    "neighbors": [
     16,
-    27,
-    18
+    18,
+    15,
+    46
    ]
   },
   {
@@ -319,9 +345,10 @@
    "x": 0.4206,
    "y": 0.5377,
    "neighbors": [
-    26,
     25,
-    18
+    18,
+    26,
+    52
    ]
   },
   {
@@ -332,8 +359,9 @@
    "y": 0.6962,
    "neighbors": [
     32,
+    51,
     33,
-    20
+    52
    ]
   },
   {
@@ -343,9 +371,10 @@
    "x": 0.3141,
    "y": 0.9162,
    "neighbors": [
+    20,
     33,
     28,
-    40
+    12
    ]
   },
   {
@@ -356,8 +385,9 @@
    "y": 0.3588,
    "neighbors": [
     23,
+    36,
     22,
-    36
+    31
    ]
   },
   {
@@ -367,9 +397,10 @@
    "x": 0.3447,
    "y": 0.4588,
    "neighbors": [
-    23,
     25,
-    30
+    23,
+    30,
+    36
    ]
   },
   {
@@ -379,9 +410,10 @@
    "x": 0.3297,
    "y": 0.5938,
    "neighbors": [
+    38,
+    37,
     27,
-    28,
-    25
+    28
    ]
   },
   {
@@ -391,9 +423,10 @@
    "x": 0.2437,
    "y": 0.75,
    "neighbors": [
-    29,
     39,
-    40
+    28,
+    40,
+    32
    ]
   },
   {
@@ -405,7 +438,8 @@
    "neighbors": [
     35,
     36,
-    30
+    30,
+    31
    ]
   },
   {
@@ -415,9 +449,10 @@
    "x": 0.1806,
    "y": 0.3223,
    "neighbors": [
-    36,
     34,
-    30
+    36,
+    30,
+    31
    ]
   },
   {
@@ -427,8 +462,9 @@
    "x": 0.2697,
    "y": 0.3846,
    "neighbors": [
-    35,
     30,
+    31,
+    35,
     34
    ]
   },
@@ -436,49 +472,233 @@
    "id": 37,
    "name": "成都",
    "region": "益州",
-   "x": 0.2522,
-   "y": 0.5515,
+   "x": 0.2568,
+   "y": 0.5387,
    "neighbors": [
     38,
+    32,
     31,
-    32
+    36
    ]
   },
   {
    "id": 38,
    "name": "武陽",
    "region": "益州",
-   "x": 0.2459,
-   "y": 0.5692,
+   "x": 0.2413,
+   "y": 0.582,
    "neighbors": [
     37,
-    39,
-    32
+    32,
+    31,
+    27
    ]
   },
   {
    "id": 39,
    "name": "雲南",
    "region": "益州",
-   "x": 0.1422,
-   "y": 0.7508,
+   "x": 0.1426,
+   "y": 0.7507,
    "neighbors": [
     40,
     33,
-    38
+    38,
+    37
    ]
   },
   {
    "id": 40,
    "name": "不韋",
    "region": "益州",
-   "x": 0.0991,
-   "y": 0.7646,
+   "x": 0.0987,
+   "y": 0.7647,
    "neighbors": [
     39,
     33,
-    29
+    38,
+    37
    ]
+  },
+  {
+   "id": 41,
+   "name": "鄴",
+   "region": "冀州",
+   "x": 0.5752,
+   "y": 0.3255,
+   "neighbors": [
+    7,
+    4,
+    45,
+    43
+   ],
+   "lon": 114.6,
+   "lat": 36.3
+  },
+  {
+   "id": 42,
+   "name": "南皮",
+   "region": "冀州",
+   "x": 0.6507,
+   "y": 0.2626,
+   "neighbors": [
+    43,
+    4,
+    5,
+    2
+   ],
+   "lon": 116.7,
+   "lat": 38.0
+  },
+  {
+   "id": 43,
+   "name": "平原",
+   "region": "青州",
+   "x": 0.642,
+   "y": 0.308,
+   "neighbors": [
+    4,
+    42,
+    5,
+    41
+   ],
+   "lon": 116.4,
+   "lat": 37.2
+  },
+  {
+   "id": 44,
+   "name": "北海",
+   "region": "青州",
+   "x": 0.7328,
+   "y": 0.3214,
+   "neighbors": [
+    5,
+    43,
+    42,
+    6
+   ],
+   "lon": 119.1,
+   "lat": 36.7
+  },
+  {
+   "id": 45,
+   "name": "陳留",
+   "region": "兗州",
+   "x": 0.5709,
+   "y": 0.3868,
+   "neighbors": [
+    24,
+    7,
+    14,
+    41
+   ],
+   "lon": 114.3,
+   "lat": 34.8
+  },
+  {
+   "id": 46,
+   "name": "汝南",
+   "region": "豫州",
+   "x": 0.5823,
+   "y": 0.4548,
+   "neighbors": [
+    15,
+    24,
+    16,
+    45
+   ],
+   "lon": 114.4,
+   "lat": 33.0
+  },
+  {
+   "id": 47,
+   "name": "小沛",
+   "region": "徐州",
+   "x": 0.6487,
+   "y": 0.3942,
+   "neighbors": [
+    6,
+    7,
+    45,
+    9
+   ],
+   "lon": 116.9,
+   "lat": 34.7
+  },
+  {
+   "id": 48,
+   "name": "合肥",
+   "region": "揚州",
+   "x": 0.669,
+   "y": 0.5106,
+   "neighbors": [
+    9,
+    8,
+    15,
+    6
+   ],
+   "lon": 117.3,
+   "lat": 31.9
+  },
+  {
+   "id": 49,
+   "name": "吳",
+   "region": "揚州",
+   "x": 0.7687,
+   "y": 0.5269,
+   "neighbors": [
+    50,
+    8,
+    48,
+    9
+   ],
+   "lon": 120.6,
+   "lat": 31.3
+  },
+  {
+   "id": 50,
+   "name": "會稽",
+   "region": "揚州",
+   "x": 0.7687,
+   "y": 0.5769,
+   "neighbors": [
+    49,
+    8,
+    48,
+    10
+   ],
+   "lon": 120.6,
+   "lat": 30.0
+  },
+  {
+   "id": 51,
+   "name": "零陵",
+   "region": "荊州",
+   "x": 0.4875,
+   "y": 0.7231,
+   "neighbors": [
+    19,
+    52,
+    28,
+    12
+   ],
+   "lon": 111.6,
+   "lat": 26.2
+  },
+  {
+   "id": 52,
+   "name": "武陵",
+   "region": "荊州",
+   "x": 0.4906,
+   "y": 0.6154,
+   "neighbors": [
+    19,
+    18,
+    17,
+    27
+   ],
+   "lon": 111.7,
+   "lat": 29.0
   }
  ],
  "villages": [
@@ -12504,6 +12724,150 @@
      "troops": 618,
      "weapons": 24,
      "morale": 78
+    },
+    "41": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "42": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "43": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "44": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "45": {
+     "gold": 2100,
+     "rice": 1100,
+     "population": 210000,
+     "production": 17,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3000,
+     "weapons": 60,
+     "morale": 68
+    },
+    "46": {
+     "gold": 2100,
+     "rice": 1100,
+     "population": 210000,
+     "production": 17,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3000,
+     "weapons": 60,
+     "morale": 68
+    },
+    "47": {
+     "gold": 2100,
+     "rice": 1100,
+     "population": 210000,
+     "production": 17,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3000,
+     "weapons": 60,
+     "morale": 68
+    },
+    "48": {
+     "gold": 2300,
+     "rice": 1600,
+     "population": 200000,
+     "production": 18,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3200,
+     "weapons": 60,
+     "morale": 68
+    },
+    "49": {
+     "gold": 2300,
+     "rice": 1600,
+     "population": 200000,
+     "production": 18,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3200,
+     "weapons": 60,
+     "morale": 68
+    },
+    "50": {
+     "gold": 2300,
+     "rice": 1600,
+     "population": 200000,
+     "production": 18,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3200,
+     "weapons": 60,
+     "morale": 68
+    },
+    "51": {
+     "gold": 1800,
+     "rice": 1400,
+     "population": 170000,
+     "production": 15,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 2600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "52": {
+     "gold": 1800,
+     "rice": 1400,
+     "population": 170000,
+     "production": 15,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 2600,
+     "weapons": 60,
+     "morale": 68
     }
    }
   },
@@ -14122,6 +14486,150 @@
      "troops": 464,
      "weapons": 20,
      "morale": 76
+    },
+    "41": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "42": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "43": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "44": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "45": {
+     "gold": 2100,
+     "rice": 1100,
+     "population": 210000,
+     "production": 17,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3000,
+     "weapons": 60,
+     "morale": 68
+    },
+    "46": {
+     "gold": 2100,
+     "rice": 1100,
+     "population": 210000,
+     "production": 17,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3000,
+     "weapons": 60,
+     "morale": 68
+    },
+    "47": {
+     "gold": 2100,
+     "rice": 1100,
+     "population": 210000,
+     "production": 17,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3000,
+     "weapons": 60,
+     "morale": 68
+    },
+    "48": {
+     "gold": 2300,
+     "rice": 1600,
+     "population": 200000,
+     "production": 18,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3200,
+     "weapons": 60,
+     "morale": 68
+    },
+    "49": {
+     "gold": 2300,
+     "rice": 1600,
+     "population": 200000,
+     "production": 18,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3200,
+     "weapons": 60,
+     "morale": 68
+    },
+    "50": {
+     "gold": 2300,
+     "rice": 1600,
+     "population": 200000,
+     "production": 18,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3200,
+     "weapons": 60,
+     "morale": 68
+    },
+    "51": {
+     "gold": 1800,
+     "rice": 1400,
+     "population": 170000,
+     "production": 15,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 2600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "52": {
+     "gold": 1800,
+     "rice": 1400,
+     "population": 170000,
+     "production": 15,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 2600,
+     "weapons": 60,
+     "morale": 68
     }
    }
   },
@@ -15687,6 +16195,150 @@
      "defense": 22,
      "troops": 824,
      "weapons": 32,
+     "morale": 68
+    },
+    "41": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "42": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "43": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "44": {
+     "gold": 2600,
+     "rice": 1500,
+     "population": 230000,
+     "production": 19,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "45": {
+     "gold": 2100,
+     "rice": 1100,
+     "population": 210000,
+     "production": 17,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3000,
+     "weapons": 60,
+     "morale": 68
+    },
+    "46": {
+     "gold": 2100,
+     "rice": 1100,
+     "population": 210000,
+     "production": 17,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3000,
+     "weapons": 60,
+     "morale": 68
+    },
+    "47": {
+     "gold": 2100,
+     "rice": 1100,
+     "population": 210000,
+     "production": 17,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3000,
+     "weapons": 60,
+     "morale": 68
+    },
+    "48": {
+     "gold": 2300,
+     "rice": 1600,
+     "population": 200000,
+     "production": 18,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3200,
+     "weapons": 60,
+     "morale": 68
+    },
+    "49": {
+     "gold": 2300,
+     "rice": 1600,
+     "population": 200000,
+     "production": 18,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3200,
+     "weapons": 60,
+     "morale": 68
+    },
+    "50": {
+     "gold": 2300,
+     "rice": 1600,
+     "population": 200000,
+     "production": 18,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 3200,
+     "weapons": 60,
+     "morale": 68
+    },
+    "51": {
+     "gold": 1800,
+     "rice": 1400,
+     "population": 170000,
+     "production": 15,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 2600,
+     "weapons": 60,
+     "morale": 68
+    },
+    "52": {
+     "gold": 1800,
+     "rice": 1400,
+     "population": 170000,
+     "production": 15,
+     "publicOrder": 62,
+     "taxRate": 40,
+     "defense": 30,
+     "troops": 2600,
+     "weapons": 60,
      "morale": 68
     }
    }

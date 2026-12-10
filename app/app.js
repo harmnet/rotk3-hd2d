@@ -17,9 +17,10 @@
         x: 0.8491,
         y: 0.1435,
         neighbors: [
+          44,
           2,
           5,
-          4
+          42
         ]
       },
       {
@@ -29,9 +30,10 @@
         x: 0.6375,
         y: 0.1962,
         neighbors: [
-          3,
-          1,
-          4
+          42,
+          4,
+          43,
+          3
         ]
       },
       {
@@ -43,66 +45,72 @@
         neighbors: [
           13,
           4,
-          2
+          2,
+          41
         ]
       },
       {
         id: 4,
         name: "\u4FE1\u90FD",
         region: "\u5180\u5DDE",
-        x: 0.6119,
-        y: 0.2865,
+        x: 0.6021,
+        y: 0.285,
         neighbors: [
-          7,
-          5,
-          3
+          43,
+          42,
+          41,
+          7
         ]
       },
       {
         id: 5,
         name: "\u81E8\u6DC4",
         region: "\u9752\u5DDE",
-        x: 0.6972,
-        y: 0.3142,
+        x: 0.6878,
+        y: 0.3121,
         neighbors: [
-          4,
-          6,
-          7
+          44,
+          43,
+          42,
+          4
         ]
       },
       {
         id: 6,
         name: "\u4E0B\u90B3",
         region: "\u5F90\u5DDE",
-        x: 0.6862,
-        y: 0.4112,
+        x: 0.6906,
+        y: 0.4132,
         neighbors: [
-          5,
+          47,
           9,
-          8
+          8,
+          48
         ]
       },
       {
         id: 7,
         name: "\u6FEE\u967D",
         region: "\u5157\u5DDE",
-        x: 0.5947,
-        y: 0.3554,
+        x: 0.6073,
+        y: 0.3587,
         neighbors: [
-          4,
-          24,
-          5
+          41,
+          45,
+          43,
+          4
         ]
       },
       {
         id: 8,
         name: "\u5EFA\u696D",
         region: "\u63DA\u5DDE",
-        x: 0.7125,
-        y: 0.4977,
+        x: 0.7131,
+        y: 0.4975,
         neighbors: [
+          48,
+          49,
           9,
-          10,
           6
         ]
       },
@@ -110,12 +118,13 @@
         id: 9,
         name: "\u58FD\u6625",
         region: "\u63DA\u5DDE",
-        x: 0.6497,
-        y: 0.4777,
+        x: 0.6456,
+        y: 0.471,
         neighbors: [
+          48,
+          8,
           15,
-          6,
-          8
+          6
         ]
       },
       {
@@ -126,8 +135,9 @@
         y: 0.6912,
         neighbors: [
           11,
-          8,
-          9
+          50,
+          19,
+          49
         ]
       },
       {
@@ -137,9 +147,10 @@
         x: 0.6216,
         y: 0.6277,
         neighbors: [
-          10,
           17,
-          9
+          19,
+          10,
+          18
         ]
       },
       {
@@ -149,8 +160,9 @@
         x: 0.5394,
         y: 0.8412,
         neighbors: [
+          51,
+          20,
           19,
-          11,
           10
         ]
       },
@@ -161,19 +173,21 @@
         x: 0.5172,
         y: 0.2742,
         neighbors: [
-          21,
           3,
-          14
+          21,
+          41,
+          4
         ]
       },
       {
         id: 14,
         name: "\u6D1B\u967D",
         region: "\u53F8\u96B8",
-        x: 0.5141,
-        y: 0.3992,
+        x: 0.5109,
+        y: 0.3969,
         neighbors: [
           24,
+          45,
           21,
           22
         ]
@@ -182,24 +196,26 @@
         id: 15,
         name: "\u5B89\u57CE",
         region: "\u8C6B\u5DDE(\u63A8\u5B9A)",
-        x: 0.5781,
-        y: 0.4846,
+        x: 0.5795,
+        y: 0.5007,
         neighbors: [
-          17,
+          46,
           24,
-          16
+          16,
+          17
         ]
       },
       {
         id: 16,
         name: "\u65B0\u91CE",
         region: "\u834A\u5DDE",
-        x: 0.5112,
-        y: 0.48,
+        x: 0.5157,
+        y: 0.4677,
         neighbors: [
           26,
+          46,
           15,
-          18
+          24
         ]
       },
       {
@@ -209,9 +225,10 @@
         x: 0.5719,
         y: 0.5538,
         neighbors: [
-          15,
           18,
-          16
+          15,
+          26,
+          11
         ]
       },
       {
@@ -221,8 +238,9 @@
         x: 0.5075,
         y: 0.5642,
         neighbors: [
-          26,
+          52,
           17,
+          26,
           16
         ]
       },
@@ -233,9 +251,10 @@
         x: 0.5312,
         y: 0.6462,
         neighbors: [
+          52,
           18,
-          17,
-          12
+          51,
+          11
         ]
       },
       {
@@ -245,9 +264,10 @@
         x: 0.4125,
         y: 0.8973,
         neighbors: [
-          28,
-          19,
-          18
+          29,
+          12,
+          51,
+          28
         ]
       },
       {
@@ -257,32 +277,35 @@
         x: 0.485,
         y: 0.3431,
         neighbors: [
-          13,
+          14,
           22,
-          14
+          13,
+          41
         ]
       },
       {
         id: 22,
         name: "\u81E8\u6649",
         region: "\u53F8\u96B8",
-        x: 0.4375,
-        y: 0.3923,
+        x: 0.4412,
+        y: 0.3903,
         neighbors: [
           23,
           21,
-          14
+          14,
+          25
         ]
       },
       {
         id: 23,
         name: "\u9577\u5B89",
         region: "\u53F8\u96B8",
-        x: 0.4044,
-        y: 0.41,
+        x: 0.4007,
+        y: 0.412,
         neighbors: [
           22,
           25,
+          30,
           31
         ]
       },
@@ -290,11 +313,12 @@
         id: 24,
         name: "\u8A31\u660C",
         region: "\u8C6B\u5DDE",
-        x: 0.5578,
-        y: 0.4215,
+        x: 0.5466,
+        y: 0.4258,
         neighbors: [
+          45,
+          46,
           14,
-          7,
           15
         ]
       },
@@ -306,20 +330,22 @@
         y: 0.4738,
         neighbors: [
           23,
+          31,
           27,
-          31
+          22
         ]
       },
       {
         id: 26,
         name: "\u8944\u967D",
         region: "\u834A\u5DDE",
-        x: 0.5044,
-        y: 0.4985,
+        x: 0.4999,
+        y: 0.5108,
         neighbors: [
           16,
-          27,
-          18
+          18,
+          15,
+          46
         ]
       },
       {
@@ -329,9 +355,10 @@
         x: 0.4206,
         y: 0.5377,
         neighbors: [
-          26,
           25,
-          18
+          18,
+          26,
+          52
         ]
       },
       {
@@ -342,8 +369,9 @@
         y: 0.6962,
         neighbors: [
           32,
+          51,
           33,
-          20
+          52
         ]
       },
       {
@@ -353,9 +381,10 @@
         x: 0.3141,
         y: 0.9162,
         neighbors: [
+          20,
           33,
           28,
-          40
+          12
         ]
       },
       {
@@ -366,8 +395,9 @@
         y: 0.3588,
         neighbors: [
           23,
+          36,
           22,
-          36
+          31
         ]
       },
       {
@@ -377,9 +407,10 @@
         x: 0.3447,
         y: 0.4588,
         neighbors: [
-          23,
           25,
-          30
+          23,
+          30,
+          36
         ]
       },
       {
@@ -389,9 +420,10 @@
         x: 0.3297,
         y: 0.5938,
         neighbors: [
+          38,
+          37,
           27,
-          28,
-          25
+          28
         ]
       },
       {
@@ -401,9 +433,10 @@
         x: 0.2437,
         y: 0.75,
         neighbors: [
-          29,
           39,
-          40
+          28,
+          40,
+          32
         ]
       },
       {
@@ -415,7 +448,8 @@
         neighbors: [
           35,
           36,
-          30
+          30,
+          31
         ]
       },
       {
@@ -425,9 +459,10 @@
         x: 0.1806,
         y: 0.3223,
         neighbors: [
-          36,
           34,
-          30
+          36,
+          30,
+          31
         ]
       },
       {
@@ -437,8 +472,9 @@
         x: 0.2697,
         y: 0.3846,
         neighbors: [
-          35,
           30,
+          31,
+          35,
           34
         ]
       },
@@ -446,49 +482,233 @@
         id: 37,
         name: "\u6210\u90FD",
         region: "\u76CA\u5DDE",
-        x: 0.2522,
-        y: 0.5515,
+        x: 0.2568,
+        y: 0.5387,
         neighbors: [
           38,
+          32,
           31,
-          32
+          36
         ]
       },
       {
         id: 38,
         name: "\u6B66\u967D",
         region: "\u76CA\u5DDE",
-        x: 0.2459,
-        y: 0.5692,
+        x: 0.2413,
+        y: 0.582,
         neighbors: [
           37,
-          39,
-          32
+          32,
+          31,
+          27
         ]
       },
       {
         id: 39,
         name: "\u96F2\u5357",
         region: "\u76CA\u5DDE",
-        x: 0.1422,
-        y: 0.7508,
+        x: 0.1426,
+        y: 0.7507,
         neighbors: [
           40,
           33,
-          38
+          38,
+          37
         ]
       },
       {
         id: 40,
         name: "\u4E0D\u97CB",
         region: "\u76CA\u5DDE",
-        x: 0.0991,
-        y: 0.7646,
+        x: 0.0987,
+        y: 0.7647,
         neighbors: [
           39,
           33,
-          29
+          38,
+          37
         ]
+      },
+      {
+        id: 41,
+        name: "\u9134",
+        region: "\u5180\u5DDE",
+        x: 0.5752,
+        y: 0.3255,
+        neighbors: [
+          7,
+          4,
+          45,
+          43
+        ],
+        lon: 114.6,
+        lat: 36.3
+      },
+      {
+        id: 42,
+        name: "\u5357\u76AE",
+        region: "\u5180\u5DDE",
+        x: 0.6507,
+        y: 0.2626,
+        neighbors: [
+          43,
+          4,
+          5,
+          2
+        ],
+        lon: 116.7,
+        lat: 38
+      },
+      {
+        id: 43,
+        name: "\u5E73\u539F",
+        region: "\u9752\u5DDE",
+        x: 0.642,
+        y: 0.308,
+        neighbors: [
+          4,
+          42,
+          5,
+          41
+        ],
+        lon: 116.4,
+        lat: 37.2
+      },
+      {
+        id: 44,
+        name: "\u5317\u6D77",
+        region: "\u9752\u5DDE",
+        x: 0.7328,
+        y: 0.3214,
+        neighbors: [
+          5,
+          43,
+          42,
+          6
+        ],
+        lon: 119.1,
+        lat: 36.7
+      },
+      {
+        id: 45,
+        name: "\u9673\u7559",
+        region: "\u5157\u5DDE",
+        x: 0.5709,
+        y: 0.3868,
+        neighbors: [
+          24,
+          7,
+          14,
+          41
+        ],
+        lon: 114.3,
+        lat: 34.8
+      },
+      {
+        id: 46,
+        name: "\u6C5D\u5357",
+        region: "\u8C6B\u5DDE",
+        x: 0.5823,
+        y: 0.4548,
+        neighbors: [
+          15,
+          24,
+          16,
+          45
+        ],
+        lon: 114.4,
+        lat: 33
+      },
+      {
+        id: 47,
+        name: "\u5C0F\u6C9B",
+        region: "\u5F90\u5DDE",
+        x: 0.6487,
+        y: 0.3942,
+        neighbors: [
+          6,
+          7,
+          45,
+          9
+        ],
+        lon: 116.9,
+        lat: 34.7
+      },
+      {
+        id: 48,
+        name: "\u5408\u80A5",
+        region: "\u63DA\u5DDE",
+        x: 0.669,
+        y: 0.5106,
+        neighbors: [
+          9,
+          8,
+          15,
+          6
+        ],
+        lon: 117.3,
+        lat: 31.9
+      },
+      {
+        id: 49,
+        name: "\u5433",
+        region: "\u63DA\u5DDE",
+        x: 0.7687,
+        y: 0.5269,
+        neighbors: [
+          50,
+          8,
+          48,
+          9
+        ],
+        lon: 120.6,
+        lat: 31.3
+      },
+      {
+        id: 50,
+        name: "\u6703\u7A3D",
+        region: "\u63DA\u5DDE",
+        x: 0.7687,
+        y: 0.5769,
+        neighbors: [
+          49,
+          8,
+          48,
+          10
+        ],
+        lon: 120.6,
+        lat: 30
+      },
+      {
+        id: 51,
+        name: "\u96F6\u9675",
+        region: "\u834A\u5DDE",
+        x: 0.4875,
+        y: 0.7231,
+        neighbors: [
+          19,
+          52,
+          28,
+          12
+        ],
+        lon: 111.6,
+        lat: 26.2
+      },
+      {
+        id: 52,
+        name: "\u6B66\u9675",
+        region: "\u834A\u5DDE",
+        x: 0.4906,
+        y: 0.6154,
+        neighbors: [
+          19,
+          18,
+          17,
+          27
+        ],
+        lon: 111.7,
+        lat: 29
       }
     ],
     villages: [
@@ -12514,6 +12734,150 @@
             troops: 618,
             weapons: 24,
             morale: 78
+          },
+          "41": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "42": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "43": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "44": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "45": {
+            gold: 2100,
+            rice: 1100,
+            population: 21e4,
+            production: 17,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3e3,
+            weapons: 60,
+            morale: 68
+          },
+          "46": {
+            gold: 2100,
+            rice: 1100,
+            population: 21e4,
+            production: 17,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3e3,
+            weapons: 60,
+            morale: 68
+          },
+          "47": {
+            gold: 2100,
+            rice: 1100,
+            population: 21e4,
+            production: 17,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3e3,
+            weapons: 60,
+            morale: 68
+          },
+          "48": {
+            gold: 2300,
+            rice: 1600,
+            population: 2e5,
+            production: 18,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3200,
+            weapons: 60,
+            morale: 68
+          },
+          "49": {
+            gold: 2300,
+            rice: 1600,
+            population: 2e5,
+            production: 18,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3200,
+            weapons: 60,
+            morale: 68
+          },
+          "50": {
+            gold: 2300,
+            rice: 1600,
+            population: 2e5,
+            production: 18,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3200,
+            weapons: 60,
+            morale: 68
+          },
+          "51": {
+            gold: 1800,
+            rice: 1400,
+            population: 17e4,
+            production: 15,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 2600,
+            weapons: 60,
+            morale: 68
+          },
+          "52": {
+            gold: 1800,
+            rice: 1400,
+            population: 17e4,
+            production: 15,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 2600,
+            weapons: 60,
+            morale: 68
           }
         }
       },
@@ -14132,6 +14496,150 @@
             troops: 464,
             weapons: 20,
             morale: 76
+          },
+          "41": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "42": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "43": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "44": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "45": {
+            gold: 2100,
+            rice: 1100,
+            population: 21e4,
+            production: 17,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3e3,
+            weapons: 60,
+            morale: 68
+          },
+          "46": {
+            gold: 2100,
+            rice: 1100,
+            population: 21e4,
+            production: 17,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3e3,
+            weapons: 60,
+            morale: 68
+          },
+          "47": {
+            gold: 2100,
+            rice: 1100,
+            population: 21e4,
+            production: 17,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3e3,
+            weapons: 60,
+            morale: 68
+          },
+          "48": {
+            gold: 2300,
+            rice: 1600,
+            population: 2e5,
+            production: 18,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3200,
+            weapons: 60,
+            morale: 68
+          },
+          "49": {
+            gold: 2300,
+            rice: 1600,
+            population: 2e5,
+            production: 18,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3200,
+            weapons: 60,
+            morale: 68
+          },
+          "50": {
+            gold: 2300,
+            rice: 1600,
+            population: 2e5,
+            production: 18,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3200,
+            weapons: 60,
+            morale: 68
+          },
+          "51": {
+            gold: 1800,
+            rice: 1400,
+            population: 17e4,
+            production: 15,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 2600,
+            weapons: 60,
+            morale: 68
+          },
+          "52": {
+            gold: 1800,
+            rice: 1400,
+            population: 17e4,
+            production: 15,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 2600,
+            weapons: 60,
+            morale: 68
           }
         }
       },
@@ -15697,6 +16205,150 @@
             defense: 22,
             troops: 824,
             weapons: 32,
+            morale: 68
+          },
+          "41": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "42": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "43": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "44": {
+            gold: 2600,
+            rice: 1500,
+            population: 23e4,
+            production: 19,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3600,
+            weapons: 60,
+            morale: 68
+          },
+          "45": {
+            gold: 2100,
+            rice: 1100,
+            population: 21e4,
+            production: 17,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3e3,
+            weapons: 60,
+            morale: 68
+          },
+          "46": {
+            gold: 2100,
+            rice: 1100,
+            population: 21e4,
+            production: 17,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3e3,
+            weapons: 60,
+            morale: 68
+          },
+          "47": {
+            gold: 2100,
+            rice: 1100,
+            population: 21e4,
+            production: 17,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3e3,
+            weapons: 60,
+            morale: 68
+          },
+          "48": {
+            gold: 2300,
+            rice: 1600,
+            population: 2e5,
+            production: 18,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3200,
+            weapons: 60,
+            morale: 68
+          },
+          "49": {
+            gold: 2300,
+            rice: 1600,
+            population: 2e5,
+            production: 18,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3200,
+            weapons: 60,
+            morale: 68
+          },
+          "50": {
+            gold: 2300,
+            rice: 1600,
+            population: 2e5,
+            production: 18,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 3200,
+            weapons: 60,
+            morale: 68
+          },
+          "51": {
+            gold: 1800,
+            rice: 1400,
+            population: 17e4,
+            production: 15,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 2600,
+            weapons: 60,
+            morale: 68
+          },
+          "52": {
+            gold: 1800,
+            rice: 1400,
+            population: 17e4,
+            production: 15,
+            publicOrder: 62,
+            taxRate: 40,
+            defense: 30,
+            troops: 2600,
+            weapons: 60,
             morale: 68
           }
         }
@@ -19036,7 +19688,7 @@
     }).filter((r) => r.cities > 0 || r.officers > 0 || r.f.name === player).sort((a, b) => b.cities - a.cities || b.officers - a.officers);
     app.modal.open({
       title: "\u52E2 \u529B \u4E00 \u89BD",
-      subtitle: `\u5929\u4E0B ${rows.length} \u52E2\u529B \xB7 40 \u57CE\u722D\u96C4`,
+      subtitle: `\u5929\u4E0B ${rows.length} \u52E2\u529B \xB7 ${app.store.data.cities.length} \u57CE\u722D\u96C4`,
       width: 820,
       className: "faction-modal",
       body: `
@@ -19102,7 +19754,7 @@
         <li>\u672C\u4F5C\u63A1\u300C\u5169\u6708\u4E00\u56DE\u5408\u300D\uFF1A\u5947\u6578\u6708\u70BA\u8996\u5BDF\u60C5\u6CC1\u9762\uFF08\u5167\u653F\uFF0F\u5916\u4EA4\uFF0F\u8ECD\u4E8B\u64C7\u4E00\uFF09\uFF0C\u5076\u6578\u6708\u70BA\u884C\u8ECD\u9762\u3002</li>
         <li>\u6BCF\u6708\u6BCF\u540D\u6B66\u5C07\u50C5\u80FD\u57F7\u884C\u4E00\u689D\u547D\u4EE4\uFF1B\u60C5\u5831\u4E0D\u9650\u6B21\u6578\u4E14\u4E0D\u6D88\u8017\u884C\u52D5\u3002</li>
         <li>\u6BCF\u5E74\u56DB\u6708\u6536\u91D1\u3001\u5341\u6708\u6536\u7C73\uFF1B\u7A05\u7387\u8D8A\u9AD8\u6536\u5165\u8D8A\u591A\uFF0C\u4F46\u7D71\u6CBB\u5EA6\u6703\u4E0B\u964D\u3002</li>
-        <li>\u4F54\u9818\u5168\u90E8 40 \u57CE\u5373\u53EF\u7D71\u4E00\u5929\u4E0B\uFF0C\u7D50\u5C40\u4F9D\u5168\u570B\u72C0\u614B\u5206\u70BA\u4E09\u6A94\u3002</li>
+        <li>\u4F54\u9818\u5168\u90E8 ${app.store.data.cities.length} \u57CE\u5373\u53EF\u7D71\u4E00\u5929\u4E0B\uFF0C\u7D50\u5C40\u4F9D\u5168\u570B\u72C0\u614B\u5206\u70BA\u4E09\u6A94\u3002</li>
       </ul>`;
       return `
       <div class="flow-steps">
@@ -28048,10 +28700,20 @@ void main() {
           spriteH,
           anchor: this.cityAnchor[variant],
           troops: c.troops,
-          population: c.pop
+          population: c.pop,
+          scaleMul: 1
         });
       }
       next.sort((a, b) => a.id - b.id);
+      for (const c of next) {
+        let nearest = 999;
+        for (const o of next) {
+          if (o.id === c.id) continue;
+          const d = Math.hypot(o.x - c.x, o.y - c.y) / 1e3;
+          if (d < nearest) nearest = d;
+        }
+        c.scaleMul = Math.max(0.62, Math.min(1, nearest / 0.075));
+      }
       this.modelCities = next;
       const armies = [];
       if (st?.armies) {
@@ -28517,7 +29179,7 @@ void main() {
       }
     }
     drawCitySprite(ctx3, c, sx, sy, sc, w, h) {
-      const spH = c.spriteH * sc;
+      const spH = c.spriteH * sc * (c.scaleMul || 1);
       const spW = spH;
       const anchor = c.anchor;
       const isAsset = anchor < 0.7;
@@ -28850,7 +29512,7 @@ void main() {
       const cityLabeled = [];
       for (const c of cities) {
         const s = cam.worldToScreen(c.x, c.y);
-        const spH = c.spriteH * sc;
+        const spH = c.spriteH * sc * (c.scaleMul || 1);
         let labelY = s.y - spH * c.anchor - 9;
         if (labelY < 96) labelY = 96;
         if (s.x < -120 || s.x > w + 120 || labelY > h + 60) continue;
@@ -29133,7 +29795,7 @@ void main() {
       let best = null;
       for (const c of this.modelCities) {
         const s = cam.worldToScreen(c.x, c.y);
-        const spH = c.spriteH * sc;
+        const spH = c.spriteH * sc * (c.scaleMul || 1);
         const spW = spH;
         const isAsset = c.anchor < 0.7;
         const left = s.x - spW * (isAsset ? 0.44 : 0.5);
@@ -32783,7 +33445,7 @@ void main() {
             ${info.lines.map((l) => `<p>${esc(l)}</p>`).join("")}
           </div>
           <div class="ending-stats">
-            <div><span>\u7D71\u4E00\u5929\u4E0B</span><b class="serif">40 / 40 \u57CE</b></div>
+            <div><span>\u7D71\u4E00\u5929\u4E0B</span><b class="serif">${Object.keys(s.cities).length} \u57CE</b></div>
             <div><span>\u7D71\u4E00\u5EA6</span><b class="serif">${fmt2(unifyScore)}</b></div>
             <div><span>\u9EBE\u4E0B\u6B66\u5C07</span><b class="serif">${officers.length} \u540D</b></div>
             <div><span>\u5168\u570B\u4EBA\u53E3</span><b class="serif">${fmtWan(totalPop)}</b></div>

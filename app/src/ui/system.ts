@@ -189,7 +189,7 @@ export function openFactionPanel(app: UiApp): void {
     .filter(r => r.cities > 0 || r.officers > 0 || r.f.name === player)
     .sort((a, b) => b.cities - a.cities || b.officers - a.officers);
   app.modal.open({
-    title: '勢 力 一 覽', subtitle: `天下 ${rows.length} 勢力 · 40 城爭雄`, width: 820, className: 'faction-modal',
+    title: '勢 力 一 覽', subtitle: `天下 ${rows.length} 勢力 · ${app.store.data.cities.length} 城爭雄`, width: 820, className: 'faction-modal',
     body: `
       <div class="faction-table">
         <div class="ft-head"><span>勢力</span><span>君主</span><span>城池</span><span>武將</span><span>關係</span><span>人德</span></div>
@@ -251,7 +251,7 @@ export function openHelpPanel(app: UiApp): void {
         <li>本作採「兩月一回合」：奇數月為視察情況面（內政／外交／軍事擇一），偶數月為行軍面。</li>
         <li>每月每名武將僅能執行一條命令；情報不限次數且不消耗行動。</li>
         <li>每年四月收金、十月收米；稅率越高收入越多，但統治度會下降。</li>
-        <li>佔領全部 40 城即可統一天下，結局依全國狀態分為三檔。</li>
+        <li>佔領全部 ${app.store.data.cities.length} 城即可統一天下，結局依全國狀態分為三檔。</li>
       </ul>`;
     return `
       <div class="flow-steps">

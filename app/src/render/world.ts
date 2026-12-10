@@ -37,6 +37,7 @@ interface CityVis {
   /** 立繪錨點（0..1，sprite 高度比例） */
   anchor: number;
   troops: number;
+  scaleMul: number;
   population: number;
 }
 
@@ -452,10 +453,19 @@ export class WorldRenderer implements WorldRenderer {
         faction: c.faction, color: fc.color, accent: fc.accent,
         importance, empty: !c.faction, isPlayer: !!player && c.faction === player,
         selected: sel === c.id, variant, spriteH, anchor: this.cityAnchor[variant],
-        troops: c.troops, population: c.pop,
+        troops: c.troops, population: c.pop, scaleMul: 1,
       });
     }
     next.sort((a, b) => a.id - b.id);
+    for (const c of next) {
+      let nearest = 999;
+      for (const o of next) {
+        if (o.id === c.id) continue;
+        const d = Math.hypot(o.x - c.x, o.y - c.y) / 1000;
+        if (d < nearest) nearest = d;
+      }
+      c.scaleMul = Math.max(0.62, Math.min(1, nearest / 0.075));
+    }
     this.modelCities = next;
 
     const armies: ArmyVis[] = [];
@@ -942,7 +952,7 @@ export class WorldRenderer implements WorldRenderer {
   }
 
   private drawCitySprite(ctx: CanvasRenderingContext2D, c: CityVis, sx: number, sy: number, sc: number, w: number, h: number): void {
-    const spH = c.spriteH * sc;
+    const spH = c.spriteH * sc * (c.scaleMul || 1);
     const spW = spH;
     const anchor = c.anchor;
     const isAsset = anchor < 0.7;
@@ -1317,7 +1327,7 @@ export class WorldRenderer implements WorldRenderer {
     const cityLabeled: CityVis[] = [];
     for (const c of cities) {
       const s = cam.worldToScreen(c.x, c.y);
-      const spH = c.spriteH * sc;
+      const spH = c.spriteH * sc * (c.scaleMul || 1);
       let labelY = s.y - spH * c.anchor - 9;
       // 避開 UI 頂欄（約 88px）
       if (labelY < 96) labelY = 96;
@@ -1598,7 +1608,7 @@ if (this.pathMode) {
       let best = null;
       for (const c of this.modelCities) {
         const s = cam.worldToScreen(c.x, c.y);
-        const spH = c.spriteH * sc;
+        const spH = c.spriteH * sc * (c.scaleMul || 1);
         const spW = spH;
         const isAsset = c.anchor < 0.7;
         const left = s.x - spW * (isAsset ? 0.44 : 0.5);
