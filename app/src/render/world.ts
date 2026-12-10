@@ -1329,22 +1329,74 @@ export class WorldRenderer implements WorldRenderer {
       }
     }
 
-    // 選中部隊的行軍路線與目的地標記
+    // 選中部隊的行軍路線與目的地標記（金色虛線 = 我軍預定行軍路線）
     if (this.selectedArmy) {
       const sel = this.modelArmies.find(a => a.id === this.selectedArmy);
       if (sel && sel.path && sel.path.length >= 2) {
-        const sm = smoothPathPts(sel.path, 12).map(p => this.camera.worldToScreen(p.x, p.y));
-        drawFlowingPath(ctx, sm, this.time, { color: sel.accent, width: Math.max(2, 3 * sc * 0.6), dash: 10, flow: true, alpha: 0.85, dots: 6 });
-        const end = this.camera.worldToScreen(sel.path[sel.path.length - 1].x, sel.path[sel.path.length - 1].y);
+        const focus = this.store.state?.selectedCity != null ? this.modelCities.find(c => c.id === this.store.state.selectedCity) : null;
+        const sm = smoothPathPts(sel.path, 16).map(p => this.camera.worldToScreen(p.x, p.y));
+        drawFlowingPath(ctx, sm, this.time, { color: sel.accent, width: Math.max(2.2, 3.4 * sc * 0.6), dash: 11, flow: true, alpha: 0.9, dots: 7 });
+        // 起點標記（部隊目前位置）
+        const startPt = sm[0];
+        ctx.save();
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = 'rgba(255,238,196,0.95)';
+        ctx.beginPath(); ctx.arc(startPt.x, startPt.y, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        // 箭頭（行進方向）
+        const mid = sm[Math.max(1, Math.floor(sm.length * 0.55))];
+        const prev = sm[Math.max(0, Math.floor(sm.length * 0.55) - 1)];
+        const ang = Math.atan2(mid.y - prev.y, mid.x - prev.x);
+        ctx.save();
+        ctx.translate(mid.x, mid.y);
+        ctx.rotate(ang);
+        ctx.fillStyle = 'rgba(255,238,196,0.95)';
+        ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(-9, 6.5); ctx.lineTo(-9, -6.5); ctx.closePath(); ctx.fill();
+        ctx.restore();
+        // 目的地光環 + 名稱標籤
+        const lastP = sel.path[sel.path.length - 1];
+        const endPt = this.camera.worldToScreen(lastP.x, lastP.y);
         const pulse = 0.5 + 0.5 * Math.sin(this.time * 3);
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         ctx.globalAlpha = 0.45 + pulse * 0.3;
         ctx.strokeStyle = 'rgba(255,232,170,0.95)';
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.arc(end.x, end.y, 20 + pulse * 6, 0, Math.PI * 2);
+        ctx.arc(endPt.x, endPt.y, 22 + pulse * 7, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.restore();
+        const target = sel.targetCity != null ? this.modelCities.find(c => c.id === sel.targetCity) : null;
+        const label = target ? '→ ' + target.name : '→ 指定地點';
+        const font = '600 ' + Math.round(15 * Math.max(0.85, sc * 0.7)) + 'px "Songti TC","Songti SC",serif';
+        ctx.save();
+        ctx.font = font;
+        const tw = ctx.measureText(label).width;
+        const bw = tw + 22, bh = 26;
+        const bx = endPt.x - bw / 2, by = endPt.y + 26;
+        ctx.globalAlpha = 0.92;
+        ctx.fillStyle = 'rgba(18,12,7,0.82)';
+        ctx.strokeStyle = rgba(sel.accent, 0.85);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        const rr = 5;
+        ctx.moveTo(bx + rr, by);
+        ctx.lineTo(bx + bw - rr, by);
+        ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + rr);
+        ctx.lineTo(bx + bw, by + bh - rr);
+        ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - rr, by + bh);
+        ctx.lineTo(bx + rr, by + bh);
+        ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - rr);
+        ctx.lineTo(bx, by + rr);
+        ctx.quadraticCurveTo(bx, by, bx + rr, by);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgba(255,240,205,0.98)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, endPt.x, by + bh / 2 + 1);
         ctx.restore();
       }
     }
@@ -1433,7 +1485,9 @@ if (this.pathMode) {
       if (id != null) {
         this.selectedArmy = null;
         this.dispatch("rotk:cityclick", { cityId: id });
+        return;
       }
+      this.selectedArmy = null;
     }
     onDoubleClick(px, py) {
       if (this.pathMode) {

@@ -7603,6 +7603,7 @@
         app.renderer.setSelectedArmy(armyId);
       } catch {
       }
+      app.store.toast("\u5DF2\u9078\u4E2D\u90E8\u968A\uFF1A\u91D1\u8272\u865B\u7DDA\u70BA\u5176\u884C\u8ECD\u8DEF\u7DDA", "info", 2400);
       openArmyOrderPanel(app, String(armyId));
     };
     const onCityDbl = (ev) => {
@@ -12955,18 +12956,74 @@ void main() {
       if (this.selectedArmy) {
         const sel = this.modelArmies.find((a) => a.id === this.selectedArmy);
         if (sel && sel.path && sel.path.length >= 2) {
-          const sm = smoothPathPts(sel.path, 12).map((p) => this.camera.worldToScreen(p.x, p.y));
-          drawFlowingPath(ctx3, sm, this.time, { color: sel.accent, width: Math.max(2, 3 * sc * 0.6), dash: 10, flow: true, alpha: 0.85, dots: 6 });
-          const end = this.camera.worldToScreen(sel.path[sel.path.length - 1].x, sel.path[sel.path.length - 1].y);
+          const focus = this.store.state?.selectedCity != null ? this.modelCities.find((c) => c.id === this.store.state.selectedCity) : null;
+          const sm = smoothPathPts(sel.path, 16).map((p) => this.camera.worldToScreen(p.x, p.y));
+          drawFlowingPath(ctx3, sm, this.time, { color: sel.accent, width: Math.max(2.2, 3.4 * sc * 0.6), dash: 11, flow: true, alpha: 0.9, dots: 7 });
+          const startPt = sm[0];
+          ctx3.save();
+          ctx3.globalAlpha = 0.9;
+          ctx3.fillStyle = "rgba(255,238,196,0.95)";
+          ctx3.beginPath();
+          ctx3.arc(startPt.x, startPt.y, 4.5, 0, Math.PI * 2);
+          ctx3.fill();
+          ctx3.restore();
+          const mid = sm[Math.max(1, Math.floor(sm.length * 0.55))];
+          const prev = sm[Math.max(0, Math.floor(sm.length * 0.55) - 1)];
+          const ang = Math.atan2(mid.y - prev.y, mid.x - prev.x);
+          ctx3.save();
+          ctx3.translate(mid.x, mid.y);
+          ctx3.rotate(ang);
+          ctx3.fillStyle = "rgba(255,238,196,0.95)";
+          ctx3.beginPath();
+          ctx3.moveTo(9, 0);
+          ctx3.lineTo(-9, 6.5);
+          ctx3.lineTo(-9, -6.5);
+          ctx3.closePath();
+          ctx3.fill();
+          ctx3.restore();
+          const lastP = sel.path[sel.path.length - 1];
+          const endPt = this.camera.worldToScreen(lastP.x, lastP.y);
           const pulse = 0.5 + 0.5 * Math.sin(this.time * 3);
           ctx3.save();
           ctx3.globalCompositeOperation = "lighter";
           ctx3.globalAlpha = 0.45 + pulse * 0.3;
           ctx3.strokeStyle = "rgba(255,232,170,0.95)";
-          ctx3.lineWidth = 2.2;
+          ctx3.lineWidth = 2.4;
           ctx3.beginPath();
-          ctx3.arc(end.x, end.y, 20 + pulse * 6, 0, Math.PI * 2);
+          ctx3.arc(endPt.x, endPt.y, 22 + pulse * 7, 0, Math.PI * 2);
           ctx3.stroke();
+          ctx3.restore();
+          const target = sel.targetCity != null ? this.modelCities.find((c) => c.id === sel.targetCity) : null;
+          const label = target ? "\u2192 " + target.name : "\u2192 \u6307\u5B9A\u5730\u9EDE";
+          const font = "600 " + Math.round(15 * Math.max(0.85, sc * 0.7)) + 'px "Songti TC","Songti SC",serif';
+          ctx3.save();
+          ctx3.font = font;
+          const tw = ctx3.measureText(label).width;
+          const bw = tw + 22, bh = 26;
+          const bx = endPt.x - bw / 2, by = endPt.y + 26;
+          ctx3.globalAlpha = 0.92;
+          ctx3.fillStyle = "rgba(18,12,7,0.82)";
+          ctx3.strokeStyle = rgba(sel.accent, 0.85);
+          ctx3.lineWidth = 1.2;
+          ctx3.beginPath();
+          const rr = 5;
+          ctx3.moveTo(bx + rr, by);
+          ctx3.lineTo(bx + bw - rr, by);
+          ctx3.quadraticCurveTo(bx + bw, by, bx + bw, by + rr);
+          ctx3.lineTo(bx + bw, by + bh - rr);
+          ctx3.quadraticCurveTo(bx + bw, by + bh, bx + bw - rr, by + bh);
+          ctx3.lineTo(bx + rr, by + bh);
+          ctx3.quadraticCurveTo(bx, by + bh, bx, by + bh - rr);
+          ctx3.lineTo(bx, by + rr);
+          ctx3.quadraticCurveTo(bx, by, bx + rr, by);
+          ctx3.closePath();
+          ctx3.fill();
+          ctx3.stroke();
+          ctx3.globalAlpha = 1;
+          ctx3.fillStyle = "rgba(255,240,205,0.98)";
+          ctx3.textAlign = "center";
+          ctx3.textBaseline = "middle";
+          ctx3.fillText(label, endPt.x, by + bh / 2 + 1);
           ctx3.restore();
         }
       }
@@ -13052,7 +13109,9 @@ void main() {
       if (id != null) {
         this.selectedArmy = null;
         this.dispatch("rotk:cityclick", { cityId: id });
+        return;
       }
+      this.selectedArmy = null;
     }
     onDoubleClick(px, py) {
       if (this.pathMode) {

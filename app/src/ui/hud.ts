@@ -45,6 +45,7 @@ export function createMainScreen(app: UiApp): ScreenView {
     const armyId = (ev as CustomEvent).detail?.armyId;
     if (!armyId) return;
     try { app.renderer.setSelectedArmy(armyId); } catch { /* ignore */ }
+    app.store.toast('已選中部隊：金色虛線為其行軍路線', 'info', 2400);
     openArmyOrderPanel(app, String(armyId));
   };
   const onCityDbl = (ev: Event) => {
