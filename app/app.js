@@ -17491,7 +17491,7 @@
     { id: "recruit", category: "military", name: "\u5FB5\u5175", description: "\u62DB\u52DF\u65B0\u5175\uFF1A\u6BCF 100 \u5175\u9700 300 \u91D1\uFF083 \u91D1/\u5175\uFF09\uFF0C\u4E26\u6D88\u8017\u4EBA\u53E3\u3002", target: "amount" },
     { id: "weapons", category: "military", name: "\u6B66\u5668", description: "\u4EE5\u9810\u7B97\u8CFC\u7F6E\u5175\u5668\uFF08\u7D04 10 \u91D1/\u4EF6\uFF09\uFF0C\u63D0\u5347\u90E8\u968A\u6230\u529B\u3002", target: "amount" },
     { id: "militaryIntel", category: "military", name: "\u60C5\u5831", description: "\u5075\u5BDF\u6575\u57CE\u5175\u99AC\u8207\u9632\u79A6\u3002", target: "enemyCity", cost: { gold: 50 } },
-    { id: "talent", category: "military", name: "\u4EBA\u6750", description: "\u63A2\u7D22\u5728\u91CE\u6B66\u5C07\uFF0C\u6216\u62C9\u650F\u6575\u5C07\u3002", target: "none", cost: { gold: 200 } },
+    { id: "talent", category: "military", name: "\u4EBA\u6750", description: "\u63A2\u7D22\u5728\u91CE\u6B66\u5C07\uFF08\u672C\u57CE\u6216\u4ED6\u57CE\uFF0C\u4ED6\u57CE\u8F03\u96E3\uFF09\uFF0C\u6216\u62C9\u650F\u6575\u5C07\u3002", target: "none", cost: { gold: 200 } },
     { id: "defend", category: "military", name: "\u9632\u885B", description: "\u6295\u5165\u9810\u7B97\u52A0\u56FA\u57CE\u9632\uFF0C\u63D0\u5347\u9632\u79A6\u7387\u3002", target: "amount" },
     { id: "train", category: "military", name: "\u8A13\u7DF4", description: "\u64CD\u7DF4\u5175\u99AC\uFF1A\u8CBB\u7528\uFF1D\u58EB\u5175\u6578\xD70.1 \u91D1\uFF0C\u58EB\u6C23\u63D0\u5347\u3002", target: "none" }
   ];
@@ -20463,35 +20463,43 @@
       case "talent": {
         const mode = req.option;
         if (mode !== "\u62C9\u650F") {
-          const wilds = Object.values(state.officers).filter((o) => !o.faction && o.city === city.id && o.status === "active");
+          const searchId = req.targetCity != null ? req.targetCity : city.id;
+          const searchCity = state.cities[searchId];
+          if (!searchCity) return fail("\u76EE\u6A19\u57CE\u6C60\u7121\u6548");
+          const wilds = Object.values(state.officers).filter((o) => !o.faction && o.city === searchCity.id && o.status === "active");
           if (!wilds.length) {
-            return fail(mode === "\u63A2\u7D22" ? "\u6B64\u57CE\u66AB\u7121\u5728\u91CE\u4EBA\u6750" : "\u6B64\u57CE\u8207\u6307\u5B9A\u6575\u57CE\u7686\u7121\u53EF\u62DB\u652C\u5C0D\u8C61");
+            return fail(searchCity.id === city.id ? "\u6B64\u57CE\u66AB\u7121\u5728\u91CE\u4EBA\u6750" : searchCity.name + "\u66AB\u7121\u5728\u91CE\u4EBA\u6750");
           }
           const t2 = wilds[randInt(state, 0, wilds.length - 1)];
-          const chance2 = clamp2(0.3 + officer.stats.virtue / 250 - t2.stats.virtue / 600, 0.08, 0.85);
+          const foreign = searchCity.id !== city.id;
+          const virtue = officer.stats.virtue;
+          const base = 0.2 + virtue / 140;
+          const resist = t2.stats.virtue / 700;
+          const foreignPenalty = foreign ? Math.max(0, 0.34 - virtue / 420) : 0;
+          const chance2 = clamp2(base - resist - foreignPenalty, 0.05, 0.9);
           if (rand(state) < chance2) {
             t2.faction = faction;
             t2.loyalty = 60;
             addOfficerToCity(state, city, t2.id);
-            return done(`\u767B\u7528 ${t2.name}`, [{ type: "officerJoin", text: t2.name }], t2.id);
+            return done("\u767B\u7528 " + t2.name + (foreign ? "\uFF08\u81EA" + searchCity.name + "\uFF09" : ""), [{ type: "officerJoin", text: t2.name }], t2.id);
           }
-          return attempted(`${t2.name} \u5A49\u62D2\u4E86\u62DB\u652C`, t2.id);
+          return attempted(t2.name + " \u5A49\u62D2\u4E86\u62DB\u652C" + (foreign ? "\uFF08\u4ED6\u57CE\u8F03\u96E3\uFF09" : ""), t2.id);
         }
         const target = state.cities[req.targetCity ?? 0];
         if (!target || !target.faction || target.faction === faction) return fail("\u8ACB\u9078\u64C7\u6575\u65B9\u57CE\u6C60");
         const cands = target.officers.map((id) => state.officers[id]).filter((o) => o && o.faction === target.faction && o.loyalty < 75);
         if (!cands.length) return fail("\u8A72\u57CE\u66AB\u7121\u53EF\u62C9\u650F\u4E4B\u5C07");
         const t = cands[randInt(state, 0, cands.length - 1)];
-        const chance = clamp2(0.1 + (75 - t.loyalty) / 100 + officer.stats.virtue / 500, 0.05, 0.7);
+        const chance = clamp2(0.08 + (75 - t.loyalty) / 100 + officer.stats.virtue / 330, 0.05, 0.78);
         if (rand(state) < chance) {
           t.faction = faction;
           t.city = city.id;
           t.loyalty = 55;
           removeOfficerFromCity(target, t.id);
           addOfficerToCity(state, city, t.id);
-          return done(`\u62C9\u650F ${t.name} \u6210\u529F`, [{ type: "officerJoin", text: t.name }], t.id);
+          return done("\u62C9\u650F " + t.name + " \u6210\u529F", [{ type: "officerJoin", text: t.name }], t.id);
         }
-        return attempted(`\u62C9\u650F ${t.name} \u5931\u6557`, t.id);
+        return attempted("\u62C9\u650F " + t.name + " \u5931\u6557", t.id);
       }
       case "defend": {
         const budget = clamp2(Math.round(req.amount ?? 300), 50, Math.min(5e3, city.gold));
@@ -23530,7 +23538,7 @@
       }
       if (d.commandId === "talent") {
         list.push({ key: "talentType", title: "\u4EBA\u6750\u547D\u4EE4", choices: [
-          { value: "\u63A2\u7D22", label: "\u63A2\u7D22", desc: "\u672C\u57CE\u5728\u91CE\u6B66\u5C07" },
+          { value: "\u63A2\u7D22", label: "\u63A2\u7D22", desc: "\u672C\u57CE\u6216\u4ED6\u57CE\u5728\u91CE\u6B66\u5C07\uFF08\u4ED6\u57CE\u8F03\u96E3\uFF0C\u5FB7\u9AD8\u8005\u8F03\u6613\uFF09" },
           { value: "\u62C9\u650F", label: "\u62C9\u650F", desc: "\u6575\u65B9\u6B66\u5C07\u5012\u6208" }
         ] });
       }
@@ -23569,7 +23577,7 @@
         case "scheme":
           return "enemyCity";
         case "talent":
-          return d.talentType === "\u62C9\u650F" ? "enemyCity" : null;
+          return d.talentType === "\u62C9\u650F" ? "enemyCity" : "city";
         case "borrow":
         case "repay":
           return null;
@@ -23732,7 +23740,7 @@
         case "scheme":
           return "\u6575\u65B9\u57CE\u6C60";
         case "talent":
-          return draft.talentType === "\u62C9\u650F" ? "\u6575\u65B9\u57CE\u6C60" : "\u672C\u57CE\uFF08\u81EA\u52D5\u63A2\u7D22\uFF09";
+          return draft.talentType === "\u62C9\u650F" ? "\u6575\u65B9\u57CE\u6C60" : "\u63A2\u7D22\u57CE\u6C60\uFF08\u672C\u57CE\u6216\u4ED6\u57CE\uFF09";
         case "recruit":
         case "train":
           return "\u57F7\u884C\u6B66\u5C07\u672C\u4EBA";
@@ -23792,16 +23800,23 @@
         if (kind === "ownCity") cities = cities.filter((c) => c.faction === s.playerFaction && c.id !== cityId);
         if (kind === "enemyCity") cities = cities.filter((c) => c.faction && c.faction !== s.playerFaction);
         cities = cities.sort((a, b) => a.id - b.id);
+        const isTalentExplore = draft.commandId === "talent" && draft.talentType !== "\u62C9\u650F";
+        const wildCount = {};
+        if (isTalentExplore) {
+          for (const o of Object.values(s.officers)) {
+            if (!o.faction && o.status === "active" && o.city != null) wildCount[o.city] = (wildCount[o.city] || 0) + 1;
+          }
+        }
         return `
-        <div class="cf-pick-head"><h3 class="serif">${kind === "ownCity" ? "\u9078\u64C7\u76EE\u7684\u5730\u57CE\u6C60" : kind === "enemyCity" ? "\u9078\u64C7\u76EE\u6A19\u57CE\u6C60\uFF08\u6575\u570B\uFF09" : "\u9078\u64C7\u67E5\u770B\u57CE\u6C60"}</h3>
-          <p>${kind === "ownCity" ? "\u50C5\u80FD\u8ABF\u5F80\u672C\u570B\u57CE\u6C60\u3002" : kind === "enemyCity" ? "\u9078\u64C7\u6575\u65B9\u57CE\u6C60\u4F5C\u70BA\u76EE\u6A19\u3002" : "\u60C5\u5831\u4E0D\u6D88\u8017\u6B66\u5C07\u884C\u52D5\uFF0C\u6B21\u6578\u4E0D\u9650\u3002"}</p></div>
+        <div class="cf-pick-head"><h3 class="serif">${kind === "ownCity" ? "\u9078\u64C7\u76EE\u7684\u5730\u57CE\u6C60" : kind === "enemyCity" ? "\u9078\u64C7\u76EE\u6A19\u57CE\u6C60\uFF08\u6575\u570B\uFF09" : isTalentExplore ? "\u9078\u64C7\u63A2\u7D22\u57CE\u6C60" : "\u9078\u64C7\u67E5\u770B\u57CE\u6C60"}</h3>
+          <p>${kind === "ownCity" ? "\u50C5\u80FD\u8ABF\u5F80\u672C\u570B\u57CE\u6C60\u3002" : kind === "enemyCity" ? "\u9078\u64C7\u6575\u65B9\u57CE\u6C60\u4F5C\u70BA\u76EE\u6A19\u3002" : isTalentExplore ? "\u53EF\u5728\u672C\u57CE\u6216\u4ED6\u57CE\u5C0B\u627E\u5728\u91CE\u6B66\u5C07\uFF1B\u4ED6\u57CE\u8F03\u96E3\uFF0C\u5FB7\u671B\u8D8A\u9AD8\u8D8A\u6613\u6210\u529F\u3002" : "\u60C5\u5831\u4E0D\u6D88\u8017\u6B66\u5C07\u884C\u52D5\uFF0C\u6B21\u6578\u4E0D\u9650\u3002"}</p></div>
         ${cities.length ? `<div class="cf-cities">${cities.map((c) => `
-          <button class="cf-city ${draft.targetCity === c.id ? "active" : ""}" data-target-city="${c.id}" type="button">
+          <button class="cf-city ${draft.targetCity === c.id ? "active" : ""} ${isTalentExplore && !wildCount[c.id] ? "disabled" : ""}" data-target-city="${c.id}" type="button" ${isTalentExplore && !wildCount[c.id] ? "disabled" : ""}>
             ${flagHtml(app, c.faction)}
             <span class="cfc-name serif">${String(c.id).padStart(2, "0")} ${esc(c.name)}</span>
             <span class="cfc-region">${esc(c.region)}</span>
             <span class="cfc-faction" style="color:${factionColor(app, c.faction)}">${esc(c.faction || "\u7A7A\u57CE")}</span>
-            <span class="cfc-stats">\u5175 ${fmt2(c.troops)} \xB7 \u91D1 ${fmtWan(c.gold)} \xB7 \u7C73 ${fmtWan(c.rice)} \xB7 \u9632 ${c.defense}%</span>
+            <span class="cfc-stats">\u5175 ${fmt2(c.troops)} \xB7 \u91D1 ${fmtWan(c.gold)} \xB7 \u7C73 ${fmtWan(c.rice)} \xB7 \u9632 ${c.defense}%${isTalentExplore ? " \xB7 \u5728\u91CE " + (wildCount[c.id] || 0) : ""}</span>
           </button>`).join("")}</div>` : '<div class="cf-empty-block serif">\u6C92\u6709\u53EF\u9078\u64C7\u7684\u57CE\u6C60\u3002</div>'}`;
       }
       if (kind === "ownOfficer") {

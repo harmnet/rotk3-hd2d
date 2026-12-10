@@ -27,7 +27,7 @@ export const COMMANDS: CommandDef[] = [
   { id: 'recruit', category: 'military', name: '徵兵', description: '招募新兵：每 100 兵需 300 金（3 金/兵），並消耗人口。', target: 'amount' },
   { id: 'weapons', category: 'military', name: '武器', description: '以預算購置兵器（約 10 金/件），提升部隊戰力。', target: 'amount' },
   { id: 'militaryIntel', category: 'military', name: '情報', description: '偵察敵城兵馬與防禦。', target: 'enemyCity', cost: { gold: 50 } },
-  { id: 'talent', category: 'military', name: '人材', description: '探索在野武將，或拉攏敵將。', target: 'none', cost: { gold: 200 } },
+  { id: 'talent', category: 'military', name: '人材', description: '探索在野武將（本城或他城，他城較難），或拉攏敵將。', target: 'none', cost: { gold: 200 } },
   { id: 'defend', category: 'military', name: '防衛', description: '投入預算加固城防，提升防禦率。', target: 'amount' },
   { id: 'train', category: 'military', name: '訓練', description: '操練兵馬：費用＝士兵數×0.1 金，士氣提升。', target: 'none' },
 ];

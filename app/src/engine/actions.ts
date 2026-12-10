@@ -227,19 +227,29 @@ export function applyCommand(state: GameState, req: CommandRequest): ActionResul
     }
     case 'talent': {
       const mode = req.option;
-      // 探索：本城在野武將
+      // 探索：可在本城或他城尋找在野武將（他城較難，德高者較易）
       if (mode !== '拉攏') {
-        const wilds = Object.values(state.officers).filter(o => !o.faction && o.city === city.id && o.status === 'active');
+        const searchId = req.targetCity != null ? req.targetCity : city.id;
+        const searchCity = state.cities[searchId];
+        if (!searchCity) return fail('目標城池無效');
+        const wilds = Object.values(state.officers).filter(o => !o.faction && o.city === searchCity.id && o.status === 'active');
         if (!wilds.length) {
-          return fail(mode === '探索' ? '此城暫無在野人材' : '此城與指定敵城皆無可招攬對象');
+          return fail(searchCity.id === city.id ? '此城暫無在野人材' : searchCity.name + '暫無在野人材');
         }
         const t = wilds[randInt(state, 0, wilds.length - 1)];
-        const chance = clamp(0.3 + officer.stats.virtue / 250 - t.stats.virtue / 600, 0.08, 0.85);
+        const foreign = searchCity.id !== city.id;
+        const virtue = officer.stats.virtue;
+        // 德望是關鍵：德高者即使遠赴他城也較易打動在野之士
+        const base = 0.20 + virtue / 140;
+        const resist = t.stats.virtue / 700;
+        const foreignPenalty = foreign ? Math.max(0, 0.34 - virtue / 420) : 0;
+        const chance = clamp(base - resist - foreignPenalty, 0.05, 0.9);
         if (rand(state) < chance) {
-          t.faction = faction; t.loyalty = 60; addOfficerToCity(state, city, t.id);
-          return done(`登用 ${t.name}`, [{ type: 'officerJoin', text: t.name }], t.id);
+          t.faction = faction; t.loyalty = 60;
+          addOfficerToCity(state, city, t.id);
+          return done('登用 ' + t.name + (foreign ? '（自' + searchCity.name + '）' : ''), [{ type: 'officerJoin', text: t.name }], t.id);
         }
-        return attempted(`${t.name} 婉拒了招攬`, t.id);
+        return attempted(t.name + ' 婉拒了招攬' + (foreign ? '（他城較難）' : ''), t.id);
       }
       // 拉攏：敵方城池中的低忠誠武將
       const target = state.cities[req.targetCity ?? 0];
@@ -247,14 +257,14 @@ export function applyCommand(state: GameState, req: CommandRequest): ActionResul
       const cands = target.officers.map(id => state.officers[id]).filter(o => o && o.faction === target.faction && o.loyalty < 75);
       if (!cands.length) return fail('該城暫無可拉攏之將');
       const t = cands[randInt(state, 0, cands.length - 1)];
-      const chance = clamp(0.1 + (75 - t.loyalty) / 100 + officer.stats.virtue / 500, 0.05, 0.7);
+      const chance = clamp(0.08 + (75 - t.loyalty) / 100 + officer.stats.virtue / 330, 0.05, 0.78);
       if (rand(state) < chance) {
         t.faction = faction; t.city = city.id; t.loyalty = 55;
         removeOfficerFromCity(target, t.id);
         addOfficerToCity(state, city, t.id);
-        return done(`拉攏 ${t.name} 成功`, [{ type: 'officerJoin', text: t.name }], t.id);
+        return done('拉攏 ' + t.name + ' 成功', [{ type: 'officerJoin', text: t.name }], t.id);
       }
-      return attempted(`拉攏 ${t.name} 失敗`, t.id);
+      return attempted('拉攏 ' + t.name + ' 失敗', t.id);
     }
     case 'defend': {
       const budget = clamp(Math.round(req.amount ?? 300), 50, Math.min(5000, city.gold));

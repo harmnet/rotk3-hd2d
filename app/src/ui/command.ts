@@ -85,7 +85,7 @@ export function openCommandFlow(app: UiApp, category: Cat, cityId: number): void
     }
     if (d.commandId === 'talent') {
       list.push({ key: 'talentType', title: '人材命令', choices: [
-        { value: '探索', label: '探索', desc: '本城在野武將' },
+        { value: '探索', label: '探索', desc: '本城或他城在野武將（他城較難，德高者較易）' },
         { value: '拉攏', label: '拉攏', desc: '敵方武將倒戈' },
       ] });
 
@@ -114,7 +114,7 @@ export function openCommandFlow(app: UiApp, category: Cat, cityId: number): void
       case 'diplomacyIntel': case 'militaryIntel': return 'enemyCity';
       case 'alliance': return 'enemyCity';
       case 'scheme': return 'enemyCity';
-      case 'talent': return d.talentType === '拉攏' ? 'enemyCity' : null;
+      case 'talent': return d.talentType === '拉攏' ? 'enemyCity' : 'city';
       case 'borrow': case 'repay': return null;
       case 'develop': case 'welfare': case 'defend': case 'tax': return null;
       default: return null;
@@ -260,7 +260,7 @@ const body = `
       case 'diplomacyIntel': case 'militaryIntel': return '他國城池';
       case 'alliance': return '他國城池（其君主）';
       case 'scheme': return '敵方城池';
-      case 'talent': return draft.talentType === '拉攏' ? '敵方城池' : '本城（自動探索）';
+      case 'talent': return draft.talentType === '拉攏' ? '敵方城池' : '探索城池（本城或他城）';
       case 'recruit': case 'train': return '執行武將本人';
       case 'borrow': case 'repay': return '同盟國';
       default: return '本城';
@@ -319,16 +319,23 @@ const body = `
       if (kind === 'ownCity') cities = cities.filter(c => c.faction === s.playerFaction && c.id !== cityId);
       if (kind === 'enemyCity') cities = cities.filter(c => c.faction && c.faction !== s.playerFaction);
       cities = cities.sort((a, b) => a.id - b.id);
+      const isTalentExplore = draft.commandId === 'talent' && draft.talentType !== '拉攏';
+      const wildCount: Record<number, number> = {};
+      if (isTalentExplore) {
+        for (const o of Object.values(s.officers) as any[]) {
+          if (!o.faction && o.status === 'active' && o.city != null) wildCount[o.city] = (wildCount[o.city] || 0) + 1;
+        }
+      }
       return `
-        <div class="cf-pick-head"><h3 class="serif">${kind === 'ownCity' ? '選擇目的地城池' : kind === 'enemyCity' ? '選擇目標城池（敵國）' : '選擇查看城池'}</h3>
-          <p>${kind === 'ownCity' ? '僅能調往本國城池。' : kind === 'enemyCity' ? '選擇敵方城池作為目標。' : '情報不消耗武將行動，次數不限。'}</p></div>
+        <div class="cf-pick-head"><h3 class="serif">${kind === 'ownCity' ? '選擇目的地城池' : kind === 'enemyCity' ? '選擇目標城池（敵國）' : isTalentExplore ? '選擇探索城池' : '選擇查看城池'}</h3>
+          <p>${kind === 'ownCity' ? '僅能調往本國城池。' : kind === 'enemyCity' ? '選擇敵方城池作為目標。' : isTalentExplore ? '可在本城或他城尋找在野武將；他城較難，德望越高越易成功。' : '情報不消耗武將行動，次數不限。'}</p></div>
         ${cities.length ? `<div class="cf-cities">${cities.map(c => `
-          <button class="cf-city ${draft.targetCity === c.id ? 'active' : ''}" data-target-city="${c.id}" type="button">
+          <button class="cf-city ${draft.targetCity === c.id ? 'active' : ''} ${isTalentExplore && !wildCount[c.id] ? 'disabled' : ''}" data-target-city="${c.id}" type="button" ${isTalentExplore && !wildCount[c.id] ? 'disabled' : ''}>
             ${flagHtml(app, c.faction)}
             <span class="cfc-name serif">${String(c.id).padStart(2, '0')} ${esc(c.name)}</span>
             <span class="cfc-region">${esc(c.region)}</span>
             <span class="cfc-faction" style="color:${factionColor(app, c.faction)}">${esc(c.faction || '空城')}</span>
-            <span class="cfc-stats">兵 ${fmt(c.troops)} · 金 ${fmtWan(c.gold)} · 米 ${fmtWan(c.rice)} · 防 ${c.defense}%</span>
+            <span class="cfc-stats">兵 ${fmt(c.troops)} · 金 ${fmtWan(c.gold)} · 米 ${fmtWan(c.rice)} · 防 ${c.defense}%${isTalentExplore ? ' · 在野 ' + (wildCount[c.id] || 0) : ''}</span>
           </button>`).join('')}</div>` : '<div class="cf-empty-block serif">沒有可選擇的城池。</div>'}`;
     }
     if (kind === 'ownOfficer') {
