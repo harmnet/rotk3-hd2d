@@ -30721,6 +30721,9 @@ void main() {
       __publicField(this, "atk", { faction: "\u6211\u8ECD", color: "#8f2f2a", accent: "#e8b47a", troops: 1e4, morale: 70, isAttacker: true, formation: "fishscale", officers: [] });
       __publicField(this, "def", { faction: "\u6575\u8ECD", color: "#2f4a7a", accent: "#a8c4e8", troops: 1e4, morale: 70, isAttacker: false, formation: "square", officers: [] });
       __publicField(this, "bgs", /* @__PURE__ */ new Map());
+      __publicField(this, "citySieges", /* @__PURE__ */ new Map());
+      __publicField(this, "citySiegeLoading", /* @__PURE__ */ new Set());
+      __publicField(this, "battleCityId", null);
       __publicField(this, "grainTex");
       __publicField(this, "dustTex");
       __publicField(this, "smokeTex");
@@ -30787,7 +30790,31 @@ void main() {
       this.ctx.imageSmoothingQuality = "high";
       this.initAmbient();
     }
+    /** 每城專屬攻城背景（assets/hd2d/sieges/siege_<id>.webp），載入中先用通用圖 */
+    citySiegeTex(id) {
+      const hit = this.citySieges.get(id);
+      if (hit) return hit;
+      if (!this.citySiegeLoading.has(id)) {
+        this.citySiegeLoading.add(id);
+        const img = new Image();
+        img.onload = () => {
+          this.citySieges.set(id, img);
+          this.citySiegeLoading.delete(id);
+          console.log("[siege] onload ok", id, img.naturalWidth);
+        };
+        img.onerror = () => {
+          this.citySiegeLoading.delete(id);
+          console.log("[siege] onerror", id, img.src);
+        };
+        img.src = "assets/hd2d/sieges/siege_" + id + ".webp";
+      }
+      return null;
+    }
     bgFor(terrain) {
+      if (terrain === "city" && this.battleCityId != null) {
+        const specific = this.citySiegeTex(this.battleCityId);
+        if (specific) return specific;
+      }
       const key = "battle_" + (terrain === "city" ? "siege" : "field");
       if (this.bgs.has(key)) return this.bgs.get(key);
       const assetKey = terrain === "city" ? "battle_siege" : "battle_field";
@@ -30801,6 +30828,7 @@ void main() {
     setBattle(battle) {
       const b = battle ?? {};
       this.battle = b;
+      this.battleCityId = b && b.cityId != null ? Number(b.cityId) : null;
       const id = String(b.id ?? "battle");
       const terrain = b.terrain || "plain";
       if (id !== this.battleId) {
@@ -31071,7 +31099,7 @@ void main() {
       ctx3.drawImage(tex, dx, dy, dw, dh);
       const battle = this.battle;
       const cid = battle && battle.cityId != null ? Number(battle.cityId) : null;
-      if (this.terrain === "city" && cid != null) {
+      if (this.terrain === "city" && cid != null && !this.citySieges.has(cid)) {
         const st = this.store.state;
         const city = st?.cities?.[cid] ?? this.store.data.cities.find((c) => c.id === cid);
         const region = city?.region ?? "";

@@ -54,6 +54,9 @@ export class BattleViewImpl implements BattleView {
   private def: SideInfo = { faction: '敵軍', color: '#2f4a7a', accent: '#a8c4e8', troops: 10000, morale: 70, isAttacker: false, formation: 'square', officers: [] };
 
   private bgs = new Map<string, Tex>();
+  private citySieges = new Map<number, Tex>();
+  private citySiegeLoading = new Set<number>();
+  private battleCityId: number | null = null;
   private grainTex: HTMLCanvasElement;
   private dustTex: HTMLCanvasElement;
   private smokeTex: HTMLCanvasElement;
@@ -124,7 +127,25 @@ export class BattleViewImpl implements BattleView {
   }
   private onResize = () => this.resize();
 
+  /** 每城專屬攻城背景（assets/hd2d/sieges/siege_<id>.webp），載入中先用通用圖 */
+  private citySiegeTex(id: number): Tex | null {
+    const hit = this.citySieges.get(id);
+    if (hit) return hit;
+    if (!this.citySiegeLoading.has(id)) {
+      this.citySiegeLoading.add(id);
+      const img = new Image();
+      img.onload = () => { this.citySieges.set(id, img); this.citySiegeLoading.delete(id); console.log('[siege] onload ok', id, img.naturalWidth); };
+      img.onerror = () => { this.citySiegeLoading.delete(id); console.log('[siege] onerror', id, img.src); };
+      img.src = 'assets/hd2d/sieges/siege_' + id + '.webp';
+    }
+    return null;
+  }
+
   private bgFor(terrain: string): Tex {
+    if (terrain === 'city' && this.battleCityId != null) {
+      const specific = this.citySiegeTex(this.battleCityId);
+      if (specific) return specific;
+    }
     const key = 'battle_' + (terrain === 'city' ? 'siege' : 'field');
     if (this.bgs.has(key)) return this.bgs.get(key)!;
     const assetKey: AssetKey = terrain === 'city' ? 'battle_siege' : 'battle_field';
@@ -140,6 +161,7 @@ export class BattleViewImpl implements BattleView {
   setBattle(battle: unknown): void {
     const b = (battle ?? {}) as any;
     this.battle = b;
+    this.battleCityId = b && b.cityId != null ? Number(b.cityId) : null;
     const id = String(b.id ?? 'battle');
     const terrain = (b.terrain as string) || 'plain';
     if (id !== this.battleId) {
@@ -412,7 +434,7 @@ export class BattleViewImpl implements BattleView {
     // ===== 各城專屬攻城背景：地域色調 + 由城池 id 生成的城牆天際線 =====
     const battle: any = this.battle as any;
     const cid = battle && battle.cityId != null ? Number(battle.cityId) : null;
-    if (this.terrain === 'city' && cid != null) {
+    if (this.terrain === 'city' && cid != null && !this.citySieges.has(cid)) {
       const st = this.store.state;
       const city = st?.cities?.[cid] ?? this.store.data.cities.find(c => c.id === cid);
       const region = (city as any)?.region ?? '';
