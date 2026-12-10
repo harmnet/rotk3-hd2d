@@ -20,6 +20,7 @@ export function createMainScreen(app: UiApp): ScreenView {
     <div class="hud-left" id="hud-left"></div>
     <div class="hud-prompt" id="hud-prompt"></div>
     <aside class="city-panel" id="city-panel"></aside>
+    <button class="cp-expand" data-act="expandCityPanel" type="button" aria-label="展開城池面板"><span>城</span><i>池</i><em>◂</em></button>
     <button class="city-drawer-toggle" data-act="toggleDrawer" type="button"><span>城</span><i>池</i></button>
     <div class="hud-bottom" id="hud-bottom"></div>
     <div class="hud-corner tl"></div><div class="hud-corner tr"></div><div class="hud-corner bl"></div><div class="hud-corner br"></div>
@@ -29,6 +30,14 @@ export function createMainScreen(app: UiApp): ScreenView {
   const promptEl = el.querySelector('#hud-prompt') as HTMLElement;
   const panelEl = el.querySelector('#city-panel') as HTMLElement;
   const bottomEl = el.querySelector('#hud-bottom') as HTMLElement;
+  const expandEl = el.querySelector('.cp-expand') as HTMLElement;
+  const CP_KEY = 'rotk3hd2d.cityPanelCollapsed';
+  let cityPanelCollapsed = false;
+  try { cityPanelCollapsed = localStorage.getItem(CP_KEY) === '1'; } catch { /* ignore */ }
+  function applyCityPanelState(): void {
+    panelEl.classList.toggle('collapsed', cityPanelCollapsed);
+    expandEl.classList.toggle('show', cityPanelCollapsed);
+  }
   const state = () => getState(app);
   let mapLayer: MapLayer | null = null;
   let ended = false;
@@ -77,6 +86,7 @@ export function createMainScreen(app: UiApp): ScreenView {
   function selectCity(id: number): void {
     const s = state();
     if (!s) return;
+    if (cityPanelCollapsed) { cityPanelCollapsed = false; try { localStorage.setItem(CP_KEY, '0'); } catch { /* ignore */ } applyCityPanelState(); }
     try { app.renderer.setSelectedArmy(null); } catch { /* ignore */ }
     if (s.selectedCity === id) return;
     s.selectedCity = id;
@@ -222,6 +232,7 @@ export function createMainScreen(app: UiApp): ScreenView {
     const banner = bgStyle(app, cityBackgroundKey(city.region));
     panelEl.innerHTML = `
       <button class="cp-close" data-act="toggleDrawer" type="button" aria-label="關閉">✕</button>
+      <button class="cp-collapse" data-act="collapseCityPanel" type="button" aria-label="收合城池面板">›</button>
       <div class="cp-banner ${banner ? '' : 'cp-banner-fallback'}" ${banner}>
         <div class="cp-banner-shade"></div>
         <div class="cp-banner-txt">
@@ -439,6 +450,16 @@ export function createMainScreen(app: UiApp): ScreenView {
       case 'goArmy': openArmyScreen(); break;
       case 'armyList': showArmyList(); break;
       case 'toggleDrawer': panelEl.classList.toggle('open'); break;
+      case 'collapseCityPanel':
+        cityPanelCollapsed = true;
+        try { localStorage.setItem(CP_KEY, '1'); } catch { /* ignore */ }
+        applyCityPanelState();
+        break;
+      case 'expandCityPanel':
+        cityPanelCollapsed = false;
+        try { localStorage.setItem(CP_KEY, '0'); } catch { /* ignore */ }
+        applyCityPanelState();
+        break;
       case 'cityOpen': if (s.selectedCity != null) openCity(s.selectedCity); break;
       case 'cityCommand': {
         const city = currentCity();

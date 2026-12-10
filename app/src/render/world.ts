@@ -13,8 +13,8 @@ import {
   buildCloudTexture, buildFogTexture, buildGrainTexture, buildSparkleTexture,
   createCanvas, ctx2d, smoothPolyline,
 } from './procgen';
-import { buildProceduralWorld } from './procgen-world';
-import { buildArmyToken, buildCitySprite } from './sprites';
+import { buildProceduralWorld, buildTerrainNav } from './procgen-world';
+import { buildArmyToken, buildBoatToken, buildCitySprite } from './sprites';
 import { clamp, lerp, mulberry32 } from './rand';
 import {
   drawFlowingPath, drawFlag, drawNamePlaque, drawOutlinedText, makeDustSprite, makeGlowSprite,
@@ -49,9 +49,10 @@ interface ArmyVis {
   state: string;
   path: { x: number; y: number }[];
   targetCity: number | null;
+  fromCity: number | null;
 }
 
-interface ArmyAnim { x: number; y: number; ready: boolean; }
+interface ArmyAnim { x: number; y: number; px: number; py: number; ready: boolean; }
 
 interface Dust { x: number; y: number; vx: number; vy: number; r: number; a: number; ph: number; }
 
@@ -109,6 +110,7 @@ export class WorldRenderer implements WorldRenderer {
   /** HD-2D 立繪錨點（asset 為等角菱形，錨點在中心；程序化 sprite 底部為地基） */
   private cityAnchor: Record<'a' | 'b' | 'c', number> = { a: 0.94, b: 0.94, c: 0.94 };
   private armySprites: Tex[] = [];
+  private boatSprites: Tex[] = [];
 
   // 小精靈
   private glowTex: HTMLCanvasElement;
@@ -122,6 +124,7 @@ export class WorldRenderer implements WorldRenderer {
   private modelCities: CityVis[] = [];
   private modelArmies: ArmyVis[] = [];
   private armyAnim = new Map<string, ArmyAnim>();
+  private nav: { size: number; sea: Float32Array; mtn: Float32Array; river: Float32Array } | null = null;
   private marchFx: { pts: { x: number; y: number }[]; start: number; dur: number; color: string; accent: string; armyId: string | null; resolve: () => void; done: boolean } | null = null;
   private importanceCacheKey = '';
   private hoverCity: number | null = null;
@@ -154,6 +157,12 @@ export class WorldRenderer implements WorldRenderer {
 
     // ---- 載入素材 / 程序化兜底 ----
     this.mapTex = this.asset('map_world');
+    // 行軍尋路用的地形採樣（與底圖生成同一組參數，缺圖時也保持一致）
+    const navAnchors = store.data.cities.map(c => ({
+      x: Math.abs(c.x) <= 1.5 ? c.x : c.x / 1000,
+      y: Math.abs(c.y) <= 1.5 ? c.y : c.y / 1000,
+    }));
+    try { this.nav = buildTerrainNav(128, 1337, navAnchors); } catch (e) { console.warn('[render] nav build failed', e); }
     if (this.mapTex) {
       this.waterMask = buildWaterMaskFromImage(this.mapTex, store);
     } else {
@@ -199,6 +208,7 @@ export class WorldRenderer implements WorldRenderer {
         this.cityGray[v] = gray;
       }
     });
+    this.boatSprites = [buildBoatToken(61), buildBoatToken(97)];
     const armyKeys: AssetKey[] = ['army_sprite_a', 'army_sprite_b'];
     armyKeys.forEach((k, i) => {
       this.armySprites.push(this.asset(k) ?? this.fallbackTexture(buildArmyToken(21 + i * 11), k));
@@ -459,6 +469,7 @@ export class WorldRenderer implements WorldRenderer {
           x: normCoord(a.x), y: normCoord(a.y), troops: a.troops, state: a.state,
           path: (a.path || []).map(p => ({ x: normCoord(p.x), y: normCoord(p.y) })),
           targetCity: a.targetCity ?? null,
+          fromCity: a.fromCity ?? null,
         });
       }
     }
@@ -468,7 +479,7 @@ export class WorldRenderer implements WorldRenderer {
     for (const a of armies) {
       seen.add(a.id);
       let anim = this.armyAnim.get(a.id);
-      if (!anim) { anim = { x: a.x, y: a.y, ready: false }; this.armyAnim.set(a.id, anim); }
+      if (!anim) { anim = { x: a.x, y: a.y, px: a.x, py: a.y, ready: false }; this.armyAnim.set(a.id, anim); }
       if (!anim.ready) { anim.x = a.x; anim.y = a.y; anim.ready = true; }
     }
     for (const key of [...this.armyAnim.keys()]) {
@@ -524,6 +535,7 @@ export class WorldRenderer implements WorldRenderer {
       const anim = this.armyAnim.get(a.id);
       if (!anim) continue;
       const k = 1 - Math.exp(-dt * 3.4);
+      anim.px = anim.x; anim.py = anim.y;
       anim.x += (a.x - anim.x) * k;
       anim.y += (a.y - anim.y) * k;
     }
@@ -1017,12 +1029,39 @@ export class WorldRenderer implements WorldRenderer {
 
   private drawArmySprite(ctx: CanvasRenderingContext2D, a: ArmyVis, sx: number, sy: number, sc: number): void {
     const anim = this.armyAnim.get(a.id);
-    const marching = a.state === 'marching' || (anim && Math.hypot(anim.x - a.x, anim.y - a.y) > 0.4);
-    const bob = marching ? Math.sin(this.time * 7.5 + a.id.length * 3) * 0.6 : Math.sin(this.time * 2.1 + a.id.length) * 0.3;
+    const running = a.state === 'marching' || (anim && Math.hypot(anim.x - a.x, anim.y - a.y) > 0.4);
+    const wx = anim ? anim.x : a.x;
+    const wy = anim ? anim.y : a.y;
+    const terr = this.terrainAt(wx, wy);
     const size = 40 * sc;
     const anchor = 0.86;
-    const dx = sx - size / 2;
-    const dy = sy - size * anchor + bob * sc;
+    // 行進節奏：兩張素材交替形成「走路」動態
+    const walkFrame = running ? (Math.floor(this.time * 6.5) % 2) : 0;
+    const stepPhase = Math.sin(this.time * 9.2);
+    const bob = running ? Math.abs(stepPhase) * 2.6 * sc : Math.sin(this.time * 2.1 + a.id.length) * 0.5 * sc;
+    const dirX = anim ? anim.x - anim.px : 0;
+    const tilt = running ? Math.max(-0.10, Math.min(0.10, dirX * 4)) : 0;
+    // 地形不同 → 部隊外觀不同：平地／山地用兵馬，渡河改用舟船
+    const tex = terr.river
+      ? this.boatSprites[Math.min(walkFrame, this.boatSprites.length - 1)]
+      : this.armySprites[Math.min(terr.mountain ? 1 : walkFrame, this.armySprites.length - 1)];
+
+    // 地形底層效果：河流＝渡河水紋、山脈＝山道塵土、平地＝一般
+    if (terr.river) {
+      ctx.save();
+      ctx.globalAlpha = 0.5 + 0.18 * Math.sin(this.time * 3.2);
+      ctx.strokeStyle = 'rgba(176,214,255,0.85)';
+      ctx.lineWidth = Math.max(1.2, size * 0.035);
+      ctx.beginPath();
+      ctx.ellipse(sx, sy + size * 0.02, size * 0.46, size * 0.14, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 0.28;
+      ctx.fillStyle = 'rgba(120,180,240,0.6)';
+      ctx.beginPath();
+      ctx.ellipse(sx, sy + size * 0.02, size * 0.42, size * 0.11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
     // 地面陰影
     ctx.globalAlpha = 0.55;
     ctx.drawImage(this.shadowTex, sx - size * 0.42, sy - size * 0.12, size * 0.84, size * 0.2);
@@ -1054,16 +1093,20 @@ export class WorldRenderer implements WorldRenderer {
       ctx.stroke();
       ctx.restore();
     }
-    // token
-    const tex = this.armySprites[0];
-    if (tex) ctx.drawImage(tex, dx, dy, size, size);
+    // 部隊棋子（含行進擺動與方向傾斜）
+    ctx.save();
+    ctx.translate(sx, sy - bob);
+    ctx.rotate(tilt);
+    if (tex) ctx.drawImage(tex, -size / 2, -size * anchor, size, size);
     // 陣營旗
-    drawFlag(ctx, sx + size * 0.20, sy - size * 0.02, size * 0.10, a.color, a.accent, this.time, a.id.length * 2.1);
-    // 行軍塵土
-    if (marching && !this.isLowPower()) {
+    drawFlag(ctx, size * 0.20, -size * 0.02, size * 0.10, a.color, a.accent, this.time, a.id.length * 2.1);
+    ctx.restore();
+    // 行軍塵土（平地／山地較多，渡河較少）
+    if (running && !this.isLowPower()) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < 3; i++) {
+      const puffs = terr.mountain ? 4 : terr.river ? 1 : 3;
+      for (let i = 0; i < puffs; i++) {
         const ph = (this.time * 1.7 + i * 0.33) % 1;
         const rr = size * (0.10 + ph * 0.28);
         ctx.globalAlpha = (1 - ph) * 0.20;
@@ -1336,12 +1379,34 @@ export class WorldRenderer implements WorldRenderer {
         const focus = this.store.state?.selectedCity != null ? this.modelCities.find(c => c.id === this.store.state.selectedCity) : null;
         const sm = smoothPathPts(sel.path, 16).map(p => this.camera.worldToScreen(p.x, p.y));
         drawFlowingPath(ctx, sm, this.time, { color: sel.accent, width: Math.max(2.2, 3.4 * sc * 0.6), dash: 11, flow: true, alpha: 0.9, dots: 7 });
-        // 起點標記（部隊目前位置）
+        // 起點標記：藍灰「起 · 城名」，與金色目的地區隔
         const startPt = sm[0];
+        const fromName = sel.fromCity != null ? (this.modelCities.find(c => c.id === sel.fromCity)?.name || '') : '';
         ctx.save();
+        ctx.globalAlpha = 0.95;
+        ctx.fillStyle = 'rgba(170,205,255,0.95)';
+        ctx.beginPath(); ctx.arc(startPt.x, startPt.y, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(120,160,220,0.9)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(startPt.x, startPt.y, 9, 0, Math.PI * 2); ctx.stroke();
+        const sTag = '起' + (fromName ? ' · ' + fromName : '');
+        const sFont = '600 ' + Math.round(13.5 * Math.max(0.85, sc * 0.7)) + 'px "Songti TC","Songti SC",serif';
+        ctx.font = sFont;
+        const stw = ctx.measureText(sTag).width;
+        const sbw = stw + 16, sbh = 22;
+        const sbx = startPt.x - sbw / 2, sby = startPt.y + 14;
         ctx.globalAlpha = 0.9;
-        ctx.fillStyle = 'rgba(255,238,196,0.95)';
-        ctx.beginPath(); ctx.arc(startPt.x, startPt.y, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(16,22,34,0.82)';
+        ctx.strokeStyle = 'rgba(140,175,225,0.8)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.rect(sbx, sby, sbw, sbh);
+        ctx.fill(); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgba(200,222,255,0.98)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(sTag, startPt.x, sby + sbh / 2 + 1);
         ctx.restore();
         // 箭頭（行進方向）
         const mid = sm[Math.max(1, Math.floor(sm.length * 0.55))];
@@ -1545,6 +1610,23 @@ if (this.pathMode) {
         }
       }
       return best ? best.id : null;
+    }
+    /** 地形採樣（x,y 為 0..1000 世界座標）：供水／山／河判斷與行軍尋路使用 */
+    terrainAt(x, y) {
+      const n = this.nav;
+      if (!n) return { water: false, mountain: false, river: false, seaT: 0, mtnT: 0, riverT: 0 };
+      const N = n.size;
+      const gx = Math.max(0, Math.min(N - 1, Math.floor((x / 1000) * N)));
+      const gy = Math.max(0, Math.min(N - 1, Math.floor((y / 1000) * N)));
+      const i = gy * N + gx;
+      const seaT = n.sea[i], mtnT = n.mtn[i], riverT = n.river[i];
+      return { water: seaT > 0.5, mountain: mtnT > 0.45, river: riverT > 0.35, seaT, mtnT, riverT };
+    }
+    /** 行軍尋路成本：海不可通行，山／河提高成本 */
+    routeCost(x, y) {
+      const t = this.terrainAt(x, y);
+      if (t.water) return Infinity;
+      return 1 + t.mtnT * 1.45 + t.riverT * 0.95;
     }
     /** 命中部隊棋子（以平滑追蹤中的位置判定） */
     hitTestArmy(px, py) {

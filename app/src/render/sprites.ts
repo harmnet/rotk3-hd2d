@@ -688,3 +688,70 @@ export function buildDuelBackground(): HTMLCanvasElement {
   grainOverlay(ctx, W, H, 0.14, 4242);
   return c;
 }
+
+// ---------------------------------------------------------------- 渡河部隊 token
+
+/** 程序化渡河部隊 token（筏／小船 + 兵士剪影，160x160） */
+export function buildBoatToken(seed = 61): HTMLCanvasElement {
+  const S = 160;
+  const c = createCanvas(S, S);
+  const ctx = ctx2d(c);
+  const rnd = mulberry32(seed);
+  const waterY = 120;
+  // 水波
+  ctx.save();
+  for (let i = 0; i < 3; i++) {
+    ctx.globalAlpha = 0.35 - i * 0.08;
+    ctx.strokeStyle = 'rgba(180,214,240,0.9)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(80, waterY + 16 + i * 7, 52 - i * 6, 8 - i * 1.5, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+  // 船身
+  ctx.fillStyle = 'rgba(92,66,40,0.98)';
+  ctx.beginPath();
+  ctx.moveTo(26, waterY);
+  ctx.quadraticCurveTo(80, waterY + 22, 134, waterY);
+  ctx.quadraticCurveTo(80, waterY + 10, 26, waterY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(196,158,96,0.75)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  // 桅杆
+  ctx.strokeStyle = 'rgba(60,44,28,0.95)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(80, waterY - 4);
+  ctx.lineTo(80, waterY - 68);
+  ctx.stroke();
+  // 帆
+  ctx.fillStyle = 'rgba(226,208,168,0.92)';
+  ctx.beginPath();
+  ctx.moveTo(82, waterY - 64);
+  ctx.quadraticCurveTo(118, waterY - 44, 96, waterY - 18);
+  ctx.lineTo(82, waterY - 20);
+  ctx.closePath();
+  ctx.fill();
+  // 兵士剪影（擠在船上）
+  for (let i = 0; i < 4; i++) {
+    const x = 44 + i * 20 + (rnd() - 0.5) * 3;
+    const y = waterY - 6 - rnd() * 3;
+    ctx.beginPath();
+    ctx.arc(x, y - 14, 4.6, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(56,48,38,0.95)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(x - 4.6, y - 10);
+    ctx.lineTo(x + 4.6, y - 10);
+    ctx.lineTo(x + 5.4, y + 2);
+    ctx.lineTo(x - 5.4, y + 2);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(78,64,48,0.92)';
+    ctx.fill();
+  }
+  grainOverlay(ctx, S, S, 0.10, seed + 3);
+  return c;
+}

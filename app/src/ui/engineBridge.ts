@@ -663,7 +663,7 @@ function fallbackDispatchArmy(app: UiApp, req: UiArmyRequest): ActionResult {
 }
 
 export type ArmyOrderKind = 'hold' | 'resume' | 'return' | 'move';
-export interface ArmyOrderDest { cityId?: number | null; x?: number; y?: number }
+export interface ArmyOrderDest { cityId?: number | null; x?: number; y?: number; path?: { x: number; y: number }[] }
 
 /** 對已出陣部隊下令：原地待命 / 繼續行軍 / 回城 / 變更目的地 */
 export function armyOrder(app: UiApp, armyId: string, kind: ArmyOrderKind, dest?: ArmyOrderDest): { ok: boolean; message: string } {
@@ -675,7 +675,7 @@ export function armyOrder(app: UiApp, armyId: string, kind: ArmyOrderKind, dest?
   try {
     const r = (kind === 'move'
       ? (E.orderArmyMove as AnyFn)(state, armyId, dest ?? {})
-      : (E[fn] as AnyFn)(state, armyId)) as { ok: boolean; message: string };
+      : (E[fn] as AnyFn)(state, armyId, dest?.cityId ?? undefined, dest?.path)) as { ok: boolean; message: string };
     
     return { ok: !!r.ok, message: r.message || '' };
   } catch (err) {

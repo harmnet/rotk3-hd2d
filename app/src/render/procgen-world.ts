@@ -664,3 +664,34 @@ function buildWaterMask(size: number, landAnchors?: { x: number; y: number }[]):
   ctx.restore();
   return c;
 }
+
+// ===== 行軍導航用：低解析度地形採樣（海／山／河）=====
+export interface TerrainNav {
+  size: number;
+  sea: Float32Array;
+  mtn: Float32Array;
+  river: Float32Array;
+}
+
+export function buildTerrainNav(low = 128, seed = 1337, landAnchors?: { x: number; y: number }[]): TerrainNav {
+  const maskCanvas = createCanvas(low, low);
+  const mctx = ctx2d(maskCanvas);
+  mctx.fillStyle = '#000';
+  mctx.fillRect(0, 0, low, low);
+  drawSeaShape(mctx, low, 1.2, landAnchors);
+  const sea = readMask(maskCanvas, low);
+  const fields = buildHeightFields(low, seed);
+  const river = new Float32Array(low * low);
+  for (let y = 0; y < low; y++) {
+    for (let x = 0; x < low; x++) {
+      const u = x / low, v = y / low;
+      let rp = 0;
+      for (const rv of RIVERS) {
+        const d = polylineDist(u, v, rv.pts);
+        rp = Math.max(rp, 1 - smoothstep(0, 0.05, d));
+      }
+      river[y * low + x] = rp;
+    }
+  }
+  return { size: low, sea, mtn: fields.mtn, river };
+}

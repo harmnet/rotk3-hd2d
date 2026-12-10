@@ -2683,3 +2683,28 @@ button.gp-focus, .btn.gp-focus, .pg-card.gp-focus, .sv-lord.gp-focus{background-
   .apo-grid{grid-template-columns:repeat(2,1fr)}
   .apo-head-txt b{font-size:22px}
 }
+
+/* ===== 城池面板收合 ===== */
+.main-screen>.cp-expand{pointer-events:auto}
+.cp-collapse{position:absolute;right:38px;top:9px;z-index:6;width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+  background:rgba(12,9,6,.55);border:1px solid var(--gold-line-soft);color:var(--gold-bright);font-size:19px;cursor:pointer;transition:all .15s}
+.cp-collapse:hover{background:rgba(216,179,106,.16);border-color:var(--gold)}
+.city-panel.collapsed{transform:translateX(calc(100% + 26px))!important}
+.cp-expand{display:none;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:13;width:30px;height:104px;
+  flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;
+  background:linear-gradient(90deg,rgba(34,25,16,.97),rgba(14,10,7,.97));border:1px solid var(--gold-line);border-right:0;
+  color:var(--gold-bright);cursor:pointer;box-shadow:-6px 0 18px rgba(0,0,0,.45)}
+.cp-expand.show{display:flex}
+.cp-expand span{font-family:var(--serif);font-size:19px;line-height:1.1}
+.cp-expand i{font-style:normal;font-size:13px;color:#8a7b5d}
+.cp-expand em{font-style:normal;font-size:12px;color:var(--gold);margin-top:3px}
+
+/* ===== 底部進言訊息拉滿 ===== */
+.main-screen>.hud-prompt{left:16px;right:16px;width:auto;bottom:64px;align-items:stretch}
+.main-screen>.hud-prompt .hp-bubble{flex:1;max-width:none;display:flex;flex-direction:column;justify-content:center}
+.main-screen>.hud-prompt .hp-bubble p{font-size:23px}
+@media (max-width: 900px), (max-height: 560px){
+  .cp-collapse{display:none}
+  .cp-expand{display:none!important}
+  .main-screen>.hud-prompt{display:none}
+}

@@ -2,6 +2,7 @@
 import type { UiApp } from './core';
 import { esc, fmt, portraitHtml, monthLabel } from './core';
 import { armyOrder, armyById } from './engineBridge';
+import { planRoute } from './route';
 import type { OfficerState } from '../types';
 
 let pickArmyId: string | null = null;
@@ -62,7 +63,16 @@ export function openArmyOrderPanel(app: UiApp, armyId: string): void {
 }
 
 function applyOrder(app: UiApp, armyId: string, kind: 'hold' | 'resume' | 'return'): void {
-  const r = armyOrder(app, armyId, kind);
+  const st = app.store.state;
+  const army = armyById(app, armyId);
+  let dest: { cityId?: number; path?: { x: number; y: number }[] } | undefined;
+  if (kind === 'return' && st && army) {
+    const from = st.cities[army.fromCity];
+    if (from && from.faction === st.playerFaction) {
+      dest = { cityId: from.id, path: planRoute(app.renderer as any, st, { x: army.x, y: army.y }, { x: from.x, y: from.y }, { toCityId: from.id, fromCityId: army.fromCity }) };
+    }
+  }
+  const r = armyOrder(app, armyId, kind, dest);
   app.modal.closeAll();
   app.store.toast(r.message || (r.ok ? '指令已下達' : '指令失敗'), r.ok ? 'good' : 'bad', 3000);
   if (r.ok) {
@@ -81,7 +91,11 @@ export function handleArmyPick(app: UiApp, cityId: number): boolean {
   if (!pickArmyId) return false;
   const armyId = pickArmyId;
   pickArmyId = null;
-  const r = armyOrder(app, armyId, 'move', { cityId });
+  const st = app.store.state!;
+  const army = armyById(app, armyId);
+  const city = st.cities[cityId];
+  const path = army && city ? planRoute(app.renderer as any, st, { x: army.x, y: army.y }, { x: city.x, y: city.y }, { toCityId: cityId, fromCityId: army.fromCity }) : undefined;
+  const r = armyOrder(app, armyId, 'move', { cityId, path });
   app.store.toast(r.message || (r.ok ? '已下令' : '指令失敗'), r.ok ? 'good' : 'bad', 3200);
   if (r.ok) {
     app.store.save('auto');

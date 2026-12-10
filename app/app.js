@@ -967,10 +967,10 @@
     GAME_DATA_REF = d;
   }
   async function loadImagePool(items, limit, fn) {
-    let idx = 0;
+    let idx2 = 0;
     const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
-      while (idx < items.length) {
-        const i = idx++;
+      while (idx2 < items.length) {
+        const i = idx2++;
         try {
           await fn(items[i]);
         } catch {
@@ -1510,6 +1510,30 @@
         o.city = listed;
       }
     }
+    for (const army of state.armies || []) {
+      if (!army) continue;
+      if (Array.isArray(army.path)) {
+        for (const p of army.path) {
+          if (!p) continue;
+          if (Math.abs(p.x) <= 1.5001) {
+            p.x = p.x * 1e3;
+            fixed++;
+          }
+          if (Math.abs(p.y) <= 1.5001) {
+            p.y = p.y * 1e3;
+            fixed++;
+          }
+        }
+      }
+      if (Math.abs(army.x) <= 1.5001) {
+        army.x *= 1e3;
+        fixed++;
+      }
+      if (Math.abs(army.y) <= 1.5001) {
+        army.y *= 1e3;
+        fixed++;
+      }
+    }
     return fixed;
   }
 
@@ -1735,9 +1759,9 @@
       return handle;
     }
     close(handle) {
-      const idx = this.stack.findIndex((s) => s.handle === handle);
-      if (idx < 0) return;
-      const [entry] = this.stack.splice(idx, 1);
+      const idx2 = this.stack.findIndex((s) => s.handle === handle);
+      if (idx2 < 0) return;
+      const [entry] = this.stack.splice(idx2, 1);
       entry.backdrop.classList.remove("open");
       entry.backdrop.classList.add("closing");
       entry.onClose?.();
@@ -1964,9 +1988,9 @@
       moveFocus(step > 0 ? "right" : "left");
       return;
     }
-    const idx = tabs.findIndex((t) => t.classList.contains("active") || t.getAttribute("aria-selected") === "true");
+    const idx2 = tabs.findIndex((t) => t.classList.contains("active") || t.getAttribute("aria-selected") === "true");
     const n = tabs.length;
-    const target = idx < 0 ? 0 : (idx + step + n) % n;
+    const target = idx2 < 0 ? 0 : (idx2 + step + n) % n;
     tabs[target]?.click();
   }
   function autoFocus() {
@@ -2067,10 +2091,10 @@
       }
     }
     const buttons = pad.buttons.map((b) => !!b && (typeof b === "object" ? b.pressed || b.value > 0.5 : b > 0.5));
-    buttons.forEach((pressed, idx) => {
-      const was = lastButtons[idx];
+    buttons.forEach((pressed, idx2) => {
+      const was = lastButtons[idx2];
       if (pressed && !was) {
-        const act = BUTTON_ACTIONS[idx];
+        const act = BUTTON_ACTIONS[idx2];
         if (act) gamepadAction(act);
       }
     });
@@ -2195,7 +2219,7 @@
     for (const f of data.factions) {
       state.factions[f.name] = { name: f.name, rulerId: null, color: f.color, accent: f.accent || f.color, isPlayer: f.name === faction, isAlive: true, alliances: [], atWar: [], reputation: 60 };
     }
-    data.officers.forEach((o, idx) => {
+    data.officers.forEach((o, idx2) => {
       state.officers[o.id] = {
         id: o.id,
         name: o.name,
@@ -3613,13 +3637,13 @@
       menuEls = Array.from(el2.querySelectorAll(".title-menu-btn"));
       menuEls.forEach((b) => {
         b.addEventListener("click", () => {
-          const idx = Number(b.dataset.idx);
-          const item = items[idx];
+          const idx2 = Number(b.dataset.idx);
+          const item = items[idx2];
           if (!item.enabled) {
             store.toast("\u5C1A\u7121\u53EF\u7528\u5B58\u6A94", "info");
             return;
           }
-          selected = idx;
+          selected = idx2;
           render();
           act(item.id);
         });
@@ -4387,6 +4411,11 @@
   }
 
   // app/src/engine/march.ts
+  function normPoint(p) {
+    const fx = Math.abs(p.x) <= 1.5001 ? p.x * 1e3 : p.x;
+    const fy = Math.abs(p.y) <= 1.5001 ? p.y * 1e3 : p.y;
+    return { x: fx, y: fy };
+  }
   function armiesOf(state, faction) {
     return state.armies.filter((a) => a.faction === faction && a.state !== "destroyed");
   }
@@ -4439,7 +4468,7 @@
       o.troops = Math.round(req.troops / req.officerIds.length);
     }
     if (city.governor != null && req.officerIds.includes(city.governor)) city.governor = city.officers[0] ?? null;
-    const path = [{ x: city.x, y: city.y }, ...req.path];
+    const path = [{ x: city.x, y: city.y }, ...req.path.map(normPoint)];
     const army = {
       id: "a" + (state.armies.length + 1) + "_" + state.turn,
       faction: state.playerFaction,
@@ -4642,7 +4671,12 @@
       ty = c.y;
     }
     if (tx == null || ty == null) return { ok: false, message: "\u76EE\u7684\u5730\u7121\u6548" };
-    army.path = [{ x: army.x, y: army.y }, { x: tx, y: ty }];
+    let plan = [];
+    if (dest.path && dest.path.length > 1) {
+      plan = dest.path.map(normPoint);
+      while (plan.length > 1 && Math.hypot(plan[0].x - army.x, plan[0].y - army.y) < 0.5) plan.shift();
+    }
+    army.path = plan.length ? [{ x: army.x, y: army.y }, ...plan] : [{ x: army.x, y: army.y }, { x: tx, y: ty }];
     army.pathIndex = 1;
     army.targetCity = targetCity;
     army.state = "marching";
@@ -4651,7 +4685,7 @@
     addLog(state, `${lead ? lead.name : "\u90E8\u968A"} \u6539\u5411 ${destName} \u884C\u8ECD`, "info");
     return { ok: true, message: `\u5DF2\u4E0B\u4EE4\uFF1A\u524D\u5F80 ${destName}`, army };
   }
-  function orderArmyReturn(state, armyId, cityId) {
+  function orderArmyReturn(state, armyId, cityId, path) {
     const army = ownArmy(state, armyId);
     if (!army) return { ok: false, message: "\u90E8\u968A\u4E0D\u5B58\u5728" };
     if (army.state === "battle") return { ok: false, message: "\u4EA4\u6230\u4E2D\u7684\u90E8\u968A\u7121\u6CD5\u4E0B\u4EE4" };
@@ -4665,7 +4699,12 @@
       home = from && from.faction === state.playerFaction ? from : nearestOwnCity(state, army.x, army.y);
     }
     if (!home) return { ok: false, message: "\u6C92\u6709\u53EF\u8FD4\u56DE\u7684\u5DF1\u65B9\u57CE\u6C60" };
-    army.path = [{ x: army.x, y: army.y }, { x: home.x, y: home.y }];
+    let plan2 = [];
+    if (path && path.length > 1) {
+      plan2 = path.map(normPoint);
+      while (plan2.length > 1 && Math.hypot(plan2[0].x - army.x, plan2[0].y - army.y) < 0.5) plan2.shift();
+    }
+    army.path = plan2.length ? [{ x: army.x, y: army.y }, ...plan2] : [{ x: army.x, y: army.y }, { x: home.x, y: home.y }];
     army.pathIndex = 1;
     army.targetCity = home.id;
     army.state = "marching";
@@ -5707,7 +5746,7 @@
     const fn = kind === "hold" ? "holdArmy" : kind === "resume" ? "resumeArmy" : kind === "return" ? "orderArmyReturn" : "orderArmyMove";
     if (!hasEngine(fn)) return { ok: false, message: "\u5F15\u64CE\u5C1A\u672A\u652F\u63F4\u6B64\u6307\u4EE4" };
     try {
-      const r = kind === "move" ? E.orderArmyMove(state, armyId, dest ?? {}) : E[fn](state, armyId);
+      const r = kind === "move" ? E.orderArmyMove(state, armyId, dest ?? {}) : E[fn](state, armyId, dest?.cityId ?? void 0, dest?.path);
       return { ok: !!r.ok, message: r.message || "" };
     } catch (err) {
       console.warn("[ui] armyOrder failed", err);
@@ -7472,6 +7511,136 @@
     }));
   }
 
+  // app/src/ui/route.ts
+  var GRID = 72;
+  var CITY_R = 17;
+  var DIAG = Math.SQRT2;
+  function idx(gx, gy) {
+    return gy * GRID + gx;
+  }
+  function planRoute(renderer, state, from, to, opts = {}) {
+    const straight = [from, to];
+    if (!renderer || typeof renderer.routeCost !== "function" || !state) return straight;
+    const costAt = (x, y) => {
+      const c = renderer.routeCost(x, y);
+      return c;
+    };
+    const cityPenalty = new Float32Array(GRID * GRID);
+    const cities = Object.values(state.cities);
+    for (let gy = 0; gy < GRID; gy++) {
+      for (let gx = 0; gx < GRID; gx++) {
+        const wx = (gx + 0.5) / GRID * 1e3;
+        const wy = (gy + 0.5) / GRID * 1e3;
+        let pen = 0;
+        for (const c of cities) {
+          if (opts.fromCityId != null && c.id === opts.fromCityId) continue;
+          if (opts.toCityId != null && c.id === opts.toCityId) continue;
+          const d = Math.hypot(c.x - wx, c.y - wy);
+          if (d < CITY_R) pen += 6 * (1 - d / CITY_R) + 0.5;
+        }
+        cityPenalty[idx(gx, gy)] = pen;
+      }
+    }
+    const cellCost = (gx, gy) => {
+      const wx = (gx + 0.5) / GRID * 1e3;
+      const wy = (gy + 0.5) / GRID * 1e3;
+      const base = costAt(wx, wy);
+      if (!isFinite(base)) return Infinity;
+      return base + cityPenalty[idx(gx, gy)];
+    };
+    const gx0 = Math.max(0, Math.min(GRID - 1, Math.floor(from.x / 1e3 * GRID)));
+    const gy0 = Math.max(0, Math.min(GRID - 1, Math.floor(from.y / 1e3 * GRID)));
+    const gx1 = Math.max(0, Math.min(GRID - 1, Math.floor(to.x / 1e3 * GRID)));
+    const gy1 = Math.max(0, Math.min(GRID - 1, Math.floor(to.y / 1e3 * GRID)));
+    const gScore = new Float32Array(GRID * GRID).fill(Infinity);
+    const fScore = new Float32Array(GRID * GRID).fill(Infinity);
+    const came = new Int32Array(GRID * GRID).fill(-1);
+    const closed = new Uint8Array(GRID * GRID);
+    const start = idx(gx0, gy0), goal = idx(gx1, gy1);
+    gScore[start] = 0;
+    const h = (gx, gy) => Math.hypot(gx - gx1, gy - gy1);
+    fScore[start] = h(gx0, gy0);
+    const open = [start];
+    const neighbors = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+      [-1, -1]
+    ];
+    let found = false;
+    let guard = 0;
+    while (open.length && guard++ < 2e4) {
+      let bi = 0;
+      for (let i2 = 1; i2 < open.length; i2++) if (fScore[open[i2]] < fScore[open[bi]]) bi = i2;
+      const cur2 = open[bi];
+      open.splice(bi, 1);
+      if (cur2 === goal) {
+        found = true;
+        break;
+      }
+      closed[cur2] = 1;
+      const cx = cur2 % GRID, cy = (cur2 - cx) / GRID;
+      for (const [dx, dy] of neighbors) {
+        const nx = cx + dx, ny = cy + dy;
+        if (nx < 0 || ny < 0 || nx >= GRID || ny >= GRID) continue;
+        const ni = idx(nx, ny);
+        if (closed[ni]) continue;
+        const base = cellCost(nx, ny);
+        if (!isFinite(base)) continue;
+        const step = base * (dx && dy ? DIAG : 1);
+        const tentative = gScore[cur2] + step;
+        if (tentative < gScore[ni]) {
+          came[ni] = cur2;
+          gScore[ni] = tentative;
+          fScore[ni] = tentative + h(nx, ny) * 1.05;
+          if (!open.includes(ni)) open.push(ni);
+        }
+      }
+    }
+    if (!found) return straight;
+    const cells = [];
+    let cur = goal;
+    let safety = 0;
+    while (cur !== -1 && safety++ < 5e3) {
+      cells.push(cur);
+      cur = came[cur];
+    }
+    cells.reverse();
+    const raw = cells.map((i2) => {
+      const gx = i2 % GRID, gy = (i2 - gx) / GRID;
+      return { x: (gx + 0.5) / GRID * 1e3, y: (gy + 0.5) / GRID * 1e3 };
+    });
+    raw[0] = { x: from.x, y: from.y };
+    raw[raw.length - 1] = { x: to.x, y: to.y };
+    const clear = (a, b) => {
+      const steps = Math.max(2, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 10));
+      for (let i2 = 1; i2 < steps; i2++) {
+        const t = i2 / steps;
+        const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+        const gx = Math.max(0, Math.min(GRID - 1, Math.floor(x / 1e3 * GRID)));
+        const gy = Math.max(0, Math.min(GRID - 1, Math.floor(y / 1e3 * GRID)));
+        if (!isFinite(costAt(x, y))) return false;
+        if (cityPenalty[idx(gx, gy)] > 2.5) return false;
+      }
+      return true;
+    };
+    const out = [raw[0]];
+    let i = 0;
+    while (i < raw.length - 1) {
+      let j = raw.length - 1;
+      for (; j > i + 1; j--) {
+        if (clear(raw[i], raw[j])) break;
+      }
+      out.push(raw[j]);
+      i = j;
+    }
+    return out;
+  }
+
   // app/src/ui/armyOrders.ts
   var pickArmyId = null;
   function armyPickTarget() {
@@ -7541,7 +7710,16 @@
     });
   }
   function applyOrder(app, armyId, kind) {
-    const r = armyOrder(app, armyId, kind);
+    const st = app.store.state;
+    const army = armyById(app, armyId);
+    let dest;
+    if (kind === "return" && st && army) {
+      const from = st.cities[army.fromCity];
+      if (from && from.faction === st.playerFaction) {
+        dest = { cityId: from.id, path: planRoute(app.renderer, st, { x: army.x, y: army.y }, { x: from.x, y: from.y }, { toCityId: from.id, fromCityId: army.fromCity }) };
+      }
+    }
+    const r = armyOrder(app, armyId, kind, dest);
     app.modal.closeAll();
     app.store.toast(r.message || (r.ok ? "\u6307\u4EE4\u5DF2\u4E0B\u9054" : "\u6307\u4EE4\u5931\u6557"), r.ok ? "good" : "bad", 3e3);
     if (r.ok) {
@@ -7557,7 +7735,11 @@
     if (!pickArmyId) return false;
     const armyId = pickArmyId;
     pickArmyId = null;
-    const r = armyOrder(app, armyId, "move", { cityId });
+    const st = app.store.state;
+    const army = armyById(app, armyId);
+    const city = st.cities[cityId];
+    const path = army && city ? planRoute(app.renderer, st, { x: army.x, y: army.y }, { x: city.x, y: city.y }, { toCityId: cityId, fromCityId: army.fromCity }) : void 0;
+    const r = armyOrder(app, armyId, "move", { cityId, path });
     app.store.toast(r.message || (r.ok ? "\u5DF2\u4E0B\u4EE4" : "\u6307\u4EE4\u5931\u6557"), r.ok ? "good" : "bad", 3200);
     if (r.ok) {
       app.store.save("auto");
@@ -7577,6 +7759,7 @@
     <div class="hud-left" id="hud-left"></div>
     <div class="hud-prompt" id="hud-prompt"></div>
     <aside class="city-panel" id="city-panel"></aside>
+    <button class="cp-expand" data-act="expandCityPanel" type="button" aria-label="\u5C55\u958B\u57CE\u6C60\u9762\u677F"><span>\u57CE</span><i>\u6C60</i><em>\u25C2</em></button>
     <button class="city-drawer-toggle" data-act="toggleDrawer" type="button"><span>\u57CE</span><i>\u6C60</i></button>
     <div class="hud-bottom" id="hud-bottom"></div>
     <div class="hud-corner tl"></div><div class="hud-corner tr"></div><div class="hud-corner bl"></div><div class="hud-corner br"></div>
@@ -7586,6 +7769,17 @@
     const promptEl = el2.querySelector("#hud-prompt");
     const panelEl = el2.querySelector("#city-panel");
     const bottomEl = el2.querySelector("#hud-bottom");
+    const expandEl = el2.querySelector(".cp-expand");
+    const CP_KEY = "rotk3hd2d.cityPanelCollapsed";
+    let cityPanelCollapsed = false;
+    try {
+      cityPanelCollapsed = localStorage.getItem(CP_KEY) === "1";
+    } catch {
+    }
+    function applyCityPanelState() {
+      panelEl.classList.toggle("collapsed", cityPanelCollapsed);
+      expandEl.classList.toggle("show", cityPanelCollapsed);
+    }
     const state = () => getState(app);
     let mapLayer = null;
     let ended = false;
@@ -7631,6 +7825,14 @@
     function selectCity(id) {
       const s = state();
       if (!s) return;
+      if (cityPanelCollapsed) {
+        cityPanelCollapsed = false;
+        try {
+          localStorage.setItem(CP_KEY, "0");
+        } catch {
+        }
+        applyCityPanelState();
+      }
       try {
         app.renderer.setSelectedArmy(null);
       } catch {
@@ -7783,6 +7985,7 @@
       const banner = bgStyle(app, cityBackgroundKey(city.region));
       panelEl.innerHTML = `
       <button class="cp-close" data-act="toggleDrawer" type="button" aria-label="\u95DC\u9589">\u2715</button>
+      <button class="cp-collapse" data-act="collapseCityPanel" type="button" aria-label="\u6536\u5408\u57CE\u6C60\u9762\u677F">\u203A</button>
       <div class="cp-banner ${banner ? "" : "cp-banner-fallback"}" ${banner}>
         <div class="cp-banner-shade"></div>
         <div class="cp-banner-txt">
@@ -8009,6 +8212,22 @@
           break;
         case "toggleDrawer":
           panelEl.classList.toggle("open");
+          break;
+        case "collapseCityPanel":
+          cityPanelCollapsed = true;
+          try {
+            localStorage.setItem(CP_KEY, "1");
+          } catch {
+          }
+          applyCityPanelState();
+          break;
+        case "expandCityPanel":
+          cityPanelCollapsed = false;
+          try {
+            localStorage.setItem(CP_KEY, "0");
+          } catch {
+          }
+          applyCityPanelState();
           break;
         case "cityOpen":
           if (s.selectedCity != null) openCity(s.selectedCity);
@@ -8895,19 +9114,22 @@
         app.store.toast("\u5175\u7CE7\u4E0D\u8DB3", "bad");
         return;
       }
-      let finalPath = path.map((p) => ({ x: p.x, y: p.y }));
+      const toWorld = (p) => ({ x: Math.abs(p.x) <= 1.5001 ? p.x * 1e3 : p.x, y: Math.abs(p.y) <= 1.5001 ? p.y * 1e3 : p.y });
+      let finalPath = path.map(toWorld);
       if (routeMode) {
         try {
           const ended = app.renderer.endPath();
-          if (Array.isArray(ended) && ended.length) finalPath = ended;
+          if (Array.isArray(ended) && ended.length) finalPath = ended.map(toWorld);
         } catch {
         }
         routeMode = false;
       }
       if (!finalPath.length) {
-        const cd = cityScreenPoint();
         const t = targetCity != null ? s.cities[targetCity] : null;
-        finalPath = t ? [{ x: t.x, y: t.y }] : [];
+        if (t) {
+          const planned = planRoute(app.renderer, s, { x: c.x, y: c.y }, { x: t.x, y: t.y }, { toCityId: t.id, fromCityId: c.id });
+          finalPath = planned.slice(1);
+        }
       }
       const req = { cityId: c.id, officerIds: selectedOfficerIds, troops, gold, rice, path: finalPath, targetCity: targetCity ?? void 0 };
       const originX = c.x, originY = c.y;
@@ -10602,8 +10824,8 @@ void main() {
       const steps = Math.max(10, Math.round(sm.length * range.density * 4));
       for (let i = 0; i < steps; i++) {
         const t = i / (steps - 1);
-        const idx = Math.min(sm.length - 1, Math.round(t * (sm.length - 1)));
-        const p = sm[idx];
+        const idx2 = Math.min(sm.length - 1, Math.round(t * (sm.length - 1)));
+        const p = sm[idx2];
         const jitter = rnd() - 0.5;
         const u = clamp5(p[0] + jitter * range.width * 0.9, 0.01, 0.99);
         const v = clamp5(p[1] + (rnd() - 0.5) * range.width * 0.9, 0.01, 0.99);
@@ -10813,6 +11035,28 @@ void main() {
     }
     ctx3.restore();
     return c;
+  }
+  function buildTerrainNav(low = 128, seed = 1337, landAnchors) {
+    const maskCanvas = createCanvas(low, low);
+    const mctx = ctx2d(maskCanvas);
+    mctx.fillStyle = "#000";
+    mctx.fillRect(0, 0, low, low);
+    drawSeaShape(mctx, low, 1.2, landAnchors);
+    const sea = readMask(maskCanvas, low);
+    const fields = buildHeightFields(low, seed);
+    const river = new Float32Array(low * low);
+    for (let y = 0; y < low; y++) {
+      for (let x = 0; x < low; x++) {
+        const u = x / low, v = y / low;
+        let rp = 0;
+        for (const rv of RIVERS) {
+          const d = polylineDist(u, v, rv.pts);
+          rp = Math.max(rp, 1 - smoothstep(0, 0.05, d));
+        }
+        river[y * low + x] = rp;
+      }
+    }
+    return { size: low, sea, mtn: fields.mtn, river };
   }
 
   // app/src/render/sprites.ts
@@ -11440,6 +11684,64 @@ void main() {
     grainOverlay(ctx3, W3, H2, 0.14, 4242);
     return c;
   }
+  function buildBoatToken(seed = 61) {
+    const S = 160;
+    const c = createCanvas(S, S);
+    const ctx3 = ctx2d(c);
+    const rnd = mulberry322(seed);
+    const waterY = 120;
+    ctx3.save();
+    for (let i = 0; i < 3; i++) {
+      ctx3.globalAlpha = 0.35 - i * 0.08;
+      ctx3.strokeStyle = "rgba(180,214,240,0.9)";
+      ctx3.lineWidth = 2;
+      ctx3.beginPath();
+      ctx3.ellipse(80, waterY + 16 + i * 7, 52 - i * 6, 8 - i * 1.5, 0, 0, Math.PI * 2);
+      ctx3.stroke();
+    }
+    ctx3.restore();
+    ctx3.fillStyle = "rgba(92,66,40,0.98)";
+    ctx3.beginPath();
+    ctx3.moveTo(26, waterY);
+    ctx3.quadraticCurveTo(80, waterY + 22, 134, waterY);
+    ctx3.quadraticCurveTo(80, waterY + 10, 26, waterY);
+    ctx3.closePath();
+    ctx3.fill();
+    ctx3.strokeStyle = "rgba(196,158,96,0.75)";
+    ctx3.lineWidth = 2;
+    ctx3.stroke();
+    ctx3.strokeStyle = "rgba(60,44,28,0.95)";
+    ctx3.lineWidth = 3;
+    ctx3.beginPath();
+    ctx3.moveTo(80, waterY - 4);
+    ctx3.lineTo(80, waterY - 68);
+    ctx3.stroke();
+    ctx3.fillStyle = "rgba(226,208,168,0.92)";
+    ctx3.beginPath();
+    ctx3.moveTo(82, waterY - 64);
+    ctx3.quadraticCurveTo(118, waterY - 44, 96, waterY - 18);
+    ctx3.lineTo(82, waterY - 20);
+    ctx3.closePath();
+    ctx3.fill();
+    for (let i = 0; i < 4; i++) {
+      const x = 44 + i * 20 + (rnd() - 0.5) * 3;
+      const y = waterY - 6 - rnd() * 3;
+      ctx3.beginPath();
+      ctx3.arc(x, y - 14, 4.6, 0, Math.PI * 2);
+      ctx3.fillStyle = "rgba(56,48,38,0.95)";
+      ctx3.fill();
+      ctx3.beginPath();
+      ctx3.moveTo(x - 4.6, y - 10);
+      ctx3.lineTo(x + 4.6, y - 10);
+      ctx3.lineTo(x + 5.4, y + 2);
+      ctx3.lineTo(x - 5.4, y + 2);
+      ctx3.closePath();
+      ctx3.fillStyle = "rgba(78,64,48,0.92)";
+      ctx3.fill();
+    }
+    grainOverlay(ctx3, S, S, 0.1, seed + 3);
+    return c;
+  }
 
   // app/src/render/gfx.ts
   var warned = /* @__PURE__ */ new Set();
@@ -11790,6 +12092,7 @@ void main() {
       /** HD-2D 立繪錨點（asset 為等角菱形，錨點在中心；程序化 sprite 底部為地基） */
       __publicField(this, "cityAnchor", { a: 0.94, b: 0.94, c: 0.94 });
       __publicField(this, "armySprites", []);
+      __publicField(this, "boatSprites", []);
       // 小精靈
       __publicField(this, "glowTex");
       __publicField(this, "shadowTex");
@@ -11801,6 +12104,7 @@ void main() {
       __publicField(this, "modelCities", []);
       __publicField(this, "modelArmies", []);
       __publicField(this, "armyAnim", /* @__PURE__ */ new Map());
+      __publicField(this, "nav", null);
       __publicField(this, "marchFx", null);
       __publicField(this, "importanceCacheKey", "");
       __publicField(this, "hoverCity", null);
@@ -11842,6 +12146,15 @@ void main() {
       this.scratch = createCanvas(2, 2);
       this.scratchCtx = ctx2d(this.scratch);
       this.mapTex = this.asset("map_world");
+      const navAnchors = store.data.cities.map((c) => ({
+        x: Math.abs(c.x) <= 1.5 ? c.x : c.x / 1e3,
+        y: Math.abs(c.y) <= 1.5 ? c.y : c.y / 1e3
+      }));
+      try {
+        this.nav = buildTerrainNav(128, 1337, navAnchors);
+      } catch (e) {
+        console.warn("[render] nav build failed", e);
+      }
       if (this.mapTex) {
         this.waterMask = buildWaterMaskFromImage(this.mapTex, store);
       } else {
@@ -11883,6 +12196,7 @@ void main() {
           this.cityGray[v] = gray;
         }
       });
+      this.boatSprites = [buildBoatToken(61), buildBoatToken(97)];
       const armyKeys = ["army_sprite_a", "army_sprite_b"];
       armyKeys.forEach((k, i) => {
         this.armySprites.push(this.asset(k) ?? this.fallbackTexture(buildArmyToken(21 + i * 11), k));
@@ -12145,7 +12459,8 @@ void main() {
             troops: a.troops,
             state: a.state,
             path: (a.path || []).map((p) => ({ x: normCoord(p.x), y: normCoord(p.y) })),
-            targetCity: a.targetCity ?? null
+            targetCity: a.targetCity ?? null,
+            fromCity: a.fromCity ?? null
           });
         }
       }
@@ -12155,7 +12470,7 @@ void main() {
         seen.add(a.id);
         let anim = this.armyAnim.get(a.id);
         if (!anim) {
-          anim = { x: a.x, y: a.y, ready: false };
+          anim = { x: a.x, y: a.y, px: a.x, py: a.y, ready: false };
           this.armyAnim.set(a.id, anim);
         }
         if (!anim.ready) {
@@ -12213,6 +12528,8 @@ void main() {
         const anim = this.armyAnim.get(a.id);
         if (!anim) continue;
         const k = 1 - Math.exp(-dt * 3.4);
+        anim.px = anim.x;
+        anim.py = anim.y;
         anim.x += (a.x - anim.x) * k;
         anim.y += (a.y - anim.y) * k;
       }
@@ -12669,12 +12986,33 @@ void main() {
     }
     drawArmySprite(ctx3, a, sx, sy, sc) {
       const anim = this.armyAnim.get(a.id);
-      const marching = a.state === "marching" || anim && Math.hypot(anim.x - a.x, anim.y - a.y) > 0.4;
-      const bob = marching ? Math.sin(this.time * 7.5 + a.id.length * 3) * 0.6 : Math.sin(this.time * 2.1 + a.id.length) * 0.3;
+      const running = a.state === "marching" || anim && Math.hypot(anim.x - a.x, anim.y - a.y) > 0.4;
+      const wx = anim ? anim.x : a.x;
+      const wy = anim ? anim.y : a.y;
+      const terr = this.terrainAt(wx, wy);
       const size = 40 * sc;
       const anchor = 0.86;
-      const dx = sx - size / 2;
-      const dy = sy - size * anchor + bob * sc;
+      const walkFrame = running ? Math.floor(this.time * 6.5) % 2 : 0;
+      const stepPhase = Math.sin(this.time * 9.2);
+      const bob = running ? Math.abs(stepPhase) * 2.6 * sc : Math.sin(this.time * 2.1 + a.id.length) * 0.5 * sc;
+      const dirX = anim ? anim.x - anim.px : 0;
+      const tilt = running ? Math.max(-0.1, Math.min(0.1, dirX * 4)) : 0;
+      const tex = terr.river ? this.boatSprites[Math.min(walkFrame, this.boatSprites.length - 1)] : this.armySprites[Math.min(terr.mountain ? 1 : walkFrame, this.armySprites.length - 1)];
+      if (terr.river) {
+        ctx3.save();
+        ctx3.globalAlpha = 0.5 + 0.18 * Math.sin(this.time * 3.2);
+        ctx3.strokeStyle = "rgba(176,214,255,0.85)";
+        ctx3.lineWidth = Math.max(1.2, size * 0.035);
+        ctx3.beginPath();
+        ctx3.ellipse(sx, sy + size * 0.02, size * 0.46, size * 0.14, 0, 0, Math.PI * 2);
+        ctx3.stroke();
+        ctx3.globalAlpha = 0.28;
+        ctx3.fillStyle = "rgba(120,180,240,0.6)";
+        ctx3.beginPath();
+        ctx3.ellipse(sx, sy + size * 0.02, size * 0.42, size * 0.11, 0, 0, Math.PI * 2);
+        ctx3.fill();
+        ctx3.restore();
+      }
       ctx3.globalAlpha = 0.55;
       ctx3.drawImage(this.shadowTex, sx - size * 0.42, sy - size * 0.12, size * 0.84, size * 0.2);
       ctx3.globalAlpha = 1;
@@ -12703,13 +13041,17 @@ void main() {
         ctx3.stroke();
         ctx3.restore();
       }
-      const tex = this.armySprites[0];
-      if (tex) ctx3.drawImage(tex, dx, dy, size, size);
-      drawFlag(ctx3, sx + size * 0.2, sy - size * 0.02, size * 0.1, a.color, a.accent, this.time, a.id.length * 2.1);
-      if (marching && !this.isLowPower()) {
+      ctx3.save();
+      ctx3.translate(sx, sy - bob);
+      ctx3.rotate(tilt);
+      if (tex) ctx3.drawImage(tex, -size / 2, -size * anchor, size, size);
+      drawFlag(ctx3, size * 0.2, -size * 0.02, size * 0.1, a.color, a.accent, this.time, a.id.length * 2.1);
+      ctx3.restore();
+      if (running && !this.isLowPower()) {
         ctx3.save();
         ctx3.globalCompositeOperation = "lighter";
-        for (let i = 0; i < 3; i++) {
+        const puffs = terr.mountain ? 4 : terr.river ? 1 : 3;
+        for (let i = 0; i < puffs; i++) {
           const ph = (this.time * 1.7 + i * 0.33) % 1;
           const rr = size * (0.1 + ph * 0.28);
           ctx3.globalAlpha = (1 - ph) * 0.2;
@@ -12960,12 +13302,37 @@ void main() {
           const sm = smoothPathPts(sel.path, 16).map((p) => this.camera.worldToScreen(p.x, p.y));
           drawFlowingPath(ctx3, sm, this.time, { color: sel.accent, width: Math.max(2.2, 3.4 * sc * 0.6), dash: 11, flow: true, alpha: 0.9, dots: 7 });
           const startPt = sm[0];
+          const fromName = sel.fromCity != null ? this.modelCities.find((c) => c.id === sel.fromCity)?.name || "" : "";
           ctx3.save();
-          ctx3.globalAlpha = 0.9;
-          ctx3.fillStyle = "rgba(255,238,196,0.95)";
+          ctx3.globalAlpha = 0.95;
+          ctx3.fillStyle = "rgba(170,205,255,0.95)";
           ctx3.beginPath();
-          ctx3.arc(startPt.x, startPt.y, 4.5, 0, Math.PI * 2);
+          ctx3.arc(startPt.x, startPt.y, 5, 0, Math.PI * 2);
           ctx3.fill();
+          ctx3.strokeStyle = "rgba(120,160,220,0.9)";
+          ctx3.lineWidth = 1.4;
+          ctx3.beginPath();
+          ctx3.arc(startPt.x, startPt.y, 9, 0, Math.PI * 2);
+          ctx3.stroke();
+          const sTag = "\u8D77" + (fromName ? " \xB7 " + fromName : "");
+          const sFont = "600 " + Math.round(13.5 * Math.max(0.85, sc * 0.7)) + 'px "Songti TC","Songti SC",serif';
+          ctx3.font = sFont;
+          const stw = ctx3.measureText(sTag).width;
+          const sbw = stw + 16, sbh = 22;
+          const sbx = startPt.x - sbw / 2, sby = startPt.y + 14;
+          ctx3.globalAlpha = 0.9;
+          ctx3.fillStyle = "rgba(16,22,34,0.82)";
+          ctx3.strokeStyle = "rgba(140,175,225,0.8)";
+          ctx3.lineWidth = 1;
+          ctx3.beginPath();
+          ctx3.rect(sbx, sby, sbw, sbh);
+          ctx3.fill();
+          ctx3.stroke();
+          ctx3.globalAlpha = 1;
+          ctx3.fillStyle = "rgba(200,222,255,0.98)";
+          ctx3.textAlign = "center";
+          ctx3.textBaseline = "middle";
+          ctx3.fillText(sTag, startPt.x, sby + sbh / 2 + 1);
           ctx3.restore();
           const mid = sm[Math.max(1, Math.floor(sm.length * 0.55))];
           const prev = sm[Math.max(0, Math.floor(sm.length * 0.55) - 1)];
@@ -13169,6 +13536,23 @@ void main() {
         }
       }
       return best ? best.id : null;
+    }
+    /** 地形採樣（x,y 為 0..1000 世界座標）：供水／山／河判斷與行軍尋路使用 */
+    terrainAt(x, y) {
+      const n = this.nav;
+      if (!n) return { water: false, mountain: false, river: false, seaT: 0, mtnT: 0, riverT: 0 };
+      const N = n.size;
+      const gx = Math.max(0, Math.min(N - 1, Math.floor(x / 1e3 * N)));
+      const gy = Math.max(0, Math.min(N - 1, Math.floor(y / 1e3 * N)));
+      const i = gy * N + gx;
+      const seaT = n.sea[i], mtnT = n.mtn[i], riverT = n.river[i];
+      return { water: seaT > 0.5, mountain: mtnT > 0.45, river: riverT > 0.35, seaT, mtnT, riverT };
+    }
+    /** 行軍尋路成本：海不可通行，山／河提高成本 */
+    routeCost(x, y) {
+      const t = this.terrainAt(x, y);
+      if (t.water) return Infinity;
+      return 1 + t.mtnT * 1.45 + t.riverT * 0.95;
     }
     /** 命中部隊棋子（以平滑追蹤中的位置判定） */
     hitTestArmy(px, py) {

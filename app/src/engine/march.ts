@@ -12,6 +12,14 @@ export interface ArmyRequest {
   targetCity?: number;
 }
 
+
+/** 座標歸一化：0..1 與 0..1000 兩種寫法都接受（舊存檔與渲染器路徑可能混用）。 */
+export function normPoint(p: { x: number; y: number }): { x: number; y: number } {
+  const fx = Math.abs(p.x) <= 1.5001 ? p.x * 1000 : p.x;
+  const fy = Math.abs(p.y) <= 1.5001 ? p.y * 1000 : p.y;
+  return { x: fx, y: fy };
+}
+
 export function armiesOf(state: GameState, faction: string): ArmyState[] {
   return state.armies.filter(a => a.faction === faction && a.state !== 'destroyed');
 }
@@ -68,7 +76,7 @@ export function dispatchArmy(state: GameState, req: ArmyRequest): { ok: boolean;
     o.troops = Math.round(req.troops / req.officerIds.length);
   }
   if (city.governor != null && req.officerIds.includes(city.governor)) city.governor = city.officers[0] ?? null;
-  const path: ArmyPathPoint[] = [{ x: city.x, y: city.y }, ...req.path];
+  const path: ArmyPathPoint[] = [{ x: city.x, y: city.y }, ...req.path.map(normPoint)];
   const army: ArmyState = {
     id: 'a' + (state.armies.length + 1) + '_' + state.turn,
     faction: state.playerFaction, officerIds: [...req.officerIds], troops: req.troops,
@@ -248,7 +256,7 @@ export function resumeArmy(state: GameState, armyId: string): ArmyOrderResult {
 }
 
 /** 變更目的地：重新規劃由目前位置到指定城池（或座標）的路線。 */
-export function orderArmyMove(state: GameState, armyId: string, dest: { cityId?: number | null; x?: number; y?: number }): ArmyOrderResult {
+export function orderArmyMove(state: GameState, armyId: string, dest: { cityId?: number | null; x?: number; y?: number; path?: { x: number; y: number }[] }): ArmyOrderResult {
   const army = ownArmy(state, armyId);
   if (!army) return { ok: false, message: '部隊不存在' };
   if (army.state === 'battle') return { ok: false, message: '交戰中的部隊無法下令' };
@@ -260,7 +268,13 @@ export function orderArmyMove(state: GameState, armyId: string, dest: { cityId?:
     tx = c.x; ty = c.y;
   }
   if (tx == null || ty == null) return { ok: false, message: '目的地無效' };
-  army.path = [{ x: army.x, y: army.y }, { x: tx, y: ty }];
+  let plan: { x: number; y: number }[] = [];
+  if (dest.path && dest.path.length > 1) {
+    plan = dest.path.map(normPoint);
+    // 去掉與目前位置重複的起點
+    while (plan.length > 1 && Math.hypot(plan[0].x - army.x, plan[0].y - army.y) < 0.5) plan.shift();
+  }
+  army.path = plan.length ? [{ x: army.x, y: army.y }, ...plan] : [{ x: army.x, y: army.y }, { x: tx, y: ty }];
   army.pathIndex = 1;
   army.targetCity = targetCity;
   army.state = 'marching';
@@ -271,7 +285,7 @@ export function orderArmyMove(state: GameState, armyId: string, dest: { cityId?:
 }
 
 /** 回城：返回最近的己方城池（預設為出陣城池）。 */
-export function orderArmyReturn(state: GameState, armyId: string, cityId?: number | null): ArmyOrderResult {
+export function orderArmyReturn(state: GameState, armyId: string, cityId?: number | null, path?: { x: number; y: number }[]): ArmyOrderResult {
   const army = ownArmy(state, armyId);
   if (!army) return { ok: false, message: '部隊不存在' };
   if (army.state === 'battle') return { ok: false, message: '交戰中的部隊無法下令' };
@@ -285,7 +299,12 @@ export function orderArmyReturn(state: GameState, armyId: string, cityId?: numbe
     home = from && from.faction === state.playerFaction ? from : nearestOwnCity(state, army.x, army.y);
   }
   if (!home) return { ok: false, message: '沒有可返回的己方城池' };
-  army.path = [{ x: army.x, y: army.y }, { x: home.x, y: home.y }];
+  let plan2: { x: number; y: number }[] = [];
+  if (path && path.length > 1) {
+    plan2 = path.map(normPoint);
+    while (plan2.length > 1 && Math.hypot(plan2[0].x - army.x, plan2[0].y - army.y) < 0.5) plan2.shift();
+  }
+  army.path = plan2.length ? [{ x: army.x, y: army.y }, ...plan2] : [{ x: army.x, y: army.y }, { x: home.x, y: home.y }];
   army.pathIndex = 1;
   army.targetCity = home.id;
   army.state = 'marching';

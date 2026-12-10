@@ -6,6 +6,7 @@ import { dispatchArmy, availableArmies, handleGameEvents } from './engineBridge'
 import { troopCapacity, armyMovementBudget } from '../engine';
 import { playMarch } from './marchFx';
 import { openArmyOrderPanel } from './armyOrders';
+import { planRoute } from './route';
 
 interface PathPoint { x: number; y: number; sx: number; sy: number; }
 
@@ -378,18 +379,21 @@ export function createArmyScreen(app: UiApp): ScreenView {
     if (!troops || troops < 100) { app.store.toast('請分配兵力', 'bad'); return; }
     if (troops > c.troops) { app.store.toast('兵力超過城中可派之兵', 'bad'); return; }
     if (textOverflow(rice, c.rice)) { app.store.toast('兵糧不足', 'bad'); return; }
-    let finalPath = path.map(p => ({ x: p.x, y: p.y }));
+    const toWorld = (p: { x: number; y: number }) => ({ x: Math.abs(p.x) <= 1.5001 ? p.x * 1000 : p.x, y: Math.abs(p.y) <= 1.5001 ? p.y * 1000 : p.y });
+    let finalPath = path.map(toWorld);
     if (routeMode) {
       try {
         const ended = app.renderer.endPath();
-        if (Array.isArray(ended) && ended.length) finalPath = ended;
+        if (Array.isArray(ended) && ended.length) finalPath = ended.map(toWorld);
       } catch { /* ignore */ }
       routeMode = false;
     }
     if (!finalPath.length) {
-      const cd = cityScreenPoint();
       const t = targetCity != null ? s.cities[targetCity] : null;
-      finalPath = t ? [{ x: t.x, y: t.y }] : [];
+      if (t) {
+        const planned = planRoute(app.renderer as any, s, { x: c.x, y: c.y }, { x: t.x, y: t.y }, { toCityId: t.id, fromCityId: c.id });
+        finalPath = planned.slice(1);
+      }
     }
     const req = { cityId: c.id, officerIds: selectedOfficerIds, troops, gold, rice, path: finalPath, targetCity: targetCity ?? undefined };
     const originX = c.x, originY = c.y;

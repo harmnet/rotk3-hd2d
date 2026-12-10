@@ -378,6 +378,19 @@ export function sanitizeState(state: GameState | null | undefined): number {
       o.city = listed;
     }
   }
+  // 3) 部隊路徑／座標：把舊存檔中 0..1 的點換算成 0..1000，避免混用造成瞬移
+  for (const army of state.armies || []) {
+    if (!army) continue;
+    if (Array.isArray(army.path)) {
+      for (const p of army.path) {
+        if (!p) continue;
+        if (Math.abs(p.x) <= 1.5001) { p.x = p.x * 1000; fixed++; }
+        if (Math.abs(p.y) <= 1.5001) { p.y = p.y * 1000; fixed++; }
+      }
+    }
+    if (Math.abs(army.x) <= 1.5001) { army.x *= 1000; fixed++; }
+    if (Math.abs(army.y) <= 1.5001) { army.y *= 1000; fixed++; }
+  }
   return fixed;
 }
 
