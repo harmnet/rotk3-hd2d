@@ -3,7 +3,7 @@ import { createNewGame, leadership, mobility, troopCapacity, citiesOf, officersO
 import { COMMANDS, FORMATIONS, TACTICS, WEAPONS, DIFFICULTY, MONTH_NAMES } from './rules';
 import { applyCommand, availableOfficers } from './actions';
 import { finishDomesticPhase, finishMarchPhase, unificationScore, advanceMonth } from './economy';
-import { dispatchArmy, continueArmies, armiesOf, armyMovementBudget } from './march';
+import { dispatchArmy, continueArmies, armiesOf, armyMovementBudget, holdArmy, resumeArmy, orderArmyMove, orderArmyReturn } from './march';
 import { getActiveBattle, chooseFormation, battleTactic, battleRound, autoResolve, retreat, settleBattle, computeEndingTier } from './battle';
 import { getActiveDuel, offerDuel, duelChoose, duelAuto, settleDuel } from './duel';
 import { checkGameEnd } from './battle';
@@ -15,7 +15,7 @@ export {
   createNewGame, leadership, mobility, troopCapacity, citiesOf, officersOf, rulerOf, findCapital, addLog, fmt, COMMANDS, FORMATIONS, TACTICS, WEAPONS, DIFFICULTY, MONTH_NAMES,
   applyCommand, availableOfficers,
   finishDomesticPhase, finishMarchPhase, unificationScore, advanceMonth,
-  dispatchArmy, continueArmies, armiesOf, armyMovementBudget,
+  dispatchArmy, continueArmies, armiesOf, armyMovementBudget, holdArmy, resumeArmy, orderArmyMove, orderArmyReturn,
   getActiveBattle, chooseFormation, battleTactic, battleRound, autoResolve, retreat, settleBattle, computeEndingTier,
   getActiveDuel, offerDuel, duelChoose, duelAuto, settleDuel, checkGameEnd,
 };

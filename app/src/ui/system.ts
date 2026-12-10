@@ -225,6 +225,7 @@ export function openHelpPanel(app: UiApp): void {
         <li><kbd>方向鍵</kbd> 選單移動（標題、設定）</li>
         <li><kbd>滑鼠左鍵</kbd> 選擇城池、武將與命令按鈕</li>
         <li><kbd>雙擊城池</kbd> 進入城池詳情</li>
+        <li><kbd>點擊行軍部隊</kbd> 查看部隊並下令：原地待命／繼續行軍／返回城池／更改目的地</li>
         <li><kbd>滾輪</kbd> 地圖縮放；拖曳地圖可平移</li>
         <li><kbd>右鍵</kbd> 返回上一層／關閉面板（與 Esc 相同）</li>
       </ul>`;

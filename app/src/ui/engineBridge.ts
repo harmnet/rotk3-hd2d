@@ -662,6 +662,35 @@ function fallbackDispatchArmy(app: UiApp, req: UiArmyRequest): ActionResult {
   return { ok: true, message: t, events: [{ type: 'log', text: t, tone: 'battle' }] };
 }
 
+export type ArmyOrderKind = 'hold' | 'resume' | 'return' | 'move';
+export interface ArmyOrderDest { cityId?: number | null; x?: number; y?: number }
+
+/** 對已出陣部隊下令：原地待命 / 繼續行軍 / 回城 / 變更目的地 */
+export function armyOrder(app: UiApp, armyId: string, kind: ArmyOrderKind, dest?: ArmyOrderDest): { ok: boolean; message: string } {
+  const state = app.store.state;
+  if (!state) return { ok: false, message: '尚未開始遊戲。' };
+  if (state.phase !== 'march') return { ok: false, message: '只有行軍月可以對部隊下令' };
+  const fn = kind === 'hold' ? 'holdArmy' : kind === 'resume' ? 'resumeArmy' : kind === 'return' ? 'orderArmyReturn' : 'orderArmyMove';
+  if (!hasEngine(fn)) return { ok: false, message: '引擎尚未支援此指令' };
+  try {
+    const r = (kind === 'move'
+      ? (E.orderArmyMove as AnyFn)(state, armyId, dest ?? {})
+      : (E[fn] as AnyFn)(state, armyId)) as { ok: boolean; message: string };
+    
+    return { ok: !!r.ok, message: r.message || '' };
+  } catch (err) {
+    console.warn('[ui] armyOrder failed', err);
+    return { ok: false, message: '指令執行失敗' };
+  }
+}
+
+/** 取得部隊（含出陣武將）供面板顯示 */
+export function armyById(app: UiApp, armyId: string): any | null {
+  const state = app.store.state;
+  if (!state) return null;
+  return (state.armies || []).find(a => a.id === armyId) || null;
+}
+
 export function availableArmies(app: UiApp): number {
   const state = app.store.state!;
   if (hasEngine('availableArmies')) {

@@ -3306,6 +3306,7 @@
         <li><kbd>\u65B9\u5411\u9375</kbd> \u9078\u55AE\u79FB\u52D5\uFF08\u6A19\u984C\u3001\u8A2D\u5B9A\uFF09</li>
         <li><kbd>\u6ED1\u9F20\u5DE6\u9375</kbd> \u9078\u64C7\u57CE\u6C60\u3001\u6B66\u5C07\u8207\u547D\u4EE4\u6309\u9215</li>
         <li><kbd>\u96D9\u64CA\u57CE\u6C60</kbd> \u9032\u5165\u57CE\u6C60\u8A73\u60C5</li>
+        <li><kbd>\u9EDE\u64CA\u884C\u8ECD\u90E8\u968A</kbd> \u67E5\u770B\u90E8\u968A\u4E26\u4E0B\u4EE4\uFF1A\u539F\u5730\u5F85\u547D\uFF0F\u7E7C\u7E8C\u884C\u8ECD\uFF0F\u8FD4\u56DE\u57CE\u6C60\uFF0F\u66F4\u6539\u76EE\u7684\u5730</li>
         <li><kbd>\u6EFE\u8F2A</kbd> \u5730\u5716\u7E2E\u653E\uFF1B\u62D6\u66F3\u5730\u5716\u53EF\u5E73\u79FB</li>
         <li><kbd>\u53F3\u9375</kbd> \u8FD4\u56DE\u4E0A\u4E00\u5C64\uFF0F\u95DC\u9589\u9762\u677F\uFF08\u8207 Esc \u76F8\u540C\uFF09</li>
       </ul>`;
@@ -3753,12 +3754,16 @@
     gameOver: () => gameOver,
     getActiveBattle: () => getActiveBattle,
     getActiveDuel: () => getActiveDuel,
+    holdArmy: () => holdArmy,
     leadership: () => leadership,
     mobility: () => mobility,
     monthCategory: () => monthCategory,
     offerDuel: () => offerDuel,
     officersOf: () => officersOf,
+    orderArmyMove: () => orderArmyMove,
+    orderArmyReturn: () => orderArmyReturn,
     previewPath: () => previewPath,
+    resumeArmy: () => resumeArmy,
     retreat: () => retreat,
     rulerOf: () => rulerOf,
     setMonthCategory: () => setMonthCategory,
@@ -4557,6 +4562,7 @@
     for (const army of armiesOf(state, faction)) {
       if (getActiveBattle(state)) break;
       if (army.state === "idle" || army.state === "marching") {
+        army.state = "marching";
         army.movement = armyMovementBudget(state, army);
         events.push(...moveArmy(state, army));
       }
@@ -4581,6 +4587,91 @@
         if (army.troops <= 0) army.state = "destroyed";
       }
     }
+  }
+  function ownArmy(state, armyId) {
+    const army = state.armies.find((a) => a.id === armyId);
+    if (!army) return null;
+    if (army.faction !== state.playerFaction) return null;
+    if (army.state === "destroyed") return null;
+    return army;
+  }
+  function nearestOwnCity(state, x, y, exceptCity) {
+    let best = null;
+    let bestD = Infinity;
+    for (const c of Object.values(state.cities)) {
+      if (c.faction !== state.playerFaction) continue;
+      if (exceptCity != null && c.id === exceptCity) continue;
+      const d = Math.hypot(c.x - x, c.y - y);
+      if (d < bestD) {
+        bestD = d;
+        best = c;
+      }
+    }
+    return best;
+  }
+  function holdArmy(state, armyId) {
+    const army = ownArmy(state, armyId);
+    if (!army) return { ok: false, message: "\u90E8\u968A\u4E0D\u5B58\u5728" };
+    if (army.state === "battle") return { ok: false, message: "\u4EA4\u6230\u4E2D\u7684\u90E8\u968A\u7121\u6CD5\u4E0B\u4EE4" };
+    army.state = "hold";
+    army.movement = 0;
+    const lead = state.officers[army.officerIds[0]];
+    addLog(state, `${lead ? lead.name : "\u90E8\u968A"} \u5949\u547D\u539F\u5730\u5F85\u547D`, "info");
+    return { ok: true, message: "\u5DF2\u4E0B\u4EE4\uFF1A\u539F\u5730\u5F85\u547D", army };
+  }
+  function resumeArmy(state, armyId) {
+    const army = ownArmy(state, armyId);
+    if (!army) return { ok: false, message: "\u90E8\u968A\u4E0D\u5B58\u5728" };
+    if (army.state === "battle") return { ok: false, message: "\u4EA4\u6230\u4E2D\u7684\u90E8\u968A\u7121\u6CD5\u4E0B\u4EE4" };
+    if (!army.path || army.path.length < 2) return { ok: false, message: "\u6B64\u90E8\u968A\u5C1A\u7121\u884C\u8ECD\u8DEF\u7DDA" };
+    army.state = "marching";
+    const lead = state.officers[army.officerIds[0]];
+    addLog(state, `${lead ? lead.name : "\u90E8\u968A"} \u7E7C\u7E8C\u884C\u8ECD`, "info");
+    return { ok: true, message: "\u5DF2\u4E0B\u4EE4\uFF1A\u7E7C\u7E8C\u884C\u8ECD", army };
+  }
+  function orderArmyMove(state, armyId, dest) {
+    const army = ownArmy(state, armyId);
+    if (!army) return { ok: false, message: "\u90E8\u968A\u4E0D\u5B58\u5728" };
+    if (army.state === "battle") return { ok: false, message: "\u4EA4\u6230\u4E2D\u7684\u90E8\u968A\u7121\u6CD5\u4E0B\u4EE4" };
+    let tx = dest.x, ty = dest.y;
+    let targetCity = dest.cityId ?? null;
+    if (targetCity != null) {
+      const c = state.cities[targetCity];
+      if (!c) return { ok: false, message: "\u76EE\u7684\u5730\u57CE\u6C60\u4E0D\u5B58\u5728" };
+      tx = c.x;
+      ty = c.y;
+    }
+    if (tx == null || ty == null) return { ok: false, message: "\u76EE\u7684\u5730\u7121\u6548" };
+    army.path = [{ x: army.x, y: army.y }, { x: tx, y: ty }];
+    army.pathIndex = 1;
+    army.targetCity = targetCity;
+    army.state = "marching";
+    const lead = state.officers[army.officerIds[0]];
+    const destName = targetCity != null ? state.cities[targetCity].name : "\u6307\u5B9A\u5730\u9EDE";
+    addLog(state, `${lead ? lead.name : "\u90E8\u968A"} \u6539\u5411 ${destName} \u884C\u8ECD`, "info");
+    return { ok: true, message: `\u5DF2\u4E0B\u4EE4\uFF1A\u524D\u5F80 ${destName}`, army };
+  }
+  function orderArmyReturn(state, armyId, cityId) {
+    const army = ownArmy(state, armyId);
+    if (!army) return { ok: false, message: "\u90E8\u968A\u4E0D\u5B58\u5728" };
+    if (army.state === "battle") return { ok: false, message: "\u4EA4\u6230\u4E2D\u7684\u90E8\u968A\u7121\u6CD5\u4E0B\u4EE4" };
+    let home = null;
+    if (cityId != null) {
+      const c = state.cities[cityId];
+      if (c && c.faction === state.playerFaction) home = c;
+    }
+    if (!home) {
+      const from = state.cities[army.fromCity];
+      home = from && from.faction === state.playerFaction ? from : nearestOwnCity(state, army.x, army.y);
+    }
+    if (!home) return { ok: false, message: "\u6C92\u6709\u53EF\u8FD4\u56DE\u7684\u5DF1\u65B9\u57CE\u6C60" };
+    army.path = [{ x: army.x, y: army.y }, { x: home.x, y: home.y }];
+    army.pathIndex = 1;
+    army.targetCity = home.id;
+    army.state = "marching";
+    const lead = state.officers[army.officerIds[0]];
+    addLog(state, `${lead ? lead.name : "\u90E8\u968A"} \u5949\u547D\u8FD4\u56DE ${home.name}`, "info");
+    return { ok: true, message: `\u5DF2\u4E0B\u4EE4\uFF1A\u8FD4\u56DE ${home.name}`, army };
   }
 
   // app/src/engine/ai.ts
@@ -4777,9 +4868,9 @@
         army.state = "destroyed";
         continue;
       }
-      if (army.state === "idle") {
+      if (army.state === "idle" || army.state === "hold") {
         const home = Object.values(state.cities).find((c) => c.faction === army.faction && Math.hypot(c.x - army.x, c.y - army.y) < 12);
-        if (home) {
+        if (home && army.state === "idle") {
           home.troops += Math.round(army.troops * 0.9);
           home.rice += army.rice;
           for (const id of army.officerIds) {
@@ -5608,6 +5699,25 @@
     const t = `${officers.map((o) => o.name).join("\u3001")} \u7387 ${req.troops} \u5175\u81EA ${city.name} \u51FA\u9663\uFF0C\u8ECD\u8CC7\u91D1 ${req.gold}\u3001\u5175\u7CE7 ${req.rice}\u3002`;
     addLog2(state, t, "battle");
     return { ok: true, message: t, events: [{ type: "log", text: t, tone: "battle" }] };
+  }
+  function armyOrder(app, armyId, kind, dest) {
+    const state = app.store.state;
+    if (!state) return { ok: false, message: "\u5C1A\u672A\u958B\u59CB\u904A\u6232\u3002" };
+    if (state.phase !== "march") return { ok: false, message: "\u53EA\u6709\u884C\u8ECD\u6708\u53EF\u4EE5\u5C0D\u90E8\u968A\u4E0B\u4EE4" };
+    const fn = kind === "hold" ? "holdArmy" : kind === "resume" ? "resumeArmy" : kind === "return" ? "orderArmyReturn" : "orderArmyMove";
+    if (!hasEngine(fn)) return { ok: false, message: "\u5F15\u64CE\u5C1A\u672A\u652F\u63F4\u6B64\u6307\u4EE4" };
+    try {
+      const r = kind === "move" ? E.orderArmyMove(state, armyId, dest ?? {}) : E[fn](state, armyId);
+      return { ok: !!r.ok, message: r.message || "" };
+    } catch (err) {
+      console.warn("[ui] armyOrder failed", err);
+      return { ok: false, message: "\u6307\u4EE4\u57F7\u884C\u5931\u6557" };
+    }
+  }
+  function armyById(app, armyId) {
+    const state = app.store.state;
+    if (!state) return null;
+    return (state.armies || []).find((a) => a.id === armyId) || null;
   }
   function availableArmies2(app) {
     const state = app.store.state;
@@ -7362,6 +7472,100 @@
     }));
   }
 
+  // app/src/ui/armyOrders.ts
+  var pickArmyId = null;
+  function armyPickTarget() {
+    return pickArmyId;
+  }
+  function cancelArmyPick() {
+    pickArmyId = null;
+  }
+  var STATE_LABEL = {
+    marching: "\u884C\u8ECD\u4E2D",
+    idle: "\u5F85\u547D",
+    hold: "\u539F\u5730\u99D0\u7D2E",
+    battle: "\u4EA4\u6230\u4E2D",
+    siege: "\u653B\u57CE",
+    retreating: "\u64A4\u9000",
+    destroyed: "\u6F70\u6563"
+  };
+  function openArmyOrderPanel(app, armyId) {
+    const state = app.store.state;
+    if (!state) return;
+    const army = armyById(app, armyId);
+    if (!army) {
+      app.store.toast("\u90E8\u968A\u5DF2\u4E0D\u5B58\u5728", "bad");
+      return;
+    }
+    const isPlayer = army.faction === state.playerFaction;
+    const officers = army.officerIds.map((id) => state.officers[id]).filter((o) => !!o);
+    const lead = officers[0];
+    const targetName = army.targetCity != null && state.cities[army.targetCity] ? state.cities[army.targetCity].name : "\u81EA\u7531\u884C\u8ECD";
+    const fromName = state.cities[army.fromCity]?.name || "\u2014";
+    const canOrder = isPlayer && state.phase === "march" && army.state !== "battle";
+    app.modal.open({
+      title: "\u90E8 \u968A",
+      subtitle: `${esc(army.faction)}\u8ECD \xB7 ${lead ? esc(lead.name) : "\u7121\u4E3B\u5C07"}\u968A`,
+      width: 600,
+      body: `
+      <div class="ap-order">
+        <div class="apo-head">
+          ${lead ? portraitHtml(app, lead.name, 72) : ""}
+          <div class="apo-head-txt">
+            <b class="serif">${officers.map((o) => o.name).join("\u3001") || "\u90E8\u968A"}</b>
+            <span>\u72C0\u614B\uFF1A${STATE_LABEL[army.state] || army.state}${army.state === "hold" ? "\uFF08\u672C\u6708\u4E0D\u6703\u79FB\u52D5\uFF09" : ""}</span>
+            <span>${state.year}\u5E74 ${monthLabel(state.month)} \xB7 \u81EA ${esc(fromName)} \u51FA\u9663</span>
+          </div>
+        </div>
+        <div class="apo-grid">
+          <div><span>\u5175\u529B</span><b>${fmt2(army.troops)}</b></div>
+          <div><span>\u8ECD\u8CC7\u91D1</span><b>${fmt2(army.gold)}</b></div>
+          <div><span>\u5175\u7CE7</span><b>${fmt2(army.rice)}</b></div>
+          <div><span>\u76EE\u6A19</span><b>${esc(targetName)}</b></div>
+          <div><span>\u76EE\u524D\u5EA7\u6A19</span><b>${Math.round(army.x)}, ${Math.round(army.y)}</b></div>
+          <div><span>\u672C\u6708\u79FB\u52D5\u529B</span><b>${Math.round(army.movement)}</b></div>
+        </div>
+        ${officers.length > 1 ? `<div class="apo-roster">${officers.slice(1).map((o) => '<span class="apo-chip">' + esc(o.name) + " Lv" + o.level + "</span>").join("")}</div>` : ""}
+        ${canOrder ? "" : '<p class="apo-warn">' + (!isPlayer ? "\u53EA\u80FD\u5C0D\u5DF1\u65B9\u90E8\u968A\u4E0B\u4EE4\u3002" : army.state === "battle" ? "\u4EA4\u6230\u4E2D\u7684\u90E8\u968A\u7121\u6CD5\u4E0B\u4EE4\u3002" : "\u53EA\u6709\u884C\u8ECD\u6708\u53EF\u4EE5\u5C0D\u5DF1\u65B9\u90E8\u968A\u4E0B\u4EE4\u3002") + "</p>"}
+      </div>`,
+      actions: canOrder ? [
+        { label: "\u95DC\u9589", cls: "ghost" },
+        { label: "\u539F\u5730\u5F85\u547D", onClick: () => applyOrder(app, armyId, "hold") },
+        { label: "\u7E7C\u7E8C\u884C\u8ECD", onClick: () => applyOrder(app, armyId, "resume") },
+        { label: "\u8FD4\u56DE\u57CE\u6C60", onClick: () => applyOrder(app, armyId, "return") },
+        { label: "\u66F4\u6539\u76EE\u7684\u5730", primary: true, onClick: () => {
+          app.modal.closeAll();
+          startPick(app, armyId);
+        } }
+      ] : [{ label: "\u95DC\u9589", primary: true }]
+    });
+  }
+  function applyOrder(app, armyId, kind) {
+    const r = armyOrder(app, armyId, kind);
+    app.modal.closeAll();
+    app.store.toast(r.message || (r.ok ? "\u6307\u4EE4\u5DF2\u4E0B\u9054" : "\u6307\u4EE4\u5931\u6557"), r.ok ? "good" : "bad", 3e3);
+    if (r.ok) {
+      app.store.save("auto");
+      app.refresh();
+    }
+  }
+  function startPick(app, armyId) {
+    pickArmyId = armyId;
+    app.store.toast("\u8ACB\u5728\u5730\u5716\u4E0A\u9EDE\u64CA\u76EE\u6A19\u57CE\u6C60\uFF08Esc \u53D6\u6D88\uFF09", "info", 4200);
+  }
+  function handleArmyPick(app, cityId) {
+    if (!pickArmyId) return false;
+    const armyId = pickArmyId;
+    pickArmyId = null;
+    const r = armyOrder(app, armyId, "move", { cityId });
+    app.store.toast(r.message || (r.ok ? "\u5DF2\u4E0B\u4EE4" : "\u6307\u4EE4\u5931\u6557"), r.ok ? "good" : "bad", 3200);
+    if (r.ok) {
+      app.store.save("auto");
+      app.refresh();
+    }
+    return true;
+  }
+
   // app/src/ui/hud.ts
   var CATEGORY_NAMES = { domestic: "\u5167\u653F", diplomacy: "\u5916\u4EA4", military: "\u8ECD\u4E8B" };
   function createMainScreen(app) {
@@ -7388,15 +7592,35 @@
     const canvasEl = document.getElementById("world-canvas");
     const onCityClick = (ev) => {
       const id = ev.detail?.cityId;
-      if (id != null) selectCity(Number(id));
+      if (id == null) return;
+      if (armyPickTarget() && handleArmyPick(app, Number(id))) return;
+      selectCity(Number(id));
+    };
+    const onArmyClick = (ev) => {
+      const armyId = ev.detail?.armyId;
+      if (!armyId) return;
+      try {
+        app.renderer.setSelectedArmy(armyId);
+      } catch {
+      }
+      openArmyOrderPanel(app, String(armyId));
     };
     const onCityDbl = (ev) => {
       const id = ev.detail?.cityId;
       if (id != null) openCity(Number(id));
     };
+    window.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && armyPickTarget()) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        cancelArmyPick();
+        app.store.toast("\u5DF2\u53D6\u6D88\u8B8A\u66F4\u76EE\u7684\u5730", "info");
+      }
+    }, true);
     if (canvasEl) {
       canvasEl.addEventListener("rotk:cityclick", onCityClick);
       canvasEl.addEventListener("rotk:citydblclick", onCityDbl);
+      canvasEl.addEventListener("rotk:armyclick", onArmyClick);
     }
     setTimeout(() => {
       if (!state()) return;
@@ -7406,6 +7630,10 @@
     function selectCity(id) {
       const s = state();
       if (!s) return;
+      try {
+        app.renderer.setSelectedArmy(null);
+      } catch {
+      }
       if (s.selectedCity === id) return;
       s.selectedCity = id;
       app.store.setState(s);
@@ -8489,7 +8717,7 @@
         <div class="army-list gold-frame">
           <div class="as-head"><b class="serif">\u5DF2\u51FA\u9663\u90E8\u968A</b><span>${ownArmies.length} \u652F</span></div>
           <div class="al-rows">
-            ${ownArmies.length ? ownArmies.map((a) => `<div class="al-row"><b class="serif">${a.officerIds.map((id) => s.officers[id]?.name).filter(Boolean).join("\u3001") || "\u90E8\u968A"}</b><span>\u5175 ${fmt2(a.troops)} \xB7 ${armyStateLabel(a.state)}${a.targetCity != null && s.cities[a.targetCity] ? " \xB7 \u76EE\u6A19 " + esc(s.cities[a.targetCity].name) : ""}</span></div>`).join("") : '<p class="al-empty">\u5C1A\u672A\u6D3E\u51FA\u90E8\u968A\u3002</p>'}
+            ${ownArmies.length ? ownArmies.map((a) => `<div class="al-row" data-army="${a.id}" role="button" tabindex="0"><b class="serif">${a.officerIds.map((id) => s.officers[id]?.name).filter(Boolean).join("\u3001") || "\u90E8\u968A"}</b><span>\u5175 ${fmt2(a.troops)} \xB7 ${armyStateLabel(a.state)}${a.targetCity != null && s.cities[a.targetCity] ? " \xB7 \u76EE\u6A19 " + esc(s.cities[a.targetCity].name) : ""}</span></div>`).join("") : '<p class="al-empty">\u5C1A\u672A\u6D3E\u51FA\u90E8\u968A\u3002</p>'}
           </div>
         </div>
       </div>
@@ -8547,6 +8775,9 @@
         if (k === "gold") gold = v;
         else if (k === "rice") rice = v;
         render();
+      }));
+      el2.querySelectorAll("[data-army]").forEach((row) => row.addEventListener("click", () => {
+        openArmyOrderPanel(app, row.dataset.army);
       }));
       el2.querySelectorAll("[data-target]").forEach((b) => b.addEventListener("click", () => {
         targetCity = b.dataset.target === "none" ? null : Number(b.dataset.target);
@@ -11572,6 +11803,8 @@ void main() {
       __publicField(this, "marchFx", null);
       __publicField(this, "importanceCacheKey", "");
       __publicField(this, "hoverCity", null);
+      __publicField(this, "hoverArmy", null);
+      __publicField(this, "selectedArmy", null);
       __publicField(this, "pathMode", false);
       __publicField(this, "pathPts", []);
       __publicField(this, "pathCursor", null);
@@ -12457,6 +12690,18 @@ void main() {
       ctx3.ellipse(sx, sy, size * 0.3, size * 0.095, 0, 0, Math.PI * 2);
       ctx3.fill();
       ctx3.restore();
+      if (this.selectedArmy === a.id || this.hoverArmy === a.id) {
+        const pulse = 0.5 + 0.5 * Math.sin(this.time * 3.4);
+        ctx3.save();
+        ctx3.globalCompositeOperation = "lighter";
+        ctx3.globalAlpha = this.selectedArmy === a.id ? 0.55 + pulse * 0.25 : 0.3;
+        ctx3.strokeStyle = this.selectedArmy === a.id ? "rgba(255,226,150,0.95)" : "rgba(255,240,200,0.7)";
+        ctx3.lineWidth = Math.max(1.6, size * 0.045);
+        ctx3.beginPath();
+        ctx3.ellipse(sx, sy, size * (0.36 + pulse * 0.04), size * 0.13, 0, 0, Math.PI * 2);
+        ctx3.stroke();
+        ctx3.restore();
+      }
       const tex = this.armySprites[0];
       if (tex) ctx3.drawImage(tex, dx, dy, size, size);
       drawFlag(ctx3, sx + size * 0.2, sy - size * 0.02, size * 0.1, a.color, a.accent, this.time, a.id.length * 2.1);
@@ -12707,6 +12952,24 @@ void main() {
           ctx3.restore();
         }
       }
+      if (this.selectedArmy) {
+        const sel = this.modelArmies.find((a) => a.id === this.selectedArmy);
+        if (sel && sel.path && sel.path.length >= 2) {
+          const sm = smoothPathPts(sel.path, 12).map((p) => this.camera.worldToScreen(p.x, p.y));
+          drawFlowingPath(ctx3, sm, this.time, { color: sel.accent, width: Math.max(2, 3 * sc * 0.6), dash: 10, flow: true, alpha: 0.85, dots: 6 });
+          const end = this.camera.worldToScreen(sel.path[sel.path.length - 1].x, sel.path[sel.path.length - 1].y);
+          const pulse = 0.5 + 0.5 * Math.sin(this.time * 3);
+          ctx3.save();
+          ctx3.globalCompositeOperation = "lighter";
+          ctx3.globalAlpha = 0.45 + pulse * 0.3;
+          ctx3.strokeStyle = "rgba(255,232,170,0.95)";
+          ctx3.lineWidth = 2.2;
+          ctx3.beginPath();
+          ctx3.arc(end.x, end.y, 20 + pulse * 6, 0, Math.PI * 2);
+          ctx3.stroke();
+          ctx3.restore();
+        }
+      }
       if (cam.zoom > 0.8) {
         for (const a of this.modelArmies) {
           const anim = this.armyAnim.get(a.id) ?? { x: a.x, y: a.y };
@@ -12764,12 +13027,13 @@ void main() {
     }
     // ---------------------------------------------------------------- 互動
     onHover(px, py) {
-      this.hoverCity = this.hitTestCity(px, py);
+      this.hoverArmy = this.hitTestArmy(px, py);
+      this.hoverCity = this.hoverArmy ? null : this.hitTestCity(px, py);
       if (this.pathMode) {
         const wp = this.camera.screenToWorld(px, py);
         this.pathCursor = this.snapWorld(wp.x, wp.y);
       }
-      this.canvas.style.cursor = this.hoverCity != null || this.pathMode ? "pointer" : "grab";
+      this.canvas.style.cursor = this.hoverCity != null || this.hoverArmy != null || this.pathMode ? "pointer" : "grab";
     }
     onClick(px, py) {
       if (this.pathMode) {
@@ -12778,8 +13042,15 @@ void main() {
         this.addPathPoint(p.x, p.y);
         return;
       }
+      const armyId = this.hitTestArmy(px, py);
+      if (armyId != null) {
+        this.selectedArmy = armyId;
+        this.dispatch("rotk:armyclick", { armyId });
+        return;
+      }
       const id = this.hitTestCity(px, py);
       if (id != null) {
+        this.selectedArmy = null;
         this.dispatch("rotk:cityclick", { cityId: id });
       }
     }
@@ -12839,6 +13110,33 @@ void main() {
         }
       }
       return best ? best.id : null;
+    }
+    /** 命中部隊棋子（以平滑追蹤中的位置判定） */
+    hitTestArmy(px, py) {
+      const cam = this.camera;
+      const sc = cam.scale;
+      const size = 40 * sc;
+      let best = null;
+      let bestDepth = -Infinity;
+      for (const a of this.modelArmies) {
+        if (a.state === "destroyed") continue;
+        const anim = this.armyAnim.get(a.id) ?? { x: a.x, y: a.y };
+        const s = cam.worldToScreen(anim.x, anim.y);
+        const cx = s.x;
+        const cy = s.y - size * 0.5;
+        const half = Math.max(16, size * 0.55);
+        if (Math.abs(px - cx) <= half && Math.abs(py - cy) <= half) {
+          const depth = cy;
+          if (depth > bestDepth) {
+            bestDepth = depth;
+            best = a.id;
+          }
+        }
+      }
+      return best;
+    }
+    setSelectedArmy(id) {
+      this.selectedArmy = id ?? null;
     }
     focusCity(cityId, instant) {
       const c = this.getCityWorld(cityId);

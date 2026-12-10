@@ -125,6 +125,8 @@ export class WorldRenderer implements WorldRenderer {
   private marchFx: { pts: { x: number; y: number }[]; start: number; dur: number; color: string; accent: string; armyId: string | null; resolve: () => void; done: boolean } | null = null;
   private importanceCacheKey = '';
   private hoverCity: number | null = null;
+  private hoverArmy: string | null = null;
+  private selectedArmy: string | null = null;
   private pathMode = false;
   private pathPts: PathPoint[] = [];
   private pathCursor: PathPoint | null = null;
@@ -1039,6 +1041,19 @@ export class WorldRenderer implements WorldRenderer {
     ctx.ellipse(sx, sy, size * 0.30, size * 0.095, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
+    // 選中／懸停光環
+    if (this.selectedArmy === a.id || this.hoverArmy === a.id) {
+      const pulse = 0.5 + 0.5 * Math.sin(this.time * 3.4);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = this.selectedArmy === a.id ? 0.55 + pulse * 0.25 : 0.3;
+      ctx.strokeStyle = this.selectedArmy === a.id ? 'rgba(255,226,150,0.95)' : 'rgba(255,240,200,0.7)';
+      ctx.lineWidth = Math.max(1.6, size * 0.045);
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, size * (0.36 + pulse * 0.04), size * 0.13, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
     // token
     const tex = this.armySprites[0];
     if (tex) ctx.drawImage(tex, dx, dy, size, size);
@@ -1314,6 +1329,25 @@ export class WorldRenderer implements WorldRenderer {
       }
     }
 
+    // 選中部隊的行軍路線與目的地標記
+    if (this.selectedArmy) {
+      const sel = this.modelArmies.find(a => a.id === this.selectedArmy);
+      if (sel && sel.path && sel.path.length >= 2) {
+        const sm = smoothPathPts(sel.path, 12).map(p => this.camera.worldToScreen(p.x, p.y));
+        drawFlowingPath(ctx, sm, this.time, { color: sel.accent, width: Math.max(2, 3 * sc * 0.6), dash: 10, flow: true, alpha: 0.85, dots: 6 });
+        const end = this.camera.worldToScreen(sel.path[sel.path.length - 1].x, sel.path[sel.path.length - 1].y);
+        const pulse = 0.5 + 0.5 * Math.sin(this.time * 3);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 0.45 + pulse * 0.3;
+        ctx.strokeStyle = 'rgba(255,232,170,0.95)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(end.x, end.y, 20 + pulse * 6, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
     // 部隊標籤
     if (cam.zoom > 0.8) {
       for (const a of this.modelArmies) {
@@ -1374,12 +1408,13 @@ if (this.pathMode) {
     }
     // ---------------------------------------------------------------- 互動
     onHover(px, py) {
-      this.hoverCity = this.hitTestCity(px, py);
+      this.hoverArmy = this.hitTestArmy(px, py);
+      this.hoverCity = this.hoverArmy ? null : this.hitTestCity(px, py);
       if (this.pathMode) {
         const wp = this.camera.screenToWorld(px, py);
         this.pathCursor = this.snapWorld(wp.x, wp.y);
       }
-      this.canvas.style.cursor = this.hoverCity != null || this.pathMode ? "pointer" : "grab";
+      this.canvas.style.cursor = this.hoverCity != null || this.hoverArmy != null || this.pathMode ? "pointer" : "grab";
     }
     onClick(px, py) {
       if (this.pathMode) {
@@ -1388,8 +1423,15 @@ if (this.pathMode) {
         this.addPathPoint(p.x, p.y);
         return;
       }
+      const armyId = this.hitTestArmy(px, py);
+      if (armyId != null) {
+        this.selectedArmy = armyId;
+        this.dispatch("rotk:armyclick", { armyId });
+        return;
+      }
       const id = this.hitTestCity(px, py);
       if (id != null) {
+        this.selectedArmy = null;
         this.dispatch("rotk:cityclick", { cityId: id });
       }
     }
@@ -1449,6 +1491,30 @@ if (this.pathMode) {
         }
       }
       return best ? best.id : null;
+    }
+    /** 命中部隊棋子（以平滑追蹤中的位置判定） */
+    hitTestArmy(px, py) {
+      const cam = this.camera;
+      const sc = cam.scale;
+      const size = 40 * sc;
+      let best = null;
+      let bestDepth = -Infinity;
+      for (const a of this.modelArmies) {
+        if (a.state === 'destroyed') continue;
+        const anim = this.armyAnim.get(a.id) ?? { x: a.x, y: a.y };
+        const s = cam.worldToScreen(anim.x, anim.y);
+        const cx = s.x;
+        const cy = s.y - size * 0.5;
+        const half = Math.max(16, size * 0.55);
+        if (Math.abs(px - cx) <= half && Math.abs(py - cy) <= half) {
+          const depth = cy;
+          if (depth > bestDepth) { bestDepth = depth; best = a.id; }
+        }
+      }
+      return best;
+    }
+    setSelectedArmy(id) {
+      this.selectedArmy = id ?? null;
     }
     focusCity(cityId, instant) {
       const c = this.getCityWorld(cityId);

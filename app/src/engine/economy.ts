@@ -94,9 +94,9 @@ export function advanceMonth(state: GameState): GameEvent[] {
   for (const army of state.armies) {
     if (army.state === 'destroyed') continue;
     if (!army.officerIds.some(id => state.officers[id]?.status === 'active')) { army.state = 'destroyed'; continue; }
-    if (army.state === 'idle') {
+    if (army.state === 'idle' || army.state === 'hold') {
       const home = Object.values(state.cities).find(c => c.faction === army.faction && Math.hypot(c.x - army.x, c.y - army.y) < 12);
-      if (home) {
+      if (home && army.state === 'idle') {
         home.troops += Math.round(army.troops * 0.9);
         home.rice += army.rice;
         for (const id of army.officerIds) {

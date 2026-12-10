@@ -5,6 +5,7 @@ import { getState, playerCities, cityOfficers, officerData, availableOfficers } 
 import { dispatchArmy, availableArmies, handleGameEvents } from './engineBridge';
 import { troopCapacity, armyMovementBudget } from '../engine';
 import { playMarch } from './marchFx';
+import { openArmyOrderPanel } from './armyOrders';
 
 interface PathPoint { x: number; y: number; sx: number; sy: number; }
 
@@ -233,7 +234,7 @@ export function createArmyScreen(app: UiApp): ScreenView {
         <div class="army-list gold-frame">
           <div class="as-head"><b class="serif">已出陣部隊</b><span>${ownArmies.length} 支</span></div>
           <div class="al-rows">
-            ${ownArmies.length ? ownArmies.map(a => `<div class="al-row"><b class="serif">${a.officerIds.map(id => s.officers[id]?.name).filter(Boolean).join('、') || '部隊'}</b><span>兵 ${fmt(a.troops)} · ${armyStateLabel(a.state)}${a.targetCity != null && s.cities[a.targetCity] ? ' · 目標 ' + esc(s.cities[a.targetCity].name) : ''}</span></div>`).join('') : '<p class="al-empty">尚未派出部隊。</p>'}
+            ${ownArmies.length ? ownArmies.map(a => `<div class="al-row" data-army="${a.id}" role="button" tabindex="0"><b class="serif">${a.officerIds.map(id => s.officers[id]?.name).filter(Boolean).join('、') || '部隊'}</b><span>兵 ${fmt(a.troops)} · ${armyStateLabel(a.state)}${a.targetCity != null && s.cities[a.targetCity] ? ' · 目標 ' + esc(s.cities[a.targetCity].name) : ''}</span></div>`).join('') : '<p class="al-empty">尚未派出部隊。</p>'}
           </div>
         </div>
       </div>
@@ -288,6 +289,9 @@ export function createArmyScreen(app: UiApp): ScreenView {
       const v = Number(b.dataset.v);
       if (k === 'gold') gold = v; else if (k === 'rice') rice = v;
       render();
+    }));
+    el.querySelectorAll<HTMLElement>('[data-army]').forEach(row => row.addEventListener('click', () => {
+      openArmyOrderPanel(app, row.dataset.army!);
     }));
     el.querySelectorAll<HTMLButtonElement>('[data-target]').forEach(b => b.addEventListener('click', () => {
       targetCity = b.dataset.target === 'none' ? null : Number(b.dataset.target);

@@ -1,4 +1,4 @@
-import type { GameState, ArmyState, GameEvent, ArmyPathPoint } from '../types';
+import type { GameState, ArmyState, GameEvent, ArmyPathPoint, CityState } from '../types';
 import {addLog, rand, randInt, citiesOf, troopCapacity, addOfficerToCity } from './state';
 import { createBattle, getActiveBattle, autoResolve } from './battle';
 
@@ -174,6 +174,7 @@ export function continueArmies(state: GameState, faction: string): GameEvent[] {
   for (const army of armiesOf(state, faction)) {
     if (getActiveBattle(state)) break;
     if (army.state === 'idle' || army.state === 'marching') {
+      army.state = 'marching';
       army.movement = armyMovementBudget(state, army);
       events.push(...moveArmy(state, army));
     }
@@ -198,3 +199,98 @@ export function supplyArmies(state: GameState): void {
     }
   }
 }
+// ---------------------------------------------------------------- 部隊指令（玩家）
+
+export interface ArmyOrderResult { ok: boolean; message: string; army?: ArmyState }
+
+function ownArmy(state: GameState, armyId: string): ArmyState | null {
+  const army = state.armies.find(a => a.id === armyId);
+  if (!army) return null;
+  if (army.faction !== state.playerFaction) return null;
+  if (army.state === 'destroyed') return null;
+  return army;
+}
+
+function nearestOwnCity(state: GameState, x: number, y: number, exceptCity?: number | null): CityState | null {
+  let best: CityState | null = null;
+  let bestD = Infinity;
+  for (const c of Object.values(state.cities)) {
+    if (c.faction !== state.playerFaction) continue;
+    if (exceptCity != null && c.id === exceptCity) continue;
+    const d = Math.hypot(c.x - x, c.y - y);
+    if (d < bestD) { bestD = d; best = c; }
+  }
+  return best;
+}
+
+/** 原地待命：本月不再推進，也不會自動歸建。 */
+export function holdArmy(state: GameState, armyId: string): ArmyOrderResult {
+  const army = ownArmy(state, armyId);
+  if (!army) return { ok: false, message: '部隊不存在' };
+  if (army.state === 'battle') return { ok: false, message: '交戰中的部隊無法下令' };
+  army.state = 'hold';
+  army.movement = 0;
+  const lead = state.officers[army.officerIds[0]];
+  addLog(state, `${lead ? lead.name : '部隊'} 奉命原地待命`, 'info');
+  return { ok: true, message: '已下令：原地待命', army };
+}
+
+/** 繼續行軍：回到原本的目標路線。 */
+export function resumeArmy(state: GameState, armyId: string): ArmyOrderResult {
+  const army = ownArmy(state, armyId);
+  if (!army) return { ok: false, message: '部隊不存在' };
+  if (army.state === 'battle') return { ok: false, message: '交戰中的部隊無法下令' };
+  if (!army.path || army.path.length < 2) return { ok: false, message: '此部隊尚無行軍路線' };
+  army.state = 'marching';
+  const lead = state.officers[army.officerIds[0]];
+  addLog(state, `${lead ? lead.name : '部隊'} 繼續行軍`, 'info');
+  return { ok: true, message: '已下令：繼續行軍', army };
+}
+
+/** 變更目的地：重新規劃由目前位置到指定城池（或座標）的路線。 */
+export function orderArmyMove(state: GameState, armyId: string, dest: { cityId?: number | null; x?: number; y?: number }): ArmyOrderResult {
+  const army = ownArmy(state, armyId);
+  if (!army) return { ok: false, message: '部隊不存在' };
+  if (army.state === 'battle') return { ok: false, message: '交戰中的部隊無法下令' };
+  let tx = dest.x, ty = dest.y;
+  let targetCity: number | null = dest.cityId ?? null;
+  if (targetCity != null) {
+    const c = state.cities[targetCity];
+    if (!c) return { ok: false, message: '目的地城池不存在' };
+    tx = c.x; ty = c.y;
+  }
+  if (tx == null || ty == null) return { ok: false, message: '目的地無效' };
+  army.path = [{ x: army.x, y: army.y }, { x: tx, y: ty }];
+  army.pathIndex = 1;
+  army.targetCity = targetCity;
+  army.state = 'marching';
+  const lead = state.officers[army.officerIds[0]];
+  const destName = targetCity != null ? state.cities[targetCity].name : '指定地點';
+  addLog(state, `${lead ? lead.name : '部隊'} 改向 ${destName} 行軍`, 'info');
+  return { ok: true, message: `已下令：前往 ${destName}`, army };
+}
+
+/** 回城：返回最近的己方城池（預設為出陣城池）。 */
+export function orderArmyReturn(state: GameState, armyId: string, cityId?: number | null): ArmyOrderResult {
+  const army = ownArmy(state, armyId);
+  if (!army) return { ok: false, message: '部隊不存在' };
+  if (army.state === 'battle') return { ok: false, message: '交戰中的部隊無法下令' };
+  let home: CityState | null = null;
+  if (cityId != null) {
+    const c = state.cities[cityId];
+    if (c && c.faction === state.playerFaction) home = c;
+  }
+  if (!home) {
+    const from = state.cities[army.fromCity];
+    home = from && from.faction === state.playerFaction ? from : nearestOwnCity(state, army.x, army.y);
+  }
+  if (!home) return { ok: false, message: '沒有可返回的己方城池' };
+  army.path = [{ x: army.x, y: army.y }, { x: home.x, y: home.y }];
+  army.pathIndex = 1;
+  army.targetCity = home.id;
+  army.state = 'marching';
+  const lead = state.officers[army.officerIds[0]];
+  addLog(state, `${lead ? lead.name : '部隊'} 奉命返回 ${home.name}`, 'info');
+  return { ok: true, message: `已下令：返回 ${home.name}`, army };
+}
+

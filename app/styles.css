@@ -2665,3 +2665,21 @@ button.gp-focus, .btn.gp-focus, .pg-card.gp-focus, .sv-lord.gp-focus{background-
   .mfx-line{stroke-width:3.2}
   .mfx-token{transform-origin:center}
 }
+
+/* ===== 部隊指令面板 ===== */
+.apo-head{display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(216,179,106,.18);margin-bottom:12px}
+.apo-head-txt{display:flex;flex-direction:column;gap:3px}
+.apo-head-txt b{font-family:var(--serif);font-size:26px;color:#f0dcb4;letter-spacing:.06em}
+.apo-head-txt span{font-size:16.5px;color:#a89madjust}
+.apo-head-txt span{color:#a8977a}
+.apo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.apo-grid>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid rgba(216,179,106,.16);background:rgba(216,179,106,.05)}
+.apo-grid span{font-size:15px;color:#9c8c6b}
+.apo-grid b{font-family:var(--serif);font-size:20px;color:#f2e3c2;font-weight:500}
+.apo-roster{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.apo-chip{font-size:15.5px;padding:3px 9px;border:1px solid rgba(216,179,106,.22);color:#d6c39c;background:rgba(216,179,106,.06)}
+.apo-warn{margin:12px 0 0;font-size:16px;color:#d99a9a}
+@media (max-width: 900px){
+  .apo-grid{grid-template-columns:repeat(2,1fr)}
+  .apo-head-txt b{font-size:22px}
+}

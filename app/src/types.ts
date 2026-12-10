@@ -183,7 +183,7 @@ export interface ArmyState {
   path: ArmyPathPoint[];
   pathIndex: number;
   movement: number;      // 本月剩余移动力
-  state: 'idle' | 'marching' | 'battle' | 'siege' | 'retreating' | 'destroyed';
+  state: 'idle' | 'hold' | 'marching' | 'battle' | 'siege' | 'retreating' | 'destroyed';
   supplyDays: number;
 }
 

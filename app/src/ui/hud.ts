@@ -7,6 +7,7 @@ import { playMarch } from './marchFx';
 import { finishDomesticPhase, finishMarchPhase, availableArmies, mockBattle, mockDuel, engineReady, debtOf, gameOverInfo, handleGameEvents, battleApi, monthCategoryOf } from './engineBridge';
 import { openOfficerRoster, openCityRoster, openFactionPanel, openLogPanel, openSaveLoadPanel, openSettingsPanel, openHelpPanel, openAboutPanel, openSystemMenu } from './system';
 import { openCommandFlow, openCategoryChooser } from './command';
+import { openArmyOrderPanel, armyPickTarget, handleArmyPick, cancelArmyPick } from './armyOrders';
 
 const CATEGORY_NAMES: Record<string, string> = { domestic: '內政', diplomacy: '外交', military: '軍事' };
 
@@ -36,15 +37,33 @@ export function createMainScreen(app: UiApp): ScreenView {
   const canvasEl = document.getElementById('world-canvas') as HTMLCanvasElement | null;
   const onCityClick = (ev: Event) => {
     const id = (ev as CustomEvent).detail?.cityId;
-    if (id != null) selectCity(Number(id));
+    if (id == null) return;
+    if (armyPickTarget() && handleArmyPick(app, Number(id))) return;
+    selectCity(Number(id));
+  };
+  const onArmyClick = (ev: Event) => {
+    const armyId = (ev as CustomEvent).detail?.armyId;
+    if (!armyId) return;
+    try { app.renderer.setSelectedArmy(armyId); } catch { /* ignore */ }
+    openArmyOrderPanel(app, String(armyId));
   };
   const onCityDbl = (ev: Event) => {
     const id = (ev as CustomEvent).detail?.cityId;
     if (id != null) openCity(Number(id));
   };
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && armyPickTarget()) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      cancelArmyPick();
+      app.store.toast('已取消變更目的地', 'info');
+    }
+  }, true);
+
   if (canvasEl) {
     canvasEl.addEventListener('rotk:cityclick', onCityClick as EventListener);
     canvasEl.addEventListener('rotk:citydblclick', onCityDbl as EventListener);
+    canvasEl.addEventListener('rotk:armyclick', onArmyClick as EventListener);
   }
 
   // 地圖疊加層
@@ -57,6 +76,7 @@ export function createMainScreen(app: UiApp): ScreenView {
   function selectCity(id: number): void {
     const s = state();
     if (!s) return;
+    try { app.renderer.setSelectedArmy(null); } catch { /* ignore */ }
     if (s.selectedCity === id) return;
     s.selectedCity = id;
     app.store.setState(s);
