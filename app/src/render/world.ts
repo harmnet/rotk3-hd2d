@@ -15,6 +15,7 @@ import {
 } from './procgen';
 import { buildProceduralWorld, buildTerrainNav } from './procgen-world';
 import { buildArmyToken, buildBoatToken, buildCitySprite } from './sprites';
+import type { CityStyleId } from './sprites';
 import { clamp, lerp, mulberry32 } from './rand';
 import {
   drawFlowingPath, drawFlag, drawNamePlaque, drawOutlinedText, makeDustSprite, makeGlowSprite,
@@ -38,6 +39,10 @@ interface CityVis {
   anchor: number;
   troops: number;
   scaleMul: number;
+  popScale?: number;
+  styleId?: CityStyleId;
+  tex?: Tex;
+  gray?: Tex;
   population: number;
 }
 
@@ -108,6 +113,7 @@ export class WorldRenderer implements WorldRenderer {
   private citySprites: Record<'a' | 'b' | 'c', Tex[]> = { a: [], b: [], c: [] };
   private cityGray: Record<'a' | 'b' | 'c', Tex[]> = { a: [], b: [], c: [] };
   private citySpriteIsAsset: Record<'a' | 'b' | 'c', boolean> = { a: false, b: false, c: false };
+  private cityTexCache = new Map<string, { tex: Tex; gray: Tex }>();
   /** HD-2D 立繪錨點（asset 為等角菱形，錨點在中心；程序化 sprite 底部為地基） */
   private cityAnchor: Record<'a' | 'b' | 'c', number> = { a: 0.94, b: 0.94, c: 0.94 };
   private armySprites: Tex[] = [];
@@ -416,11 +422,11 @@ export class WorldRenderer implements WorldRenderer {
       const sc = data.scenarios.find(s => s.id === 1) ?? data.scenarios[0];
       if (sc) for (const k in sc.owners) owners[k] = sc.owners[k];
     }
-    const citySrc: { id: number; name: string; x: number; y: number; faction: string | null; pop: number; troops: number }[] = [];
+    const citySrc: { id: number; name: string; x: number; y: number; faction: string | null; pop: number; troops: number; region: string; production: number }[] = [];
     if (st) {
       for (const k in st.cities) {
         const c = st.cities[k];
-        citySrc.push({ id: c.id, name: c.name, x: normCoord(c.x), y: normCoord(c.y), faction: c.faction, pop: c.population || 0, troops: c.troops || 0 });
+        citySrc.push({ id: c.id, name: c.name, x: normCoord(c.x), y: normCoord(c.y), faction: c.faction, pop: c.population || 0, troops: c.troops || 0, region: c.region || '', production: c.production || 0 });
       }
     } else {
       for (const c of data.cities) {
@@ -430,6 +436,7 @@ export class WorldRenderer implements WorldRenderer {
           id: c.id, name: c.name, x: normCoord(c.x), y: normCoord(c.y),
           faction: owners[c.id] ?? owners[String(c.id)] ?? null,
           pop: stat?.population ?? 0, troops: stat?.troops ?? 0,
+          region: c.region || '', production: stat?.production ?? 0,
         });
       }
     }
@@ -454,6 +461,9 @@ export class WorldRenderer implements WorldRenderer {
         importance, empty: !c.faction, isPlayer: !!player && c.faction === player,
         selected: sel === c.id, variant, spriteH, anchor: this.cityAnchor[variant],
         troops: c.troops, population: c.pop, scaleMul: 1,
+        popScale: this.cityPopScale(c.pop || 0),
+        styleId: this.cityStyleOf(c.region || ''),
+        ...(() => { const t = this.cityTexFor(c, variant); return { tex: t.tex, gray: t.gray }; })(),
       });
     }
     next.sort((a, b) => a.id - b.id);
@@ -497,6 +507,79 @@ export class WorldRenderer implements WorldRenderer {
     }
   }
 
+  /** 依州域挑選城池建築風格 */
+  private cityStyleOf(region: string): CityStyleId {
+    if (/幽|冀|并|青/.test(region)) return 'north';
+    if (/涼/.test(region)) return 'northwest';
+    if (/益/.test(region)) return 'west';
+    if (/揚|荊|交/.test(region)) return 'south';
+    return 'central';
+  }
+
+  /** 依人口取尺寸倍率（0.82 ~ 1.26） */
+  private cityPopScale(pop: number): number {
+    const p = clamp((pop - 60000) / 240000, 0, 1);
+    return 0.84 + p * 0.34;
+  }
+
+  /** 取得（並快取）單一城池的外觀：素材底圖 + 地域色調 + 發展度裝飾 */
+  private cityTexFor(city: { id: number; region: string; production: number }, variant: 'a' | 'b' | 'c'): { tex: Tex; gray: Tex } {
+    const style = this.cityStyleOf(city.region || '');
+    const tier = city.production >= 20 ? 2 : city.production >= 15 ? 1 : 0;
+    const key = city.id + "|" + style + "|" + tier + "|" + variant;
+    const hit = this.cityTexCache.get(key);
+    if (hit) return hit;
+    const S = 512;
+    const canvas = createCanvas(S, S);
+    const ctx = ctx2d(canvas);
+    const img = this.asset(('city_sprite_' + variant) as AssetKey);
+    if (img) {
+      ctx.drawImage(img as CanvasImageSource, 0, 0, S, S);
+    } else {
+      const proc = buildCitySprite(variant, city.id * 7 + 1, style, tier);
+      ctx.drawImage(proc, 0, 0, S, S);
+    }
+    // 地域色調（只作用在城池像素上）
+    ctx.globalCompositeOperation = 'source-atop';
+    const tint = {
+      north: 'rgba(150,175,205,0.26)',
+      central: 'rgba(240,206,140,0.20)',
+      south: 'rgba(198,226,214,0.24)',
+      west: 'rgba(186,206,160,0.24)',
+      northwest: 'rgba(214,186,140,0.30)',
+    }[style];
+    ctx.fillStyle = tint;
+    ctx.fillRect(0, 0, S, S);
+    ctx.globalCompositeOperation = 'source-over';
+    // 發展程度：城下街市與旗幟
+    const rnd = mulberry32(city.id * 977 + tier * 31 + 7);
+    const houses = [1, 3, 5][tier];
+    for (let i = 0; i < houses; i++) {
+      const hw = 44 + rnd() * 26;
+      const hh = 24 + rnd() * 14;
+      const hx = 70 + i * (360 / houses) + rnd() * 10;
+      const hy = 480 - hh;
+      ctx.fillStyle = 'rgba(214,200,168,0.92)';
+      ctx.fillRect(hx, hy, hw, hh);
+      ctx.fillStyle = 'rgba(120,74,52,0.9)';
+      ctx.fillRect(hx + hw * 0.12, hy + hh * 0.15, hw * 0.76, Math.max(2, hh * 0.18));
+      ctx.fillStyle = 'rgba(52,58,60,0.92)';
+      ctx.beginPath();
+      ctx.moveTo(hx - 6, hy);
+      ctx.lineTo(hx + hw + 6, hy);
+      ctx.lineTo(hx + hw * 0.78, hy - 10);
+      ctx.lineTo(hx + hw * 0.22, hy - 10);
+      ctx.closePath();
+      ctx.fill();
+    }    const gr = desaturate(canvas);
+    const tex = { tex: canvas as Tex, gray: gr };
+    this.cityTexCache.set(key, tex);
+    if (this.cityTexCache.size > 220) {
+      const first = this.cityTexCache.keys().next().value;
+      if (first) this.cityTexCache.delete(first);
+    }
+    return tex;
+  }
   private factionColor(name: string | null): { color: string; accent: string } {
     if (!name) return { color: '#8b8578', accent: '#cbc2ae' };
     const st = this.store.state;
@@ -952,7 +1035,7 @@ export class WorldRenderer implements WorldRenderer {
   }
 
   private drawCitySprite(ctx: CanvasRenderingContext2D, c: CityVis, sx: number, sy: number, sc: number, w: number, h: number): void {
-    const spH = c.spriteH * sc * (c.scaleMul || 1);
+    const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
     const spW = spH;
     const anchor = c.anchor;
     const isAsset = anchor < 0.7;
@@ -994,7 +1077,7 @@ export class WorldRenderer implements WorldRenderer {
     }
     // 城池 sprite（同級兩種變體輪替）
     const variantList = c.empty ? this.cityGray[c.variant] : this.citySprites[c.variant];
-    const tex = variantList && variantList.length ? variantList[c.id % variantList.length] : null;
+    const tex = (c.empty ? c.gray : c.tex) || (variantList && variantList.length ? variantList[c.id % variantList.length] : null);
     if (tex) {
       ctx.save();
       if (c.empty) ctx.globalAlpha = 0.86;
@@ -1327,7 +1410,7 @@ export class WorldRenderer implements WorldRenderer {
     const cityLabeled: CityVis[] = [];
     for (const c of cities) {
       const s = cam.worldToScreen(c.x, c.y);
-      const spH = c.spriteH * sc * (c.scaleMul || 1);
+      const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
       let labelY = s.y - spH * c.anchor - 9;
       // 避開 UI 頂欄（約 88px）
       if (labelY < 96) labelY = 96;
@@ -1608,7 +1691,7 @@ if (this.pathMode) {
       let best = null;
       for (const c of this.modelCities) {
         const s = cam.worldToScreen(c.x, c.y);
-        const spH = c.spriteH * sc * (c.scaleMul || 1);
+        const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
         const spW = spH;
         const isAsset = c.anchor < 0.7;
         const left = s.x - spW * (isAsset ? 0.44 : 0.5);

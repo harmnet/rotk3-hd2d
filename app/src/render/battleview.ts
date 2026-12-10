@@ -409,6 +409,64 @@ export class BattleViewImpl implements BattleView {
     const dx = (w - dw) / 2 + panX;
     const dy = (h - dh) / 2 + panY;
     ctx.drawImage(tex, dx, dy, dw, dh);
+    // ===== 各城專屬攻城背景：地域色調 + 由城池 id 生成的城牆天際線 =====
+    const battle: any = this.battle as any;
+    const cid = battle && battle.cityId != null ? Number(battle.cityId) : null;
+    if (this.terrain === 'city' && cid != null) {
+      const st = this.store.state;
+      const city = st?.cities?.[cid] ?? this.store.data.cities.find(c => c.id === cid);
+      const region = (city as any)?.region ?? '';
+      const palette = /幽|冀|并|青/.test(region) ? [150, 172, 196]
+        : /涼/.test(region) ? [206, 176, 126]
+        : /益/.test(region) ? [158, 178, 138]
+        : /揚|荊|交/.test(region) ? [150, 186, 178]
+        : [212, 176, 116];
+      ctx.save();
+      ctx.globalCompositeOperation = 'soft-light';
+      ctx.fillStyle = 'rgba(' + palette[0] + ',' + palette[1] + ',' + palette[2] + ',0.35)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+      // 城牆天際線（依城池 id 變化）
+      const rnd = mulberry32(cid * 7919 + 13);
+      const baseY = h * 0.62;
+      ctx.save();
+      ctx.fillStyle = 'rgba(24,20,16,0.55)';
+      ctx.beginPath();
+      ctx.moveTo(0, baseY + 40);
+      let x = 0;
+      while (x < w) {
+        const segW = w * (0.05 + rnd() * 0.06);
+        const wallH = 20 + rnd() * 26;
+        ctx.lineTo(x, baseY - wallH);
+        ctx.lineTo(x + segW, baseY - wallH);
+        // 城垛
+        const merlons = Math.max(2, Math.round(segW / 18));
+        for (let m = 0; m < merlons; m++) {
+          const mx = x + (segW / merlons) * m;
+          ctx.lineTo(mx, baseY - wallH - 7);
+          ctx.lineTo(mx + segW / merlons * 0.55, baseY - wallH - 7);
+          ctx.lineTo(mx + segW / merlons * 0.55, baseY - wallH);
+        }
+        ctx.lineTo(x + segW, baseY - wallH);
+        // 角樓
+        if (rnd() < 0.45) {
+          const tw = 12 + rnd() * 10, th = 18 + rnd() * 16;
+          ctx.lineTo(x + segW * 0.45, baseY - wallH);
+          ctx.lineTo(x + segW * 0.45, baseY - wallH - th);
+          ctx.lineTo(x + segW * 0.45 + tw, baseY - wallH - th);
+          ctx.lineTo(x + segW * 0.45 + tw, baseY - wallH);
+        }
+        x += segW;
+      }
+      ctx.lineTo(w, baseY + 40);
+      ctx.closePath();
+      ctx.fill();
+      // 城門
+      const gateX = w * (0.42 + rnd() * 0.16);
+      ctx.fillStyle = 'rgba(12,10,8,0.75)';
+      ctx.fillRect(gateX - 26, baseY - 8, 52, 44);
+      ctx.restore();
+    }
     // 大氣暖光
     ctx.save();
     ctx.globalCompositeOperation = 'screen';

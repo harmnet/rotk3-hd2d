@@ -27515,7 +27515,7 @@ void main() {
     pagodaRoof(ctx3, cx, baseY - bodyH + 2, bodyW * 1.55, roofH, tone2, light);
     return baseY - bodyH - roofH * 0.94;
   }
-  function buildCitySprite(variant, seed = 11) {
+  function buildCitySprite(variant, seed = 11, style = "central", tier = 1) {
     const S = 512;
     const c = createCanvas(S, S);
     const ctx3 = ctx2d(c);
@@ -27629,6 +27629,70 @@ void main() {
     ctx3.fillRect(0, groundY - 14, S, 24);
     ctx3.restore();
     grainOverlay(ctx3, S, S, 0.16, seed + 7);
+    const tierBuildings = [1, 3, 5][Math.max(0, Math.min(2, tier))];
+    for (let i = 0; i < tierBuildings; i++) {
+      const hw = 46 + rnd() * 26;
+      const hh = 26 + rnd() * 18;
+      const hx = 70 + i * (360 / Math.max(1, tierBuildings)) + rnd() * 12;
+      const hy = groundY - hh;
+      ctx3.fillStyle = "rgba(112,96,74,0.95)";
+      ctx3.fillRect(hx, hy, hw, hh);
+      pagodaRoof(ctx3, hx + hw / 2, hy + 3, hw * 1.35, 16, "dark", light * 0.9);
+    }
+    if (style === "north") {
+      ctx3.save();
+      ctx3.globalCompositeOperation = "soft-light";
+      ctx3.fillStyle = "rgba(150,175,200,0.35)";
+      ctx3.fillRect(0, 0, S, S);
+      ctx3.restore();
+      ctx3.save();
+      ctx3.fillStyle = "rgba(236,242,248,0.55)";
+      for (let i = 0; i < 5; i++) {
+        const rx = 120 + rnd() * 280;
+        const ry2 = groundY - 120 - rnd() * 110;
+        ctx3.fillRect(rx, ry2, 26 + rnd() * 14, 3);
+      }
+      ctx3.restore();
+    } else if (style === "south") {
+      ctx3.save();
+      ctx3.globalCompositeOperation = "soft-light";
+      ctx3.fillStyle = "rgba(210,230,220,0.4)";
+      ctx3.fillRect(0, 0, S, S);
+      ctx3.restore();
+      ctx3.fillStyle = "rgba(120,160,168,0.35)";
+      ctx3.fillRect(0, groundY - 8, S, 14);
+      for (let i = 0; i < 4; i++) littleTree(ctx3, 90 + rnd() * 330, groundY - 4, 14 + rnd() * 8, light);
+    } else if (style === "west") {
+      ctx3.save();
+      ctx3.globalCompositeOperation = "soft-light";
+      ctx3.fillStyle = "rgba(190,210,170,0.35)";
+      ctx3.fillRect(0, 0, S, S);
+      ctx3.restore();
+      ctx3.save();
+      ctx3.globalAlpha = 0.25;
+      ctx3.fillStyle = "#e8e6da";
+      ctx3.beginPath();
+      ctx3.ellipse(S * 0.5, groundY - 90, 240, 60, 0, 0, Math.PI * 2);
+      ctx3.fill();
+      ctx3.restore();
+    } else if (style === "northwest") {
+      ctx3.save();
+      ctx3.globalCompositeOperation = "soft-light";
+      ctx3.fillStyle = "rgba(214,186,140,0.45)";
+      ctx3.fillRect(0, 0, S, S);
+      ctx3.restore();
+      ctx3.save();
+      ctx3.globalAlpha = 0.18;
+      ctx3.fillStyle = "#d9c49a";
+      for (let i = 0; i < 3; i++) ctx3.fillRect(0, groundY - 40 - i * 26, S, 8);
+      ctx3.restore();
+    } else {
+      ctx3.save();
+      ctx3.globalCompositeOperation = "soft-light";
+      ctx3.fillStyle = "rgba(240,206,140,0.30)";
+      ctx3.fillRect(0, 0, S, S);
+      ctx3.restore();
+    }
     return c;
   }
   function buildArmyToken(seed = 21) {
@@ -28391,6 +28455,7 @@ void main() {
       __publicField(this, "citySprites", { a: [], b: [], c: [] });
       __publicField(this, "cityGray", { a: [], b: [], c: [] });
       __publicField(this, "citySpriteIsAsset", { a: false, b: false, c: false });
+      __publicField(this, "cityTexCache", /* @__PURE__ */ new Map());
       /** HD-2D 立繪錨點（asset 為等角菱形，錨點在中心；程序化 sprite 底部為地基） */
       __publicField(this, "cityAnchor", { a: 0.94, b: 0.94, c: 0.94 });
       __publicField(this, "armySprites", []);
@@ -28694,7 +28759,7 @@ void main() {
       if (st) {
         for (const k in st.cities) {
           const c = st.cities[k];
-          citySrc.push({ id: c.id, name: c.name, x: normCoord(c.x), y: normCoord(c.y), faction: c.faction, pop: c.population || 0, troops: c.troops || 0 });
+          citySrc.push({ id: c.id, name: c.name, x: normCoord(c.x), y: normCoord(c.y), faction: c.faction, pop: c.population || 0, troops: c.troops || 0, region: c.region || "", production: c.production || 0 });
         }
       } else {
         for (const c of data.cities) {
@@ -28707,7 +28772,9 @@ void main() {
             y: normCoord(c.y),
             faction: owners[c.id] ?? owners[String(c.id)] ?? null,
             pop: stat?.population ?? 0,
-            troops: stat?.troops ?? 0
+            troops: stat?.troops ?? 0,
+            region: c.region || "",
+            production: stat?.production ?? 0
           });
         }
       }
@@ -28741,7 +28808,13 @@ void main() {
           anchor: this.cityAnchor[variant],
           troops: c.troops,
           population: c.pop,
-          scaleMul: 1
+          scaleMul: 1,
+          popScale: this.cityPopScale(c.pop || 0),
+          styleId: this.cityStyleOf(c.region || ""),
+          ...(() => {
+            const t = this.cityTexFor(c, variant);
+            return { tex: t.tex, gray: t.gray };
+          })()
         });
       }
       next.sort((a, b) => a.id - b.id);
@@ -28794,6 +28867,76 @@ void main() {
       for (const key of [...this.armyAnim.keys()]) {
         if (!seen.has(key)) this.armyAnim.delete(key);
       }
+    }
+    /** 依州域挑選城池建築風格 */
+    cityStyleOf(region) {
+      if (/幽|冀|并|青/.test(region)) return "north";
+      if (/涼/.test(region)) return "northwest";
+      if (/益/.test(region)) return "west";
+      if (/揚|荊|交/.test(region)) return "south";
+      return "central";
+    }
+    /** 依人口取尺寸倍率（0.82 ~ 1.26） */
+    cityPopScale(pop) {
+      const p = clamp5((pop - 6e4) / 24e4, 0, 1);
+      return 0.84 + p * 0.34;
+    }
+    /** 取得（並快取）單一城池的外觀：素材底圖 + 地域色調 + 發展度裝飾 */
+    cityTexFor(city, variant) {
+      const style = this.cityStyleOf(city.region || "");
+      const tier = city.production >= 20 ? 2 : city.production >= 15 ? 1 : 0;
+      const key = city.id + "|" + style + "|" + tier + "|" + variant;
+      const hit = this.cityTexCache.get(key);
+      if (hit) return hit;
+      const S = 512;
+      const canvas = createCanvas(S, S);
+      const ctx3 = ctx2d(canvas);
+      const img = this.asset("city_sprite_" + variant);
+      if (img) {
+        ctx3.drawImage(img, 0, 0, S, S);
+      } else {
+        const proc = buildCitySprite(variant, city.id * 7 + 1, style, tier);
+        ctx3.drawImage(proc, 0, 0, S, S);
+      }
+      ctx3.globalCompositeOperation = "source-atop";
+      const tint = {
+        north: "rgba(150,175,205,0.26)",
+        central: "rgba(240,206,140,0.20)",
+        south: "rgba(198,226,214,0.24)",
+        west: "rgba(186,206,160,0.24)",
+        northwest: "rgba(214,186,140,0.30)"
+      }[style];
+      ctx3.fillStyle = tint;
+      ctx3.fillRect(0, 0, S, S);
+      ctx3.globalCompositeOperation = "source-over";
+      const rnd = mulberry322(city.id * 977 + tier * 31 + 7);
+      const houses = [1, 3, 5][tier];
+      for (let i = 0; i < houses; i++) {
+        const hw = 44 + rnd() * 26;
+        const hh = 24 + rnd() * 14;
+        const hx = 70 + i * (360 / houses) + rnd() * 10;
+        const hy = 480 - hh;
+        ctx3.fillStyle = "rgba(214,200,168,0.92)";
+        ctx3.fillRect(hx, hy, hw, hh);
+        ctx3.fillStyle = "rgba(120,74,52,0.9)";
+        ctx3.fillRect(hx + hw * 0.12, hy + hh * 0.15, hw * 0.76, Math.max(2, hh * 0.18));
+        ctx3.fillStyle = "rgba(52,58,60,0.92)";
+        ctx3.beginPath();
+        ctx3.moveTo(hx - 6, hy);
+        ctx3.lineTo(hx + hw + 6, hy);
+        ctx3.lineTo(hx + hw * 0.78, hy - 10);
+        ctx3.lineTo(hx + hw * 0.22, hy - 10);
+        ctx3.closePath();
+        ctx3.fill();
+      }
+      const gr = desaturate(canvas);
+      const tex = { tex: canvas, gray: gr };
+      this.cityTexCache.set(key, tex);
+      if (this.cityTexCache.size > 220) {
+        const first = this.cityTexCache.keys().next().value;
+        if (first) this.cityTexCache.delete(first);
+      }
+      return tex;
     }
     factionColor(name) {
       if (!name) return { color: "#8b8578", accent: "#cbc2ae" };
@@ -29219,7 +29362,7 @@ void main() {
       }
     }
     drawCitySprite(ctx3, c, sx, sy, sc, w, h) {
-      const spH = c.spriteH * sc * (c.scaleMul || 1);
+      const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
       const spW = spH;
       const anchor = c.anchor;
       const isAsset = anchor < 0.7;
@@ -29257,7 +29400,7 @@ void main() {
         ctx3.restore();
       }
       const variantList = c.empty ? this.cityGray[c.variant] : this.citySprites[c.variant];
-      const tex = variantList && variantList.length ? variantList[c.id % variantList.length] : null;
+      const tex = (c.empty ? c.gray : c.tex) || (variantList && variantList.length ? variantList[c.id % variantList.length] : null);
       if (tex) {
         ctx3.save();
         if (c.empty) ctx3.globalAlpha = 0.86;
@@ -29552,7 +29695,7 @@ void main() {
       const cityLabeled = [];
       for (const c of cities) {
         const s = cam.worldToScreen(c.x, c.y);
-        const spH = c.spriteH * sc * (c.scaleMul || 1);
+        const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
         let labelY = s.y - spH * c.anchor - 9;
         if (labelY < 96) labelY = 96;
         if (s.x < -120 || s.x > w + 120 || labelY > h + 60) continue;
@@ -29835,7 +29978,7 @@ void main() {
       let best = null;
       for (const c of this.modelCities) {
         const s = cam.worldToScreen(c.x, c.y);
-        const spH = c.spriteH * sc * (c.scaleMul || 1);
+        const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
         const spW = spH;
         const isAsset = c.anchor < 0.7;
         const left = s.x - spW * (isAsset ? 0.44 : 0.5);
@@ -30898,6 +31041,55 @@ void main() {
       const dx = (w - dw) / 2 + panX;
       const dy = (h - dh) / 2 + panY;
       ctx3.drawImage(tex, dx, dy, dw, dh);
+      const battle = this.battle;
+      const cid = battle && battle.cityId != null ? Number(battle.cityId) : null;
+      if (this.terrain === "city" && cid != null) {
+        const st = this.store.state;
+        const city = st?.cities?.[cid] ?? this.store.data.cities.find((c) => c.id === cid);
+        const region = city?.region ?? "";
+        const palette = /幽|冀|并|青/.test(region) ? [150, 172, 196] : /涼/.test(region) ? [206, 176, 126] : /益/.test(region) ? [158, 178, 138] : /揚|荊|交/.test(region) ? [150, 186, 178] : [212, 176, 116];
+        ctx3.save();
+        ctx3.globalCompositeOperation = "soft-light";
+        ctx3.fillStyle = "rgba(" + palette[0] + "," + palette[1] + "," + palette[2] + ",0.35)";
+        ctx3.fillRect(0, 0, w, h);
+        ctx3.restore();
+        const rnd = mulberry322(cid * 7919 + 13);
+        const baseY = h * 0.62;
+        ctx3.save();
+        ctx3.fillStyle = "rgba(24,20,16,0.55)";
+        ctx3.beginPath();
+        ctx3.moveTo(0, baseY + 40);
+        let x = 0;
+        while (x < w) {
+          const segW = w * (0.05 + rnd() * 0.06);
+          const wallH = 20 + rnd() * 26;
+          ctx3.lineTo(x, baseY - wallH);
+          ctx3.lineTo(x + segW, baseY - wallH);
+          const merlons = Math.max(2, Math.round(segW / 18));
+          for (let m = 0; m < merlons; m++) {
+            const mx = x + segW / merlons * m;
+            ctx3.lineTo(mx, baseY - wallH - 7);
+            ctx3.lineTo(mx + segW / merlons * 0.55, baseY - wallH - 7);
+            ctx3.lineTo(mx + segW / merlons * 0.55, baseY - wallH);
+          }
+          ctx3.lineTo(x + segW, baseY - wallH);
+          if (rnd() < 0.45) {
+            const tw = 12 + rnd() * 10, th = 18 + rnd() * 16;
+            ctx3.lineTo(x + segW * 0.45, baseY - wallH);
+            ctx3.lineTo(x + segW * 0.45, baseY - wallH - th);
+            ctx3.lineTo(x + segW * 0.45 + tw, baseY - wallH - th);
+            ctx3.lineTo(x + segW * 0.45 + tw, baseY - wallH);
+          }
+          x += segW;
+        }
+        ctx3.lineTo(w, baseY + 40);
+        ctx3.closePath();
+        ctx3.fill();
+        const gateX = w * (0.42 + rnd() * 0.16);
+        ctx3.fillStyle = "rgba(12,10,8,0.75)";
+        ctx3.fillRect(gateX - 26, baseY - 8, 52, 44);
+        ctx3.restore();
+      }
       ctx3.save();
       ctx3.globalCompositeOperation = "screen";
       const g = ctx3.createRadialGradient(w * 0.68, h * 0.1, 0, w * 0.68, h * 0.1, Math.max(w, h) * 0.75);

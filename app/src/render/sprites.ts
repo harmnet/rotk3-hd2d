@@ -169,7 +169,9 @@ function pagodaTier(ctx: Ctx, cx: number, baseY: number, bodyW: number, bodyH: n
 }
 
 /** 程序化城池 sprite（512x512，透明背景，底部為地基） */
-export function buildCitySprite(variant: 'a' | 'b' | 'c', seed = 11): HTMLCanvasElement {
+export type CityStyleId = 'north' | 'central' | 'south' | 'west' | 'northwest';
+
+export function buildCitySprite(variant: 'a' | 'b' | 'c', seed = 11, style: CityStyleId = 'central', tier = 1): HTMLCanvasElement {
   const S = 512;
   const c = createCanvas(S, S);
   const ctx = ctx2d(c);
@@ -294,6 +296,45 @@ export function buildCitySprite(variant: 'a' | 'b' | 'c', seed = 11): HTMLCanvas
   ctx.fillRect(0, groundY - 14, S, 24);
   ctx.restore();
   grainOverlay(ctx, S, S, 0.16, seed + 7);
+  // ===== 地域風格與發展程度 =====
+  // 城下街市：依發展程度增減
+  const tierBuildings = [1, 3, 5][Math.max(0, Math.min(2, tier))];
+  for (let i = 0; i < tierBuildings; i++) {
+    const hw = 46 + rnd() * 26;
+    const hh = 26 + rnd() * 18;
+    const hx = 70 + i * (360 / Math.max(1, tierBuildings)) + rnd() * 12;
+    const hy = groundY - hh;
+    ctx.fillStyle = 'rgba(112,96,74,0.95)';
+    ctx.fillRect(hx, hy, hw, hh);
+    pagodaRoof(ctx, hx + hw / 2, hy + 3, hw * 1.35, 16, 'dark', light * 0.9);
+  }
+  // 地域色調與點景
+  if (style === 'north') {
+    // 幽燕：灰藍城色、屋脊積雪、風旗
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(150,175,200,0.35)'; ctx.fillRect(0, 0, S, S); ctx.restore();
+    ctx.save(); ctx.fillStyle = 'rgba(236,242,248,0.55)';
+    for (let i = 0; i < 5; i++) { const rx = 120 + rnd() * 280; const ry2 = groundY - 120 - rnd() * 110; ctx.fillRect(rx, ry2, 26 + rnd() * 14, 3); }
+    ctx.restore();
+  } else if (style === 'south') {
+    // 江南：粉牆黛瓦、臨水楊柳
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(210,230,220,0.4)'; ctx.fillRect(0, 0, S, S); ctx.restore();
+    ctx.fillStyle = 'rgba(120,160,168,0.35)';
+    ctx.fillRect(0, groundY - 8, S, 14);
+    for (let i = 0; i < 4; i++) littleTree(ctx, 90 + rnd() * 330, groundY - 4, 14 + rnd() * 8, light);
+  } else if (style === 'west') {
+    // 巴蜀：木構山城、霧氣
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(190,210,170,0.35)'; ctx.fillRect(0, 0, S, S); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = '#e8e6da'; ctx.beginPath(); ctx.ellipse(S * 0.5, groundY - 90, 240, 60, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  } else if (style === 'northwest') {
+    // 涼州：夯土城、風沙
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(214,186,140,0.45)'; ctx.fillRect(0, 0, S, S); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#d9c49a';
+    for (let i = 0; i < 3; i++) ctx.fillRect(0, groundY - 40 - i * 26, S, 8);
+    ctx.restore();
+  } else {
+    // 中原：金頂朱柱、旗幟鮮明
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(240,206,140,0.30)'; ctx.fillRect(0, 0, S, S); ctx.restore();
+  }
   return c;
 }
 
