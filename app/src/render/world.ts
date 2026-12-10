@@ -113,7 +113,7 @@ export class WorldRenderer implements WorldRenderer {
   private citySprites: Record<'a' | 'b' | 'c', Tex[]> = { a: [], b: [], c: [] };
   private cityGray: Record<'a' | 'b' | 'c', Tex[]> = { a: [], b: [], c: [] };
   private citySpriteIsAsset: Record<'a' | 'b' | 'c', boolean> = { a: false, b: false, c: false };
-  private cityTexCache = new Map<string, { tex: Tex; gray: Tex; custom: boolean }>();
+  private cityTexCache = new Map<string, { tex: Tex; gray?: Tex; custom: boolean }>();
   private cityImages = new Map<number, Tex | null>();
   private cityImageLoading = new Set<number>();
   /** HD-2D 立繪錨點（asset 為等角菱形，錨點在中心；程序化 sprite 底部為地基） */
@@ -545,13 +545,13 @@ export class WorldRenderer implements WorldRenderer {
     return null;
   }
   /** 取得（並快取）單一城池的外觀：素材底圖 + 地域色調 + 發展度裝飾 */
-  private cityTexFor(city: { id: number; region: string; production: number }, variant: 'a' | 'b' | 'c'): { tex: Tex; gray: Tex; custom: boolean } {
+  private cityTexFor(city: { id: number; region: string; production: number }, variant: 'a' | 'b' | 'c'): { tex: Tex; gray?: Tex; custom: boolean } {
     const style = this.cityStyleOf(city.region || '');
     const tier = city.production >= 20 ? 2 : city.production >= 15 ? 1 : 0;
-    const key = city.id + "|" + style + "|" + tier + "|" + variant;
+    const key = city.id + '|' + style + '|' + tier + '|' + variant;
     const hit = this.cityTexCache.get(key);
     if (hit) return hit;
-    const S = 512;
+    const S = 256;
     const canvas = createCanvas(S, S);
     const ctx = ctx2d(canvas);
     const custom = this.cityImage(city.id);
@@ -562,49 +562,49 @@ export class WorldRenderer implements WorldRenderer {
       const proc = buildCitySprite(variant, city.id * 7 + 1, style, tier);
       ctx.drawImage(proc, 0, 0, S, S);
     }
-    // 地域色調（只作用在城池像素上；專屬手繪圖只做輕微統色）
-    ctx.globalCompositeOperation = 'source-atop';
-    const tint = {
-      north: 'rgba(150,175,205,0.26)',
-      central: 'rgba(240,206,140,0.20)',
-      south: 'rgba(198,226,214,0.24)',
-      west: 'rgba(186,206,160,0.24)',
-      northwest: 'rgba(214,186,140,0.30)',
-    }[style];
-    ctx.globalAlpha = custom ? 0.35 : 1;
-    ctx.fillStyle = tint;
-    ctx.fillRect(0, 0, S, S);
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'source-over';
-    // 發展程度：城下街市與旗幟
-    const rnd = mulberry32(city.id * 977 + tier * 31 + 7);
-    const houses = custom ? 0 : [1, 3, 5][tier];
-    for (let i = 0; i < houses; i++) {
-      const hw = 44 + rnd() * 26;
-      const hh = 24 + rnd() * 14;
-      const hx = 70 + i * (360 / houses) + rnd() * 10;
-      const hy = 480 - hh;
-      ctx.fillStyle = 'rgba(214,200,168,0.92)';
-      ctx.fillRect(hx, hy, hw, hh);
-      ctx.fillStyle = 'rgba(120,74,52,0.9)';
-      ctx.fillRect(hx + hw * 0.12, hy + hh * 0.15, hw * 0.76, Math.max(2, hh * 0.18));
-      ctx.fillStyle = 'rgba(52,58,60,0.92)';
-      ctx.beginPath();
-      ctx.moveTo(hx - 6, hy);
-      ctx.lineTo(hx + hw + 6, hy);
-      ctx.lineTo(hx + hw * 0.78, hy - 10);
-      ctx.lineTo(hx + hw * 0.22, hy - 10);
-      ctx.closePath();
-      ctx.fill();
-    }    const gr = desaturate(canvas);
-    const tex = { tex: canvas as Tex, gray: gr, custom: !!custom };
+    if (!custom) {
+      ctx.globalCompositeOperation = 'source-atop';
+      const tints: Record<string, string> = {
+        north: 'rgba(150,175,205,0.26)',
+        central: 'rgba(240,206,140,0.20)',
+        south: 'rgba(198,226,214,0.24)',
+        west: 'rgba(186,206,160,0.24)',
+        northwest: 'rgba(214,186,140,0.30)',
+      };
+      ctx.fillStyle = tints[style] || 'rgba(240,206,140,0.2)';
+      ctx.fillRect(0, 0, S, S);
+      ctx.globalCompositeOperation = 'source-over';
+      const rnd = mulberry32(city.id * 977 + tier * 31 + 7);
+      const houses = [1, 3, 5][tier];
+      const groundY = S * 0.94;
+      for (let i = 0; i < houses; i++) {
+        const hw = S * (0.16 + rnd() * 0.09);
+        const hh = S * (0.08 + rnd() * 0.05);
+        const hx = S * 0.16 + i * (S * 0.62 / houses) + rnd() * S * 0.03;
+        const hy = groundY - hh;
+        ctx.fillStyle = 'rgba(214,200,168,0.92)';
+        ctx.fillRect(hx, hy, hw, hh);
+        ctx.fillStyle = 'rgba(120,74,52,0.9)';
+        ctx.fillRect(hx + hw * 0.12, hy + hh * 0.15, hw * 0.76, Math.max(1, hh * 0.18));
+        ctx.fillStyle = 'rgba(52,58,60,0.92)';
+        ctx.beginPath();
+        ctx.moveTo(hx - S * 0.02, hy);
+        ctx.lineTo(hx + hw + S * 0.02, hy);
+        ctx.lineTo(hx + hw * 0.78, hy - S * 0.035);
+        ctx.lineTo(hx + hw * 0.22, hy - S * 0.035);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    const tex: { tex: Tex; gray?: Tex; custom: boolean } = { tex: canvas as Tex, custom: !!custom };
     this.cityTexCache.set(key, tex);
-    if (this.cityTexCache.size > 220) {
+    if (this.cityTexCache.size > 320) {
       const first = this.cityTexCache.keys().next().value;
       if (first) this.cityTexCache.delete(first);
     }
     return tex;
   }
+
   private factionColor(name: string | null): { color: string; accent: string } {
     if (!name) return { color: '#8b8578', accent: '#cbc2ae' };
     const st = this.store.state;
@@ -1102,7 +1102,14 @@ export class WorldRenderer implements WorldRenderer {
     }
     // 城池 sprite（同級兩種變體輪替）
     const variantList = c.empty ? this.cityGray[c.variant] : this.citySprites[c.variant];
-    const tex = (c.empty ? c.gray : c.tex) || (variantList && variantList.length ? variantList[c.id % variantList.length] : null);
+    let tex: Tex | null = c.tex ?? null;
+    if (c.empty && tex) {
+      const cacheKey = c.id + '|gray';
+      const g = this.cityTexCache.get(cacheKey) as any;
+      if (g && g.tex) tex = g.tex;
+      else { tex = desaturate(tex as any); this.cityTexCache.set(cacheKey, { tex, custom: true }); }
+    }
+    if (!tex && variantList && variantList.length) tex = variantList[c.id % variantList.length];
     if (tex) {
       ctx.save();
       if (c.empty) ctx.globalAlpha = 0.86;

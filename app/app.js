@@ -21169,6 +21169,13 @@
     }
     if (city.governor != null && req.officerIds.includes(city.governor)) city.governor = city.officers[0] ?? null;
     const path = [{ x: city.x, y: city.y }, ...req.path.map(normPoint)];
+    if (req.targetCity != null) {
+      const tc = state.cities[req.targetCity];
+      if (tc) {
+        const last = path[path.length - 1];
+        if (!last || Math.hypot(tc.x - last.x, tc.y - last.y) > 4) path.push({ x: tc.x, y: tc.y });
+      }
+    }
     const army = {
       id: "a" + (state.armies.length + 1) + "_" + state.turn,
       faction: state.playerFaction,
@@ -21219,7 +21226,7 @@
         break;
       }
     }
-    if (army.state !== "battle") army.state = remain > 3 ? "idle" : "marching";
+    if (army.state !== "battle" && army.state !== "destroyed") army.state = remain > 3 ? "idle" : "marching";
     return events;
   }
   function distanceAlong(path, x, y) {
@@ -21258,7 +21265,9 @@
     }
     for (const city of Object.values(state.cities)) {
       const d = Math.hypot(city.x - army.x, city.y - army.y);
-      if (d < 10) {
+      const isTarget = army.targetCity != null && city.id === army.targetCity;
+      const reach = isTarget ? 14 : army.targetCity == null ? 6 : 0;
+      if (reach > 0 && d < reach) {
         if (!city.faction) {
           city.faction = army.faction;
           city.troops = Math.max(300, Math.round(army.troops * 0.3));
@@ -29238,7 +29247,7 @@ void main() {
       const key = city.id + "|" + style + "|" + tier + "|" + variant;
       const hit = this.cityTexCache.get(key);
       if (hit) return hit;
-      const S = 512;
+      const S = 256;
       const canvas = createCanvas(S, S);
       const ctx3 = ctx2d(canvas);
       const custom = this.cityImage(city.id);
@@ -29249,43 +29258,43 @@ void main() {
         const proc = buildCitySprite(variant, city.id * 7 + 1, style, tier);
         ctx3.drawImage(proc, 0, 0, S, S);
       }
-      ctx3.globalCompositeOperation = "source-atop";
-      const tint = {
-        north: "rgba(150,175,205,0.26)",
-        central: "rgba(240,206,140,0.20)",
-        south: "rgba(198,226,214,0.24)",
-        west: "rgba(186,206,160,0.24)",
-        northwest: "rgba(214,186,140,0.30)"
-      }[style];
-      ctx3.globalAlpha = custom ? 0.35 : 1;
-      ctx3.fillStyle = tint;
-      ctx3.fillRect(0, 0, S, S);
-      ctx3.globalAlpha = 1;
-      ctx3.globalCompositeOperation = "source-over";
-      const rnd = mulberry322(city.id * 977 + tier * 31 + 7);
-      const houses = custom ? 0 : [1, 3, 5][tier];
-      for (let i = 0; i < houses; i++) {
-        const hw = 44 + rnd() * 26;
-        const hh = 24 + rnd() * 14;
-        const hx = 70 + i * (360 / houses) + rnd() * 10;
-        const hy = 480 - hh;
-        ctx3.fillStyle = "rgba(214,200,168,0.92)";
-        ctx3.fillRect(hx, hy, hw, hh);
-        ctx3.fillStyle = "rgba(120,74,52,0.9)";
-        ctx3.fillRect(hx + hw * 0.12, hy + hh * 0.15, hw * 0.76, Math.max(2, hh * 0.18));
-        ctx3.fillStyle = "rgba(52,58,60,0.92)";
-        ctx3.beginPath();
-        ctx3.moveTo(hx - 6, hy);
-        ctx3.lineTo(hx + hw + 6, hy);
-        ctx3.lineTo(hx + hw * 0.78, hy - 10);
-        ctx3.lineTo(hx + hw * 0.22, hy - 10);
-        ctx3.closePath();
-        ctx3.fill();
+      if (!custom) {
+        ctx3.globalCompositeOperation = "source-atop";
+        const tints = {
+          north: "rgba(150,175,205,0.26)",
+          central: "rgba(240,206,140,0.20)",
+          south: "rgba(198,226,214,0.24)",
+          west: "rgba(186,206,160,0.24)",
+          northwest: "rgba(214,186,140,0.30)"
+        };
+        ctx3.fillStyle = tints[style] || "rgba(240,206,140,0.2)";
+        ctx3.fillRect(0, 0, S, S);
+        ctx3.globalCompositeOperation = "source-over";
+        const rnd = mulberry322(city.id * 977 + tier * 31 + 7);
+        const houses = [1, 3, 5][tier];
+        const groundY = S * 0.94;
+        for (let i = 0; i < houses; i++) {
+          const hw = S * (0.16 + rnd() * 0.09);
+          const hh = S * (0.08 + rnd() * 0.05);
+          const hx = S * 0.16 + i * (S * 0.62 / houses) + rnd() * S * 0.03;
+          const hy = groundY - hh;
+          ctx3.fillStyle = "rgba(214,200,168,0.92)";
+          ctx3.fillRect(hx, hy, hw, hh);
+          ctx3.fillStyle = "rgba(120,74,52,0.9)";
+          ctx3.fillRect(hx + hw * 0.12, hy + hh * 0.15, hw * 0.76, Math.max(1, hh * 0.18));
+          ctx3.fillStyle = "rgba(52,58,60,0.92)";
+          ctx3.beginPath();
+          ctx3.moveTo(hx - S * 0.02, hy);
+          ctx3.lineTo(hx + hw + S * 0.02, hy);
+          ctx3.lineTo(hx + hw * 0.78, hy - S * 0.035);
+          ctx3.lineTo(hx + hw * 0.22, hy - S * 0.035);
+          ctx3.closePath();
+          ctx3.fill();
+        }
       }
-      const gr = desaturate(canvas);
-      const tex = { tex: canvas, gray: gr, custom: !!custom };
+      const tex = { tex: canvas, custom: !!custom };
       this.cityTexCache.set(key, tex);
-      if (this.cityTexCache.size > 220) {
+      if (this.cityTexCache.size > 320) {
         const first = this.cityTexCache.keys().next().value;
         if (first) this.cityTexCache.delete(first);
       }
@@ -29753,7 +29762,17 @@ void main() {
         ctx3.restore();
       }
       const variantList = c.empty ? this.cityGray[c.variant] : this.citySprites[c.variant];
-      const tex = (c.empty ? c.gray : c.tex) || (variantList && variantList.length ? variantList[c.id % variantList.length] : null);
+      let tex = c.tex ?? null;
+      if (c.empty && tex) {
+        const cacheKey = c.id + "|gray";
+        const g = this.cityTexCache.get(cacheKey);
+        if (g && g.tex) tex = g.tex;
+        else {
+          tex = desaturate(tex);
+          this.cityTexCache.set(cacheKey, { tex, custom: true });
+        }
+      }
+      if (!tex && variantList && variantList.length) tex = variantList[c.id % variantList.length];
       if (tex) {
         ctx3.save();
         if (c.empty) ctx3.globalAlpha = 0.86;

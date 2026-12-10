@@ -77,6 +77,14 @@ export function dispatchArmy(state: GameState, req: ArmyRequest): { ok: boolean;
   }
   if (city.governor != null && req.officerIds.includes(city.governor)) city.governor = city.officers[0] ?? null;
   const path: ArmyPathPoint[] = [{ x: city.x, y: city.y }, ...req.path.map(normPoint)];
+  // 有指定目標城池時，確保路線終點落在該城，避免手動路線與目標不一致
+  if (req.targetCity != null) {
+    const tc = state.cities[req.targetCity];
+    if (tc) {
+      const last = path[path.length - 1];
+      if (!last || Math.hypot(tc.x - last.x, tc.y - last.y) > 4) path.push({ x: tc.x, y: tc.y });
+    }
+  }
   const army: ArmyState = {
     id: 'a' + (state.armies.length + 1) + '_' + state.turn,
     faction: state.playerFaction, officerIds: [...req.officerIds], troops: req.troops,
@@ -109,7 +117,7 @@ export function moveArmy(state: GameState, army: ArmyState): GameEvent[] {
     const distTotal = distanceAlong(army.path, cur.x, cur.y);
     if (distTotal >= total - 2) { army.state = 'idle'; break; }
   }
-  if (army.state !== 'battle') army.state = remain > 3 ? 'idle' : 'marching';
+  if (army.state !== 'battle' && army.state !== 'destroyed') army.state = remain > 3 ? 'idle' : 'marching';
   return events;
 }
 
@@ -143,10 +151,12 @@ function contactAt(state: GameState, army: ArmyState): GameEvent | null {
       return { type: 'battle', data: { battleId: battle.id, terrain: 'plain' } };
     }
   }
-  // 抵達城池
+  // 抵達城池：只有「目標城池」才會攻城／進佔，自由行軍僅在極近距離才算抵達
   for (const city of Object.values(state.cities)) {
     const d = Math.hypot(city.x - army.x, city.y - army.y);
-    if (d < 10) {
+    const isTarget = army.targetCity != null && city.id === army.targetCity;
+    const reach = isTarget ? 14 : army.targetCity == null ? 6 : 0;
+    if (reach > 0 && d < reach) {
       if (!city.faction) {
         city.faction = army.faction;
         city.troops = Math.max(300, Math.round(army.troops * 0.3));
