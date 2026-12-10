@@ -1377,7 +1377,8 @@ export class WorldRenderer implements WorldRenderer {
       const sel = this.modelArmies.find(a => a.id === this.selectedArmy);
       if (sel && sel.path && sel.path.length >= 2) {
         const focus = this.store.state?.selectedCity != null ? this.modelCities.find(c => c.id === this.store.state.selectedCity) : null;
-        const sm = smoothPathPts(sel.path, 16).map(p => this.camera.worldToScreen(p.x, p.y));
+        // 直接使用實際路徑折線（不做曲線平滑，避免平滑後切進城池）
+        const sm = sel.path.map(p => this.camera.worldToScreen(p.x, p.y));
         drawFlowingPath(ctx, sm, this.time, { color: sel.accent, width: Math.max(2.2, 3.4 * sc * 0.6), dash: 11, flow: true, alpha: 0.9, dots: 7 });
         // 起點標記：藍灰「起 · 城名」，與金色目的地區隔
         const startPt = sm[0];

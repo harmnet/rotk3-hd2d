@@ -4,7 +4,7 @@ import type { GameState } from '../types';
 interface Pt { x: number; y: number }
 
 const GRID = 72;          // 72x72 網格覆蓋 0..1000 世界座標
-const CITY_R = 17;        // 城池迴避半徑（世界座標）
+const CITY_R = 30;        // 城池迴避半徑（世界座標）
 const DIAG = Math.SQRT2;
 
 function idx(gx: number, gy: number): number { return gy * GRID + gx; }
@@ -47,7 +47,7 @@ export function planRoute(
         if (opts.fromCityId != null && c.id === opts.fromCityId) continue;
         if (opts.toCityId != null && c.id === opts.toCityId) continue;
         const d = Math.hypot(c.x - wx, c.y - wy);
-        if (d < CITY_R) pen += 6 * (1 - d / CITY_R) + 0.5;
+        if (d < CITY_R) pen += 42 * Math.pow(1 - d / CITY_R, 1.6) + 2.0;
       }
       cityPenalty[idx(gx, gy)] = pen;
     }
@@ -134,7 +134,7 @@ export function planRoute(
       const gx = Math.max(0, Math.min(GRID - 1, Math.floor((x / 1000) * GRID)));
       const gy = Math.max(0, Math.min(GRID - 1, Math.floor((y / 1000) * GRID)));
       if (!isFinite(costAt(x, y))) return false;
-      if (cityPenalty[idx(gx, gy)] > 2.5) return false;
+      if (cityPenalty[idx(gx, gy)] > 6) return false;
     }
     return true;
   };
@@ -148,5 +148,36 @@ export function planRoute(
     out.push(raw[j]);
     i = j;
   }
-  return out;
+
+  // 最後再檢查：若某段仍貼近城池，插入繞行點
+  const avoid: Pt[] = [out[0]];
+  const SAFE = 26;
+  for (let k = 1; k < out.length; k++) {
+    const a = avoid[avoid.length - 1];
+    const b = out[k];
+    let worst: { c: any; d: number; t: number } | null = null;
+    for (const c of cities) {
+      if (opts.fromCityId != null && c.id === opts.fromCityId) continue;
+      if (opts.toCityId != null && c.id === opts.toCityId) continue;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const len2 = dx * dx + dy * dy || 1;
+      let t = ((c.x - a.x) * dx + (c.y - a.y) * dy) / len2;
+      t = t < 0 ? 0 : t > 1 ? 1 : t;
+      const px = a.x + dx * t, py = a.y + dy * t;
+      const d = Math.hypot(c.x - px, c.y - py);
+      if (d < SAFE && (!worst || d < worst.d)) worst = { c, d, t };
+    }
+    if (worst) {
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      const cx = a.x + dx * worst.t, cy = a.y + dy * worst.t;
+      // 選離城池較遠的一側繞行
+      const side = ((cx - worst.c.x) * nx + (cy - worst.c.y) * ny) >= 0 ? 1 : -1;
+      const push = SAFE + 6 - worst.d;
+      avoid.push({ x: cx + nx * side * push, y: cy + ny * side * push });
+    }
+    avoid.push(b);
+  }
+  return avoid;
 }

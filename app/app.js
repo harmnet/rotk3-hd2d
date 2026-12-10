@@ -7513,7 +7513,7 @@
 
   // app/src/ui/route.ts
   var GRID = 72;
-  var CITY_R = 17;
+  var CITY_R = 30;
   var DIAG = Math.SQRT2;
   function idx(gx, gy) {
     return gy * GRID + gx;
@@ -7536,7 +7536,7 @@
           if (opts.fromCityId != null && c.id === opts.fromCityId) continue;
           if (opts.toCityId != null && c.id === opts.toCityId) continue;
           const d = Math.hypot(c.x - wx, c.y - wy);
-          if (d < CITY_R) pen += 6 * (1 - d / CITY_R) + 0.5;
+          if (d < CITY_R) pen += 42 * Math.pow(1 - d / CITY_R, 1.6) + 2;
         }
         cityPenalty[idx(gx, gy)] = pen;
       }
@@ -7624,7 +7624,7 @@
         const gx = Math.max(0, Math.min(GRID - 1, Math.floor(x / 1e3 * GRID)));
         const gy = Math.max(0, Math.min(GRID - 1, Math.floor(y / 1e3 * GRID)));
         if (!isFinite(costAt(x, y))) return false;
-        if (cityPenalty[idx(gx, gy)] > 2.5) return false;
+        if (cityPenalty[idx(gx, gy)] > 6) return false;
       }
       return true;
     };
@@ -7638,7 +7638,35 @@
       out.push(raw[j]);
       i = j;
     }
-    return out;
+    const avoid = [out[0]];
+    const SAFE = 26;
+    for (let k = 1; k < out.length; k++) {
+      const a = avoid[avoid.length - 1];
+      const b = out[k];
+      let worst = null;
+      for (const c of cities) {
+        if (opts.fromCityId != null && c.id === opts.fromCityId) continue;
+        if (opts.toCityId != null && c.id === opts.toCityId) continue;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len2 = dx * dx + dy * dy || 1;
+        let t = ((c.x - a.x) * dx + (c.y - a.y) * dy) / len2;
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const px = a.x + dx * t, py = a.y + dy * t;
+        const d = Math.hypot(c.x - px, c.y - py);
+        if (d < SAFE && (!worst || d < worst.d)) worst = { c, d, t };
+      }
+      if (worst) {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const cx = a.x + dx * worst.t, cy = a.y + dy * worst.t;
+        const side = (cx - worst.c.x) * nx + (cy - worst.c.y) * ny >= 0 ? 1 : -1;
+        const push = SAFE + 6 - worst.d;
+        avoid.push({ x: cx + nx * side * push, y: cy + ny * side * push });
+      }
+      avoid.push(b);
+    }
+    return avoid;
   }
 
   // app/src/ui/armyOrders.ts
@@ -13299,7 +13327,7 @@ void main() {
         const sel = this.modelArmies.find((a) => a.id === this.selectedArmy);
         if (sel && sel.path && sel.path.length >= 2) {
           const focus = this.store.state?.selectedCity != null ? this.modelCities.find((c) => c.id === this.store.state.selectedCity) : null;
-          const sm = smoothPathPts(sel.path, 16).map((p) => this.camera.worldToScreen(p.x, p.y));
+          const sm = sel.path.map((p) => this.camera.worldToScreen(p.x, p.y));
           drawFlowingPath(ctx3, sm, this.time, { color: sel.accent, width: Math.max(2.2, 3.4 * sc * 0.6), dash: 11, flow: true, alpha: 0.9, dots: 7 });
           const startPt = sm[0];
           const fromName = sel.fromCity != null ? this.modelCities.find((c) => c.id === sel.fromCity)?.name || "" : "";
