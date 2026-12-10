@@ -21,7 +21,8 @@
           2,
           5,
           42
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 2,
@@ -34,7 +35,8 @@
           4,
           43,
           3
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 3,
@@ -47,7 +49,8 @@
           4,
           2,
           41
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 4,
@@ -60,7 +63,8 @@
           42,
           41,
           7
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 5,
@@ -73,7 +77,8 @@
           43,
           42,
           4
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 6,
@@ -86,7 +91,8 @@
           9,
           8,
           48
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 7,
@@ -99,7 +105,8 @@
           45,
           43,
           4
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 8,
@@ -112,7 +119,8 @@
           49,
           9,
           6
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 9,
@@ -125,7 +133,8 @@
           8,
           15,
           6
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 10,
@@ -138,7 +147,8 @@
           50,
           19,
           49
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 11,
@@ -151,7 +161,8 @@
           19,
           10,
           18
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 12,
@@ -164,7 +175,8 @@
           20,
           19,
           10
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 13,
@@ -177,7 +189,8 @@
           21,
           41,
           4
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 14,
@@ -190,7 +203,8 @@
           45,
           21,
           22
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 15,
@@ -203,7 +217,8 @@
           24,
           16,
           17
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 16,
@@ -216,7 +231,8 @@
           46,
           15,
           24
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 17,
@@ -229,7 +245,8 @@
           15,
           26,
           11
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 18,
@@ -242,7 +259,8 @@
           17,
           26,
           16
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 19,
@@ -255,7 +273,8 @@
           18,
           51,
           11
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 20,
@@ -268,7 +287,8 @@
           12,
           51,
           28
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 21,
@@ -281,7 +301,8 @@
           22,
           13,
           41
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 22,
@@ -294,7 +315,8 @@
           21,
           14,
           25
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 23,
@@ -307,7 +329,8 @@
           25,
           30,
           31
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 24,
@@ -320,7 +343,8 @@
           46,
           14,
           15
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 25,
@@ -333,7 +357,8 @@
           31,
           27,
           22
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 26,
@@ -346,7 +371,8 @@
           18,
           15,
           46
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 27,
@@ -359,7 +385,8 @@
           18,
           26,
           52
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 28,
@@ -372,7 +399,8 @@
           51,
           33,
           52
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 29,
@@ -385,7 +413,8 @@
           33,
           28,
           12
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 30,
@@ -398,7 +427,8 @@
           36,
           22,
           31
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 31,
@@ -411,7 +441,8 @@
           23,
           30,
           36
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 32,
@@ -424,7 +455,8 @@
           37,
           27,
           28
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 33,
@@ -437,7 +469,8 @@
           28,
           40,
           32
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 34,
@@ -450,7 +483,8 @@
           36,
           30,
           31
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 35,
@@ -463,7 +497,8 @@
           36,
           30,
           31
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 36,
@@ -476,7 +511,8 @@
           31,
           35,
           34
-        ]
+        ],
+        nearWater: true
       },
       {
         id: 37,
@@ -489,7 +525,8 @@
           32,
           31,
           36
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 38,
@@ -502,7 +539,8 @@
           32,
           31,
           27
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 39,
@@ -515,7 +553,8 @@
           33,
           38,
           37
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 40,
@@ -528,7 +567,8 @@
           33,
           38,
           37
-        ]
+        ],
+        nearWater: false
       },
       {
         id: 41,
@@ -543,7 +583,8 @@
           43
         ],
         lon: 114.6,
-        lat: 36.3
+        lat: 36.3,
+        nearWater: false
       },
       {
         id: 42,
@@ -558,7 +599,8 @@
           2
         ],
         lon: 116.7,
-        lat: 38
+        lat: 38,
+        nearWater: false
       },
       {
         id: 43,
@@ -573,7 +615,8 @@
           41
         ],
         lon: 116.4,
-        lat: 37.2
+        lat: 37.2,
+        nearWater: false
       },
       {
         id: 44,
@@ -588,7 +631,8 @@
           6
         ],
         lon: 119.1,
-        lat: 36.7
+        lat: 36.7,
+        nearWater: true
       },
       {
         id: 45,
@@ -603,7 +647,8 @@
           41
         ],
         lon: 114.3,
-        lat: 34.8
+        lat: 34.8,
+        nearWater: true
       },
       {
         id: 46,
@@ -618,7 +663,8 @@
           45
         ],
         lon: 114.4,
-        lat: 33
+        lat: 33,
+        nearWater: true
       },
       {
         id: 47,
@@ -633,7 +679,8 @@
           9
         ],
         lon: 116.9,
-        lat: 34.7
+        lat: 34.7,
+        nearWater: false
       },
       {
         id: 48,
@@ -648,7 +695,8 @@
           6
         ],
         lon: 117.3,
-        lat: 31.9
+        lat: 31.9,
+        nearWater: false
       },
       {
         id: 49,
@@ -663,7 +711,8 @@
           9
         ],
         lon: 120.6,
-        lat: 31.3
+        lat: 31.3,
+        nearWater: true
       },
       {
         id: 50,
@@ -678,7 +727,8 @@
           10
         ],
         lon: 120.6,
-        lat: 30
+        lat: 30,
+        nearWater: true
       },
       {
         id: 51,
@@ -693,7 +743,8 @@
           12
         ],
         lon: 111.6,
-        lat: 26.2
+        lat: 26.2,
+        nearWater: false
       },
       {
         id: 52,
@@ -708,7 +759,8 @@
           27
         ],
         lon: 111.7,
-        lat: 29
+        lat: 29,
+        nearWater: false
       }
     ],
     villages: [
@@ -17605,6 +17657,7 @@
         x: Math.round(c.x * 1e3),
         y: Math.round(c.y * 1e3),
         faction,
+        nearWater: !!c.nearWater,
         governor: null,
         officers: [],
         gold: stat?.gold ?? 3e3,
@@ -20155,8 +20208,10 @@
     autoResolve: () => autoResolve,
     availableArmies: () => availableArmies,
     availableOfficers: () => availableOfficers2,
+    battleOrder: () => battleOrder,
     battleRound: () => battleRound,
     battleTactic: () => battleTactic,
+    buildUnits: () => buildUnits,
     checkGameEnd: () => checkGameEnd,
     chooseFormation: () => chooseFormation,
     citiesOf: () => citiesOf,
@@ -20468,6 +20523,49 @@
   }
 
   // app/src/engine/battle.ts
+  function unitTypeOf(o) {
+    const st = o.stats;
+    if (st.might >= 85 && st.might >= st.intellect) return "cavalry";
+    if (st.intellect >= 82 && st.intellect > st.might) return "archer";
+    if (st.stamina >= 85) return "shield";
+    if (st.intellect > st.might + 10) return "archer";
+    return "spear";
+  }
+  function buildUnits(state, officerIds, troops, pos) {
+    const ids = officerIds.slice(0, 5);
+    const n = Math.max(1, ids.length);
+    const each = Math.round(troops / n);
+    const os = ids.map((id) => state.officers[id]).filter(Boolean);
+    const byMight = [...os].sort((a, b) => b.stats.might - a.stats.might);
+    const byInt = [...os].sort((a, b) => b.stats.intellect - a.stats.intellect);
+    const byStam = [...os].sort((a, b) => b.stats.stamina - a.stats.stamina);
+    const role = /* @__PURE__ */ new Map();
+    if (byMight[0]) role.set(byMight[0].id, "cavalry");
+    if (byInt[0]) role.set(byInt[0].id, "archer");
+    if (byStam[0]) role.set(byStam[0].id, "shield");
+    if (byMight[1]) role.set(byMight[1].id, "spear");
+    return ids.map((id, i) => {
+      const o = state.officers[id];
+      return {
+        id: i + 1,
+        type: role.get(id) ?? (o ? unitTypeOf(o) : "spear"),
+        troops: i === n - 1 ? Math.max(1, troops - each * (n - 1)) : each,
+        officerId: id,
+        pos
+      };
+    });
+  }
+  function syncUnits(side) {
+    if (!side.units || !side.units.length) return;
+    const total = side.units.reduce((a, u) => a + u.troops, 0) || 1;
+    const ratio = Math.max(0, side.troops) / total;
+    for (const u of side.units) u.troops = Math.max(0, Math.round(u.troops * ratio));
+  }
+  function unitShare(side, type) {
+    if (!side.units || !side.units.length) return 0;
+    const total = side.units.reduce((a, u) => a + u.troops, 0) || 1;
+    return side.units.filter((u) => u.type === type).reduce((a, u) => a + u.troops, 0) / total;
+  }
   function avg(state, ids, key) {
     const os = ids.map((id) => state.officers[id]).filter(Boolean);
     if (!os.length) return 60;
@@ -20496,16 +20594,27 @@
       isAttacker: s.isAttacker,
       cityId: s.cityId
     });
+    const atkSide = mkSide(attacker, "fishscale");
+    const defSide = mkSide(defender, "square");
+    const city = cityId != null ? state.cities[cityId] : null;
+    atkSide.units = buildUnits(state, atkSide.officers, atkSide.troops, 100);
+    defSide.units = buildUnits(state, defSide.officers, defSide.troops, 0);
+    const siege = terrain === "city";
     const battle = {
       id: "b" + (state.turn * 97 + state.flags.battleSeq++ % 1e3),
-      attacker: mkSide(attacker, "fishscale"),
-      defender: mkSide(defender, "square"),
+      attacker: atkSide,
+      defender: defSide,
       round: 1,
       maxRounds: 12,
       terrain,
       log: [],
       finished: false,
-      cityId
+      cityId,
+      phase: siege ? "approach" : "field",
+      wallHp: siege ? Math.max(45, Math.round((city?.defense ?? 30) * 2.2)) : 0,
+      wallMax: siege ? Math.max(45, Math.round((city?.defense ?? 30) * 2.2)) : 1,
+      distance: siege ? 100 : 0,
+      nearWater: !!city?.nearWater
     };
     state.flags.battleSeq = (state.flags.battleSeq ?? 1) + 1;
     state.flags.activeBattle = battle;
@@ -20593,15 +20702,200 @@
       battle[side === "attacker" ? "defender" : "attacker"].morale = Math.max(0, battle[side === "attacker" ? "defender" : "attacker"].morale - 10);
     }
   }
+  function siegeApproachRound(state, battle) {
+    const events = [];
+    const atk = battle.attacker, def = battle.defender;
+    const cav = unitShare(atk, "cavalry");
+    const step = 24 + cav * 34;
+    battle.distance = Math.max(0, (battle.distance ?? 100) - step);
+    const archers = unitShare(def, "archer");
+    const volley = Math.round(def.troops * (0.012 + archers * 0.05) * (0.8 + rand(state) * 0.4));
+    if (volley > 0) {
+      atk.troops = Math.max(0, atk.troops - volley);
+      syncUnits(atk);
+      battle.log.push(`\u57CE\u982D\u5F13\u77E2\u9F4A\u767C\uFF0C\u6211\u8ECD\u4E2D\u7BAD ${volley} \u4EBA\uFF08\u8DDD\u57CE\u7246 ${Math.round(battle.distance)}\uFF09`);
+    } else {
+      battle.log.push(`\u5927\u8ECD\u63A8\u9032\uFF0C\u8DDD\u57CE\u7246 ${Math.round(battle.distance)}`);
+    }
+    if ((battle.distance ?? 0) <= 0) {
+      battle.phase = "wall";
+      for (const u of atk.units || []) u.pos = 0;
+      battle.log.push("\u5927\u8ECD\u62B5\u9054\u57CE\u4E0B\uFF0C\u653B\u57CE\u958B\u59CB\uFF01");
+    }
+    if (atk.troops <= 0) finishBattle(state, battle);
+    else battle.round++;
+    return events;
+  }
+  function siegeWallRound(state, battle) {
+    const events = [];
+    const atk = battle.attacker, def = battle.defender;
+    const spear = unitShare(atk, "spear"), shield = unitShare(atk, "shield");
+    const wallDmg = Math.round(atk.troops * (11e-4 + spear * 8e-4 + shield * 5e-4) * (0.85 + rand(state) * 0.3));
+    battle.wallHp = Math.max(0, (battle.wallHp ?? 0) - wallDmg);
+    const arrows = Math.round(def.troops * (0.01 + unitShare(def, "archer") * 0.035) * (0.8 + rand(state) * 0.4));
+    atk.troops = Math.max(0, atk.troops - arrows);
+    syncUnits(atk);
+    battle.log.push(`\u653B\u57CE\uFF01\u57CE\u9632 -${wallDmg}\uFF08\u9918 ${Math.max(0, Math.round(battle.wallHp ?? 0))}\uFF09\uFF0C\u6211\u8ECD\u50B7\u4EA1 ${arrows}`);
+    if ((battle.wallHp ?? 0) <= 0) {
+      battle.phase = "field";
+      def.morale = Math.max(1, def.morale - 12);
+      battle.log.push("\u57CE\u9632\u5D29\u6F70\uFF01\u5B88\u8ECD\u88AB\u8FEB\u51FA\u57CE\u6C7A\u6230");
+    } else if (def.morale > 62 && rand(state) < 0.18) {
+      battle.phase = "field";
+      atk.morale = Math.max(1, atk.morale - 8);
+      battle.log.push("\u5B88\u8ECD\u4E3B\u52D5\u958B\u57CE\u51FA\u64CA\uFF01");
+    }
+    if (atk.troops <= 0) finishBattle(state, battle);
+    else if (battle.round >= battle.maxRounds) {
+      battle.log.push("\u653B\u57CE\u903E\u6642\uFF0C\u7CE7\u76E1\u9000\u5175");
+      finishBattle(state, battle);
+    } else battle.round++;
+    return events;
+  }
+  function battleOrder(state, battle, side, order) {
+    if (battle.finished) return ["\u6230\u9B25\u5DF2\u7D50\u675F"];
+    const me = battle[side];
+    const foe = battle[side === "attacker" ? "defender" : "attacker"];
+    const city = battle.cityId != null ? state.cities[battle.cityId] : null;
+    const logs = [];
+    const intellect = avg(state, me.officers, "intellect");
+    const failChance = Math.max(0.08, 0.42 - intellect / 380);
+    const phase = battle.phase ?? "field";
+    switch (order) {
+      case "advance": {
+        if (phase !== "approach") {
+          logs.push("\u6211\u8ECD\u5DF2\u62B5\u57CE\u4E0B\uFF0C\u7121\u9700\u518D\u63A8\u9032");
+          break;
+        }
+        const cav = unitShare(me, "cavalry");
+        battle.distance = Math.max(0, (battle.distance ?? 100) - (44 + cav * 42));
+        const archers = unitShare(foe, "archer");
+        const volley = Math.round(foe.troops * (0.012 + archers * 0.05) * (0.8 + rand(state) * 0.4));
+        me.troops = Math.max(0, me.troops - volley);
+        syncUnits(me);
+        logs.push(`\u5168\u8ECD\u63A8\u9032\uFF0C\u8DDD\u57CE\u7246 ${Math.round(battle.distance ?? 0)}${volley > 0 ? "\uFF0C\u57CE\u982D\u5F13\u77E2\u9020\u6210\u50B7\u4EA1 " + volley : ""}`);
+        if ((battle.distance ?? 0) <= 0) {
+          battle.phase = "wall";
+          for (const u of me.units || []) u.pos = 0;
+          logs.push("\u5927\u8ECD\u62B5\u9054\u57CE\u4E0B\uFF0C\u53EF\u4EE5\u958B\u59CB\u653B\u57CE\uFF01");
+        }
+        if (me.troops <= 0) finishBattle(state, battle);
+        break;
+      }
+      case "assault": {
+        if (phase === "approach") {
+          logs.push("\u5C1A\u672A\u62B5\u9054\u57CE\u7246\uFF0C\u5148\u63A8\u9032\u5927\u8ECD");
+          break;
+        }
+        if (phase === "field") {
+          logs.push("\u5B88\u8ECD\u5DF2\u51FA\u57CE\uFF0C\u6539\u4EE5\u91CE\u6230\u6307\u63EE");
+          break;
+        }
+        const spear = unitShare(me, "spear"), shield = unitShare(me, "shield");
+        const dmg = Math.round(me.troops * (16e-4 + spear * 11e-4 + shield * 7e-4) * (0.9 + rand(state) * 0.22));
+        battle.wallHp = Math.max(0, (battle.wallHp ?? 0) - dmg);
+        const arrows = Math.round(foe.troops * (0.012 + unitShare(foe, "archer") * 0.04) * (0.8 + rand(state) * 0.4));
+        me.troops = Math.max(0, me.troops - arrows);
+        syncUnits(me);
+        logs.push(`\u731B\u653B\u57CE\u7246\uFF01\u57CE\u9632 -${dmg}\uFF08\u9918 ${Math.max(0, Math.round(battle.wallHp ?? 0))}\uFF09\uFF0C\u6211\u8ECD\u50B7\u4EA1 ${arrows}`);
+        if ((battle.wallHp ?? 0) <= 0) {
+          battle.phase = "field";
+          foe.morale = Math.max(1, foe.morale - 12);
+          logs.push("\u57CE\u9632\u5D29\u6F70\uFF01\u5B88\u8ECD\u88AB\u8FEB\u51FA\u57CE\u6C7A\u6230");
+        }
+        if (me.troops <= 0) finishBattle(state, battle);
+        break;
+      }
+      case "fire": {
+        if (rand(state) < failChance) {
+          logs.push("\u706B\u8A08\u5931\u6557\uFF0C\u6575\u8ECD\u65E9\u6709\u9632\u5099");
+          break;
+        }
+        if (phase === "wall" || phase === "field") {
+          const cas = Math.round(foe.troops * (0.05 + rand(state) * 0.05));
+          foe.troops = Math.max(0, foe.troops - cas);
+          foe.morale = Math.max(1, foe.morale - 10);
+          syncUnits(foe);
+          logs.push(`\u706B\u8A08\u6210\u529F\uFF01\u6575\u8ECD\u71D2\u6B7B ${cas}\uFF0C\u58EB\u6C23\u5927\u632B`);
+        } else {
+          const dmg = Math.round(6 + rand(state) * 8);
+          battle.wallHp = Math.max(0, (battle.wallHp ?? 0) - dmg);
+          logs.push(`\u9806\u98A8\u7E31\u706B\uFF0C\u57CE\u9632 -${dmg}\uFF08\u9918 ${Math.max(0, Math.round(battle.wallHp ?? 0))}\uFF09`);
+          if ((battle.wallHp ?? 0) <= 0) {
+            battle.phase = "field";
+            foe.morale = Math.max(1, foe.morale - 12);
+            logs.push("\u57CE\u9632\u5D29\u6F70\uFF01\u5B88\u8ECD\u88AB\u8FEB\u51FA\u57CE\u6C7A\u6230");
+          }
+        }
+        break;
+      }
+      case "water": {
+        if (!battle.nearWater) {
+          logs.push("\u6B64\u8655\u7121\u6C34\uFF0C\u6C34\u8A08\u96E3\u4EE5\u65BD\u5C55");
+          break;
+        }
+        if (rand(state) < failChance) {
+          logs.push("\u6C34\u8A08\u5931\u6557\uFF0C\u6575\u8ECD\u7834\u58DE\u4E86\u5824\u58E9");
+          break;
+        }
+        const cas = Math.round(foe.troops * (0.08 + rand(state) * 0.06));
+        foe.troops = Math.max(0, foe.troops - cas);
+        foe.morale = Math.max(1, foe.morale - 16);
+        syncUnits(foe);
+        logs.push(`\u6C34\u8A08\u6210\u529F\uFF01\u6C7A\u6C34\u704C\u57CE\uFF0C\u6575\u8ECD\u6EBA\u4EA1 ${cas}\uFF0C\u58EB\u6C23\u5927\u8DCC`);
+        break;
+      }
+      case "provoke": {
+        if (rand(state) < failChance) {
+          logs.push("\u6311\u91C1\u5931\u6557\uFF0C\u6575\u8ECD\u4E0D\u70BA\u6240\u52D5");
+          break;
+        }
+        foe.morale = Math.max(1, foe.morale - 18);
+        logs.push("\u6311\u91C1\u6210\u529F\uFF0C\u6575\u8ECD\u9663\u8173\u5927\u4E82\uFF0C\u58EB\u6C23 -18");
+        if (foe.morale <= 32 && phase !== "field") {
+          battle.phase = "field";
+          battle.log.push("\u5B88\u8ECD\u88AB\u6FC0\u6012\uFF0C\u958B\u57CE\u51FA\u6230\uFF01");
+          logs.push("\u5B88\u8ECD\u88AB\u6FC0\u6012\uFF0C\u958B\u57CE\u51FA\u6230\uFF01");
+        }
+        break;
+      }
+      case "sortie": {
+        if (side !== "defender") {
+          logs.push("\u53EA\u6709\u5B88\u65B9\u53EF\u4EE5\u51FA\u57CE\u8FCE\u6230");
+          break;
+        }
+        if (phase === "field") {
+          logs.push("\u5B88\u8ECD\u5DF2\u5728\u57CE\u5916");
+          break;
+        }
+        battle.phase = "field";
+        me.morale = Math.min(100, me.morale + 6);
+        foe.morale = Math.max(1, foe.morale - 6);
+        logs.push("\u5B88\u8ECD\u958B\u57CE\u51FA\u64CA\uFF01\u5169\u8ECD\u5C55\u958B\u91CE\u6230");
+        break;
+      }
+    }
+    battle.log.push(...logs);
+    return logs;
+  }
   function battleRound(state, battle) {
+    if (battle.finished) return [];
+    const phase = battle.phase ?? "field";
+    if (phase === "approach" && battle.terrain === "city") return siegeApproachRound(state, battle);
+    if (phase === "wall") return siegeWallRound(state, battle);
+    return fieldRound(state, battle);
+  }
+  function fieldRound(state, battle) {
     if (battle.finished) return [];
     const events = [];
     const cityDef = battle.cityId && state.cities[battle.cityId] ? state.cities[battle.cityId].defense : 0;
     const atk = sidePower(state, battle.attacker, 0);
     const def = sidePower(state, battle.defender, cityDef);
     const ratio = atk / (atk + def);
-    const dmgDef = Math.round(battle.defender.troops * (0.05 + 0.1 * ratio) * (0.8 + rand(state) * 0.4));
-    const dmgAtk = Math.round(battle.attacker.troops * (0.05 + 0.1 * (1 - ratio)) * (0.8 + rand(state) * 0.4));
+    const atkBonus = 1 + unitShare(battle.attacker, "cavalry") * 0.08 + unitShare(battle.attacker, "archer") * 0.04;
+    const defGuard = 1 - unitShare(battle.defender, "shield") * 0.1 - unitShare(battle.defender, "spear") * 0.04;
+    const dmgDef = Math.round(battle.defender.troops * (0.05 + 0.1 * ratio) * (0.8 + rand(state) * 0.4) * atkBonus);
+    const dmgAtk = Math.round(battle.attacker.troops * (0.05 + 0.1 * (1 - ratio)) * (0.8 + rand(state) * 0.4) * Math.max(0.6, defGuard));
     battle.defender.troops = Math.max(0, battle.defender.troops - dmgDef);
     battle.attacker.troops = Math.max(0, battle.attacker.troops - dmgAtk);
     battle.defender.morale = Math.max(1, battle.defender.morale - Math.round(3 + dmgDef / Math.max(1, battle.defender.troops) * 60));
@@ -22186,10 +22480,11 @@
         const st = app.store.state;
         if (!st) return null;
         try {
-          return E.currentBattle(st);
+          const b = E.currentBattle(st);
+          if (b) return b;
         } catch {
-          return null;
         }
+        return app.nav.battle ?? null;
       },
       round() {
         const st = app.store.state;
@@ -22219,6 +22514,16 @@
           return E.battleTactic(st, b, side, tactic);
         } catch {
           return null;
+        }
+      },
+      order(side, order) {
+        const st = app.store.state;
+        const b = api.current();
+        if (!st || !b) return [];
+        try {
+          return E.battleOrder(st, b, side, order);
+        } catch {
+          return [];
         }
       },
       auto() {
@@ -22403,8 +22708,8 @@
     const defTroops = defenderCity?.troops || defOfficers.reduce((s, o) => s + o.troops, 0) || 6e3;
     return {
       id: "mock_battle_1",
-      attacker: { faction: attackerName, officers: atkOfficers.map((o) => o.id), troops: atkTroops, morale: attackerCity?.morale ?? 70, formation: "fishscale", isAttacker: true, cityId: attackerCity?.id },
-      defender: { faction: defenderName, officers: defOfficers.map((o) => o.id), troops: defTroops, morale: defenderCity?.morale ?? 68, formation: "square", isAttacker: false, cityId: defenderCity?.id },
+      attacker: { faction: attackerName, officers: atkOfficers.map((o) => o.id), troops: atkTroops, morale: attackerCity?.morale ?? 70, formation: "fishscale", isAttacker: true, cityId: attackerCity?.id, units: E.buildUnits(state, atkOfficers.map((o) => o.id), atkTroops, 100) },
+      defender: { faction: defenderName, officers: defOfficers.map((o) => o.id), troops: defTroops, morale: defenderCity?.morale ?? 68, formation: "square", isAttacker: false, cityId: defenderCity?.id, units: E.buildUnits(state, defOfficers.map((o) => o.id), defTroops, 0) },
       round: 1,
       maxRounds: 8,
       terrain: opts.terrain || (opts.siege ? "city" : "plain"),
@@ -22415,7 +22720,12 @@
       ],
       finished: false,
       duelOffered: false,
-      cityId: defenderCity?.id
+      cityId: defenderCity?.id,
+      phase: opts.terrain === "city" || opts.siege ? "approach" : "field",
+      wallHp: opts.siege || opts.terrain === "city" ? Math.max(45, Math.round((defenderCity?.defense ?? 30) * 2.2)) : 0,
+      wallMax: opts.siege || opts.terrain === "city" ? Math.max(45, Math.round((defenderCity?.defense ?? 30) * 2.2)) : 1,
+      distance: opts.siege || opts.terrain === "city" ? 100 : 0,
+      nearWater: !!defenderCity?.nearWater
     };
   }
   function mockDuel(app) {
@@ -31076,6 +31386,7 @@ void main() {
       ctx3.translate(-w / 2, -h / 2);
       this.drawBackground(ctx3, w, h);
       this.drawArmies(ctx3, w, h);
+      if (this.terrain === "city") this.drawSiegeOverlay(ctx3, w, h);
       this.drawSmokeAndDust(ctx3, w, h);
       this.drawArrows(ctx3);
       this.drawFire(ctx3);
@@ -31160,6 +31471,64 @@ void main() {
       bg.addColorStop(1, "rgba(6,6,5,0.55)");
       ctx3.fillStyle = bg;
       ctx3.fillRect(0, h * 0.55, w, h * 0.45);
+    }
+    /** 攻城小地圖：城防條與各兵種推進位置 */
+    drawSiegeOverlay(ctx3, w, h) {
+      const b = this.battle;
+      if (!b) return;
+      const wallMax = Math.max(1, Number(b.wallMax ?? 1));
+      const wallHp = Math.max(0, Number(b.wallHp ?? 0));
+      const phase = String(b.phase ?? "field");
+      const dist = Math.max(0, Number(b.distance ?? 0));
+      const barW = Math.min(360, w * 0.34), barH = 10;
+      const bx = w / 2 - barW / 2, by = h * 0.055;
+      ctx3.save();
+      ctx3.fillStyle = "rgba(12,10,8,0.7)";
+      ctx3.fillRect(bx - 3, by - 3, barW + 6, barH + 6);
+      const ratio = wallHp / wallMax;
+      ctx3.fillStyle = ratio > 0.5 ? "rgba(214,178,106,0.95)" : ratio > 0.2 ? "rgba(216,140,72,0.95)" : "rgba(190,70,58,0.95)";
+      ctx3.fillRect(bx, by, barW * ratio, barH);
+      ctx3.strokeStyle = "rgba(240,220,180,0.8)";
+      ctx3.lineWidth = 1;
+      ctx3.strokeRect(bx, by, barW, barH);
+      ctx3.fillStyle = "rgba(250,240,215,0.95)";
+      ctx3.font = "600 " + Math.round(Math.max(11, w * 95e-4)) + 'px "Songti TC","Songti SC",serif';
+      ctx3.textAlign = "center";
+      ctx3.fillText("\u57CE\u9632 " + Math.round(wallHp) + " / " + Math.round(wallMax) + (phase === "approach" ? " \xB7 \u884C\u8ECD\u4E2D\uFF08\u8DDD\u57CE " + Math.round(dist) + "\uFF09" : phase === "wall" ? " \xB7 \u653B\u57CE" : " \xB7 \u91CE\u6230"), w / 2, by + barH + 18);
+      const atk = b.attacker;
+      const units = atk.units || [];
+      const total = units.reduce((a, u) => a + u.troops, 0) || 1;
+      const yFar = h * 0.84, yWall = h * 0.66;
+      const t = phase === "approach" ? 1 - dist / 100 : 1;
+      const y0 = yFar + (yWall - yFar) * t;
+      const colors = { spear: "#7f9fc8", cavalry: "#c8734e", archer: "#82ae6c", shield: "#b39a72" };
+      const labels = { spear: "\u69CD", cavalry: "\u9A0E", archer: "\u5F13", shield: "\u76FE" };
+      units.forEach((u, i) => {
+        const share = u.troops / total;
+        const x = w * (0.3 + i * 0.1) + (phase === "approach" ? Math.sin(this.time * 0.6 + i) * 6 : 0);
+        const y = y0 - share * 10;
+        const r = 15;
+        ctx3.beginPath();
+        ctx3.arc(x, y, r, 0, Math.PI * 2);
+        ctx3.fillStyle = "rgba(16,12,9,0.72)";
+        ctx3.fill();
+        ctx3.strokeStyle = colors[u.type] || "#c8b48a";
+        ctx3.lineWidth = 2;
+        ctx3.stroke();
+        ctx3.fillStyle = "#f4e8cc";
+        ctx3.font = '600 14px "Songti TC","Songti SC",serif';
+        ctx3.textAlign = "center";
+        ctx3.textBaseline = "middle";
+        ctx3.fillText(labels[u.type] || "\u5175", x, y + 1);
+        ctx3.font = "500 10px sans-serif";
+        ctx3.fillStyle = "rgba(236,224,196,0.85)";
+        ctx3.fillText(String(Math.round(u.troops)), x, y + r + 9);
+      });
+      const def = b.defender;
+      ctx3.font = '600 12px "Songti TC","Songti SC",serif';
+      ctx3.fillStyle = "rgba(240,220,180,0.9)";
+      ctx3.fillText("\u5B88\u8ECD " + Math.round(def.troops), w * 0.72, h * 0.63);
+      ctx3.restore();
     }
     drawArmies(ctx3, w, h) {
       const groundY = h * 0.805;
@@ -32381,6 +32750,7 @@ void main() {
       const defC = commander("defender");
       const terrainLabel = { plain: "\u5E73\u5730", mountain: "\u5C71\u5730", river: "\u6CB3\u5DDD", forest: "\u68EE\u6797", city: "\u57CE\u6C60" }[b.terrain] || "\u5E73\u5730";
       const siege = b.terrain === "city";
+      const phase = b.phase ?? "field";
       const defCity = b.cityId != null ? s.cities[b.cityId] : null;
       el2.innerHTML = `
       <div class="battle-bg ${siege ? "siege" : "field"}"></div>
@@ -32447,11 +32817,23 @@ void main() {
         </div>
       </aside>
 
+      ${siege ? `<div class="siege-status">
+        <span class="ss-item">\u968E\u6BB5 <b>${phase === "approach" ? "\u884C\u8ECD" : phase === "wall" ? "\u653B\u57CE" : "\u91CE\u6230"}</b></span>
+        <span class="ss-item">\u8DDD\u57CE\u7246 <b>${Math.round(b.distance ?? 0)}</b></span>
+        <span class="ss-item">\u57CE\u9632 <b>${Math.max(0, Math.round(b.wallHp ?? 0))}</b> / ${Math.round(b.wallMax ?? 0)}</span>
+        <span class="ss-bar"><i style="width:${Math.max(0, Math.min(100, (b.wallHp ?? 0) / Math.max(1, b.wallMax ?? 1) * 100))}%"></i></span>
+        ${b.nearWater ? '<span class="ss-item water">\u8FD1\u6C34 \xB7 \u53EF\u7528\u6C34\u8A08</span>' : ""}
+      </div>` : ""}
       <footer class="battle-commands">
-        <button class="bcmd primary" data-b="attack" type="button" ${finished ? "disabled" : ""}><b class="serif">\u7A81 \u64CA</b><span>\u5168\u8ECD\u653B\u64CA</span></button>
-        <button class="bcmd" data-b="hold" type="button" ${finished ? "disabled" : ""}><b class="serif">\u56FA \u5B88</b><span>\u539F\u5730\u8FCE\u64CA</span></button>
-        <button class="bcmd" data-b="tactics" type="button" ${finished ? "disabled" : ""}><b class="serif">\u8A08 \u7565</b><span>\u4F9D\u5730\u5F62\u65BD\u8A08</span></button>
-        <button class="bcmd" data-b="formation" type="button" ${finished ? "disabled" : ""}><b class="serif">\u9663 \u5F62</b><span>${esc(FORMATIONS2.find((f) => f.id === b.attacker.formation)?.name || "")}</span></button>
+        ${siege && phase === "approach" ? `<button class="bcmd primary" data-b="advance" type="button" ${finished ? "disabled" : ""}><b class="serif">\u524D \u9032</b><span>\u63A8\u9032\u81F3\u57CE\u4E0B</span></button>` : ""}
+        ${siege && phase === "wall" ? `<button class="bcmd primary" data-b="assault" type="button" ${finished ? "disabled" : ""}><b class="serif">\u653B \u57CE</b><span>\u524A\u6E1B\u57CE\u9632</span></button>` : ""}
+        ${siege ? `<button class="bcmd" data-b="fire" type="button" ${finished ? "disabled" : ""}><b class="serif">\u706B \u8A08</b><span>\u711A\u71D2\u6575\u8ECD</span></button>` : ""}
+        ${siege ? `<button class="bcmd" data-b="water" type="button" ${finished || !b.nearWater ? "disabled" : ""}><b class="serif">\u6C34 \u8A08</b><span>${b.nearWater ? "\u6C7A\u6C34\u704C\u57CE" : "\u6B64\u5730\u7121\u6C34"}</span></button>` : ""}
+        ${siege ? `<button class="bcmd" data-b="provoke" type="button" ${finished ? "disabled" : ""}><b class="serif">\u6311 \u91C1</b><span>\u8A98\u6575\u51FA\u6230</span></button>` : ""}
+        <button class="bcmd primary ${siege && phase !== "field" ? "hidden-btn" : ""}" data-b="attack" type="button" ${finished ? "disabled" : ""}><b class="serif">\u7A81 \u64CA</b><span>\u5168\u8ECD\u653B\u64CA</span></button>
+        <button class="bcmd ${siege && phase !== "field" ? "hidden-btn" : ""}" data-b="hold" type="button" ${finished ? "disabled" : ""}><b class="serif">\u56FA \u5B88</b><span>\u539F\u5730\u8FCE\u64CA</span></button>
+        <button class="bcmd ${siege && phase !== "field" ? "hidden-btn" : ""}" data-b="tactics" type="button" ${finished ? "disabled" : ""}><b class="serif">\u8A08 \u7565</b><span>\u4F9D\u5730\u5F62\u65BD\u8A08</span></button>
+        <button class="bcmd ${siege && phase !== "field" ? "hidden-btn" : ""}" data-b="formation" type="button" ${finished ? "disabled" : ""}><b class="serif">\u9663 \u5F62</b><span>${esc(FORMATIONS2.find((f) => f.id === b.attacker.formation)?.name || "")}</span></button>
         <button class="bcmd" data-b="duel" type="button" ${finished ? "disabled" : ""}><b class="serif">\u4E00\u9A0E\u8A0E</b><span>\u4E3B\u5C07\u55AE\u6311</span></button>
         <button class="bcmd" data-b="auto" type="button" ${finished ? "disabled" : ""}><b class="serif">\u81EA\u52D5\u6230\u9B25</b><span>\u4EA4\u7531\u8ECD\u5E2B</span></button>
         <button class="bcmd danger" data-b="retreat" type="button" ${finished ? "disabled" : ""}><b class="serif">\u64A4 \u9000</b><span>\u812B\u96E2\u6230\u5834</span></button>
@@ -32486,7 +32868,8 @@ void main() {
     function bind() {
       el2.querySelectorAll("[data-b]").forEach((b) => b.addEventListener("click", () => {
         const act = b.dataset.b;
-        if (act === "attack") doRound("attack");
+        if (act === "advance" || act === "assault" || act === "fire" || act === "water" || act === "provoke") doOrder(act);
+        else if (act === "attack") doRound("attack");
         else if (act === "hold") doRound("hold");
         else if (act === "tactics") openTactics();
         else if (act === "formation") openFormation();
@@ -32765,6 +33148,26 @@ void main() {
         updateHud();
         checkFinish();
       }));
+    }
+    function doOrder(order) {
+      const b = getBattle();
+      const s = getState(app);
+      if (!b || !s || finished) return;
+      const api = battleApi(app);
+      const prevLog = b.log.length;
+      try {
+        api.order("attacker", order);
+      } catch (err) {
+        console.warn(err);
+      }
+      for (let i = prevLog; i < b.log.length; i++) addLog3(b.log[i], "battle");
+      playView({ type: order === "advance" ? "clash" : "damage", data: { side: "defender", amount: 200 } });
+      updateHud();
+      if (b.finished) {
+        finishBattle2(b.winner === b.attacker.faction ? "attacker" : "defender");
+        return;
+      }
+      render();
     }
     function doDuel() {
       const b = getBattle();

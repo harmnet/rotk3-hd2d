@@ -118,6 +118,7 @@ export function createNewGame(data: GameData, opts: { scenarioId: number; factio
     const faction = (sc.owners as any)[c.id] ?? (sc.owners as any)[String(c.id)] ?? null;
     const city: CityState = {
       id: c.id, name: c.name, region: c.region, x: Math.round(c.x * 1000), y: Math.round(c.y * 1000), faction,
+      nearWater: !!(c as any).nearWater,
       governor: null, officers: [],
       gold: stat?.gold ?? 3000, rice: stat?.rice ?? 2000, population: stat?.population ?? 150000,
       production: stat?.production ?? 15, publicOrder: stat?.publicOrder ?? 60, taxRate: stat?.taxRate ?? 40,

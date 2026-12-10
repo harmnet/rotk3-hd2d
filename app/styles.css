@@ -2708,3 +2708,12 @@ button.gp-focus, .btn.gp-focus, .pg-card.gp-focus, .sv-lord.gp-focus{background-
   .cp-expand{display:none!important}
   .main-screen>.hud-prompt{display:none}
 }
+
+/* 攻城階段狀態 */
+.siege-status{display:flex;align-items:center;gap:14px;padding:6px 16px;margin:0 auto 4px;background:rgba(14,10,7,.82);
+  border:1px solid rgba(216,179,106,.35);color:#d8c8a4;font-size:15.5px;letter-spacing:.04em;max-width:920px}
+.siege-status .ss-item b{font-family:var(--serif);color:#f4e3bd;font-weight:600;margin-left:2px}
+.siege-status .ss-item.water{color:#8fc0cf}
+.siege-status .ss-bar{flex:1;height:8px;background:rgba(0,0,0,.5);border:1px solid rgba(216,179,106,.25);min-width:80px}
+.siege-status .ss-bar i{display:block;height:100%;background:linear-gradient(90deg,#c88a3a,#e8c57e)}
+.hidden-btn{display:none!important}

@@ -731,6 +731,7 @@ export interface EngineBattleApi {
   round(): GameEvent[];
   chooseFormation(side: 'attacker' | 'defender', formation: string): string | null;
   tactic(side: 'attacker' | 'defender', tactic: string): string[] | null;
+  order(side: 'attacker' | 'defender', order: string): string[];
   auto(): BattleState | null;
   retreat(side: 'attacker' | 'defender'): string | null;
   settle(): GameEvent[];
@@ -742,7 +743,11 @@ export function battleApi(app: UiApp): EngineBattleApi {
     current() {
       const st = app.store.state;
       if (!st) return null;
-      try { return (E.currentBattle as AnyFn)(st) as BattleState | null; } catch { return null; }
+      try {
+        const b = (E.currentBattle as AnyFn)(st) as BattleState | null;
+        if (b) return b;
+      } catch { /* ignore */ }
+      return (app.nav.battle as BattleState) ?? null;
     },
     round() {
       const st = app.store.state;
@@ -759,6 +764,11 @@ export function battleApi(app: UiApp): EngineBattleApi {
       const st = app.store.state; const b = api.current();
       if (!st || !b) return null;
       try { return (E.battleTactic as AnyFn)(st, b, side, tactic) as string[]; } catch { return null; }
+    },
+    order(side, order) {
+      const st = app.store.state; const b = api.current();
+      if (!st || !b) return [];
+      try { return (E.battleOrder as AnyFn)(st, b, side, order) as string[]; } catch { return []; }
     },
     auto() {
       const st = app.store.state; const b = api.current();
@@ -910,8 +920,8 @@ export function mockBattle(app: UiApp, opts: { terrain?: BattleState['terrain'];
   const defTroops = defenderCity?.troops || defOfficers.reduce((s, o) => s + o.troops, 0) || 6000;
   return {
     id: 'mock_battle_1',
-    attacker: { faction: attackerName, officers: atkOfficers.map(o => o.id), troops: atkTroops, morale: attackerCity?.morale ?? 70, formation: 'fishscale', isAttacker: true, cityId: attackerCity?.id },
-    defender: { faction: defenderName, officers: defOfficers.map(o => o.id), troops: defTroops, morale: defenderCity?.morale ?? 68, formation: 'square', isAttacker: false, cityId: defenderCity?.id },
+    attacker: { faction: attackerName, officers: atkOfficers.map(o => o.id), troops: atkTroops, morale: attackerCity?.morale ?? 70, formation: 'fishscale', isAttacker: true, cityId: attackerCity?.id, units: (E.buildUnits as AnyFn)(state, atkOfficers.map(o => o.id), atkTroops, 100) as any },
+    defender: { faction: defenderName, officers: defOfficers.map(o => o.id), troops: defTroops, morale: defenderCity?.morale ?? 68, formation: 'square', isAttacker: false, cityId: defenderCity?.id, units: (E.buildUnits as AnyFn)(state, defOfficers.map(o => o.id), defTroops, 0) as any },
     round: 1,
     maxRounds: 8,
     terrain: opts.terrain || (opts.siege ? 'city' : 'plain'),
@@ -923,6 +933,11 @@ export function mockBattle(app: UiApp, opts: { terrain?: BattleState['terrain'];
     finished: false,
     duelOffered: false,
     cityId: defenderCity?.id,
+    phase: opts.terrain === 'city' || opts.siege ? 'approach' : 'field',
+    wallHp: opts.siege || opts.terrain === 'city' ? Math.max(45, Math.round((defenderCity?.defense ?? 30) * 2.2)) : 0,
+    wallMax: opts.siege || opts.terrain === 'city' ? Math.max(45, Math.round((defenderCity?.defense ?? 30) * 2.2)) : 1,
+    distance: opts.siege || opts.terrain === 'city' ? 100 : 0,
+    nearWater: !!(defenderCity as any)?.nearWater,
   };
 }
 

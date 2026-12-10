@@ -261,7 +261,20 @@ export interface BattleSide {
   formation: FormationId;
   isAttacker: boolean;
   cityId?: number;
+  units?: BattleUnit[];
 }
+export type BattleUnitType = 'spear' | 'cavalry' | 'archer' | 'shield';
+
+export interface BattleUnit {
+  id: number;
+  type: BattleUnitType;
+  troops: number;
+  officerId: number;
+  pos: number;      // 0 = 城牆／守方陣地，100 = 攻方出發位置
+}
+
+export type BattlePhase = 'approach' | 'wall' | 'field';
+
 export interface BattleState {
   id: string;
   attacker: BattleSide;
@@ -274,6 +287,11 @@ export interface BattleState {
   winner?: string;
   duelOffered?: boolean;
   cityId?: number;
+  phase?: BattlePhase;
+  wallHp?: number;
+  wallMax?: number;
+  distance?: number;
+  nearWater?: boolean;
 }
 export interface DuelState {
   attackerOfficer: number;

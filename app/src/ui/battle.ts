@@ -77,6 +77,7 @@ export function createBattleScreen(app: UiApp): ScreenView {
     const defC = commander('defender');
     const terrainLabel = ({ plain: '平地', mountain: '山地', river: '河川', forest: '森林', city: '城池' } as any)[b.terrain] || '平地';
     const siege = b.terrain === 'city';
+    const phase: string = (b as any).phase ?? 'field';
     const defCity = b.cityId != null ? s.cities[b.cityId] : null;
     el.innerHTML = `
       <div class="battle-bg ${siege ? 'siege' : 'field'}"></div>
@@ -143,11 +144,23 @@ export function createBattleScreen(app: UiApp): ScreenView {
         </div>
       </aside>
 
+      ${siege ? `<div class="siege-status">
+        <span class="ss-item">階段 <b>${phase === 'approach' ? '行軍' : phase === 'wall' ? '攻城' : '野戰'}</b></span>
+        <span class="ss-item">距城牆 <b>${Math.round(b.distance ?? 0)}</b></span>
+        <span class="ss-item">城防 <b>${Math.max(0, Math.round(b.wallHp ?? 0))}</b> / ${Math.round(b.wallMax ?? 0)}</span>
+        <span class="ss-bar"><i style="width:${Math.max(0, Math.min(100, ((b.wallHp ?? 0) / Math.max(1, b.wallMax ?? 1)) * 100))}%"></i></span>
+        ${b.nearWater ? '<span class="ss-item water">近水 · 可用水計</span>' : ''}
+      </div>` : ''}
       <footer class="battle-commands">
-        <button class="bcmd primary" data-b="attack" type="button" ${finished ? 'disabled' : ''}><b class="serif">突 擊</b><span>全軍攻擊</span></button>
-        <button class="bcmd" data-b="hold" type="button" ${finished ? 'disabled' : ''}><b class="serif">固 守</b><span>原地迎擊</span></button>
-        <button class="bcmd" data-b="tactics" type="button" ${finished ? 'disabled' : ''}><b class="serif">計 略</b><span>依地形施計</span></button>
-        <button class="bcmd" data-b="formation" type="button" ${finished ? 'disabled' : ''}><b class="serif">陣 形</b><span>${esc(FORMATIONS.find(f => f.id === b.attacker.formation)?.name || '')}</span></button>
+        ${siege && phase === 'approach' ? `<button class="bcmd primary" data-b="advance" type="button" ${finished ? 'disabled' : ''}><b class="serif">前 進</b><span>推進至城下</span></button>` : ''}
+        ${siege && phase === 'wall' ? `<button class="bcmd primary" data-b="assault" type="button" ${finished ? 'disabled' : ''}><b class="serif">攻 城</b><span>削減城防</span></button>` : ''}
+        ${siege ? `<button class="bcmd" data-b="fire" type="button" ${finished ? 'disabled' : ''}><b class="serif">火 計</b><span>焚燒敵軍</span></button>` : ''}
+        ${siege ? `<button class="bcmd" data-b="water" type="button" ${finished || !b.nearWater ? 'disabled' : ''}><b class="serif">水 計</b><span>${b.nearWater ? '決水灌城' : '此地無水'}</span></button>` : ''}
+        ${siege ? `<button class="bcmd" data-b="provoke" type="button" ${finished ? 'disabled' : ''}><b class="serif">挑 釁</b><span>誘敵出戰</span></button>` : ''}
+        <button class="bcmd primary ${siege && phase !== 'field' ? 'hidden-btn' : ''}" data-b="attack" type="button" ${finished ? 'disabled' : ''}><b class="serif">突 擊</b><span>全軍攻擊</span></button>
+        <button class="bcmd ${siege && phase !== 'field' ? 'hidden-btn' : ''}" data-b="hold" type="button" ${finished ? 'disabled' : ''}><b class="serif">固 守</b><span>原地迎擊</span></button>
+        <button class="bcmd ${siege && phase !== 'field' ? 'hidden-btn' : ''}" data-b="tactics" type="button" ${finished ? 'disabled' : ''}><b class="serif">計 略</b><span>依地形施計</span></button>
+        <button class="bcmd ${siege && phase !== 'field' ? 'hidden-btn' : ''}" data-b="formation" type="button" ${finished ? 'disabled' : ''}><b class="serif">陣 形</b><span>${esc(FORMATIONS.find(f => f.id === b.attacker.formation)?.name || '')}</span></button>
         <button class="bcmd" data-b="duel" type="button" ${finished ? 'disabled' : ''}><b class="serif">一騎討</b><span>主將單挑</span></button>
         <button class="bcmd" data-b="auto" type="button" ${finished ? 'disabled' : ''}><b class="serif">自動戰鬥</b><span>交由軍師</span></button>
         <button class="bcmd danger" data-b="retreat" type="button" ${finished ? 'disabled' : ''}><b class="serif">撤 退</b><span>脫離戰場</span></button>
@@ -178,7 +191,8 @@ export function createBattleScreen(app: UiApp): ScreenView {
   function bind(): void {
     el.querySelectorAll<HTMLButtonElement>('[data-b]').forEach(b => b.addEventListener('click', () => {
       const act = b.dataset.b;
-      if (act === 'attack') doRound('attack');
+      if (act === 'advance' || act === 'assault' || act === 'fire' || act === 'water' || act === 'provoke') doOrder(act);
+      else if (act === 'attack') doRound('attack');
       else if (act === 'hold') doRound('hold');
       else if (act === 'tactics') openTactics();
       else if (act === 'formation') openFormation();
@@ -398,6 +412,20 @@ export function createBattleScreen(app: UiApp): ScreenView {
       updateHud();
       checkFinish();
     }));
+  }
+
+  function doOrder(order: string): void {
+    const b = getBattle();
+    const s = getState(app);
+    if (!b || !s || finished) return;
+    const api = battleApi(app);
+    const prevLog = b.log.length;
+    try { api.order('attacker', order); } catch (err) { console.warn(err); }
+    for (let i = prevLog; i < b.log.length; i++) addLog(b.log[i], 'battle');
+    playView({ type: order === 'advance' ? 'clash' : 'damage', data: { side: 'defender', amount: 200 } });
+    updateHud();
+    if (b.finished) { finishBattle(b.winner === b.attacker.faction ? 'attacker' : 'defender'); return; }
+    render();
   }
 
   function doDuel(): void {

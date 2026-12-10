@@ -407,6 +407,7 @@ export class BattleViewImpl implements BattleView {
 
     this.drawBackground(ctx, w, h);
     this.drawArmies(ctx, w, h);
+    if (this.terrain === 'city') this.drawSiegeOverlay(ctx, w, h);
     this.drawSmokeAndDust(ctx, w, h);
     this.drawArrows(ctx);
     this.drawFire(ctx);
@@ -505,6 +506,68 @@ export class BattleViewImpl implements BattleView {
     bg.addColorStop(1, 'rgba(6,6,5,0.55)');
     ctx.fillStyle = bg;
     ctx.fillRect(0, h * 0.55, w, h * 0.45);
+  }
+
+  /** 攻城小地圖：城防條與各兵種推進位置 */
+  private drawSiegeOverlay(ctx: Ctx, w: number, h: number): void {
+    const b: any = this.battle as any;
+    if (!b) return;
+    const wallMax = Math.max(1, Number(b.wallMax ?? 1));
+    const wallHp = Math.max(0, Number(b.wallHp ?? 0));
+    const phase = String(b.phase ?? 'field');
+    const dist = Math.max(0, Number(b.distance ?? 0));
+    // 城防條
+    const barW = Math.min(360, w * 0.34), barH = 10;
+    const bx = w / 2 - barW / 2, by = h * 0.055;
+    ctx.save();
+    ctx.fillStyle = 'rgba(12,10,8,0.7)';
+    ctx.fillRect(bx - 3, by - 3, barW + 6, barH + 6);
+    const ratio = wallHp / wallMax;
+    ctx.fillStyle = ratio > 0.5 ? 'rgba(214,178,106,0.95)' : ratio > 0.2 ? 'rgba(216,140,72,0.95)' : 'rgba(190,70,58,0.95)';
+    ctx.fillRect(bx, by, barW * ratio, barH);
+    ctx.strokeStyle = 'rgba(240,220,180,0.8)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx, by, barW, barH);
+    ctx.fillStyle = 'rgba(250,240,215,0.95)';
+    ctx.font = '600 ' + Math.round(Math.max(11, w * 0.0095)) + 'px "Songti TC","Songti SC",serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('城防 ' + Math.round(wallHp) + ' / ' + Math.round(wallMax) + (phase === 'approach' ? ' · 行軍中（距城 ' + Math.round(dist) + '）' : phase === 'wall' ? ' · 攻城' : ' · 野戰'), w / 2, by + barH + 18);
+    // 兵種推進位置（攻方）
+    const atk = b.attacker;
+    const units: any[] = atk.units || [];
+    const total = units.reduce((a: number, u: any) => a + u.troops, 0) || 1;
+    const yFar = h * 0.84, yWall = h * 0.66;
+    const t = phase === 'approach' ? 1 - dist / 100 : 1;
+    const y0 = yFar + (yWall - yFar) * t;
+    const colors: Record<string, string> = { spear: '#7f9fc8', cavalry: '#c8734e', archer: '#82ae6c', shield: '#b39a72' };
+    const labels: Record<string, string> = { spear: '槍', cavalry: '騎', archer: '弓', shield: '盾' };
+    units.forEach((u, i) => {
+      const share = u.troops / total;
+      const x = w * (0.30 + i * 0.10) + (phase === 'approach' ? Math.sin(this.time * 0.6 + i) * 6 : 0);
+      const y = y0 - share * 10;
+      const r = 15;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(16,12,9,0.72)';
+      ctx.fill();
+      ctx.strokeStyle = colors[u.type] || '#c8b48a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#f4e8cc';
+      ctx.font = '600 14px "Songti TC","Songti SC",serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(labels[u.type] || '兵', x, y + 1);
+      ctx.font = '500 10px sans-serif';
+      ctx.fillStyle = 'rgba(236,224,196,0.85)';
+      ctx.fillText(String(Math.round(u.troops)), x, y + r + 9);
+    });
+    // 守方旗（城牆上）
+    const def = b.defender;
+    ctx.font = '600 12px "Songti TC","Songti SC",serif';
+    ctx.fillStyle = 'rgba(240,220,180,0.9)';
+    ctx.fillText('守軍 ' + Math.round(def.troops), w * 0.72, h * 0.63 );
+    ctx.restore();
   }
 
   private drawArmies(ctx: Ctx, w: number, h: number): void {
