@@ -2717,3 +2717,26 @@ button.gp-focus, .btn.gp-focus, .pg-card.gp-focus, .sv-lord.gp-focus{background-
 .siege-status .ss-bar{flex:1;height:8px;background:rgba(0,0,0,.5);border:1px solid rgba(216,179,106,.25);min-width:80px}
 .siege-status .ss-bar i{display:block;height:100%;background:linear-gradient(90deg,#c88a3a,#e8c57e)}
 .hidden-btn{display:none!important}
+
+/* ===== 命令視窗：武將屬性一致顯示、排序、結果武將卡 ===== */
+.cf-chips{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cf-chip{display:inline-flex;align-items:baseline;gap:2px;padding:0 2px;font-size:14px;color:#9a8a68;white-space:nowrap}
+.cf-chip i{font-style:normal;font-size:12.5px;color:#7c6f55;letter-spacing:.05em}
+.cf-chip b{font-family:var(--serif);font-weight:500;font-size:16px;color:#e2d2ac}
+.cf-chip em{font-style:normal;font-size:11.5px;color:#6f6450}
+.cf-sort{display:flex;align-items:center;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.cf-sort-label{font-size:14px;letter-spacing:.18em;color:#7c7059;margin-right:2px}
+.cf-sort-btn{appearance:none;padding:3px 11px;background:rgba(12,9,6,.5);border:1px solid rgba(216,179,106,.18);color:#b6a684;font-size:14.5px;letter-spacing:.1em;cursor:pointer;font-family:var(--serif)}
+.cf-sort-btn:hover{border-color:rgba(216,179,106,.45);color:#e2d2ac}
+.cf-sort-btn.active{border-color:var(--gold-bright);color:#f4e3bd;background:rgba(90,64,32,.55)}
+.res-officers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:12px 0 4px}
+.res-officer-item{border:1px solid var(--line-soft);background:rgba(216,179,106,.05);padding:8px 10px;text-align:left}
+.roi-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.roi-tag{font-family:var(--serif);font-size:13.5px;letter-spacing:.16em;color:#c9a86a}
+.roi-head em{font-style:normal;font-size:13px;color:#8fae7a;letter-spacing:.04em}
+.roi-body{display:flex;align-items:center;gap:10px}
+.roi-body .pt-frame{--ps:62px;flex:none}
+.roi-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.roi-info>b{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--gold-bright);letter-spacing:.12em}
+.roi-info>span{font-size:13px;color:var(--muted)}
+.roi-chips{margin-top:2px}

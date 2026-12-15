@@ -64,7 +64,7 @@ export function openCommandFlow(app: UiApp, category: Cat, cityId: number): void
   }
 
   // ----- 流程定義 -----
-  function needsOfficer(cmd: string): boolean { return !INTEL_CMDS.includes(cmd); }
+  function needsOfficer(cmd: string): boolean { return !INTEL_CMDS.includes(cmd) && cmd !== 'educate'; }
 
   function optionSteps(d: Draft): OptionStep[] {
     if (!d.commandId) return [];
@@ -283,26 +283,59 @@ const body = `
       </div>`;
   }
 
+  // 統一的武將屬性顯示：智、武、德、體、忠
+  function officerChips(o: any): string {
+    return '<span class="cf-chips">'
+      + '<span class="cf-chip"><i>智</i><b>' + o.stats.intellect + '</b></span>'
+      + '<span class="cf-chip"><i>武</i><b>' + o.stats.might + '</b></span>'
+      + '<span class="cf-chip"><i>德</i><b>' + o.stats.virtue + '</b></span>'
+      + '<span class="cf-chip"><i>體</i><b>' + Math.round(o.stamina) + '</b><em>/' + o.maxStamina + '</em></span>'
+      + '<span class="cf-chip"><i>忠</i><b>' + o.loyalty + '</b></span>'
+      + '</span>';
+  }
+
+  type OfficerSortKey = '' | 'intellect' | 'might' | 'virtue' | 'stamina' | 'loyalty';
+  let officerSortKey: OfficerSortKey = '';
+
+  function sortedOfficers(list: any[]): any[] {
+    if (!officerSortKey) return list;
+    const key = officerSortKey;
+    return [...list].sort((a, b) => {
+      if (key === 'stamina') return (b.stamina / Math.max(1, b.maxStamina)) - (a.stamina / Math.max(1, a.maxStamina));
+      if (key === 'loyalty') return b.loyalty - a.loyalty;
+      return ((b.stats as any)[key] ?? 0) - ((a.stats as any)[key] ?? 0);
+    });
+  }
+
+  function sortBar(): string {
+    const items: { key: OfficerSortKey; label: string }[] = [
+      { key: '', label: '默認' }, { key: 'intellect', label: '智' }, { key: 'might', label: '武' },
+      { key: 'virtue', label: '德' }, { key: 'stamina', label: '體' }, { key: 'loyalty', label: '忠' },
+    ];
+    let html = '<div class="cf-sort"><span class="cf-sort-label">排序</span>';
+    for (const i of items) html += '<button class="cf-sort-btn ' + (officerSortKey === i.key ? 'active' : '') + '" data-sort="' + i.key + '" type="button">' + i.label + '</button>';
+    return html + '</div>';
+  }
+
   function renderOfficerPick(s: any): string {
     const list = draft.commandId && needsOfficer(draft.commandId) ? availableOfficers(s, cityId) : [];
-    const all = cityOfficers(s, cityId);
     const cmd = draft.commandId || '';
-    return `
-      <div class="cf-pick-head"><h3 class="serif">選擇執行武將</h3></div>
-      ${list.length ? `<div class="cf-officers">${list.map(o => {
-        const rel = relevantStat(cmd, o);
-        return `<button class="cf-officer ${draft.officerId === o.id ? 'active' : ''}" data-officer="${o.id}" type="button">
-          ${portraitHtml(app, o.name, 46)}
-          <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level}</small></div>
-          <div class="cfo-stats">
-            <span>體力 <b>${Math.round(o.stamina)}/${o.maxStamina}</b></span>
-            <span>${rel.label} <b>${rel.value}</b></span>
-            <span>忠誠 <b>${o.loyalty}</b></span>
-          </div>
-          <div class="cfo-bar"><i style="width:${clamp(o.stamina / Math.max(1, o.maxStamina) * 100, 0, 100)}%"></i></div>
-        </button>`;
-      }).join('')}</div>` : `<div class="cf-empty-block serif">此城已無可執行命令的武將。<p>所有武將本月皆已行動，或請使用情報命令。</p></div>`}
-`;
+    let html = '<div class="cf-pick-head"><h3 class="serif">選擇執行武將</h3></div>' + sortBar();
+    if (!list.length) {
+      return html + '<div class="cf-empty-block serif">此城已無可執行命令的武將。<p>所有武將本月皆已行動，或請使用情報命令。</p></div>';
+    }
+    html += '<div class="cf-officers">';
+    for (const o of sortedOfficers(list)) {
+      const rel = relevantStat(cmd, o);
+      html += '<button class="cf-officer ' + (draft.officerId === o.id ? 'active' : '') + '" data-officer="' + o.id + '" type="button">'
+        + portraitHtml(app, o.name, 46)
+        + '<div class="cfo-id"><b class="serif">' + esc(o.name) + '</b><small>Lv' + o.level + ' · 適性 ' + rel.label + ' ' + rel.value + '</small></div>'
+        + '<div class="cfo-stats">' + officerChips(o) + '</div>'
+        + '<div class="cfo-bar"><i style="width:' + clamp(o.stamina / Math.max(1, o.maxStamina) * 100, 0, 100) + '%"></i></div>'
+        + '</button>';
+    }
+    html += '</div>';
+    return html;
   }
 
   function relevantStat(cmd: string, o: any): { label: string; value: number } {
@@ -340,27 +373,38 @@ const body = `
     }
     if (kind === 'ownOfficer') {
       const officers = cityOfficers(s, cityId);
-      return `
-        <div class="cf-pick-head"><h3 class="serif">選擇對象武將</h3><p>可選擇本城任一武將（包含本月已行動者）。</p></div>
-        ${officers.length ? `<div class="cf-officers">${officers.map(o => `
-          <button class="cf-officer ${draft.targetOfficer === o.id ? 'active' : ''}" data-target-officer="${o.id}" type="button">
-            ${portraitHtml(app, o.name, 42)}
-            <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level} · ${o.faction ? '忠 ' + o.loyalty : '在野'}</small></div>
-            <div class="cfo-stats"><span>知 <b>${o.stats.intellect}</b></span><span>徳 <b>${o.stats.virtue}</b></span><span>兵 <b>${fmt(o.troops)}</b></span></div>
-          </button>`).join('')}</div>` : '<div class="cf-empty-block serif">此城暫無武將。</div>'}`;
+      const cmdId = draft.commandId || '';
+      const head = cmdId === 'educate' ? '選擇教育對象' : cmdId === 'appoint' ? '選擇任命對象' : cmdId === 'weapons' ? '選擇配備武將' : '選擇對象武將';
+      const sub = cmdId === 'educate'
+        ? '提升該武將忠誠（自動由城中最具德望者教導），不需另選執行武將。'
+        : '可選擇本城任一武將（包含本月已行動者）。';
+      let html = '<div class="cf-pick-head"><h3 class="serif">' + head + '</h3><p>' + sub + '</p></div>' + sortBar();
+      if (!officers.length) return html + '<div class="cf-empty-block serif">此城暫無武將。</div>';
+      html += '<div class="cf-officers">';
+      for (const o of sortedOfficers(officers)) {
+        html += '<button class="cf-officer ' + (draft.targetOfficer === o.id ? 'active' : '') + '" data-target-officer="' + o.id + '" type="button">'
+          + portraitHtml(app, o.name, 42)
+          + '<div class="cfo-id"><b class="serif">' + esc(o.name) + '</b><small>Lv' + o.level + ' · ' + (o.faction ? '忠 ' + o.loyalty : '在野') + ' · 兵 ' + fmt(o.troops) + '</small></div>'
+          + '<div class="cfo-stats">' + officerChips(o) + '</div>'
+          + '</button>';
+      }
+      return html + '</div>';
     }
     // 敵方武將
-    const enemy = Object.values(s.officers).filter((o: any) => o.faction && o.faction !== s.playerFaction && o.status !== 'dead') as any[];
-    return `
-      <div class="cf-pick-head"><h3 class="serif">選擇目標敵將</h3><p>依敵將忠誠、智力與武力判定成敗；智力 90 以上之敵將難以計取。</p></div>
-      ${enemy.length ? `<div class="cf-officers cf-enemy-officers">${enemy.map(o => {
-        const ec = o.city != null ? s.cities[o.city] : null;
-        return `<button class="cf-officer ${draft.targetOfficer === o.id ? 'active' : ''}" data-target-officer="${o.id}" type="button">
-          ${portraitHtml(app, o.name, 40)}
-          <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>${esc(o.faction)}軍${ec ? ' · ' + esc(ec.name) : ''} · 忠 ${o.loyalty}</small></div>
-          <div class="cfo-stats"><span>知 <b>${o.stats.intellect}</b></span><span>武 <b>${o.stats.might}</b></span><span>兵 <b>${fmt(o.troops)}</b></span></div>
-        </button>`;
-      }).join('')}</div>` : '<div class="cf-empty-block serif">目前沒有可作為目標的敵方武將。</div>'}`;
+    let enemy = Object.values(s.officers).filter((o: any) => o.faction && o.faction !== s.playerFaction && o.status !== 'dead') as any[];
+    enemy = sortedOfficers(enemy);
+    let html = '<div class="cf-pick-head"><h3 class="serif">選擇目標敵將</h3><p>依敵將忠誠、智力與武力判定成敗；智力 90 以上之敵將難以計取。</p></div>' + sortBar();
+    if (!enemy.length) return html + '<div class="cf-empty-block serif">目前沒有可作為目標的敵方武將。</div>';
+    html += '<div class="cf-officers cf-enemy-officers">';
+    for (const o of enemy) {
+      const ec = o.city != null ? s.cities[o.city] : null;
+      html += '<button class="cf-officer ' + (draft.targetOfficer === o.id ? 'active' : '') + '" data-target-officer="' + o.id + '" type="button">'
+        + portraitHtml(app, o.name, 40)
+        + '<div class="cfo-id"><b class="serif">' + esc(o.name) + '</b><small>' + esc(o.faction) + '軍' + (ec ? ' · ' + esc(ec.name) : '') + '</small></div>'
+        + '<div class="cfo-stats">' + officerChips(o) + '</div>'
+        + '</button>';
+    }
+    return html + '</div>';
   }
 
   function renderAmount(s: any): string {
@@ -485,6 +529,10 @@ const body = `
         render();
       });
     });
+    root.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach(b => b.addEventListener('click', () => {
+      officerSortKey = (b.dataset.sort || '') as OfficerSortKey;
+      render();
+    }));
     root.querySelectorAll<HTMLButtonElement>('[data-officer]').forEach(b => b.addEventListener('click', () => {
       draft.officerId = Number(b.dataset.officer);
       // 重新標記選中
@@ -561,6 +609,21 @@ const body = `
     const sp = specs.find(x => x.id === cmd);
     const isIntel = INTEL_CMDS.includes(cmd);
     let officerId = draft.officerId;
+    if (cmd === 'educate') {
+      const c = s.cities[cityId];
+      const avail = availableOfficers(s, cityId).filter(o => o.id !== draft.targetOfficer);
+      avail.sort((a, b) => b.stats.virtue - a.stats.virtue);
+      if (avail.length) officerId = avail[0].id;
+      else {
+        const pool = cityOfficers(s, cityId).filter(o => o.id !== draft.targetOfficer);
+        pool.sort((a, b) => b.stats.virtue - a.stats.virtue);
+        officerId = pool[0]?.id ?? c.governor ?? null;
+      }
+      if (officerId == null) {
+        modal.setBody('<div class="cf-result fail"><div class="result-seal serif red">敗</div><h3 class="serif">教育執行失敗</h3><p class="result-msg serif">本城已無可執行教育的武將（皆已行動）。</p><div class="result-actions"><button class="btn primary modal-btn" data-res="back" type="button">返回修改</button></div></div>');
+        return;
+      }
+    }
     if (officerId == null) {
       const c = s.cities[cityId];
       officerId = c.governor ?? cityOfficers(s, cityId)[0]?.id ?? rulerFallback(s);
@@ -594,6 +657,7 @@ const body = `
       renderResult({
         ok: false, message: result.message, cmdName: sp?.name || cmd, officerName: s.officers[officerId!]?.name || '',
         officerId: result.officerId,
+        executorId: officerId!,
         beforeCity, afterCity: snapshotCity(s, cityId),
       });
       return;
@@ -612,7 +676,7 @@ const body = `
       ok: true, message: result.message, cmdName: sp?.name || cmd, officerName: s.officers[officerId!]?.name || '',
       beforeCity, afterCity: snapshotCity(s, cityId), targetCityBefore, targetCityAfter: draft.targetCity ? snapshotCity(s, draft.targetCity) : null,
       targetOfficerBefore, targetOfficerAfter: draft.targetOfficer ? s.officers[draft.targetOfficer] : null,
-      isIntel, fallback, officerId: result.officerId,
+      isIntel, fallback, officerId: result.officerId, executorId: officerId!,
     });
   }
 
@@ -620,8 +684,38 @@ const body = `
     return s.factions[s.playerFaction]?.rulerId ?? Object.keys(s.officers).map(Number)[0];
   }
 
+  function resultOfficerCard(o: any, label: string, note: string): string {
+    if (!o) return '';
+    const st = getState(app);
+    const fac = st && o.faction ? (st.factions[o.faction]?.name || o.faction) : '在野';
+    return '<div class="res-officer-item">'
+      + '<div class="roi-head"><span class="roi-tag">' + label + '</span>' + (note ? '<em>' + note + '</em>' : '') + '</div>'
+      + '<div class="roi-body">' + portraitHtml(app, o.name, 62)
+      + '<div class="roi-info"><b class="serif">' + esc(o.name) + '</b>'
+      + '<span>Lv' + o.level + ' · ' + esc(fac) + ' · 忠 ' + o.loyalty + '</span>'
+      + '<div class="roi-chips">' + officerChips(o) + '</div>'
+      + '</div></div></div>';
+  }
+
   function renderResult(r: any): void {
     const diffs: string[] = [];
+    const stNow = getState(app)!;
+    const cardList: string[] = [];
+    const execId = r.executorId != null ? r.executorId : draft.officerId;
+    if (execId != null && stNow.officers[execId]) {
+      cardList.push(resultOfficerCard(stNow.officers[execId], draft.commandId === 'educate' ? '教導（自動）' : '執行武將', ''));
+    }
+    if (draft.targetOfficer != null && stNow.officers[draft.targetOfficer]) {
+      let tnote = '';
+      if (r.targetOfficerBefore && r.targetOfficerAfter && r.targetOfficerBefore.loyalty !== r.targetOfficerAfter.loyalty) {
+        tnote = '忠誠 ' + r.targetOfficerBefore.loyalty + ' → ' + r.targetOfficerAfter.loyalty;
+      }
+      cardList.push(resultOfficerCard(stNow.officers[draft.targetOfficer], '對象武將', tnote));
+    }
+    if (r.officerId != null && stNow.officers[r.officerId] && r.officerId !== execId && r.officerId !== draft.targetOfficer) {
+      cardList.push(resultOfficerCard(stNow.officers[r.officerId], '登用／加入', ''));
+    }
+    const cardsHtml = cardList.length ? '<div class="res-officers">' + cardList.join('') + '</div>' : '';
     const pushDiff = (label: string, a: any, b: any, suffix = '', isPercent = false) => {
       if (a == null || b == null) return;
       const d = b - a;
@@ -651,7 +745,7 @@ const body = `
       pushDiff('目標體力', r.targetOfficerBefore.stamina, r.targetOfficerAfter.stamina);
     }
     const intelCity = r.isIntel && draft.targetCity ? getState(app)!.cities[draft.targetCity] : null;
-    const found = r.officerId ? getState(app)!.officers[r.officerId] : null;
+    const found = null as any; // 由下方武將卡取代
     const foundFaction = found ? (getState(app)!.factions[found.faction || '']?.name || '在野') : '';
     modal.setBody(`
       <div class="cf-result ${r.ok ? 'ok' : 'fail'}">
@@ -683,6 +777,7 @@ const body = `
           </div>
           <div class="ri-officers">${cityOfficers(getState(app)!, intelCity.id).slice(0, 6).map(o => `<span>${esc(o.name)} <em>Lv${o.level}</em></span>`).join('')}</div>
         </div>` : ''}
+        ${cardsHtml}
         <div class="result-actions">
           ${r.ok ? `<button class="btn ghost" data-res="done" type="button">完成</button>
           <button class="btn primary modal-btn" data-res="again" type="button">再下一令</button>` : `<button class="btn primary modal-btn" data-res="back" type="button">返回修改</button>`}

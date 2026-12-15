@@ -23527,7 +23527,7 @@
       return c ? { gold: c.gold, rice: c.rice, population: c.population, production: c.production, publicOrder: c.publicOrder, taxRate: c.taxRate, defense: c.defense, troops: c.troops, weapons: c.weapons, morale: c.morale } : null;
     }
     function needsOfficer(cmd) {
-      return !INTEL_CMDS.includes(cmd);
+      return !INTEL_CMDS.includes(cmd) && cmd !== "educate";
     }
     function optionSteps(d) {
       if (!d.commandId) return [];
@@ -23775,26 +23775,46 @@
         </button>`).join("")}
       </div>`;
     }
+    function officerChips(o) {
+      return '<span class="cf-chips"><span class="cf-chip"><i>\u667A</i><b>' + o.stats.intellect + '</b></span><span class="cf-chip"><i>\u6B66</i><b>' + o.stats.might + '</b></span><span class="cf-chip"><i>\u5FB7</i><b>' + o.stats.virtue + '</b></span><span class="cf-chip"><i>\u9AD4</i><b>' + Math.round(o.stamina) + "</b><em>/" + o.maxStamina + '</em></span><span class="cf-chip"><i>\u5FE0</i><b>' + o.loyalty + "</b></span></span>";
+    }
+    let officerSortKey = "";
+    function sortedOfficers(list) {
+      if (!officerSortKey) return list;
+      const key = officerSortKey;
+      return [...list].sort((a, b) => {
+        if (key === "stamina") return b.stamina / Math.max(1, b.maxStamina) - a.stamina / Math.max(1, a.maxStamina);
+        if (key === "loyalty") return b.loyalty - a.loyalty;
+        return (b.stats[key] ?? 0) - (a.stats[key] ?? 0);
+      });
+    }
+    function sortBar() {
+      const items = [
+        { key: "", label: "\u9ED8\u8A8D" },
+        { key: "intellect", label: "\u667A" },
+        { key: "might", label: "\u6B66" },
+        { key: "virtue", label: "\u5FB7" },
+        { key: "stamina", label: "\u9AD4" },
+        { key: "loyalty", label: "\u5FE0" }
+      ];
+      let html = '<div class="cf-sort"><span class="cf-sort-label">\u6392\u5E8F</span>';
+      for (const i of items) html += '<button class="cf-sort-btn ' + (officerSortKey === i.key ? "active" : "") + '" data-sort="' + i.key + '" type="button">' + i.label + "</button>";
+      return html + "</div>";
+    }
     function renderOfficerPick(s) {
       const list = draft.commandId && needsOfficer(draft.commandId) ? availableOfficers(s, cityId) : [];
-      const all = cityOfficers(s, cityId);
       const cmd = draft.commandId || "";
-      return `
-      <div class="cf-pick-head"><h3 class="serif">\u9078\u64C7\u57F7\u884C\u6B66\u5C07</h3></div>
-      ${list.length ? `<div class="cf-officers">${list.map((o) => {
+      let html = '<div class="cf-pick-head"><h3 class="serif">\u9078\u64C7\u57F7\u884C\u6B66\u5C07</h3></div>' + sortBar();
+      if (!list.length) {
+        return html + '<div class="cf-empty-block serif">\u6B64\u57CE\u5DF2\u7121\u53EF\u57F7\u884C\u547D\u4EE4\u7684\u6B66\u5C07\u3002<p>\u6240\u6709\u6B66\u5C07\u672C\u6708\u7686\u5DF2\u884C\u52D5\uFF0C\u6216\u8ACB\u4F7F\u7528\u60C5\u5831\u547D\u4EE4\u3002</p></div>';
+      }
+      html += '<div class="cf-officers">';
+      for (const o of sortedOfficers(list)) {
         const rel = relevantStat(cmd, o);
-        return `<button class="cf-officer ${draft.officerId === o.id ? "active" : ""}" data-officer="${o.id}" type="button">
-          ${portraitHtml(app, o.name, 46)}
-          <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level}</small></div>
-          <div class="cfo-stats">
-            <span>\u9AD4\u529B <b>${Math.round(o.stamina)}/${o.maxStamina}</b></span>
-            <span>${rel.label} <b>${rel.value}</b></span>
-            <span>\u5FE0\u8AA0 <b>${o.loyalty}</b></span>
-          </div>
-          <div class="cfo-bar"><i style="width:${clamp(o.stamina / Math.max(1, o.maxStamina) * 100, 0, 100)}%"></i></div>
-        </button>`;
-      }).join("")}</div>` : `<div class="cf-empty-block serif">\u6B64\u57CE\u5DF2\u7121\u53EF\u57F7\u884C\u547D\u4EE4\u7684\u6B66\u5C07\u3002<p>\u6240\u6709\u6B66\u5C07\u672C\u6708\u7686\u5DF2\u884C\u52D5\uFF0C\u6216\u8ACB\u4F7F\u7528\u60C5\u5831\u547D\u4EE4\u3002</p></div>`}
-`;
+        html += '<button class="cf-officer ' + (draft.officerId === o.id ? "active" : "") + '" data-officer="' + o.id + '" type="button">' + portraitHtml(app, o.name, 46) + '<div class="cfo-id"><b class="serif">' + esc(o.name) + "</b><small>Lv" + o.level + " \xB7 \u9069\u6027 " + rel.label + " " + rel.value + '</small></div><div class="cfo-stats">' + officerChips(o) + '</div><div class="cfo-bar"><i style="width:' + clamp(o.stamina / Math.max(1, o.maxStamina) * 100, 0, 100) + '%"></i></div></button>';
+      }
+      html += "</div>";
+      return html;
     }
     function relevantStat(cmd, o) {
       if (["develop", "welfare", "educate", "talent", "scheme", "alliance", "intel", "defend"].includes(cmd)) return { label: "\u77E5\u529B", value: o.stats.intellect };
@@ -23830,26 +23850,27 @@
       }
       if (kind === "ownOfficer") {
         const officers = cityOfficers(s, cityId);
-        return `
-        <div class="cf-pick-head"><h3 class="serif">\u9078\u64C7\u5C0D\u8C61\u6B66\u5C07</h3><p>\u53EF\u9078\u64C7\u672C\u57CE\u4EFB\u4E00\u6B66\u5C07\uFF08\u5305\u542B\u672C\u6708\u5DF2\u884C\u52D5\u8005\uFF09\u3002</p></div>
-        ${officers.length ? `<div class="cf-officers">${officers.map((o) => `
-          <button class="cf-officer ${draft.targetOfficer === o.id ? "active" : ""}" data-target-officer="${o.id}" type="button">
-            ${portraitHtml(app, o.name, 42)}
-            <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>Lv${o.level} \xB7 ${o.faction ? "\u5FE0 " + o.loyalty : "\u5728\u91CE"}</small></div>
-            <div class="cfo-stats"><span>\u77E5 <b>${o.stats.intellect}</b></span><span>\u5FB3 <b>${o.stats.virtue}</b></span><span>\u5175 <b>${fmt2(o.troops)}</b></span></div>
-          </button>`).join("")}</div>` : '<div class="cf-empty-block serif">\u6B64\u57CE\u66AB\u7121\u6B66\u5C07\u3002</div>'}`;
+        const cmdId = draft.commandId || "";
+        const head = cmdId === "educate" ? "\u9078\u64C7\u6559\u80B2\u5C0D\u8C61" : cmdId === "appoint" ? "\u9078\u64C7\u4EFB\u547D\u5C0D\u8C61" : cmdId === "weapons" ? "\u9078\u64C7\u914D\u5099\u6B66\u5C07" : "\u9078\u64C7\u5C0D\u8C61\u6B66\u5C07";
+        const sub = cmdId === "educate" ? "\u63D0\u5347\u8A72\u6B66\u5C07\u5FE0\u8AA0\uFF08\u81EA\u52D5\u7531\u57CE\u4E2D\u6700\u5177\u5FB7\u671B\u8005\u6559\u5C0E\uFF09\uFF0C\u4E0D\u9700\u53E6\u9078\u57F7\u884C\u6B66\u5C07\u3002" : "\u53EF\u9078\u64C7\u672C\u57CE\u4EFB\u4E00\u6B66\u5C07\uFF08\u5305\u542B\u672C\u6708\u5DF2\u884C\u52D5\u8005\uFF09\u3002";
+        let html2 = '<div class="cf-pick-head"><h3 class="serif">' + head + "</h3><p>" + sub + "</p></div>" + sortBar();
+        if (!officers.length) return html2 + '<div class="cf-empty-block serif">\u6B64\u57CE\u66AB\u7121\u6B66\u5C07\u3002</div>';
+        html2 += '<div class="cf-officers">';
+        for (const o of sortedOfficers(officers)) {
+          html2 += '<button class="cf-officer ' + (draft.targetOfficer === o.id ? "active" : "") + '" data-target-officer="' + o.id + '" type="button">' + portraitHtml(app, o.name, 42) + '<div class="cfo-id"><b class="serif">' + esc(o.name) + "</b><small>Lv" + o.level + " \xB7 " + (o.faction ? "\u5FE0 " + o.loyalty : "\u5728\u91CE") + " \xB7 \u5175 " + fmt2(o.troops) + '</small></div><div class="cfo-stats">' + officerChips(o) + "</div></button>";
+        }
+        return html2 + "</div>";
       }
-      const enemy = Object.values(s.officers).filter((o) => o.faction && o.faction !== s.playerFaction && o.status !== "dead");
-      return `
-      <div class="cf-pick-head"><h3 class="serif">\u9078\u64C7\u76EE\u6A19\u6575\u5C07</h3><p>\u4F9D\u6575\u5C07\u5FE0\u8AA0\u3001\u667A\u529B\u8207\u6B66\u529B\u5224\u5B9A\u6210\u6557\uFF1B\u667A\u529B 90 \u4EE5\u4E0A\u4E4B\u6575\u5C07\u96E3\u4EE5\u8A08\u53D6\u3002</p></div>
-      ${enemy.length ? `<div class="cf-officers cf-enemy-officers">${enemy.map((o) => {
+      let enemy = Object.values(s.officers).filter((o) => o.faction && o.faction !== s.playerFaction && o.status !== "dead");
+      enemy = sortedOfficers(enemy);
+      let html = '<div class="cf-pick-head"><h3 class="serif">\u9078\u64C7\u76EE\u6A19\u6575\u5C07</h3><p>\u4F9D\u6575\u5C07\u5FE0\u8AA0\u3001\u667A\u529B\u8207\u6B66\u529B\u5224\u5B9A\u6210\u6557\uFF1B\u667A\u529B 90 \u4EE5\u4E0A\u4E4B\u6575\u5C07\u96E3\u4EE5\u8A08\u53D6\u3002</p></div>' + sortBar();
+      if (!enemy.length) return html + '<div class="cf-empty-block serif">\u76EE\u524D\u6C92\u6709\u53EF\u4F5C\u70BA\u76EE\u6A19\u7684\u6575\u65B9\u6B66\u5C07\u3002</div>';
+      html += '<div class="cf-officers cf-enemy-officers">';
+      for (const o of enemy) {
         const ec = o.city != null ? s.cities[o.city] : null;
-        return `<button class="cf-officer ${draft.targetOfficer === o.id ? "active" : ""}" data-target-officer="${o.id}" type="button">
-          ${portraitHtml(app, o.name, 40)}
-          <div class="cfo-id"><b class="serif">${esc(o.name)}</b><small>${esc(o.faction)}\u8ECD${ec ? " \xB7 " + esc(ec.name) : ""} \xB7 \u5FE0 ${o.loyalty}</small></div>
-          <div class="cfo-stats"><span>\u77E5 <b>${o.stats.intellect}</b></span><span>\u6B66 <b>${o.stats.might}</b></span><span>\u5175 <b>${fmt2(o.troops)}</b></span></div>
-        </button>`;
-      }).join("")}</div>` : '<div class="cf-empty-block serif">\u76EE\u524D\u6C92\u6709\u53EF\u4F5C\u70BA\u76EE\u6A19\u7684\u6575\u65B9\u6B66\u5C07\u3002</div>'}`;
+        html += '<button class="cf-officer ' + (draft.targetOfficer === o.id ? "active" : "") + '" data-target-officer="' + o.id + '" type="button">' + portraitHtml(app, o.name, 40) + '<div class="cfo-id"><b class="serif">' + esc(o.name) + "</b><small>" + esc(o.faction) + "\u8ECD" + (ec ? " \xB7 " + esc(ec.name) : "") + '</small></div><div class="cfo-stats">' + officerChips(o) + "</div></button>";
+      }
+      return html + "</div>";
     }
     function renderAmount(s) {
       const cfg = amountCfg(draft);
@@ -23990,6 +24011,10 @@
           render();
         });
       });
+      root.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => {
+        officerSortKey = b.dataset.sort || "";
+        render();
+      }));
       root.querySelectorAll("[data-officer]").forEach((b) => b.addEventListener("click", () => {
         draft.officerId = Number(b.dataset.officer);
         root.querySelectorAll("[data-officer]").forEach((x) => x.classList.remove("active"));
@@ -24069,6 +24094,21 @@
       const sp = specs.find((x) => x.id === cmd);
       const isIntel = INTEL_CMDS.includes(cmd);
       let officerId = draft.officerId;
+      if (cmd === "educate") {
+        const c = s.cities[cityId];
+        const avail = availableOfficers(s, cityId).filter((o) => o.id !== draft.targetOfficer);
+        avail.sort((a, b) => b.stats.virtue - a.stats.virtue);
+        if (avail.length) officerId = avail[0].id;
+        else {
+          const pool = cityOfficers(s, cityId).filter((o) => o.id !== draft.targetOfficer);
+          pool.sort((a, b) => b.stats.virtue - a.stats.virtue);
+          officerId = pool[0]?.id ?? c.governor ?? null;
+        }
+        if (officerId == null) {
+          modal.setBody('<div class="cf-result fail"><div class="result-seal serif red">\u6557</div><h3 class="serif">\u6559\u80B2\u57F7\u884C\u5931\u6557</h3><p class="result-msg serif">\u672C\u57CE\u5DF2\u7121\u53EF\u57F7\u884C\u6559\u80B2\u7684\u6B66\u5C07\uFF08\u7686\u5DF2\u884C\u52D5\uFF09\u3002</p><div class="result-actions"><button class="btn primary modal-btn" data-res="back" type="button">\u8FD4\u56DE\u4FEE\u6539</button></div></div>');
+          return;
+        }
+      }
       if (officerId == null) {
         const c = s.cities[cityId];
         officerId = c.governor ?? cityOfficers(s, cityId)[0]?.id ?? rulerFallback(s);
@@ -24105,6 +24145,7 @@
           cmdName: sp?.name || cmd,
           officerName: s.officers[officerId]?.name || "",
           officerId: result.officerId,
+          executorId: officerId,
           beforeCity,
           afterCity: snapshotCity(s, cityId)
         });
@@ -24132,14 +24173,38 @@
         targetOfficerAfter: draft.targetOfficer ? s.officers[draft.targetOfficer] : null,
         isIntel,
         fallback,
-        officerId: result.officerId
+        officerId: result.officerId,
+        executorId: officerId
       });
     }
     function rulerFallback(s) {
       return s.factions[s.playerFaction]?.rulerId ?? Object.keys(s.officers).map(Number)[0];
     }
+    function resultOfficerCard(o, label, note) {
+      if (!o) return "";
+      const st = getState(app);
+      const fac = st && o.faction ? st.factions[o.faction]?.name || o.faction : "\u5728\u91CE";
+      return '<div class="res-officer-item"><div class="roi-head"><span class="roi-tag">' + label + "</span>" + (note ? "<em>" + note + "</em>" : "") + '</div><div class="roi-body">' + portraitHtml(app, o.name, 62) + '<div class="roi-info"><b class="serif">' + esc(o.name) + "</b><span>Lv" + o.level + " \xB7 " + esc(fac) + " \xB7 \u5FE0 " + o.loyalty + '</span><div class="roi-chips">' + officerChips(o) + "</div></div></div></div>";
+    }
     function renderResult(r) {
       const diffs = [];
+      const stNow = getState(app);
+      const cardList = [];
+      const execId = r.executorId != null ? r.executorId : draft.officerId;
+      if (execId != null && stNow.officers[execId]) {
+        cardList.push(resultOfficerCard(stNow.officers[execId], draft.commandId === "educate" ? "\u6559\u5C0E\uFF08\u81EA\u52D5\uFF09" : "\u57F7\u884C\u6B66\u5C07", ""));
+      }
+      if (draft.targetOfficer != null && stNow.officers[draft.targetOfficer]) {
+        let tnote = "";
+        if (r.targetOfficerBefore && r.targetOfficerAfter && r.targetOfficerBefore.loyalty !== r.targetOfficerAfter.loyalty) {
+          tnote = "\u5FE0\u8AA0 " + r.targetOfficerBefore.loyalty + " \u2192 " + r.targetOfficerAfter.loyalty;
+        }
+        cardList.push(resultOfficerCard(stNow.officers[draft.targetOfficer], "\u5C0D\u8C61\u6B66\u5C07", tnote));
+      }
+      if (r.officerId != null && stNow.officers[r.officerId] && r.officerId !== execId && r.officerId !== draft.targetOfficer) {
+        cardList.push(resultOfficerCard(stNow.officers[r.officerId], "\u767B\u7528\uFF0F\u52A0\u5165", ""));
+      }
+      const cardsHtml = cardList.length ? '<div class="res-officers">' + cardList.join("") + "</div>" : "";
       const pushDiff = (label, a, b, suffix = "", isPercent = false) => {
         if (a == null || b == null) return;
         const d = b - a;
@@ -24169,7 +24234,7 @@
         pushDiff("\u76EE\u6A19\u9AD4\u529B", r.targetOfficerBefore.stamina, r.targetOfficerAfter.stamina);
       }
       const intelCity = r.isIntel && draft.targetCity ? getState(app).cities[draft.targetCity] : null;
-      const found = r.officerId ? getState(app).officers[r.officerId] : null;
+      const found = null;
       const foundFaction = found ? getState(app).factions[found.faction || ""]?.name || "\u5728\u91CE" : "";
       modal.setBody(`
       <div class="cf-result ${r.ok ? "ok" : "fail"}">
@@ -24201,6 +24266,7 @@
           </div>
           <div class="ri-officers">${cityOfficers(getState(app), intelCity.id).slice(0, 6).map((o) => `<span>${esc(o.name)} <em>Lv${o.level}</em></span>`).join("")}</div>
         </div>` : ""}
+        ${cardsHtml}
         <div class="result-actions">
           ${r.ok ? `<button class="btn ghost" data-res="done" type="button">\u5B8C\u6210</button>
           <button class="btn primary modal-btn" data-res="again" type="button">\u518D\u4E0B\u4E00\u4EE4</button>` : `<button class="btn primary modal-btn" data-res="back" type="button">\u8FD4\u56DE\u4FEE\u6539</button>`}
