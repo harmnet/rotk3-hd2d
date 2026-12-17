@@ -6,6 +6,7 @@ import { createWorldRenderer } from './render';
 import * as engine from './engine';
 import { initI18n, applyI18n, getLocale, setLocale } from './i18n';
 import { initAudio, setTheme, audio, playSfx } from './audio';
+import { planRoute } from './ui/route';
 
 async function boot(): Promise<void> {
   initI18n();
@@ -21,7 +22,7 @@ async function boot(): Promise<void> {
     const store = new Store(GAME_DATA, assets);
     const canvas = document.getElementById('world-canvas') as HTMLCanvasElement;
     const renderer = createWorldRenderer(canvas, store);
-    (window as any).__ROTK = { store, renderer, GAME_DATA, audio, engine, locale: getLocale(), setLocale };
+    (window as any).__ROTK = { store, renderer, GAME_DATA, audio, engine, locale: getLocale(), setLocale, planRoute };
     const kickoff = () => {
       initAudio();
       setTheme(store.screen === 'title' ? 'title' : store.screen === 'scenario' ? 'select' : 'map');

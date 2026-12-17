@@ -1,7 +1,7 @@
 import type { GameState, GameEvent, OfficerState, CityState } from '../types';
 import { addLog, rand, randInt, citiesOf } from './state';
 import { applyCommand } from './actions';
-import { armiesOf, moveArmy, armyMovementBudget } from './march';
+import { armiesOf, moveArmy, armyMovementBudget, continueArmies } from './march';
 import { getActiveBattle, autoResolve, settleBattle, checkGameEnd } from './battle';
 import { aiConfigOf } from './rules';
 
@@ -58,6 +58,19 @@ export function aiMarchTurn(state: GameState): GameEvent[] {
   for (const faction of Object.values(state.factions)) {
     if (!faction.isAlive || faction.isPlayer) continue;
     if (getActiveBattle(state)) break;
+    // 先讓已在路上的 AI 部隊繼續行軍（避免舊部隊永遠停在野外、路線殘留）
+    events.push(...continueArmies(state, faction.name));
+    {
+      const ongoing = getActiveBattle(state);
+      if (ongoing) {
+        autoResolve(state, ongoing);
+        events.push(...settleBattle(state, ongoing));
+        checkGameEnd(state);
+        if (getActiveBattle(state)) break;
+      }
+    }
+    // 同勢力同時在野部隊過多時，本月不再派新軍
+    if (armiesOf(state, faction.name).length >= 3) continue;
     const cities = citiesOf(state, faction.name).filter(c => c.troops > 2200 && c.officers.length > 0);
     if (!cities.length) continue;
     if (rand(state) > 0.3 + diff.aggression * 0.65) continue;

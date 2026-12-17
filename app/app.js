@@ -17872,9 +17872,80 @@
     city.officers = city.officers.filter((id) => id !== officerId);
     if (city.governor === officerId) city.governor = city.officers[0] ?? null;
   }
+  function syncMapCoords(state, dataCities) {
+    let fixed = 0;
+    const toWorld = (v) => Math.abs(v) <= 1.5001 ? v * 1e3 : v;
+    const byName = new Map(dataCities.map((c) => [c.name, c]));
+    for (const city of Object.values(state.cities || {})) {
+      const d = byName.get(city.name);
+      const nx = d ? Math.round(d.x * 1e3) : Math.round(toWorld(city.x));
+      const ny = d ? Math.round(d.y * 1e3) : Math.round(toWorld(city.y));
+      if (city.x !== nx || city.y !== ny) {
+        city.x = nx;
+        city.y = ny;
+        fixed++;
+      }
+    }
+    const inBounds = (p) => p && isFinite(p.x) && isFinite(p.y) && p.x >= 20 && p.x <= 980 && p.y >= 20 && p.y <= 980;
+    for (const a of state.armies || []) {
+      if (!a || a.state === "destroyed") continue;
+      a.x = toWorld(a.x);
+      a.y = toWorld(a.y);
+      const from = state.cities[a.fromCity];
+      const tgt = a.targetCity != null ? state.cities[a.targetCity] : null;
+      if (from) {
+        const off = tgt ? distToSegment(a.x, a.y, from.x, from.y, tgt.x, tgt.y) : Math.hypot(a.x - from.x, a.y - from.y);
+        if (off > 150) {
+          a.x = from.x;
+          a.y = from.y;
+          a.path = tgt ? [{ x: from.x, y: from.y }, { x: tgt.x, y: tgt.y }] : [{ x: from.x, y: from.y }];
+          fixed++;
+          continue;
+        }
+      }
+      if (Array.isArray(a.path) && a.path.length > 0) {
+        for (const p of a.path) {
+          if (p) {
+            p.x = toWorld(p.x);
+            p.y = toWorld(p.y);
+          }
+        }
+        let bad = a.path.some((p) => !inBounds(p));
+        if (!bad && tgt) {
+          const d0 = Math.hypot(tgt.x - a.x, tgt.y - a.y);
+          let len = 0;
+          const pts = [{ x: a.x, y: a.y }, ...a.path];
+          for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+          if (len > 2.6 * d0 + 300) bad = true;
+        }
+        if (bad) {
+          a.path = tgt ? [{ x: a.x, y: a.y }, { x: tgt.x, y: tgt.y }] : [{ x: a.x, y: a.y }];
+          fixed++;
+        }
+      }
+    }
+    return fixed;
+  }
+  function distToSegment(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const len2 = dx * dx + dy * dy || 1;
+    let t = ((px - ax) * dx + (py - ay) * dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + dx * t), py - (ay + dy * t));
+  }
   function sanitizeState(state) {
     if (!state || !state.cities || !state.officers) return 0;
     let fixed = 0;
+    for (const city of Object.values(state.cities)) {
+      if (Math.abs(city.x) <= 1.5001) {
+        city.x = Math.round(city.x * 1e3);
+        fixed++;
+      }
+      if (Math.abs(city.y) <= 1.5001) {
+        city.y = Math.round(city.y * 1e3);
+        fixed++;
+      }
+    }
     for (const city of Object.values(state.cities)) {
       if (!Array.isArray(city.officers)) {
         city.officers = [];
@@ -18004,6 +18075,10 @@
     save(slot = "auto") {
       if (!this.state) return;
       try {
+        sanitizeState(this.state);
+      } catch {
+      }
+      try {
         localStorage.setItem("rotk3hd2d.save." + slot, JSON.stringify({ v: 1, savedAt: Date.now(), state: this.state }));
         this.emit("save", void 0);
       } catch (e) {
@@ -18022,28 +18097,14 @@
           console.warn("sanitize failed", e);
         }
         try {
-          const byName = new Map(this.data.cities.map((c) => [c.name, c]));
-          for (const city of Object.values(state.cities || {})) {
-            const d = byName.get(city.name);
-            if (d && typeof d.x === "number" && typeof d.y === "number") {
-              city.x = d.x;
-              city.y = d.y;
-            }
-          }
-          const toWorld = (v) => Math.abs(v) <= 1.5 ? v * 1e3 : v;
-          for (const a of state.armies || []) {
-            const from = state.cities[a.fromCity];
-            if (!from) continue;
-            const fx = toWorld(from.x), fy = toWorld(from.y);
-            if (Math.hypot(a.x - fx, a.y - fy) > 120) {
-              a.x = fx;
-              a.y = fy;
-              const tgt = a.targetCity != null ? state.cities[a.targetCity] : null;
-              a.path = tgt ? [{ x: fx, y: fy }, { x: toWorld(tgt.x), y: toWorld(tgt.y) }] : [{ x: fx, y: fy }];
-            }
-          }
+          syncMapCoords(state, this.data.cities);
         } catch (e) {
           console.warn("map sync failed", e);
+        }
+        try {
+          sanitizeState(state);
+        } catch (e) {
+          console.warn("sanitize failed", e);
         }
         return state;
       } catch {
@@ -21168,12 +21229,14 @@
       o.troops = Math.round(req.troops / req.officerIds.length);
     }
     if (city.governor != null && req.officerIds.includes(city.governor)) city.governor = city.officers[0] ?? null;
-    const path = [{ x: city.x, y: city.y }, ...req.path.map(normPoint)];
+    const cityPos = normPoint({ x: city.x, y: city.y });
+    const path = [{ x: cityPos.x, y: cityPos.y }, ...req.path.map(normPoint)];
     if (req.targetCity != null) {
       const tc = state.cities[req.targetCity];
       if (tc) {
+        const tp = normPoint({ x: tc.x, y: tc.y });
         const last = path[path.length - 1];
-        if (!last || Math.hypot(tc.x - last.x, tc.y - last.y) > 4) path.push({ x: tc.x, y: tc.y });
+        if (!last || Math.hypot(tp.x - last.x, tp.y - last.y) > 4) path.push({ x: tp.x, y: tp.y });
       }
     }
     const army = {
@@ -21183,8 +21246,8 @@
       troops: req.troops,
       gold,
       rice,
-      x: city.x,
-      y: city.y,
+      x: cityPos.x,
+      y: cityPos.y,
       fromCity: city.id,
       targetCity: req.targetCity ?? null,
       path,
@@ -21264,7 +21327,8 @@
       }
     }
     for (const city of Object.values(state.cities)) {
-      const d = Math.hypot(city.x - army.x, city.y - army.y);
+      const cp = normPoint({ x: city.x, y: city.y });
+      const d = Math.hypot(cp.x - army.x, cp.y - army.y);
       const isTarget = army.targetCity != null && city.id === army.targetCity;
       const reach = isTarget ? 14 : army.targetCity == null ? 6 : 0;
       if (reach > 0 && d < reach) {
@@ -21376,8 +21440,9 @@
     if (targetCity != null) {
       const c = state.cities[targetCity];
       if (!c) return { ok: false, message: "\u76EE\u7684\u5730\u57CE\u6C60\u4E0D\u5B58\u5728" };
-      tx = c.x;
-      ty = c.y;
+      const cp = normPoint({ x: c.x, y: c.y });
+      tx = cp.x;
+      ty = cp.y;
     }
     if (tx == null || ty == null) return { ok: false, message: "\u76EE\u7684\u5730\u7121\u6548" };
     let plan = [];
@@ -21413,7 +21478,8 @@
       plan2 = path.map(normPoint);
       while (plan2.length > 1 && Math.hypot(plan2[0].x - army.x, plan2[0].y - army.y) < 0.5) plan2.shift();
     }
-    army.path = plan2.length ? [{ x: army.x, y: army.y }, ...plan2] : [{ x: army.x, y: army.y }, { x: home.x, y: home.y }];
+    const hp = normPoint({ x: home.x, y: home.y });
+    army.path = plan2.length ? [{ x: army.x, y: army.y }, ...plan2] : [{ x: army.x, y: army.y }, { x: hp.x, y: hp.y }];
     army.pathIndex = 1;
     army.targetCity = home.id;
     army.state = "marching";
@@ -21475,6 +21541,17 @@
     for (const faction of Object.values(state.factions)) {
       if (!faction.isAlive || faction.isPlayer) continue;
       if (getActiveBattle(state)) break;
+      events.push(...continueArmies(state, faction.name));
+      {
+        const ongoing = getActiveBattle(state);
+        if (ongoing) {
+          autoResolve(state, ongoing);
+          events.push(...settleBattle(state, ongoing));
+          checkGameEnd(state);
+          if (getActiveBattle(state)) break;
+        }
+      }
+      if (armiesOf(state, faction.name).length >= 3) continue;
       const cities = citiesOf(state, faction.name).filter((c) => c.troops > 2200 && c.officers.length > 0);
       if (!cities.length) continue;
       if (rand(state) > 0.3 + diff.aggression * 0.65) continue;
@@ -24316,7 +24393,11 @@
   function idx(gx, gy) {
     return gy * GRID + gx;
   }
-  function planRoute(renderer, state, from, to, opts = {}) {
+  var toWorldCoord = (v) => Math.abs(v) <= 1.5001 ? v * 1e3 : v;
+  var normPt = (p) => ({ x: toWorldCoord(p.x), y: toWorldCoord(p.y) });
+  function planRoute(renderer, state, fromRaw, toRaw, opts = {}) {
+    const from = normPt(fromRaw);
+    const to = normPt(toRaw);
     const straight = [from, to];
     if (!renderer || typeof renderer.routeCost !== "function" || !state) return straight;
     const costAt = (x, y) => {
@@ -24324,7 +24405,7 @@
       return c;
     };
     const cityPenalty = new Float32Array(GRID * GRID);
-    const cities = Object.values(state.cities);
+    const cities = Object.values(state.cities).map((c) => ({ ...c, x: toWorldCoord(c.x), y: toWorldCoord(c.y) }));
     for (let gy = 0; gy < GRID; gy++) {
       for (let gx = 0; gx < GRID; gx++) {
         const wx = (gx + 0.5) / GRID * 1e3;
@@ -34523,7 +34604,7 @@ void main() {
       const store = new Store(GAME_DATA, assets);
       const canvas = document.getElementById("world-canvas");
       const renderer = createWorldRenderer(canvas, store);
-      window.__ROTK = { store, renderer, GAME_DATA, audio, engine: engine_exports, locale: getLocale(), setLocale };
+      window.__ROTK = { store, renderer, GAME_DATA, audio, engine: engine_exports, locale: getLocale(), setLocale, planRoute };
       const kickoff = () => {
         initAudio();
         setTheme(store.screen === "title" ? "title" : store.screen === "scenario" ? "select" : "map");

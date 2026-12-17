@@ -330,9 +330,75 @@ export function removeOfficerFromCity(city: CityState, officerId: number): void 
  * - o.city 與名冊所在城不一致（部隊歸建、攻城歸順等路徑造成）
  * 此函式為冪等，可在讀檔、月底結算、戰鬥結算後呼叫。
  */
+/**
+ * 校正地圖座標（載入存檔時呼叫）：
+ * - 城池座標依名稱對齊最新地理資料，統一為 0..1000 世界座標
+ * - 部隊座標／路徑：修復舊版混用 0..1 與 0..1000 造成的「路線衝到地圖西北角」
+ */
+export function syncMapCoords(state: GameState, dataCities: { name: string; x: number; y: number }[]): number {
+  let fixed = 0;
+  const toWorld = (v: number) => (Math.abs(v) <= 1.5001 ? v * 1000 : v);
+  const byName = new Map(dataCities.map(c => [c.name, c]));
+  for (const city of Object.values(state.cities || {})) {
+    const d = byName.get(city.name);
+    const nx = d ? Math.round(d.x * 1000) : Math.round(toWorld(city.x));
+    const ny = d ? Math.round(d.y * 1000) : Math.round(toWorld(city.y));
+    if (city.x !== nx || city.y !== ny) { city.x = nx; city.y = ny; fixed++; }
+  }
+  const inBounds = (p: { x: number; y: number }) => p && isFinite(p.x) && isFinite(p.y) && p.x >= 20 && p.x <= 980 && p.y >= 20 && p.y <= 980;
+  for (const a of state.armies || []) {
+    if (!a || a.state === 'destroyed') continue;
+    a.x = toWorld(a.x); a.y = toWorld(a.y);
+    const from = state.cities[a.fromCity];
+    const tgt = a.targetCity != null ? state.cities[a.targetCity] : null;
+    // 舊地圖存檔：部隊位置與出陣城差距過大 → 歸位到出陣城，路線重建
+    if (from) {
+      const off = tgt
+        ? distToSegment(a.x, a.y, from.x, from.y, tgt.x, tgt.y)
+        : Math.hypot(a.x - from.x, a.y - from.y);
+      if (off > 150) {
+        a.x = from.x; a.y = from.y;
+        a.path = tgt ? [{ x: from.x, y: from.y }, { x: tgt.x, y: tgt.y }] : [{ x: from.x, y: from.y }];
+        fixed++;
+        continue;
+      }
+    }
+    // 路線本身異常（有超出地圖的點，或總長度遠超直線距離）→ 重建為直線
+    if (Array.isArray(a.path) && a.path.length > 0) {
+      for (const p of a.path) { if (p) { p.x = toWorld(p.x); p.y = toWorld(p.y); } }
+      let bad = a.path.some(p => !inBounds(p));
+      if (!bad && tgt) {
+        const d0 = Math.hypot(tgt.x - a.x, tgt.y - a.y);
+        let len = 0;
+        const pts = [{ x: a.x, y: a.y }, ...a.path];
+        for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+        if (len > 2.6 * d0 + 300) bad = true;
+      }
+      if (bad) {
+        a.path = tgt ? [{ x: a.x, y: a.y }, { x: tgt.x, y: tgt.y }] : [{ x: a.x, y: a.y }];
+        fixed++;
+      }
+    }
+  }
+  return fixed;
+}
+
+function distToSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+  const dx = bx - ax, dy = by - ay;
+  const len2 = dx * dx + dy * dy || 1;
+  let t = ((px - ax) * dx + (py - ay) * dy) / len2;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (ax + dx * t), py - (ay + dy * t));
+}
+
 export function sanitizeState(state: GameState | null | undefined): number {
   if (!state || !state.cities || !state.officers) return 0;
   let fixed = 0;
+  // 0) 城池座標：舊存檔可能存成 0..1，統一換算為 0..1000
+  for (const city of Object.values(state.cities)) {
+    if (Math.abs(city.x) <= 1.5001) { city.x = Math.round(city.x * 1000); fixed++; }
+    if (Math.abs(city.y) <= 1.5001) { city.y = Math.round(city.y * 1000); fixed++; }
+  }
   // 1) 每座城：去重、剔除無效 id、修正太守
   for (const city of Object.values(state.cities)) {
     if (!Array.isArray(city.officers)) { city.officers = []; continue; }

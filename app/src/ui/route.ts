@@ -20,13 +20,19 @@ export interface PlanOptions {
  * - 山脈、河流提高成本（會繞開或走較平緩處）
  * - 其他城池周圍有迴避懲罰，避免直接橫穿城池
  */
+const toWorldCoord = (v: number): number => (Math.abs(v) <= 1.5001 ? v * 1000 : v);
+const normPt = (p: Pt): Pt => ({ x: toWorldCoord(p.x), y: toWorldCoord(p.y) });
+
 export function planRoute(
   renderer: { routeCost?: (x: number, y: number) => number } | null | undefined,
   state: GameState | null | undefined,
-  from: Pt,
-  to: Pt,
+  fromRaw: Pt,
+  toRaw: Pt,
   opts: PlanOptions = {},
 ): Pt[] {
+  // 座標防呆：任何呼叫端傳入 0..1 正規化座標都能正確換算為 0..1000
+  const from = normPt(fromRaw);
+  const to = normPt(toRaw);
   const straight = [from, to];
   if (!renderer || typeof renderer.routeCost !== 'function' || !state) return straight;
 
@@ -37,7 +43,7 @@ export function planRoute(
 
   // 城池迴避懲罰表（依網格預先計算）
   const cityPenalty = new Float32Array(GRID * GRID);
-  const cities = Object.values(state.cities);
+  const cities = Object.values(state.cities).map(c => ({ ...c, x: toWorldCoord(c.x), y: toWorldCoord(c.y) }));
   for (let gy = 0; gy < GRID; gy++) {
     for (let gx = 0; gx < GRID; gx++) {
       const wx = ((gx + 0.5) / GRID) * 1000;

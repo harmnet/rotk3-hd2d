@@ -76,19 +76,21 @@ export function dispatchArmy(state: GameState, req: ArmyRequest): { ok: boolean;
     o.troops = Math.round(req.troops / req.officerIds.length);
   }
   if (city.governor != null && req.officerIds.includes(city.governor)) city.governor = city.officers[0] ?? null;
-  const path: ArmyPathPoint[] = [{ x: city.x, y: city.y }, ...req.path.map(normPoint)];
+  const cityPos = normPoint({ x: city.x, y: city.y });
+  const path: ArmyPathPoint[] = [{ x: cityPos.x, y: cityPos.y }, ...req.path.map(normPoint)];
   // 有指定目標城池時，確保路線終點落在該城，避免手動路線與目標不一致
   if (req.targetCity != null) {
     const tc = state.cities[req.targetCity];
     if (tc) {
+      const tp = normPoint({ x: tc.x, y: tc.y });
       const last = path[path.length - 1];
-      if (!last || Math.hypot(tc.x - last.x, tc.y - last.y) > 4) path.push({ x: tc.x, y: tc.y });
+      if (!last || Math.hypot(tp.x - last.x, tp.y - last.y) > 4) path.push({ x: tp.x, y: tp.y });
     }
   }
   const army: ArmyState = {
     id: 'a' + (state.armies.length + 1) + '_' + state.turn,
     faction: state.playerFaction, officerIds: [...req.officerIds], troops: req.troops,
-    gold, rice, x: city.x, y: city.y, fromCity: city.id, targetCity: req.targetCity ?? null,
+    gold, rice, x: cityPos.x, y: cityPos.y, fromCity: city.id, targetCity: req.targetCity ?? null,
     path, pathIndex: 1, movement: armyMovementBudget(state, { officerIds: req.officerIds } as ArmyState),
     state: 'marching', supplyDays: Math.round((rice || 0) / Math.max(1, req.troops / 800)),
   };
@@ -153,7 +155,8 @@ function contactAt(state: GameState, army: ArmyState): GameEvent | null {
   }
   // 抵達城池：只有「目標城池」才會攻城／進佔，自由行軍僅在極近距離才算抵達
   for (const city of Object.values(state.cities)) {
-    const d = Math.hypot(city.x - army.x, city.y - army.y);
+    const cp = normPoint({ x: city.x, y: city.y });
+    const d = Math.hypot(cp.x - army.x, cp.y - army.y);
     const isTarget = army.targetCity != null && city.id === army.targetCity;
     const reach = isTarget ? 14 : army.targetCity == null ? 6 : 0;
     if (reach > 0 && d < reach) {
@@ -275,7 +278,8 @@ export function orderArmyMove(state: GameState, armyId: string, dest: { cityId?:
   if (targetCity != null) {
     const c = state.cities[targetCity];
     if (!c) return { ok: false, message: '目的地城池不存在' };
-    tx = c.x; ty = c.y;
+    const cp = normPoint({ x: c.x, y: c.y });
+    tx = cp.x; ty = cp.y;
   }
   if (tx == null || ty == null) return { ok: false, message: '目的地無效' };
   let plan: { x: number; y: number }[] = [];
@@ -314,7 +318,8 @@ export function orderArmyReturn(state: GameState, armyId: string, cityId?: numbe
     plan2 = path.map(normPoint);
     while (plan2.length > 1 && Math.hypot(plan2[0].x - army.x, plan2[0].y - army.y) < 0.5) plan2.shift();
   }
-  army.path = plan2.length ? [{ x: army.x, y: army.y }, ...plan2] : [{ x: army.x, y: army.y }, { x: home.x, y: home.y }];
+  const hp = normPoint({ x: home.x, y: home.y });
+  army.path = plan2.length ? [{ x: army.x, y: army.y }, ...plan2] : [{ x: army.x, y: army.y }, { x: hp.x, y: hp.y }];
   army.pathIndex = 1;
   army.targetCity = home.id;
   army.state = 'marching';

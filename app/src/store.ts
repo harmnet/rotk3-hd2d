@@ -1,7 +1,7 @@
 import type { GameData, GameState, GameEvent } from './types';
 import type { AssetBank } from './assets';
 import { registerCustomOfficer } from './portraits';
-import { sanitizeState } from './engine/state';
+import { sanitizeState, syncMapCoords } from './engine/state';
 
 export type ScreenId = 'title' | 'scenario' | 'main' | 'city' | 'army' | 'battle' | 'duel' | 'officer' | 'ending' | 'help';
 
@@ -58,6 +58,7 @@ export class Store {
   // ===== 存档 =====
   save(slot = 'auto'): void {
     if (!this.state) return;
+    try { sanitizeState(this.state); } catch { /* ignore */ }
     try {
       localStorage.setItem('rotk3hd2d.save.' + slot, JSON.stringify({ v: 1, savedAt: Date.now(), state: this.state }));
       this.emit('save', undefined as void);
@@ -70,25 +71,9 @@ export class Store {
       const obj = JSON.parse(raw);
       const state = obj.state as GameState;
       try { sanitizeState(state); } catch (e) { console.warn('sanitize failed', e); }
-      // 舊存檔：城池座標換成新版地理座標（依名稱對應），避免與新地圖錯位
-      try {
-        const byName = new Map(this.data.cities.map(c => [c.name, c]));
-        for (const city of Object.values(state.cities || {})) {
-          const d = byName.get(city.name);
-          if (d && typeof d.x === 'number' && typeof d.y === 'number') { city.x = d.x; city.y = d.y; }
-        }
-        const toWorld = (v: number) => (Math.abs(v) <= 1.5 ? v * 1000 : v);
-        for (const a of state.armies || []) {
-          const from = state.cities[a.fromCity];
-          if (!from) continue;
-          const fx = toWorld(from.x), fy = toWorld(from.y);
-          if (Math.hypot(a.x - fx, a.y - fy) > 120) {
-            a.x = fx; a.y = fy;
-            const tgt = a.targetCity != null ? state.cities[a.targetCity] : null;
-            a.path = tgt ? [{ x: fx, y: fy }, { x: toWorld(tgt.x), y: toWorld(tgt.y) }] : [{ x: fx, y: fy }];
-          }
-        }
-      } catch (e) { console.warn('map sync failed', e); }
+      // 城池座標對齊最新地理資料（統一 0..1000），並修復部隊座標／路線
+      try { syncMapCoords(state, this.data.cities); } catch (e) { console.warn('map sync failed', e); }
+      try { sanitizeState(state); } catch (e) { console.warn('sanitize failed', e); }
       return state;
     } catch { return null; }
   }
