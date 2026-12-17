@@ -455,8 +455,8 @@ export class WorldRenderer implements WorldRenderer {
       const variant: 'a' | 'b' | 'c' = importance > 0.62 ? 'a' : importance > 0.3 ? 'b' : 'c';
       const assetCity = this.citySpriteIsAsset[variant];
       const spriteH = assetCity
-        ? (variant === 'a' ? 82 : variant === 'b' ? 70 : 58)
-        : (variant === 'a' ? 62 : variant === 'b' ? 52 : 44);
+        ? (variant === 'a' ? 38 : variant === 'b' ? 34 : 30)
+        : (variant === 'a' ? 32 : variant === 'b' ? 28 : 25);
       next.push({
         id: c.id, name: c.name, x: c.x, y: c.y,
         faction: c.faction, color: fc.color, accent: fc.accent,
@@ -467,7 +467,7 @@ export class WorldRenderer implements WorldRenderer {
         styleId: this.cityStyleOf(c.region || ''),
         ...(() => {
           const t = this.cityTexFor(c, variant);
-          const big = t.custom ? 1.18 : 1;
+          const big = t.custom ? 1.12 : 1;
           return { tex: t.tex, gray: t.gray, spriteH: spriteH * big, anchor: t.custom ? 0.74 : this.cityAnchor[variant] };
         })(),
       });
@@ -1059,8 +1059,16 @@ export class WorldRenderer implements WorldRenderer {
     }
   }
 
+  /** 城池顯示高度：俯瞰時很小，隨地圖縮放放大 */
+  private cityDrawH(c: CityVis, vw: number): number {
+    const cam = this.camera;
+    const g = clamp((cam.zoom - cam.minZoom) / (cam.maxZoom - cam.minZoom), 0, 1);
+    const ui = clamp(vw / 1440, 0.85, 1.6);
+    return c.spriteH * (1 + g * 3.2) * ui * (c.scaleMul || 1) * (c.popScale || 1);
+  }
+
   private drawCitySprite(ctx: CanvasRenderingContext2D, c: CityVis, sx: number, sy: number, sc: number, w: number, h: number): void {
-    const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
+    const spH = this.cityDrawH(c, w);
     const spW = spH;
     const anchor = c.anchor;
     const isAsset = anchor < 0.7;
@@ -1442,7 +1450,7 @@ export class WorldRenderer implements WorldRenderer {
     const cityLabeled: CityVis[] = [];
     for (const c of cities) {
       const s = cam.worldToScreen(c.x, c.y);
-      const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
+      const spH = this.cityDrawH(c, w);
       let labelY = s.y - spH * c.anchor - 9;
       // 避開 UI 頂欄（約 88px）
       if (labelY < 96) labelY = 96;
@@ -1723,7 +1731,7 @@ if (this.pathMode) {
       let best = null;
       for (const c of this.modelCities) {
         const s = cam.worldToScreen(c.x, c.y);
-        const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
+        const spH = this.cityDrawH(c, this.camera.vw);
         const spW = spH;
         const isAsset = c.anchor < 0.7;
         const left = s.x - spW * (isAsset ? 0.44 : 0.5);

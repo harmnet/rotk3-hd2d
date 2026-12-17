@@ -29192,7 +29192,7 @@ void main() {
         const fc = this.factionColor(c.faction);
         const variant = importance > 0.62 ? "a" : importance > 0.3 ? "b" : "c";
         const assetCity = this.citySpriteIsAsset[variant];
-        const spriteH = assetCity ? variant === "a" ? 82 : variant === "b" ? 70 : 58 : variant === "a" ? 62 : variant === "b" ? 52 : 44;
+        const spriteH = assetCity ? variant === "a" ? 38 : variant === "b" ? 34 : 30 : variant === "a" ? 32 : variant === "b" ? 28 : 25;
         next.push({
           id: c.id,
           name: c.name,
@@ -29215,7 +29215,7 @@ void main() {
           styleId: this.cityStyleOf(c.region || ""),
           ...(() => {
             const t = this.cityTexFor(c, variant);
-            const big = t.custom ? 1.18 : 1;
+            const big = t.custom ? 1.12 : 1;
             return { tex: t.tex, gray: t.gray, spriteH: spriteH * big, anchor: t.custom ? 0.74 : this.cityAnchor[variant] };
           })()
         });
@@ -29789,8 +29789,15 @@ void main() {
         f.resolve();
       }
     }
+    /** 城池顯示高度：俯瞰時很小，隨地圖縮放放大 */
+    cityDrawH(c, vw) {
+      const cam = this.camera;
+      const g = clamp5((cam.zoom - cam.minZoom) / (cam.maxZoom - cam.minZoom), 0, 1);
+      const ui = clamp5(vw / 1440, 0.85, 1.6);
+      return c.spriteH * (1 + g * 3.2) * ui * (c.scaleMul || 1) * (c.popScale || 1);
+    }
     drawCitySprite(ctx3, c, sx, sy, sc, w, h) {
-      const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
+      const spH = this.cityDrawH(c, w);
       const spW = spH;
       const anchor = c.anchor;
       const isAsset = anchor < 0.7;
@@ -30133,7 +30140,7 @@ void main() {
       const cityLabeled = [];
       for (const c of cities) {
         const s = cam.worldToScreen(c.x, c.y);
-        const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
+        const spH = this.cityDrawH(c, w);
         let labelY = s.y - spH * c.anchor - 9;
         if (labelY < 96) labelY = 96;
         if (s.x < -120 || s.x > w + 120 || labelY > h + 60) continue;
@@ -30416,7 +30423,7 @@ void main() {
       let best = null;
       for (const c of this.modelCities) {
         const s = cam.worldToScreen(c.x, c.y);
-        const spH = c.spriteH * sc * (c.scaleMul || 1) * (c.popScale || 1);
+        const spH = this.cityDrawH(c, this.camera.vw);
         const spW = spH;
         const isAsset = c.anchor < 0.7;
         const left = s.x - spW * (isAsset ? 0.44 : 0.5);
