@@ -28633,6 +28633,13 @@ void main() {
     ctx3.fillRect(0, 0, size, size);
     return c;
   }
+  function hexRgb(hex) {
+    let h = (hex || "").replace("#", "");
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    const n = parseInt(h, 16);
+    if (isNaN(n)) return [120, 100, 70];
+    return [n >> 16 & 255, n >> 8 & 255, n & 255];
+  }
   function drawNamePlaque(ctx3, cx, cy, text, opts) {
     const scale = opts.scale ?? 1;
     const fontPx = Math.round(13 * scale);
@@ -28651,35 +28658,55 @@ void main() {
     const h = Math.round(21 * scale);
     const x = Math.round(cx - w / 2), y = Math.round(cy - h / 2);
     const rr = 3 * scale;
-    const bg = ctx3.createLinearGradient(x, y, x, y + h);
-    bg.addColorStop(0, opts.dim ? "rgba(44,42,38,0.92)" : "rgba(58,40,22,0.94)");
-    bg.addColorStop(0.5, opts.dim ? "rgba(32,31,28,0.93)" : "rgba(42,28,15,0.95)");
-    bg.addColorStop(1, opts.dim ? "rgba(22,22,20,0.94)" : "rgba(28,18,10,0.96)");
+    const bgHex = opts.dim ? "" : opts.bg || "";
+    let bg;
+    if (bgHex) {
+      const [r, g, b] = hexRgb(bgHex);
+      const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+      const topAmt = lum > 0.42 ? -0.34 : -0.14;
+      const botAmt = lum > 0.42 ? -0.58 : -0.42;
+      const grad = ctx3.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, shade(bgHex, topAmt * 0.55));
+      grad.addColorStop(0.45, shade(bgHex, topAmt));
+      grad.addColorStop(1, shade(bgHex, botAmt));
+      bg = grad;
+    } else {
+      const grad = ctx3.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, opts.dim ? "rgba(44,42,38,0.92)" : "rgba(58,40,22,0.94)");
+      grad.addColorStop(0.5, opts.dim ? "rgba(32,31,28,0.93)" : "rgba(42,28,15,0.95)");
+      grad.addColorStop(1, opts.dim ? "rgba(22,22,20,0.94)" : "rgba(28,18,10,0.96)");
+      bg = grad;
+    }
     roundRectPath(ctx3, x, y, w, h, rr);
+    if (opts.highlight) {
+      ctx3.shadowColor = "rgba(255,214,130,0.85)";
+      ctx3.shadowBlur = 9 * scale;
+    }
     ctx3.fillStyle = bg;
     ctx3.fill();
-    ctx3.strokeStyle = opts.dim ? "rgba(150,146,132,0.55)" : opts.color ?? "rgba(216,179,106,0.85)";
-    ctx3.lineWidth = Math.max(1, 1.1 * scale);
+    ctx3.shadowBlur = 0;
+    ctx3.shadowColor = "transparent";
+    ctx3.strokeStyle = opts.dim ? "rgba(150,146,132,0.55)" : opts.color ?? (bgHex ? "rgba(250,236,206,0.65)" : "rgba(216,179,106,0.85)");
+    ctx3.lineWidth = Math.max(1, (opts.highlight ? 1.8 : 1.1) * scale);
     roundRectPath(ctx3, x + 0.5, y + 0.5, w - 1, h - 1, rr);
     ctx3.stroke();
-    ctx3.strokeStyle = opts.dim ? "rgba(120,116,104,0.22)" : "rgba(240,215,154,0.25)";
+    ctx3.strokeStyle = opts.dim ? "rgba(120,116,104,0.22)" : bgHex ? "rgba(255,246,224,0.22)" : "rgba(240,215,154,0.25)";
     ctx3.lineWidth = 1;
     roundRectPath(ctx3, x + 2.5 * scale, y + 2.5 * scale, w - 5 * scale, h - 5 * scale, rr * 0.6);
     ctx3.stroke();
     ctx3.textAlign = "center";
     ctx3.textBaseline = "middle";
     ctx3.font = "600 " + fontPx + 'px "Songti TC","Songti SC","Noto Serif TC","STSong",serif';
-    ctx3.shadowColor = "rgba(0,0,0,0.85)";
+    ctx3.shadowColor = "rgba(0,0,0,0.9)";
     ctx3.shadowBlur = 3 * scale;
     ctx3.shadowOffsetY = 1;
-    ctx3.fillStyle = opts.dim ? "rgba(178,172,158,0.95)" : "#f4e3bc";
-    const textX = opts.sub ? cx - subW / 2 - 3 * scale : cx;
-    ctx3.fillText(text, textX, cy + 1);
+    ctx3.fillStyle = opts.dim ? "rgba(178,172,158,0.95)" : bgHex ? "#fff7e6" : "#f4e3bc";
+    const textX = opts.sub ? cx - subW / 2 - 2 * scale : cx;
+    ctx3.fillText(text, textX, cy + 0.5);
     if (opts.sub) {
-      ctx3.shadowBlur = 0;
       ctx3.font = "500 " + subPx + 'px "PingFang TC","PingFang SC",sans-serif';
-      ctx3.fillStyle = opts.dim ? "rgba(150,146,132,0.8)" : opts.color ?? "rgba(226,196,138,0.85)";
-      ctx3.fillText(opts.sub, textX + tw / 2 + subW / 2 + 6 * scale, cy + 1);
+      ctx3.fillStyle = opts.dim ? "rgba(170,164,150,0.9)" : bgHex ? "rgba(255,247,230,0.88)" : "rgba(216,196,150,0.9)";
+      ctx3.fillText(opts.sub, cx + tw / 2 + 5 * scale, cy + 1.5);
     }
     ctx3.restore();
     return { w, h };
@@ -29936,34 +29963,6 @@ void main() {
         ctx3.fillStyle = "rgba(120,100,70,0.9)";
         ctx3.fillRect(sx - spW * 0.2, sy - spH * 0.25, spW * 0.4, spH * 0.25);
       }
-      const showFlag = c.selected || this.hoverCity === c.id || c.isPlayer || c.importance > 0.62;
-      if (showFlag && !c.empty) {
-        const fs = Math.max(3.4, spH * (isAsset ? 0.07 : 0.082));
-        const fy = isAsset ? sy + spH * 0.2 : sy - spH * 5e-3;
-        drawFlag(ctx3, sx + spW * (isAsset ? 0.3 : 0.24), fy, fs, c.color, c.accent, this.time, c.id * 1.7);
-        if (c.importance > 0.8) {
-          drawFlag(ctx3, sx - spW * (isAsset ? 0.32 : 0.28), fy - (isAsset ? spH * 0.03 : 0), fs * 0.85, c.color, c.accent, this.time, c.id * 2.3 + 1.2);
-        }
-      }
-      if (c.empty) {
-        ctx3.save();
-        ctx3.globalAlpha = 0.5;
-        ctx3.strokeStyle = "rgba(180,172,150,0.8)";
-        ctx3.lineWidth = Math.max(1, spH * 0.012);
-        const baseY = isAsset ? sy + spH * 0.1 : sy - spH * 0.02;
-        ctx3.beginPath();
-        ctx3.moveTo(sx, baseY);
-        ctx3.lineTo(sx, baseY - spH * 0.32);
-        ctx3.stroke();
-        ctx3.fillStyle = "rgba(150,144,126,0.65)";
-        ctx3.beginPath();
-        ctx3.moveTo(sx, baseY - spH * 0.32);
-        ctx3.lineTo(sx + spH * 0.11, baseY - spH * 0.28);
-        ctx3.lineTo(sx, baseY - spH * 0.24);
-        ctx3.closePath();
-        ctx3.fill();
-        ctx3.restore();
-      }
     }
     drawArmySprite(ctx3, a, sx, sy, sc) {
       const anim = this.armyAnim.get(a.id);
@@ -30248,17 +30247,13 @@ void main() {
         if (overlaps) continue;
         rects.push(rect);
         cityLabeled.push(c);
-        if (!c.empty) {
-          ctx3.save();
-          ctx3.globalAlpha = 0.9;
-          ctx3.fillStyle = c.color;
-          ctx3.fillRect(s.x - bw / 2 + 2 * scale, labelY + bh / 2 - 1.6 * scale, bw - 4 * scale, Math.max(1.4, 1.8 * scale));
-          ctx3.restore();
-        }
+        const isHover = this.hoverCity === c.id;
         drawNamePlaque(ctx3, s.x, labelY, displayName, {
           scale,
           dim: c.empty,
-          color: c.selected ? "rgba(255,224,158,1)" : rgba(c.accent, 0.9),
+          bg: c.empty ? void 0 : c.color,
+          color: c.selected ? "rgba(255,232,170,1)" : isHover ? rgba(c.accent, 1) : "rgba(255,244,220,0.62)",
+          highlight: c.selected,
           sub
         });
         if (c.selected) {

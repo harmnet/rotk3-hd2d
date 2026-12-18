@@ -66,10 +66,19 @@ export function drawRing(ctx: Ctx, cx: number, cy: number, rx: number, ry: numbe
   ctx.restore();
 }
 
-/** 城名木牌（Canvas2D 文字） */
+/** 解析 hex 顏色（容忍 #rgb / #rrggbb） */
+function hexRgb(hex: string): [number, number, number] {
+  let h = (hex || '').replace('#', '');
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  const n = parseInt(h, 16);
+  if (isNaN(n)) return [120, 100, 70];
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+/** 城名木牌（Canvas2D 文字）；opts.bg 指定勢力色時，牌面底色即為勢力色 */
 export function drawNamePlaque(
   ctx: Ctx, cx: number, cy: number, text: string,
-  opts: { scale?: number; color?: string; dim?: boolean; sub?: string; align?: 'center'; },
+  opts: { scale?: number; color?: string; dim?: boolean; sub?: string; align?: 'center'; bg?: string; highlight?: boolean; },
 ): { w: number; h: number } {
   const scale = opts.scale ?? 1;
   const fontPx = Math.round(13 * scale);
@@ -88,21 +97,39 @@ export function drawNamePlaque(
   const h = Math.round(21 * scale);
   const x = Math.round(cx - w / 2), y = Math.round(cy - h / 2);
   const rr = 3 * scale;
-  // 木牌底
-  const bg = ctx.createLinearGradient(x, y, x, y + h);
-  bg.addColorStop(0, opts.dim ? 'rgba(44,42,38,0.92)' : 'rgba(58,40,22,0.94)');
-  bg.addColorStop(0.5, opts.dim ? 'rgba(32,31,28,0.93)' : 'rgba(42,28,15,0.95)');
-  bg.addColorStop(1, opts.dim ? 'rgba(22,22,20,0.94)' : 'rgba(28,18,10,0.96)');
+  const bgHex = opts.dim ? '' : (opts.bg || '');
+  let bg: string | CanvasGradient;
+  if (bgHex) {
+    // 勢力色牌面：保留勢力色相，但壓暗以確保淺色文字清晰
+    const [r, g, b] = hexRgb(bgHex);
+    const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+    const topAmt = lum > 0.42 ? -0.34 : -0.14;
+    const botAmt = lum > 0.42 ? -0.58 : -0.42;
+    const grad = ctx.createLinearGradient(x, y, x, y + h);
+    grad.addColorStop(0, shade(bgHex, topAmt * 0.55));
+    grad.addColorStop(0.45, shade(bgHex, topAmt));
+    grad.addColorStop(1, shade(bgHex, botAmt));
+    bg = grad;
+  } else {
+    const grad = ctx.createLinearGradient(x, y, x, y + h);
+    grad.addColorStop(0, opts.dim ? 'rgba(44,42,38,0.92)' : 'rgba(58,40,22,0.94)');
+    grad.addColorStop(0.5, opts.dim ? 'rgba(32,31,28,0.93)' : 'rgba(42,28,15,0.95)');
+    grad.addColorStop(1, opts.dim ? 'rgba(22,22,20,0.94)' : 'rgba(28,18,10,0.96)');
+    bg = grad;
+  }
+  // 底色
   roundRectPath(ctx, x, y, w, h, rr);
+  if (opts.highlight) { ctx.shadowColor = 'rgba(255,214,130,0.85)'; ctx.shadowBlur = 9 * scale; }
   ctx.fillStyle = bg;
   ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
   // 邊框
-  ctx.strokeStyle = opts.dim ? 'rgba(150,146,132,0.55)' : (opts.color ?? 'rgba(216,179,106,0.85)');
-  ctx.lineWidth = Math.max(1, 1.1 * scale);
+  ctx.strokeStyle = opts.dim ? 'rgba(150,146,132,0.55)' : (opts.color ?? (bgHex ? 'rgba(250,236,206,0.65)' : 'rgba(216,179,106,0.85)'));
+  ctx.lineWidth = Math.max(1, (opts.highlight ? 1.8 : 1.1) * scale);
   roundRectPath(ctx, x + 0.5, y + 0.5, w - 1, h - 1, rr);
   ctx.stroke();
   // 內線
-  ctx.strokeStyle = opts.dim ? 'rgba(120,116,104,0.22)' : 'rgba(240,215,154,0.25)';
+  ctx.strokeStyle = opts.dim ? 'rgba(120,116,104,0.22)' : (bgHex ? 'rgba(255,246,224,0.22)' : 'rgba(240,215,154,0.25)');
   ctx.lineWidth = 1;
   roundRectPath(ctx, x + 2.5 * scale, y + 2.5 * scale, w - 5 * scale, h - 5 * scale, rr * 0.6);
   ctx.stroke();
@@ -110,17 +137,16 @@ export function drawNamePlaque(
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = '600 ' + fontPx + 'px "Songti TC","Songti SC","Noto Serif TC","STSong",serif';
-  ctx.shadowColor = 'rgba(0,0,0,0.85)';
+  ctx.shadowColor = 'rgba(0,0,0,0.9)';
   ctx.shadowBlur = 3 * scale;
   ctx.shadowOffsetY = 1;
-  ctx.fillStyle = opts.dim ? 'rgba(178,172,158,0.95)' : '#f4e3bc';
-  const textX = opts.sub ? cx - subW / 2 - 3 * scale : cx;
-  ctx.fillText(text, textX, cy + 1);
+  ctx.fillStyle = opts.dim ? 'rgba(178,172,158,0.95)' : (bgHex ? '#fff7e6' : '#f4e3bc');
+  const textX = opts.sub ? cx - subW / 2 - 2 * scale : cx;
+  ctx.fillText(text, textX, cy + 0.5);
   if (opts.sub) {
-    ctx.shadowBlur = 0;
     ctx.font = '500 ' + subPx + 'px "PingFang TC","PingFang SC",sans-serif';
-    ctx.fillStyle = opts.dim ? 'rgba(150,146,132,0.8)' : (opts.color ?? 'rgba(226,196,138,0.85)');
-    ctx.fillText(opts.sub, textX + tw / 2 + subW / 2 + 6 * scale, cy + 1);
+    ctx.fillStyle = opts.dim ? 'rgba(170,164,150,0.9)' : (bgHex ? 'rgba(255,247,230,0.88)' : 'rgba(216,196,150,0.9)');
+    ctx.fillText(opts.sub, cx + tw / 2 + 5 * scale, cy + 1.5);
   }
   ctx.restore();
   return { w, h };

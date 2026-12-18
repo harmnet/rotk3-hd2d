@@ -1128,36 +1128,7 @@ export class WorldRenderer implements WorldRenderer {
       ctx.fillStyle = 'rgba(120,100,70,0.9)';
       ctx.fillRect(sx - spW * 0.2, sy - spH * 0.25, spW * 0.4, spH * 0.25);
     }
-    // 旗幟：重要城池 / 玩家 / 選中 / 懸停
-    const showFlag = c.selected || this.hoverCity === c.id || c.isPlayer || c.importance > 0.62;
-    if (showFlag && !c.empty) {
-      const fs = Math.max(3.4, spH * (isAsset ? 0.070 : 0.082));
-      const fy = isAsset ? sy + spH * 0.20 : sy - spH * 0.005;
-      drawFlag(ctx, sx + spW * (isAsset ? 0.30 : 0.24), fy, fs, c.color, c.accent, this.time, c.id * 1.7);
-      if (c.importance > 0.8) {
-        drawFlag(ctx, sx - spW * (isAsset ? 0.32 : 0.28), fy - (isAsset ? spH * 0.03 : 0), fs * 0.85, c.color, c.accent, this.time, c.id * 2.3 + 1.2);
-      }
-    }
-    // 空城標記（灰旗）
-    if (c.empty) {
-      ctx.save();
-      ctx.globalAlpha = 0.5;
-      ctx.strokeStyle = 'rgba(180,172,150,0.8)';
-      ctx.lineWidth = Math.max(1, spH * 0.012);
-      const baseY = isAsset ? sy + spH * 0.10 : sy - spH * 0.02;
-      ctx.beginPath();
-      ctx.moveTo(sx, baseY);
-      ctx.lineTo(sx, baseY - spH * 0.32);
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(150,144,126,0.65)';
-      ctx.beginPath();
-      ctx.moveTo(sx, baseY - spH * 0.32);
-      ctx.lineTo(sx + spH * 0.11, baseY - spH * 0.28);
-      ctx.lineTo(sx, baseY - spH * 0.24);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
+    // 城池右下角不再插勢力旗（勢力已由城池名牌底色標示）
   }
 
   private drawArmySprite(ctx: CanvasRenderingContext2D, a: ArmyVis, sx: number, sy: number, sc: number): void {
@@ -1475,17 +1446,13 @@ export class WorldRenderer implements WorldRenderer {
       if (overlaps) continue;
       rects.push(rect);
       cityLabeled.push(c);
-      // 勢力色小條
-      if (!c.empty) {
-        ctx.save();
-        ctx.globalAlpha = 0.9;
-        ctx.fillStyle = c.color;
-        ctx.fillRect(s.x - bw / 2 + 2 * scale, labelY + bh / 2 - 1.6 * scale, bw - 4 * scale, Math.max(1.4, 1.8 * scale));
-        ctx.restore();
-      }
+      // 牌面底色＝勢力色；選中時金框高亮
+      const isHover = this.hoverCity === c.id;
       drawNamePlaque(ctx, s.x, labelY, displayName, {
         scale, dim: c.empty,
-        color: c.selected ? 'rgba(255,224,158,1)' : rgba(c.accent, 0.9),
+        bg: c.empty ? undefined : c.color,
+        color: c.selected ? 'rgba(255,232,170,1)' : isHover ? rgba(c.accent, 1) : 'rgba(255,244,220,0.62)',
+        highlight: c.selected,
         sub,
       });
       // 選中城池額外的浮動金色光點
